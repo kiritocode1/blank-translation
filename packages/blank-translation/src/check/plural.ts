@@ -8,7 +8,15 @@ export type PluralForms = {
   readonly common: ReadonlySet<string>;
   /** Forms for exactly one number, such as Arabic "two". Russian "one" is not here, because 21 also uses it. */
   readonly exact: ReadonlySet<string>;
+  /** For "zero", "one" and "two", another number that uses the form. Hindi "one" is also for 0. */
+  readonly also: ReadonlyMap<string, number>;
 };
+
+const NAMED = new Map([
+  ['zero', 0],
+  ['one', 1],
+  ['two', 2],
+]);
 
 const cache = new Map<string, PluralForms>();
 
@@ -25,14 +33,17 @@ export function pluralForms(locale: string, kind: Exclude<ChoiceKind, 'select'>)
   }
   const rules = new Intl.PluralRules(locale, { type: kind === 'plural' ? 'cardinal' : 'ordinal' });
   const uses = new Map<string, number>();
+  const also = new Map<string, number>();
   for (let n = 0; n <= 1000; n++) {
     const form = rules.select(n);
     uses.set(form, (uses.get(form) ?? 0) + 1);
+    if (NAMED.has(form) && NAMED.get(form) !== n && !also.has(form)) also.set(form, n);
   }
   const forms: PluralForms = {
     all: new Set<string>(rules.resolvedOptions().pluralCategories),
     common: new Set(uses.keys()),
     exact: new Set([...uses].filter(([, count]) => count === 1).map(([form]) => form)),
+    also,
   };
   cache.set(key, forms);
   return forms;

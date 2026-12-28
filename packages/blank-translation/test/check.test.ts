@@ -167,6 +167,21 @@ describe('checkTranslation', () => {
   });
 
   test.each([
+    ['hi', 'one', 'n when n=one. "one" is also for 0, so show the number'],
+    ['ru', 'one', 'n when n=one. "one" is also for 21, so show the number'],
+    ['sl', 'two', 'n when n=two. "two" is also for 102, so show the number'],
+  ])('explains why %s "%s" needs its number', (locale, form, detail) => {
+    const forms = new Intl.PluralRules(locale).resolvedOptions().pluralCategories;
+    const cases = forms.map((name) => `${name} {${name === form ? '' : '# '}x}`);
+    const target = `{n, plural, ${cases.join(' ')}}`;
+    // The made-up target is in Latin letters, so only the lost number is checked here.
+    const issues = checkTranslation({ source: files, target, locale }).issues.filter(
+      (issue) => issue.code === 'variable-lost',
+    );
+    expect(issues).toEqual([{ severity: 'reject', code: 'variable-lost', detail }]);
+  });
+
+  test.each([
     ['tags', '<x0>'.repeat(50_000)],
     ['selects', '{a, select, other {'.repeat(50_000)],
     [

@@ -31,6 +31,17 @@ test('sends a rejected answer back with its issues', async () => {
   ]);
 });
 
+test('still says what was wrong when the model stops answering', async () => {
+  let calls = 0;
+  const bt = setup(async () => (++calls === 1 ? { a: 'Hallo' } : {}));
+  const [result] = await bt.translateMessages({ to: 'de', messages });
+  expect(result).toMatchObject({
+    status: 'failed',
+    reason: 'every answer was rejected',
+    issues: [{ code: 'variable-lost', detail: 'name' }],
+  });
+});
+
 test('gives up after three answers and never returns a rejected one', async () => {
   let calls = 0;
   const bt = setup(async () => {

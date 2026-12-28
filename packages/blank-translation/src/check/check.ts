@@ -453,7 +453,7 @@ function checkVariants(from: Side, to: Side, locale: string, report: Report): vo
   for (const variant of to.variants) {
     for (const [name, choice] of variant.path) {
       if (counted.has(name) && !variant.variables.has(name) && !impliesNumber(choice, locale)) {
-        report('reject', 'variable-lost', name + when(variant));
+        report('reject', 'variable-lost', lostVariable(name, variant, locale));
       }
     }
     for (const name of variant.variables.keys()) {
@@ -507,7 +507,7 @@ function compare(original: Variant, variant: Variant, locale: string, report: Re
     const found = variant.variables.get(name) ?? 0;
     if (found === 0) {
       if (!impliesNumber(variant.path.get(name), locale))
-        report('reject', 'variable-lost', name + where);
+        report('reject', 'variable-lost', lostVariable(name, variant, locale));
     } else if (found !== times) report('review', 'variable-repeated', name + where);
   }
 
@@ -533,6 +533,16 @@ function compare(original: Variant, variant: Variant, locale: string, report: Re
 function when(variant: Variant): string {
   const path = [...variant.path].map(([name, { key }]) => `${name}=${key}`);
   return path.length ? ` when ${path.join(', ')}` : '';
+}
+
+/** A model that reads "one" as 1 repeats its mistake, so this names another number that uses the form. */
+function lostVariable(name: string, variant: Variant, locale: string): string {
+  const choice = variant.path.get(name);
+  const also =
+    choice && choice.kind !== 'select' && pluralForms(locale, choice.kind).also.get(choice.key);
+  const hint =
+    typeof also === 'number' ? `. "${choice?.key}" is also for ${also}, so show the number` : '';
+  return name + when(variant) + hint;
 }
 
 /** "Close one tab" may leave out the number, because the form is for that number only. "Close tabs" may not. */
