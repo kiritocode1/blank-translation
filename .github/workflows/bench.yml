@@ -1,0 +1,66 @@
+# Runs the benchmark on a GitHub-hosted Linux runner, only when started by hand (Actions > Benchmark >
+# Run workflow). It never commits. To add the runner to the machine table, download the artifact and
+# copy its machine.json to benchmarks/results/machines/github-ubuntu-latest.json.
+name: Benchmark
+on:
+  workflow_dispatch:
+    inputs:
+      engine:
+        description: Engine
+        type: choice
+        options: [both, nllb, opus-mt]
+        default: both
+      lang:
+        description: Languages, separated by spaces. Empty for all ten.
+        type: string
+        default: ""
+      sample:
+        description: Reference sentences per set. Any other number than 50 is a partial run.
+        type: string
+        default: "50"
+permissions:
+  contents: read
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    # A full run took 80 minutes on an Apple M2; this runner has half the cores.
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # About 3 GB of models and 40 MB of reference data, downloaded on the first run.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/blank-translation/models
+            ~/.cache/blank-translation/bench/flores200_dataset
+            ~/.cache/blank-translation/bench/dgt-*.json
+          key: bench-data-v1
+      - name: Run the benchmark
+        env:
+          ENGINE: ${{ inputs.engine }}
+          LANGS: ${{ inputs.lang }}
+          SAMPLE: ${{ inputs.sample }}
+        # The committed results come from another machine. A run of a few languages would report them too.
+        run: |
+          rm -rf benchmarks/results/nllb benchmarks/results/opus-mt benchmarks/results/machine.json
+          args=(--sample "$SAMPLE" --machine-name "GitHub Actions ubuntu-latest")
+          if [ "$ENGINE" != both ]; then args+=(--engine "$ENGINE"); fi
+          for lang in $LANGS; do args+=(--lang "$lang"); done
+          pnpm bench "${args[@]}"
+      # Scores and the suites' own translations only. The reference sentences stay in the cache.
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bench-results
+          path: |
+            benchmarks/results
+            ~/.cache/blank-translation/bench/runs
+          if-no-files-found: warn

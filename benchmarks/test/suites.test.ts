@@ -40,7 +40,11 @@ describe('a run', () => {
   const model = sentenceModel(async (sentences) => sentences.map((s) => `«${s}»`), { local: true });
 
   it('gives every case a result and renders a report', async () => {
+    const answers: Record<string, string[]> = {};
     const run = await runLanguage({
+      onSentences: (name, sentences) => {
+        answers[name] = sentences.map((s) => s.hypothesis);
+      },
       language: 'de',
       model,
       suites: SUITES,
@@ -72,6 +76,8 @@ describe('a run', () => {
     const references = ['«The {cat} sat.»', 'Es sind 30 km.'];
     expect(flores?.chrF).toBeCloseTo(chrF(['«The {cat} sat.»', "«It's 30 km.»"], references), 10);
     expect(flores?.usage.characters).toBe('The {cat} sat.'.length + "It's 30 km.".length);
+    // The meaning step gets the answers as plain text, in the order of the reference sentences.
+    expect(answers).toEqual({ flores: ['«The {cat} sat.»', "«It's 30 km.»"] });
 
     const file: ResultFile = {
       engine: 'stand-in',
