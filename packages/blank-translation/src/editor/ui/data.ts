@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { EDITOR_PATH } from '../../editor-path.ts';
 import { markersOn } from './utils/owner';
 
@@ -143,26 +143,45 @@ export function useEditorState(
   locale: string,
   isSource: boolean,
 ): { loaded: Loaded; reload: () => Promise<void> } {
-  const [loaded, setLoaded] = useState<Loaded>({ kind: 'loading' });
+  // The texts keep the language they were loaded for. After the app changes its language, the texts of
+  // the old one must never show or be saved under the new one, so they count as loading until the new
+  // ones arrive. Only the newest request for the current language may set them.
+  const [held, setHeld] = useState<{ locale: string; loaded: Loaded }>({
+    locale,
+    loaded: { kind: 'loading' },
+  });
+  const latest = useRef(0);
+  const current = useRef(locale);
+
+  useEffect(() => {
+    current.current = locale;
+  }, [locale]);
 
   const reload = useCallback(async (): Promise<void> => {
     if (isSource) {
       return;
     }
 
+    const mine = ++latest.current;
     const answer = await request<State>(`state?locale=${encodeURIComponent(locale)}`);
-    setLoaded(
-      answer.ok
+
+    if (mine !== latest.current || locale !== current.current) {
+      return;
+    }
+
+    setHeld({
+      locale,
+      loaded: answer.ok
         ? { kind: 'ready', state: answer.data }
         : { kind: 'off', message: answer.data.message ?? 'The editor is not running.' },
-    );
+    });
   }, [locale, isSource]);
 
   useEffect(() => {
     void reload();
   }, [reload]);
 
-  return { loaded, reload };
+  return { loaded: held.locale === locale ? held.loaded : { kind: 'loading' }, reload };
 }
 
 // Each marker keeps its key while it stays on the page, so a panel stays on the same place of a text.
