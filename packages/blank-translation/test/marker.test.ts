@@ -12,12 +12,12 @@ const html = (message: string, values = {}, elements = [createElement('a', { hre
     createElement(Fragment, null, ...renderNodes(parseMessage(message), values, elements, 'ja')),
   );
 
-afterEach(() => showDraft('k', undefined));
+afterEach(() => showDraft('ja', 'k', undefined));
 
 describe('drafts from the editor', () => {
   test('a draft renders with the elements and values of the text', () => {
-    showDraft('k', '<x0>{count, plural, other {未読#通}}</x0>があります。');
-    const draft = draftOf('k');
+    showDraft('ja', 'k', '<x0>{count, plural, other {未読#通}}</x0>があります。');
+    const draft = draftOf('ja', 'k');
     expect(draft).toBeDefined();
     expect(
       renderToStaticMarkup(
@@ -36,16 +36,21 @@ describe('drafts from the editor', () => {
   });
 
   test('a draft that does not parse keeps the last one', () => {
-    showDraft('k', 'ようこそ');
-    showDraft('k', 'ようこそ{');
+    showDraft('ja', 'k', 'ようこそ');
+    showDraft('ja', 'k', 'ようこそ{');
     expect(html('ようこそ')).toBe('ようこそ');
-    expect(draftOf('k')).toEqual(parseMessage('ようこそ'));
+    expect(draftOf('ja', 'k')).toEqual(parseMessage('ようこそ'));
+  });
+
+  test('a draft belongs to one language, so the same text in another one keeps its translation', () => {
+    showDraft('ja', 'k', 'ようこそ');
+    expect(draftOf('pl', 'k')).toBeUndefined();
   });
 
   test('no draft puts the translation back', () => {
-    showDraft('k', 'ようこそ');
-    showDraft('k', undefined);
-    expect(draftOf('k')).toBeUndefined();
+    showDraft('ja', 'k', 'ようこそ');
+    showDraft('ja', 'k', undefined);
+    expect(draftOf('ja', 'k')).toBeUndefined();
   });
 });
 

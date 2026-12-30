@@ -8,19 +8,23 @@ import { renderNodes } from './nodes.ts';
 // which text, and while the editor has a text open, it shows the draft in place of the translation. It
 // is a client component, so a text that a server component rendered can show a draft too.
 
-/** The drafts that the editor shows on the page, by the key of the text, or its source without a key. */
+/**
+ * The drafts that the editor shows on the page, by language and then by the key of the text, or its
+ * source without a key. A page can show two languages, and a draft belongs to one of them.
+ */
 const drafts = new Map<string, readonly MessageNode[]>();
+const slot = (locale: string, text: string) => `${locale}\n${text}`;
 const listeners = new Set<() => void>();
 
 /**
  * Shows a draft on the page in every place of the text, or the translation again with `undefined`.
  * A draft that does not parse, such as one with an open `{` while a person types, keeps the last one.
  */
-export function showDraft(text: string, message: string | undefined): void {
-  if (message === undefined) drafts.delete(text);
+export function showDraft(locale: string, text: string, message: string | undefined): void {
+  if (message === undefined) drafts.delete(slot(locale, text));
   else {
     try {
-      drafts.set(text, parseMessage(message));
+      drafts.set(slot(locale, text), parseMessage(message));
     } catch {
       return;
     }
@@ -29,7 +33,8 @@ export function showDraft(text: string, message: string | undefined): void {
 }
 
 /** The draft that the page shows for a text, if any. */
-export const draftOf = (text: string): readonly MessageNode[] | undefined => drafts.get(text);
+export const draftOf = (locale: string, text: string): readonly MessageNode[] | undefined =>
+  drafts.get(slot(locale, text));
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
@@ -61,7 +66,7 @@ export function TextMarker({
   // The server and the first render in the browser show no draft, so the page hydrates as it is.
   const draft = useSyncExternalStore(
     subscribe,
-    () => draftOf(id),
+    () => draftOf(locale, id),
     () => undefined,
   );
   const attributes = {

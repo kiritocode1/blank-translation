@@ -83,9 +83,9 @@ export function TextPage({
         : values.every((value) => value === '')
           ? ''
           : `{${text.fields.name}, ${text.fields.choice}, ${cases.map((field, index) => `${field.key} {${values[index] ?? ''}}`).join(' ')}}`;
-    showDraft(text.id, message === '' ? undefined : message);
-  }, [values, text.id, text.fields, cases]);
-  useEffect(() => () => showDraft(text.id, undefined), [text.id]);
+    showDraft(locale, text.id, message === '' ? undefined : message);
+  }, [values, text.id, text.fields, cases, locale]);
+  useEffect(() => () => showDraft(locale, text.id, undefined), [locale, text.id]);
 
   // The checks run 250ms after the last key, and only the newest answer shows.
   useEffect(() => {
