@@ -178,7 +178,8 @@ export function Overlay(props: OverlayProps): ReactNode {
   // and the stored id opens the next text after that reload too.
   const afterSave = useCallback(
     async (approved: boolean, from: TextEntry) => {
-      const order = entries.filter((entry) => entry.key !== from.key && needsPerson(entry));
+      // Every place of the approved text is approved with it, so none of them is next.
+      const order = entries.filter((entry) => entry.text.id !== from.text.id && needsPerson(entry));
       const after = entries.indexOf(from);
       const next = approved
         ? (order.find((entry) => entries.indexOf(entry) > after) ?? order[0])
@@ -265,7 +266,7 @@ export function Overlay(props: OverlayProps): ReactNode {
       );
     }
 
-    if (page.kind === 'text' && state) {
+    if (page.kind === 'text' && state && state.locale === locale) {
       return (
         <TextPage
           key={page.entry.key}
