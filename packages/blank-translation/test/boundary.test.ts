@@ -15,6 +15,7 @@ const APP_ENTRIES = [
   'react',
   'react-server',
   'react-provider',
+  'react-marker',
   'server',
   'request',
   'vite',

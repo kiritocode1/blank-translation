@@ -104,3 +104,26 @@ test('a production build has no editor', async ({ page }, { project }) => {
   await expect(page.locator('h1')).toHaveText('おはよう、Ada');
   await expect(page.locator('[data-blank-translation-editor]')).toHaveCount(0);
 });
+
+test('the page shows the draft of an open text, also one a server component rendered', async ({
+  page,
+}, { project }) => {
+  test.skip(project.name !== 'next-dev', 'development only');
+  await page.goto('/ja');
+  const text = page.locator('#server');
+  await expect(text).toHaveText('初めてですか？ 先にガイドを読んで、チームを招待してみてね。');
+  const editor = page.locator('[data-blank-translation-editor]');
+  await editor.getByRole('button', { name: 'Translations' }).click();
+  await editor.getByRole('button', { name: 'Pick a text' }).click();
+  const box = await text.boundingBox();
+  if (!box) throw new Error('The text has no box');
+  await page.mouse.click(box.x + 20, box.y + box.height / 2);
+
+  const field = editor.getByRole('textbox', { name: 'Translation' });
+  await field.fill('ようこそ！<x0>ガイド</x0>を読んでね。');
+  await expect(text).toHaveText('ようこそ！ガイドを読んでね。');
+  await expect(text.getByRole('link', { name: 'ガイド' })).toHaveAttribute('href', '#guide');
+
+  await editor.getByRole('button', { name: 'Close' }).click();
+  await expect(text).toHaveText('初めてですか？ 先にガイドを読んで、チームを招待してみてね。');
+});

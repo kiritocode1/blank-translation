@@ -1,8 +1,9 @@
 // A text page, in the place and the look of the machine page of glimse (MIT, github.com/Smintfy/glimse,
 // packages/glimse/src/components/machine-page.tsx): tabs over a body, notes in the body, and a footer.
 
+import { showDraft } from 'blank-translation/react/marker';
 import type { ReactNode } from 'react';
-import { Fragment, useEffect, useId, useRef, useState } from 'react';
+import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { Case, Issue, State, TextEntry } from '../data';
 import { ISSUES, request } from '../data';
 import type { Tab } from '../utils/model';
@@ -37,10 +38,14 @@ export function TextPage({
   const baseId = useId();
   const { text } = entry;
   const choice = text.fields.kind === 'choice';
-  const cases: Array<Case> =
-    text.fields.kind === 'choice'
-      ? text.fields.cases
-      : [{ key: '', label: 'Translation', source: text.source, value: text.fields.value }];
+  // The same fields keep the same cases, so the draft goes to the page only when a value changes.
+  const cases: Array<Case> = useMemo(
+    () =>
+      text.fields.kind === 'choice'
+        ? text.fields.cases
+        : [{ key: '', label: 'Translation', source: text.source, value: text.fields.value }],
+    [text.fields, text.source],
+  );
 
   const [values, setValues] = useState(() => cases.map((field) => field.value));
   const [issues, setIssues] = useState(text.issues);
@@ -68,6 +73,19 @@ export function TextPage({
           id: text.id,
           cases: Object.fromEntries(cases.map((field, index) => [field.key, next[index] ?? ''])),
         };
+
+  // While the page is open, the app shows the draft where the text appears, in every place of it, so a
+  // person sees whether the words fit. An empty draft shows the translation, and closing puts it back.
+  useEffect(() => {
+    const message =
+      text.fields.kind === 'text'
+        ? (values[0] ?? '')
+        : values.every((value) => value === '')
+          ? ''
+          : `{${text.fields.name}, ${text.fields.choice}, ${cases.map((field, index) => `${field.key} {${values[index] ?? ''}}`).join(' ')}}`;
+    showDraft(text.id, message === '' ? undefined : message);
+  }, [values, text.id, text.fields, cases]);
+  useEffect(() => () => showDraft(text.id, undefined), [text.id]);
 
   // The checks run 250ms after the last key, and only the newest answer shows.
   useEffect(() => {

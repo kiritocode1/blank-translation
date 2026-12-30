@@ -9,6 +9,7 @@ const config: UserConfig = defineConfig({
     react: 'src/react/client.ts',
     'react-server': 'src/react/react-server.ts',
     'react-provider': 'src/react/provider.ts',
+    'react-marker': 'src/react/marker.ts',
     server: 'src/react/server.ts',
     request: 'src/react/request-missing.ts',
     vite: 'src/vite.ts',
