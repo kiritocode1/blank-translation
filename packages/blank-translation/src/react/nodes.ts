@@ -17,7 +17,7 @@ import type { MessageNode } from '../message.ts';
 export function renderNodes(
   nodes: readonly MessageNode[],
   values: Values,
-  elements: readonly ReactElement[],
+  elements: readonly (ReactElement | null)[],
   locale: string,
 ): ReactNode[] {
   const uses = new Map<string, number>();
@@ -66,16 +66,19 @@ export function renderNodes(
 }
 
 /**
- * The values a server component can give a client component. A value that cannot cross, such as a
- * function, is left out, so that the page renders as in production; a draft shows it as empty.
+ * The values a component can give the marker, which is a client component. A value that cannot cross,
+ * such as a function, is left out, so that the page renders as in production; a draft shows it as
+ * empty. On the server, an element of a server component is left out too: the server would render it
+ * a second time for the marker.
  */
-export function crossing(values: Values): Values {
+export function crossing(values: Values, server: boolean): Values {
   const kept: Record<string, unknown> = {};
-  for (const [name, value] of Object.entries(values)) if (crosses(value)) kept[name] = value;
+  for (const [name, value] of Object.entries(values))
+    if (crosses(value, server)) kept[name] = value;
   return kept;
 }
 
-const crosses = (value: unknown): boolean => {
+const crosses = (value: unknown, server: boolean): boolean => {
   const type = typeof value;
   return (
     value === null ||
@@ -84,7 +87,31 @@ const crosses = (value: unknown): boolean => {
     type === 'boolean' ||
     type === 'bigint' ||
     value instanceof Date ||
-    isValidElement(value) ||
-    (Array.isArray(value) && value.every(crosses))
+    (isValidElement(value) && (!server || renderedInBrowser(value))) ||
+    (Array.isArray(value) && value.every((item) => crosses(item, server)))
   );
 };
+
+/**
+ * The elements of a text that the marker may wrap the words of a draft in. The plugin writes each one
+ * without children, and a server would render the element of a server component without them for the
+ * marker, which can throw. So on the server only HTML elements and client components cross, and the
+ * words of any other tag show without their element in a draft.
+ */
+export function crossingElements(
+  elements: readonly ReactElement[],
+  server: boolean,
+): readonly (ReactElement | null)[] {
+  // null, not an empty fragment: the server would unwrap a fragment in a list and ask for keys.
+  return server
+    ? elements.map((element) => (renderedInBrowser(element) ? element : null))
+    : elements;
+}
+
+const CLIENT_REFERENCE = Symbol.for('react.client.reference');
+
+/** An HTML element, or a client component, which the server sends to the browser as it is. */
+const renderedInBrowser = ({ type }: ReactElement): boolean =>
+  typeof type === 'string' ||
+  ((typeof type === 'function' || (typeof type === 'object' && type !== null)) &&
+    (type as { $$typeof?: unknown }).$$typeof === CLIENT_REFERENCE);

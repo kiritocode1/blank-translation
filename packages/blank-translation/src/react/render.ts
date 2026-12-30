@@ -4,7 +4,7 @@ import { createElement, Fragment, type ReactElement, type ReactNode } from 'reac
 import { BlankTranslationError } from '../errors.ts';
 import { findMessage, formatText, type MessageId, type Values } from '../format.ts';
 import type { Translations } from '../locales.ts';
-import { crossing, renderNodes } from './nodes.ts';
+import { crossing, crossingElements, renderNodes } from './nodes.ts';
 
 /** What the bundler plugin writes in place of the children of `<T>`. */
 export type CompiledProps = {
@@ -22,7 +22,12 @@ export type Translate = (
   values?: Readonly<Record<string, string | number>>,
 ) => string;
 
-export function renderMessage(props: object, translations: Translations): ReactNode {
+/** `server` is true for a server component, whose marker gets only what can cross to the browser. */
+export function renderMessage(
+  props: object,
+  translations: Translations,
+  server = false,
+): ReactNode {
   if (!('source' in props)) throw missingPlugin();
   const { id, source, values = {}, elements = [], before, after } = props as CompiledProps;
   const { nodes, locale } = findMessage(translations, id, source);
@@ -44,8 +49,8 @@ export function renderMessage(props: object, translations: Translations): ReactN
           textKey: key,
           source,
           locale: translations.locale,
-          values: crossing(values),
-          elements,
+          values: crossing(values, server),
+          elements: crossingElements(elements, server),
         },
         ...words,
       ),
