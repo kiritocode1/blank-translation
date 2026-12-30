@@ -1,0 +1,41 @@
+import type { EventLogEntry } from '../types';
+
+export interface EventLog {
+  push(entry: EventLogEntry): void;
+  clear(): void;
+  /** Entries oldest first, as a new array. */
+  toArray(): Array<EventLogEntry>;
+  readonly size: number;
+}
+
+const CAPACITY = 200;
+
+export function createEventLog(): EventLog {
+  // The buffer grows on the first lap, so an unused log doesn't allocate every slot.
+  let buffer: Array<EventLogEntry> = [];
+  // Index of the oldest entry once the buffer is full.
+  let head = 0;
+
+  return {
+    push(entry) {
+      if (buffer.length < CAPACITY) {
+        buffer.push(entry);
+
+        return;
+      }
+
+      buffer[head] = entry;
+      head = (head + 1) % CAPACITY;
+    },
+    clear() {
+      buffer = [];
+      head = 0;
+    },
+    toArray() {
+      return head === 0 ? buffer.slice() : buffer.slice(head).concat(buffer.slice(0, head));
+    },
+    get size() {
+      return buffer.length;
+    },
+  };
+}

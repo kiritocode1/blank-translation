@@ -1,0 +1,36 @@
+import { isMachineSnapshot } from 'xstate';
+import type { ActorRef, AnyActorRef, AnyEventObject, AnyStateMachine, Snapshot } from 'xstate';
+import { isMachine } from './tree';
+
+/**
+ * The snapshot type has only what every XState snapshot has.
+ * An actor that fails on start has a snapshot with only a status and an error, and no value, context or children.
+ */
+export type MachineActor = ActorRef<Snapshot<unknown>, AnyEventObject, AnyEventObject> & {
+  logic: AnyStateMachine;
+  /** What sendTo, forwardTo and delayed sends call on their target. XState's types don't declare it. */
+  _send(event: AnyEventObject): void;
+  /** Private in XState. Every failure goes through it, whether a transition, start() or an initial action throws. */
+  _error(cause: unknown): void;
+};
+
+/** By actor id. */
+export type ChildActors = Readonly<Record<string, AnyActorRef>>;
+
+export const EMPTY_CHILDREN: ChildActors = /* @__PURE__ */ Object.freeze({});
+
+export function isMachineActor(actor: unknown): actor is MachineActor {
+  return (
+    typeof actor === 'object' &&
+    actor !== null &&
+    'getSnapshot' in actor &&
+    typeof actor.getSnapshot === 'function' &&
+    'logic' in actor &&
+    isMachine(actor.logic)
+  );
+}
+
+export function liveChildren(snapshot: Snapshot<unknown>): ChildActors {
+  // oxlint-disable-next-line typescript/no-unsafe-return -- XState types the children of an AnyMachineSnapshot as any. A machine snapshot holds its child actors by id.
+  return isMachineSnapshot(snapshot) ? snapshot.children : EMPTY_CHILDREN;
+}
