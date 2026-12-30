@@ -22,7 +22,8 @@
   "type": "module",
   "sideEffects": false,
   "files": [
-    "dist"
+    "dist",
+    "THIRD_PARTY_NOTICES"
   ],
   "exports": {
     ".": "./dist/index.js",
@@ -42,7 +43,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "tsdown",
+    "build": "node src/editor/ui/build-styles.mjs && tsdown",
     "dev": "tsdown --watch",
     "test": "vitest run",
     "typecheck": "tsc && tsc -p tsconfig.public.json && tsc -p tsconfig.runtime.json",
@@ -82,6 +83,7 @@
     "ai": ">=7",
     "next": ">=16",
     "react": ">=19",
+    "react-dom": ">=19",
     "vite": ">=7"
   },
   "peerDependenciesMeta": {

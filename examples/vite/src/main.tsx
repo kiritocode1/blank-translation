@@ -1,4 +1,5 @@
 import type { Translations } from 'blank-translation';
+import { TranslationEditor } from 'blank-translation/editor';
 import { T, TranslationProvider } from 'blank-translation/react';
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -34,6 +35,7 @@ function App({ initial }: { initial: Translations }) {
         </h1>
         <Inbox />
       </main>
+      <TranslationEditor />
     </TranslationProvider>
   );
 }

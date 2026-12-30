@@ -1,3 +1,4 @@
+import { TranslationEditor } from 'blank-translation/editor';
 import { getT, TranslationProvider } from 'blank-translation/server';
 import { notFound } from 'next/navigation';
 import { locales } from '../../locales';
@@ -16,7 +17,10 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body>
-        <TranslationProvider>{children}</TranslationProvider>
+        <TranslationProvider>
+          {children}
+          <TranslationEditor />
+        </TranslationProvider>
       </body>
     </html>
   );

@@ -1,28 +1,30 @@
 'use client';
-import { use, useEffect } from 'react';
+import type { ReactNode } from 'react';
+import { createElement, lazy, Suspense, use } from 'react';
 import { TranslationContext } from '../react/context.ts';
+import type { EditorProps } from './ui/types';
+
+const Editor = lazy(() => import('./ui/editor'));
 
 /**
- * The editor in your app, for development: point at a text to edit its translation where it
- * appears, and see notes next to the texts that wait for a person. Put it inside the
- * TranslationProvider. It renders nothing in a production build.
+ * The editor in your app, for development: a toolbar in a corner, a panel with the texts of the page, and a pick tool
+ * to open a text where it appears. Put it inside the TranslationProvider. It renders nothing in a production build.
  */
-export function TranslationEditor(): null {
+export function TranslationEditor(props: EditorProps): ReactNode {
   const { locale, sourceLocale } = use(TranslationContext);
-  useEffect(() => {
-    if (!editing()) return;
-    let stop: (() => void) | undefined;
-    let cancelled = false;
-    import('./overlay.ts').then(({ mountEditor }) => {
-      if (!cancelled) stop = mountEditor({ locale, sourceLocale });
-    });
-    return () => {
-      cancelled = true;
-      stop?.();
-    };
-  }, [locale, sourceLocale]);
-  return null;
+
+  if (!editing()) {
+    return null;
+  }
+
+  return createElement(
+    Suspense,
+    { fallback: null },
+    createElement(Editor, { ...props, locale, sourceLocale }),
+  );
 }
+
+export type { EditorProps, Position } from './ui/types';
 
 // The plugins replace this exact text with "1" in development.
 declare const process: { readonly env: Readonly<Record<string, string | undefined>> };
