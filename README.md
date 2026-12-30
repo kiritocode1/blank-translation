@@ -293,15 +293,18 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
-Run the dev server and switch the app to a translated language. A small toolbar shows how many texts on the page need a person, and a hand-drawn note points at each one: "to review", "not translated", or what is broken.
+Run the dev server and switch the app to a translated language. A tile in the corner opens a small toolbar, and its dot means some texts on the page need a person. ⌥T opens and closes it.
 
-- **Edit a text where it appears.** Turn on the pencil, then click any translated text, also one inside a link or a button. A popover shows the source, a field for each plural form, and the checks as you type.
-- **Approve with ⌘↵.** The locale file changes and the page shows the new words at once, so you see whether they fit. The arrows take you to the next text to check.
+- **See every text on the page.** The panel lists them in page order. Approved texts are grey, and the others are tagged `fix`, `review` or `missing`.
+- **Pick a text where it appears.** With the arrow tool, point at any translated text, also one inside a link or a button. A frame says what it needs, and a click opens it in a panel beside it, with a field for each plural form and the checks as you type. The Source tab shows the English, its context and where it is in your code.
+- **Approve with ⌘↵.** The locale file changes and the page shows the new words, so you see whether they fit. The next text to check opens after it.
 - **Elements stay where they belong.** Tags such as `<x0>` are coloured in the field. Select words and press the element's button to wrap them.
 
-The plugins start the editor's server with the dev server, so it needs no setup. It listens on 127.0.0.1 only, and a request needs a token that the plugin gives your page, so only this computer can use it, also when the dev server listens on your network. The checks refuse a broken translation as they do everywhere else. Text in an attribute, such as a placeholder written with `t()`, has no place on the page to click yet. Turn the editor off with `editor: false` in the plugin options.
+You can drag the toolbar to any corner or edge, and Settings choose where a pick opens the panel and the theme. `<TranslationEditor position="top-left" shortcut="alt+e" />` sets the start position and the shortcut, and `shortcut={false}` turns the shortcut off.
 
-The notes are drawn with [neat-annotations](https://github.com/syabro/neat-annotations).
+The plugins start the editor's server with the dev server, so it needs no setup. It listens on 127.0.0.1 only, and a request needs a token that the plugin gives your page, so only this computer can use it, also when the dev server listens on your network. The checks refuse a broken translation as they do everywhere else. Text in an attribute, such as a placeholder written with `t()`, has no place on the page to pick yet. Turn the editor off with `editor: false` in the plugin options.
+
+The toolbar, the panel and the pick tool are copied from [glimse](https://github.com/Smintfy/glimse) by Smintfy, under the MIT licence. Its notice ships in `THIRD_PARTY_NOTICES`.
 
 ## Use any model
 

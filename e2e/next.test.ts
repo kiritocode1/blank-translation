@@ -74,3 +74,33 @@ test('shows edited source text at once', async ({ page }, { project }) => {
   );
   await expect(page.locator('h1')).toHaveText('Dzień dobry, Ada', { timeout: 15_000 });
 });
+
+test('the editor lists the texts of the page and opens a picked one', async ({ page }, {
+  project,
+}) => {
+  test.skip(project.name !== 'next-dev', 'development only');
+  await page.goto('/ja');
+  await expect(page.locator('h1')).toHaveText('おはよう、Ada');
+  const editor = page.locator('[data-blank-translation-editor]');
+  await editor.getByRole('button', { name: 'Translations' }).click();
+  const panel = editor.getByRole('region', { name: 'Translation editor' });
+  await expect(panel.getByRole('heading', { name: 'Texts' })).toBeVisible();
+  await expect(panel.getByRole('button', { name: '設定' })).toBeVisible();
+
+  // The pick layer covers the page, so the click goes to the point of the link, not to the link.
+  await editor.getByRole('button', { name: 'Pick a text' }).click();
+  const box = await page.getByRole('link', { name: '設定' }).boundingBox();
+  if (!box) throw new Error('The settings link has no box');
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(panel.getByRole('heading', { name: '設定' })).toBeVisible();
+  await expect(panel.getByRole('textbox', { name: 'Translation' })).toHaveValue('設定');
+  await panel.getByRole('tab', { name: 'Source' }).click();
+  await expect(panel.getByText('Settings', { exact: true })).toBeVisible();
+});
+
+test('a production build has no editor', async ({ page }, { project }) => {
+  test.skip(project.name !== 'next', 'production only');
+  await page.goto('/ja');
+  await expect(page.locator('h1')).toHaveText('おはよう、Ada');
+  await expect(page.locator('[data-blank-translation-editor]')).toHaveCount(0);
+});

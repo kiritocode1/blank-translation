@@ -2,7 +2,15 @@
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
-    "includes": ["**", "!**/CHANGELOG.md", "!.changeset", "!.plannotator", "!benchmarks/results"]
+    "includes": [
+      "**",
+      "!**/CHANGELOG.md",
+      "!.changeset",
+      "!.plannotator",
+      "!benchmarks/results",
+      "!reference",
+      "!**/styles.generated.ts"
+    ]
   },
   "formatter": { "indentStyle": "space", "lineWidth": 100 },
   "javascript": { "formatter": { "quoteStyle": "single" } },
@@ -11,5 +19,16 @@
       "suspicious": { "noExplicitAny": "error" },
       "style": { "noNonNullAssertion": "error", "useImportType": "error" }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["packages/blank-translation/src/editor/ui/styles.css"],
+      "linter": {
+        "rules": {
+          "complexity": { "noImportantStyles": "off" },
+          "style": { "noDescendingSpecificity": "off" }
+        }
+      }
+    }
+  ]
 }

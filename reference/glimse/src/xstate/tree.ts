@@ -1,0 +1,138 @@
+import { isMachineSnapshot } from 'xstate';
+import type { AnyStateMachine, Snapshot, StateValue } from 'xstate';
+import type { StateNodeInfo } from '../types';
+
+export type AnyStateNode = AnyStateMachine['root'];
+
+export interface MachineTree {
+  /** Frozen, as are the infos and their lists. The registry's types write these lists as mutable. */
+  nodes: Array<StateNodeInfo>;
+  /** By leaf id, for every atomic and final node. */
+  leaves: ReadonlyMap<string, AnyStateNode>;
+}
+
+const trees = new WeakMap<AnyStateMachine, MachineTree>();
+
+/** Checked by shape, so a machine from a second copy of xstate still counts. */
+export function isMachine(logic: unknown): logic is AnyStateMachine {
+  return (
+    typeof logic === 'object' &&
+    logic !== null &&
+    'resolveState' in logic &&
+    typeof logic.resolveState === 'function' &&
+    'root' in logic &&
+    typeof logic.root === 'object' &&
+    logic.root !== null &&
+    'states' in logic.root &&
+    typeof logic.root.states === 'object'
+  );
+}
+
+export function getTree(machine: AnyStateMachine): MachineTree {
+  let tree = trees.get(machine);
+
+  if (!tree) {
+    const leaves = new Map<string, AnyStateNode>();
+    tree = { nodes: describeChildren(machine.root, leaves), leaves };
+    trees.set(machine, tree);
+  }
+
+  return tree;
+}
+
+function describeChildren(node: AnyStateNode, leaves: Map<string, AnyStateNode>): Array<StateNodeInfo> {
+  const children: Array<StateNodeInfo> = [];
+
+  for (const child of childNodes(node)) {
+    if (child.type === 'history') {
+      continue;
+    }
+
+    const id = nodeId(child);
+
+    if (child.type === 'atomic' || child.type === 'final') {
+      leaves.set(id, child);
+    }
+
+    children.push(Object.freeze({ id, key: child.key, type: child.type, children: describeChildren(child, leaves) }));
+  }
+
+  return frozen(children);
+}
+
+/** Freezes a list that the registry's types write as mutable. The overlay reads the tree, and nothing writes to it. */
+function frozen<T>(list: Array<T>): Array<T> {
+  Object.freeze(list);
+
+  return list;
+}
+
+export function childNodes(node: AnyStateNode): Array<AnyStateNode> {
+  return Object.values(node.states);
+}
+
+/** Own child by key, so keys such as `constructor` don't reach the prototype. */
+function childNode(node: AnyStateNode, key: string): AnyStateNode | undefined {
+  return Object.hasOwn(node.states, key) ? node.states[key] : undefined;
+}
+
+export function nodeId(node: AnyStateNode): string {
+  return node.path.join('.');
+}
+
+/** Leaf ids of a state value, in the value's order. XState types the value of a machine's snapshot as any. */
+export function leavesOfValue(machine: AnyStateMachine, value: unknown): Array<string> {
+  const leaves: Array<string> = [];
+
+  if (isStateValue(value)) {
+    collectLeaves(machine.root, value, leaves);
+  }
+
+  return leaves;
+}
+
+function isStateValue(value: unknown): value is StateValue {
+  return typeof value === 'string' || (typeof value === 'object' && value !== null);
+}
+
+/** A string value names one child by its key. A map names a child per key, with the value below it. */
+function isChildKey(value: StateValue): value is string {
+  return typeof value === 'string';
+}
+
+function collectLeaves(node: AnyStateNode, value: StateValue, into: Array<string>): void {
+  if (isChildKey(value)) {
+    const child = childNode(node, value);
+
+    if (child) {
+      collectLeaves(child, {}, into);
+    }
+
+    return;
+  }
+
+  const keys = Object.keys(value);
+
+  if (keys.length === 0) {
+    // An atomic child of a parallel node is `{}` in the value, and so is the root of a machine without states.
+    if (node.path.length > 0 && (node.type === 'atomic' || node.type === 'final')) {
+      into.push(nodeId(node));
+    }
+
+    return;
+  }
+
+  for (const key of keys) {
+    const child = childNode(node, key);
+    const childValue = value[key];
+
+    if (child && childValue !== undefined) {
+      collectLeaves(child, childValue, into);
+    }
+  }
+}
+
+/** Empty for a snapshot without a value, such as the snapshot of an actor that failed on start. */
+export function leavesOfSnapshot(machine: AnyStateMachine, snapshot: Snapshot<unknown>): Array<string> {
+  return isMachineSnapshot(snapshot) ? leavesOfValue(machine, snapshot.value) : [];
+}
