@@ -175,6 +175,9 @@ importers:
 
   benchmarks:
     devDependencies:
+      '@huggingface/transformers':
+        specifier: 4.3.2
+        version: 4.3.2(@types/node@26.6.12)
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12

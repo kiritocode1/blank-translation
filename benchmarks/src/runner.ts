@@ -3,6 +3,7 @@ import { type Model, translateMessages } from '../../packages/blank-translation/
 import type { Language, Suite } from './case.ts';
 import { type CheckResult, plain, runChecks } from './checks.ts';
 import { chrF } from './chrf.ts';
+import type { Sentence } from './meaning.ts';
 import type { ReferenceSet } from './references.ts';
 
 /**
@@ -54,6 +55,8 @@ export async function runLanguage(options: {
   readonly model: Model;
   readonly suites: readonly Suite[];
   readonly references: readonly ReferenceSet[];
+  /** Gets each reference set's sentences with the model's answers, for the meaning score. */
+  readonly onSentences?: (name: ReferenceSet['name'], sentences: Sentence[]) => void;
 }): Promise<LanguageRun> {
   const { language, suites } = options;
   const meter = metered(options.model);
@@ -120,6 +123,14 @@ export async function runLanguage(options: {
       done = await translateMessages({ model: meter.model, from: 'en', to, messages });
     });
     const hypotheses = messages.map(({ id }) => plain(meter.answers.get(id) ?? ''));
+    options.onSentences?.(
+      set.name,
+      set.pairs.map(({ source, reference }, i) => ({
+        source,
+        reference,
+        hypothesis: hypotheses[i] ?? '',
+      })),
+    );
     references.push({
       name: set.name,
       sentences: set.pairs.length,

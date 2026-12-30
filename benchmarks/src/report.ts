@@ -1,5 +1,9 @@
 import type { Language } from './case.ts';
-import type { CaseResult, LanguageRun, Usage } from './runner.ts';
+import { BARS, CHANGE, changeSeconds, percent, perThousand, type Rates, verdict } from './kpis.ts';
+import { fits, type MachineSummary, project, SPECS, summarize } from './machines.ts';
+import type { MeaningResult } from './meaning.ts';
+import { HOSTED_TOKENS, PRICES } from './prices.ts';
+import type { CaseResult, LanguageRun } from './runner.ts';
 
 /** One engine and language, as saved in `results/<engine>/<language>.json`. */
 export type ResultFile = {
@@ -15,14 +19,24 @@ export type ResultFile = {
   readonly modelMB?: number;
   readonly peakMemoryMB?: number;
   readonly run?: LanguageRun;
+  /** LaBSE scores for each reference set, against the human translations. */
+  readonly meaning?: readonly MeaningResult[];
+  /** Why the meaning score is missing, such as a failed download. */
+  readonly meaningUnavailable?: string;
 };
 
 /** App sizes for the cost table. 40 characters is an assumed average for interface text, not a measurement. */
 const APP_SIZES = [300, 3000, 30000] as const;
 const CHARACTERS_PER_MESSAGE = 40;
 
-/** The results as a Markdown page: quality, cost, failures. */
-export function renderReport(files: readonly ResultFile[]): string {
+/**
+ * The results as a Markdown page: the scorecard, who can run each engine, then quality, cost and
+ * failures per engine. `others` are summaries measured on other machines.
+ */
+export function renderReport(
+  files: readonly ResultFile[],
+  others: readonly MachineSummary[] = [],
+): string {
   const engines = [...new Set(files.map((f) => f.engine))].sort();
   const out: string[] = ['# Benchmark results', ''];
   const machines = [...new Set(files.map((f) => f.machine))];
@@ -31,6 +45,7 @@ export function renderReport(files: readonly ResultFile[]): string {
     `Measured on ${machines.join('; ')}, on ${dates.join(', ')}. Written by \`pnpm bench\`; see the README next to this folder for what each number means.`,
     '',
   );
+  out.push(...scorecard(files, engines), '', ...whoCanRun(files, engines, others), '');
   for (const engine of engines) {
     const runs = files.filter((f) => f.engine === engine).sort(byLanguage);
     out.push(
@@ -44,6 +59,128 @@ export function renderReport(files: readonly ResultFile[]): string {
   out.push(...wrong(files));
   return `${out.join('\n').trimEnd()}\n`;
 }
+
+function scorecard(files: readonly ResultFile[], engines: readonly string[]): string[] {
+  const out = [
+    '## Scorecard',
+    '',
+    `A language **ships alone** when under ${percent(BARS.wrong)} of its accepted texts are wrong, its meaning kept is at least ${BARS.kept}, and under ${percent(BARS.lost)} of its reference sentences lost their meaning. From ${percent(BARS.unsupported)} lost, the engine is **not supported** for it. Otherwise it **needs review**. The two meaning bars are provisional. "Meaning kept" is the model's mean LaBSE score over the human translations' on the same reference sentences.`,
+  ];
+  for (const engine of engines) {
+    const rows = [
+      '| Language | Tier | Accepted but wrong | Meaning kept | Meaning lost | Misses |',
+      '| --- | --- | --- | --- | --- | --- |',
+    ];
+    for (const file of files.filter((f) => f.engine === engine).sort(byLanguage)) {
+      const v = verdict(file);
+      const sentences = (file.meaning ?? []).reduce((n, m) => n + m.sentences, 0);
+      const lost = (file.meaning ?? []).reduce((n, m) => n + m.lost, 0);
+      rows.push(
+        `| ${file.language} | ${v.tier} | ${file.run ? `${v.wrong} of ${v.accepted}` : ''} | ${v.kept?.toFixed(3) ?? ''} | ${v.lost === undefined ? '' : `${percent(v.lost)} (${lost}/${sentences})`} | ${cell(v.misses.join('; '))} |`,
+      );
+    }
+    out.push('', `### ${engine}`, '', ...rows);
+  }
+  return out;
+}
+
+function whoCanRun(
+  files: readonly ResultFile[],
+  engines: readonly string[],
+  others: readonly MachineSummary[],
+): string[] {
+  const here = summarize(files);
+  if (!here) return [];
+  const measured = [here, ...others.filter((o) => o.machine !== here.machine)];
+  const columns = engines.filter((e) => here.engines[e]);
+  type Row = {
+    name: string;
+    source: string;
+    memoryGB: number;
+    rates: (e: string) => Rates | undefined;
+  };
+  const rows: Row[] = [
+    ...measured.map((m) => ({
+      name: m.name,
+      source: `measured ${m.date}`,
+      memoryGB: m.memoryGB,
+      rates: (e: string) => m.engines[e],
+    })),
+    ...SPECS.filter((s) => !measured.some((m) => m.name === s.name)).map((s) => ({
+      name: s.name,
+      source: `projected from ${here.name}`,
+      memoryGB: s.memoryGB,
+      rates: (e: string) => {
+        const rates = here.engines[e];
+        return rates && project(rates, s);
+      },
+    })),
+  ];
+  const table = [
+    `| Machine | Numbers | ${columns.map((e) => `${e}: fits in memory | ${e}: typical change`).join(' | ')} |`,
+    `| --- | --- |${columns.map(() => ' --- | --- |').join('')}`,
+    ...rows.map((row) => {
+      const cells = columns.map((e) => {
+        const rates = row.rates(e);
+        if (!rates) return ' | ';
+        const seconds = changeSeconds(e, rates);
+        return `${fits(rates, row.memoryGB) ? 'yes' : 'no'} (${(rates.peakMB / 1024).toFixed(1)} of ${row.memoryGB} GB) | ${seconds <= BARS.build ? 'fits' : 'too slow'}, ${Math.round(seconds)} s`;
+      });
+      return `| ${row.name} | ${row.source} | ${cells.join(' | ')} |`;
+    }),
+  ];
+  return [
+    '## Who can run it',
+    '',
+    `"Fits in memory": the peak takes at most half the machine's memory, because the bundler and an editor run too. "Typical change": ${CHANGE.messages} new messages of ${CHANGE.characters} characters in ${CHANGE.languages} languages, against the build step's ${BARS.build} s limit. A local model translates one batch at a time, so the languages add up. Projected rows assume each core is as fast as on ${here.name}; machine specs are in \`src/machines.ts\` with their sources.`,
+    '',
+    ...table,
+    '',
+    ...prices(engines, here),
+  ];
+}
+
+const APP_LANGUAGES = 10;
+
+function prices(engines: readonly string[], here: MachineSummary): string[] {
+  const standard = SPECS.find((s) => s.name === 'Vercel Standard build');
+  const sizes = APP_SIZES.map((n) => n.toLocaleString('en'));
+  const rows = [
+    `| Option | ${sizes.join(' | ')} |`,
+    `| --- |${APP_SIZES.map(() => ' --- |').join('')}`,
+  ];
+  for (const engine of engines) {
+    const rates = here.engines[engine];
+    if (!rates || !standard) continue;
+    const wall = project(rates, standard).wall;
+    rows.push(
+      `| ${engine} in a Vercel Standard build | ${APP_SIZES.map((messages) => {
+        const minutes = (messages * CHARACTERS_PER_MESSAGE * APP_LANGUAGES * wall) / 1000 / 60;
+        return dollars(minutes * standard.cores * PRICES.vercelCpuMinute.dollars);
+      }).join(' | ')} |`,
+    );
+  }
+  for (const model of PRICES.hosted) {
+    rows.push(
+      `| ${model.name} | ${APP_SIZES.map((messages) => {
+        const texts = messages * APP_LANGUAGES;
+        return dollars(
+          (texts * (HOSTED_TOKENS.input * model.input + HOSTED_TOKENS.output * model.output)) / 1e6,
+        );
+      }).join(' | ')} |`,
+    );
+  }
+  return [
+    '### What a first full translation costs',
+    '',
+    `Estimates in US dollars, for an app of that many messages in ${APP_LANGUAGES} languages. On your own machine or a GitHub Actions runner of a public repository, a local model costs nothing but time. Vercel bills paid build time at $${PRICES.vercelCpuMinute.dollars} per CPU minute (${PRICES.vercelCpuMinute.source}, ${PRICES.vercelCpuMinute.checked}). Hosted prices are from ${PRICES.hostedSource} (${PRICES.hostedChecked}), at an assumed ${HOSTED_TOKENS.input} input and ${HOSTED_TOKENS.output} output tokens per message and language. Nothing was sent to a hosted model.`,
+    '',
+    ...rows,
+  ];
+}
+
+const dollars = (amount: number) =>
+  amount < 0.01 ? 'under $0.01' : `$${amount < 10 ? amount.toFixed(2) : Math.round(amount)}`;
 
 function summary(runs: readonly ResultFile[]): string[] {
   const rows = [
@@ -223,14 +360,6 @@ function wrong(files: readonly ResultFile[]): string[] {
 }
 
 const isWrong = (c: CaseResult) => c.status === 'accepted' && c.checks.some((check) => !check.pass);
-
-function perThousand(usages: readonly Usage[]): { wall: number; cpu: number } | undefined {
-  const characters = usages.reduce((sum, u) => sum + u.characters, 0);
-  if (!characters) return undefined;
-  const wall = usages.reduce((sum, u) => sum + u.wallSeconds, 0);
-  const cpu = usages.reduce((sum, u) => sum + u.cpuSeconds, 0);
-  return { wall: (wall * 1000) / characters, cpu: (cpu * 1000) / characters };
-}
 
 const ratio = (part: number, whole: number) =>
   whole ? `${Math.round((100 * part) / whole)}% (${part}/${whole})` : '';

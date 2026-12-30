@@ -1,11 +1,12 @@
 # Benchmarks
 
-These benchmarks measure how well the local models translate the text that real apps ship, and what that costs in time and memory. They answer two questions:
+These benchmarks measure how well the local models translate the text that real apps ship, and what that costs in time and memory. They answer three questions:
 
-- Which texts can I let a local model translate on its own, and which ones need a person or a stronger model?
+- Which languages can I let a local model translate on its own, and which ones need a person or a stronger model?
 - How long does it take to translate my app, on my hardware?
+- Which machines can run it, and what does it cost?
 
-The latest results are in [results/README.md](results/README.md).
+The latest results are in [results/README.md](results/README.md). It opens with the scorecard and the machine table, which the [KPIs](#kpis) below define.
 
 ## Running
 
@@ -14,12 +15,48 @@ pnpm bench                                  # both engines, all ten languages
 pnpm bench --engine opus-mt --lang de       # one engine and language
 pnpm bench --suite legal --sample 10        # one suite, fewer reference sentences
 pnpm bench --report-only                    # rewrite results/README.md from the saved results
+pnpm bench --meaning-only                   # score meaning again, without translating
 pnpm bench --help
 ```
 
-Each engine and language runs in its own process, so the load time and peak memory of one run do not leak into the next. A run with `--suite` or another `--sample` is partial: its results and report go to `runs/<scope>/` in the data cache, where the scope names the suites and the sample. Partial runs never replace the full results here, and runs with different scopes never share a report. A language whose run crashes or cannot start is marked in the report, and the command exits with an error. A full run with both engines took 80 minutes on an Apple M2: about 6 for Opus-MT and 74 for NLLB. The first run downloads the models, about 25 MB of FLORES-200 and about 12 MB of DGT.
+Each engine and language runs in its own process, so the load time and peak memory of one run do not leak into the next. A second process per language scores meaning with LaBSE, so LaBSE's memory stays out of the translation's peak. A run with `--suite` or another `--sample` is partial: its results and report go to `runs/<scope>/` in the data cache, where the scope names the suites and the sample. Partial runs never replace the full results here, and runs with different scopes never share a report. A language whose run crashes or cannot start is marked in the report, and the command exits with an error. A full run with both engines took 80 minutes on an Apple M2: about 6 for Opus-MT and 74 for NLLB. The first run downloads the models, about 25 MB of FLORES-200 and about 12 MB of DGT.
 
-CI does not run the models. `pnpm test` checks the suites, the scoring and the report with a stand-in translator.
+CI does not run the models. `pnpm test` checks the suites, the scoring, the KPI verdicts and the report with a stand-in translator and a stand-in embedder.
+
+### On a GitHub Actions runner
+
+The **Benchmark** workflow runs `pnpm bench` on a GitHub-hosted Linux runner (4 vCPUs, 16 GB, free for public repositories). It runs only when started by hand from the Actions tab, never on a schedule, and never commits. Its artifact holds the results and a `machine.json`. To add the runner to the machine table, copy that `machine.json` to `results/machines/github-ubuntu-latest.json` and run `pnpm bench --report-only`.
+
+## KPIs
+
+The scorecard gives each engine and language one of three tiers. The bars are in `src/kpis.ts`.
+
+| KPI                | How it is measured                                                                                               | Bar                           |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| Accepted but wrong | Accepted texts with a failed check, as a share of accepted texts                                                 | under 2%                      |
+| Meaning kept       | On the reference sentences, the mean LaBSE score of the model's translations over that of the human translations | 0.97 or more, provisional     |
+| Meaning lost       | Share of reference sentences whose translation scored more than 0.10 below the human one                         | under 5%, provisional         |
+| Typical change     | Wall time for 20 new messages of 40 characters in 10 languages                                                   | within the build step's 120 s |
+
+- **Ships alone**: passes accepted but wrong, meaning kept and meaning lost.
+- **Needs review**: the engine translates, but misses a bar, or meaning was not measured.
+- **Not supported**: no model, or 20% or more of the meaning lost.
+
+The meaning bars are provisional because no human ratings set them. Check them against each full run before you rely on them.
+
+### How meaning is scored
+
+LaBSE turns a sentence into a vector, and puts a sentence and its translation close together in any of its 109 languages. For each reference sentence, the benchmark compares the English sentence with the model's translation, and with the human translation of FLORES-200 or DGT. LaBSE's scores differ between languages and sentences, so a score on its own means nothing; only the comparison with the human translation of the same sentence does. A model's mean can come out above the human one, because LaBSE prefers literal wording.
+
+Measured on the 798 translations that the checker accepted in the 2026-12-28 results, a correct translation scored above a wrong one 71% of the time (50% is chance). Most of the wrong ones keep the meaning but translate a product name or a command, which the checks catch and LaBSE does not. On made-up pairs, LaBSE caught a changed meaning when it moved the score by more than 0.10: "Guten Abend" for "Good morning" (0.23 lower), a dropped second sentence (0.23 lower). It missed "storniert" (cancelled) for "versandt" (shipped, 0.09 lower) and the legal term "kündigen" for "widerrufen" (0.015 lower). The glossary covers such terms.
+
+The benchmark embeds one text at a time, because padding in a batch moved a pair's score by 0.03. It runs the 8-bit encoder and then LaBSE's last layer, which the ONNX conversion leaves out. Scoring 50 sentences takes about a second.
+
+### Who can run it
+
+The machine table shows, for each engine, whether its peak memory takes at most half a machine's memory, and whether the typical change fits the build limit. A local model translates one batch at a time across languages, so their times add up; NLLB loads once, Opus-MT once per language. Machines with a `machine.json` in `results/machines/` are measured. The others are projected from the measured machine, assuming each core is as fast; their specs are in `src/machines.ts` with sources.
+
+The cost table estimates a first full translation in US dollars: a local model in a paid Vercel build, at Vercel's price per CPU minute, and two hosted models at assumed token counts. The prices are in `src/prices.ts`, each with its source and date. Nothing is sent to a hosted model.
 
 ## What is measured
 
@@ -78,4 +115,8 @@ The reference data is downloaded at run time and is never committed. The results
 - **FLORES-200** by Meta AI, licensed [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). From `https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz`.
 - **DGT-TM**, the translation memory of the European Commission's Directorate-General for Translation, through OPUS, from `https://object.pouta.csc.fi/OPUS-DGT/v2019/moses/`. © European Union, reused under Commission Decision 2011/833/EU. Only the first 1.5 MB of the English file and of each target-language file is read.
 
-The models have their own licences. NLLB-200 is CC-BY-NC 4.0, so its translations may not be used commercially. Opus-MT models are CC-BY 4.0.
+- **LaBSE** by Google, from [sentence-transformers/LaBSE](https://huggingface.co/sentence-transformers/LaBSE), licensed Apache-2.0. The encoder comes from the ONNX conversion `Xenova/LaBSE` (472 MB), the last layer from the original (2.4 MB).
+
+The reference sentences with the models' answers are kept in the data cache for the meaning step, and never in the results.
+
+The translation models have their own licences. NLLB-200 is CC-BY-NC 4.0, so its translations may not be used commercially. Opus-MT models are CC-BY 4.0.
