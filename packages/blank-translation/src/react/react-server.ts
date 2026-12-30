@@ -8,7 +8,7 @@ export { TranslationProvider } from 'blank-translation/react/provider';
 
 // `blank-translation/react` resolves to this file inside server components.
 export function T(props: TProps): ReactNode {
-  return renderMessage(props, use(requestTranslations()));
+  return renderMessage(props, use(requestTranslations()), true);
 }
 export function Plural(_: PluralProps): ReactNode {
   throw missingPlugin();

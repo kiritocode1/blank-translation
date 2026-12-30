@@ -148,10 +148,14 @@ export function PickLayer({ host, find, onPick, onEnd }: PickLayerProps): ReactN
       );
     window.addEventListener('scroll', follow, { capture: true, passive: true });
     window.addEventListener('resize', follow);
+    // A draft from the editor changes the words of the framed text, and the frame takes their new size.
+    const observer = new MutationObserver(follow);
+    observer.observe(document.body, { childList: true, characterData: true, subtree: true });
 
     return () => {
       window.removeEventListener('scroll', follow, { capture: true });
       window.removeEventListener('resize', follow);
+      observer.disconnect();
     };
   }, [framed]);
 

@@ -35,6 +35,7 @@
       "default": "./dist/react.js"
     },
     "./react/provider": "./dist/react-provider.js",
+    "./react/marker": "./dist/react-marker.js",
     "./server": "./dist/server.js",
     "./request": "./dist/request.js",
     "./vite": "./dist/vite.js",

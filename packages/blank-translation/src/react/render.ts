@@ -1,15 +1,10 @@
-import { cloneElement, createElement, Fragment, type ReactElement, type ReactNode } from 'react';
+// Imported by its public name, because the bundler must see it as a separate client module.
+import { TextMarker } from 'blank-translation/react/marker';
+import { createElement, Fragment, type ReactElement, type ReactNode } from 'react';
 import { BlankTranslationError } from '../errors.ts';
-import {
-  findMessage,
-  formatCount,
-  formatText,
-  type MessageId,
-  pickCase,
-  type Values,
-} from '../format.ts';
+import { findMessage, formatText, type MessageId, type Values } from '../format.ts';
 import type { Translations } from '../locales.ts';
-import type { MessageNode } from '../message.ts';
+import { crossing, crossingElements, renderNodes } from './nodes.ts';
 
 /** What the bundler plugin writes in place of the children of `<T>`. */
 export type CompiledProps = {
@@ -27,69 +22,35 @@ export type Translate = (
   values?: Readonly<Record<string, string | number>>,
 ) => string;
 
-export function renderMessage(props: object, translations: Translations): ReactNode {
+/** `server` is true for a server component, whose marker gets only what can cross to the browser. */
+export function renderMessage(
+  props: object,
+  translations: Translations,
+  server = false,
+): ReactNode {
   if (!('source' in props)) throw missingPlugin();
   const { id, source, values = {}, elements = [], before, after } = props as CompiledProps;
   const { nodes, locale } = findMessage(translations, id, source);
 
-  const uses = new Map<string, number>();
-  const render = (list: readonly MessageNode[]): ReactNode[] => {
-    const children: ReactNode[] = [];
-    const add = (child: ReactNode) => {
-      // One string instead of several, because <option> and many components expect plain text.
-      const last = children.at(-1);
-      if (typeof child === 'string' && typeof last === 'string')
-        children[children.length - 1] = last + child;
-      else children.push(child);
-    };
-    for (const node of list) {
-      switch (node.type) {
-        case 'text':
-          add(node.value);
-          break;
-        case 'variable':
-          // As it is, so that a component inside <T> gets the same children as without <T>.
-          children.push(values[node.name] as ReactNode);
-          break;
-        case 'count':
-          add(formatCount(values[node.name], locale));
-          break;
-        case 'choice':
-          for (const child of render(pickCase(node, values, locale))) add(child);
-          break;
-        case 'tag': {
-          const element = elements[node.id] ?? createElement(Fragment);
-          // The number of the element is its key, so React keeps it when a language moves it. A language can
-          // also use it twice, and the developer's own key still resets the component when it changes.
-          const base = element.key === null ? `x${node.id}` : `x${node.id}:${element.key}`;
-          const use = uses.get(base) ?? 0;
-          uses.set(base, use + 1);
-          const key = use === 0 ? base : `${base}/${use}`;
-          children.push(cloneElement(element, { key }, ...render(node.children)));
-          break;
-        }
-        default:
-          node satisfies never;
-      }
-    }
-    return children;
-  };
-  const words = render(nodes);
+  const words = renderNodes(nodes, values, elements, locale);
   if (editing() && !words.some(isTablePart)) {
-    // A box-less element tells the in-app editor which words came from which text. The key tells two
-    // texts with the same source and another context apart. When the Next.js plugin wrote the
-    // translations into the code, it keeps the key under "#" in development.
+    // A box-less element tells the in-app editor which words came from which text, and shows its draft
+    // while the editor has the text open. The key tells two texts with the same source and another
+    // context apart. When the Next.js plugin wrote the translations into the code, it keeps the key
+    // under "#" in development.
     const key = typeof id === 'string' ? id : id?.['#'];
     words.splice(
       0,
       words.length,
       createElement(
-        'bt-t',
+        TextMarker,
         {
           key: 'bt',
-          'data-bt-source': source,
-          ...(key ? { 'data-bt-id': key } : {}),
-          style: { display: 'contents' },
+          textKey: key,
+          source,
+          locale: translations.locale,
+          values: crossing(values, server),
+          elements: crossingElements(elements, server),
         },
         ...words,
       ),

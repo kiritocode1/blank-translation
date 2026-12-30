@@ -297,6 +297,7 @@ Run the dev server and switch the app to a translated language. A tile in the co
 
 - **See every text on the page.** The panel lists them in page order. Approved texts are grey, and the others are tagged `fix`, `review` or `missing`.
 - **Pick a text where it appears.** With the arrow tool, point at any translated text, also one inside a link or a button. A frame says what it needs, and a click opens it in a panel beside it, with a field for each plural form and the checks as you type. The Source tab shows the English, its context and where it is in your code.
+- **See the draft in its place.** While a text is open, the page shows your draft wherever the text appears, also a text a server component rendered, and it changes as you type. Closing the panel puts the page back, so a text that waits for review shows its words before anyone approves them.
 - **Approve with ⌘↵.** The locale file changes and the page shows the new words, so you see whether they fit. The next text to check opens after it.
 - **Elements stay where they belong.** Tags such as `<x0>` are coloured in the field. Select words and press the element's button to wrap them.
 
