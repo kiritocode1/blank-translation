@@ -2,22 +2,22 @@
   "engine": "nllb",
   "model": "Xenova/nllb-200-distilled-600M",
   "language": "fr",
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "machine": "Apple M2, 8 cores, 16 GB, Darwin 27.0.0, Node 24.19.0",
   "sample": 50,
   "modelMB": 870,
-  "peakMemoryMB": 4674,
+  "peakMemoryMB": 3815,
   "run": {
     "language": "fr",
     "load": {
-      "wallSeconds": 2.440069375,
-      "cpuSeconds": 4.49974,
+      "wallSeconds": 3.184811208,
+      "cpuSeconds": 4.424754,
       "characters": 13,
       "messages": 1
     },
     "suites": {
-      "wallSeconds": 91.02698637499999,
-      "cpuSeconds": 325.082589,
+      "wallSeconds": 88.265089333,
+      "cpuSeconds": 318.583655,
       "characters": 2791,
       "messages": 56
     },
@@ -972,8 +972,8 @@
         "chrF": 68.49122608482055,
         "passed": 1,
         "usage": {
-          "wallSeconds": 182.30596849999995,
-          "cpuSeconds": 646.698234,
+          "wallSeconds": 193.55615620899997,
+          "cpuSeconds": 678.269163,
           "characters": 6906,
           "messages": 50
         }
@@ -984,12 +984,30 @@
         "chrF": 69.55426569519203,
         "passed": 1,
         "usage": {
-          "wallSeconds": 174.83570187499998,
-          "cpuSeconds": 613.963855,
+          "wallSeconds": 330.361812791,
+          "cpuSeconds": 752.076553,
           "characters": 7253,
           "messages": 50
         }
       }
     ]
-  }
+  },
+  "meaning": [
+    {
+      "name": "flores",
+      "sentences": 50,
+      "model": 0.8974873231160869,
+      "human": 0.8840125803569339,
+      "lost": 0,
+      "seconds": 3.8204033749999997
+    },
+    {
+      "name": "dgt",
+      "sentences": 50,
+      "model": 0.9101390536019008,
+      "human": 0.8375502399261852,
+      "lost": 0,
+      "seconds": 3.0262283749999996
+    }
+  ]
 }
