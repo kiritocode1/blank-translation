@@ -84,7 +84,7 @@ function keptWords(source: string): Set<string> {
  * function word are the command.
  */
 const COMMAND =
-  /(?:^|[.!?:;,]\s+|\b(?:then|and)\s+)(?:run|type|execute)\s+(\p{Ll}[\p{Ll}\p{N}._-]*(?: \p{Ll}[\p{Ll}\p{N}._-]*)*)/giu;
+  /(?:^|[.!?:;,]\s+|\b(?:then|and)\s+)(?:[Rr]un|[Tt]ype|[Ee]xecute)\s+(\p{Ll}[\p{Ll}\p{N}._-]*(?: \p{Ll}[\p{Ll}\p{N}._-]*)*)/gu;
 
 /** English articles, pronouns, prepositions, conjunctions and a few adverbs that end a command. */
 const FUNCTION_WORDS = new Set(
