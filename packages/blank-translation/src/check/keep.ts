@@ -1,4 +1,5 @@
 import type { Report } from './check.ts';
+import { PLACES } from './places.ts';
 
 /** Text the user typed, in straight or curly double quotes. */
 const QUOTED = /["“]([^"“”]+)["”]/g;
@@ -11,11 +12,90 @@ function looksLikeCode(token: string): boolean {
   return /[._@/+]/.test(token) || /\p{Ll}\p{Lu}/u.test(token) || /\p{N}/u.test(token);
 }
 
+/**
+ * English function words: pronouns, determiners, prepositions, conjunctions and auxiliaries. Written
+ * from the closed word classes of English grammar, not from any text the rule is scored on.
+ */
+const FUNCTION_WORDS = new Set(
+  `a an the this that these those my your his her its our their i you he she it we they me him us
+  them who whom whose which what where when why how all any both each every few many more most some
+  such no nor not only own same so than too very and or but if then else because as until while of at
+  by for with about against between into through during before after above below to from up down in
+  out on off over under again further once here there is are was were be been being have has had do
+  does did can could will would shall should may might must yes please`.split(/\s+/),
+);
+
+type Word = { text: string; start: boolean; joined: boolean };
+
+/**
+ * The words of the text. `start`: it starts a sentence. `joined`: only one space separates it from
+ * the word before, so the two can be one name.
+ */
+function words(text: string): Word[] {
+  const out: Word[] = [];
+  let end = 0;
+  for (const match of text.matchAll(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)) {
+    const gap = text.slice(end, match.index);
+    const before = text.slice(0, match.index).trimEnd();
+    end = match.index + match[0].length;
+    out.push({
+      text: match[0],
+      start: before === '' || /[.!?:]["”)]?$/.test(before),
+      joined: gap === ' ',
+    });
+  }
+  return out;
+}
+
+/**
+ * A capitalised word that can be part of a name. Not an acronym in capitals, which often has a local
+ * form (VAT is MwSt in German), and not a word with digits, which the code shape already covers.
+ */
+const nameLike = (word: string) =>
+  /^\p{Lu}/u.test(word) &&
+  /\p{Ll}/u.test(word) &&
+  !/\p{N}/u.test(word) &&
+  !FUNCTION_WORDS.has(word.toLowerCase());
+
+/**
+ * After these words a capitalised noun is a title that translators translate, as in "this
+ * Agreement", "our Privacy Policy" or "the courts of Berlin". A brand usually stands bare.
+ */
+const TITLE_BEFORE = new Set(
+  'the this that these those my your his her its our their a an of'.split(' '),
+);
+
+/** Runs of capitalised words that do not start a sentence, such as "Apple Pay". */
+function names(text: string): string[] {
+  const out: string[] = [];
+  let run: string[] = [];
+  let title = false;
+  let previous = '';
+  const flush = () => {
+    const name = run.join(' ');
+    // "Berlin-Charlottenburg" is a part of Berlin.
+    const place = PLACES.has(name) || PLACES.has(name.split('-')[0] ?? '');
+    if (run.length && !title && !place) out.push(name);
+    run = [];
+  };
+  for (const word of words(text)) {
+    if (!word.joined) flush();
+    if (nameLike(word.text) && !word.start) {
+      if (!run.length) title = TITLE_BEFORE.has(previous);
+      run.push(word.text);
+    } else flush();
+    previous = word.text.toLowerCase();
+  }
+  flush();
+  return out;
+}
+
 /** Words of the source a translation must show unchanged. */
 function keptWords(source: string): Set<string> {
   const found = new Set<string>();
   for (const [, quoted] of source.matchAll(QUOTED)) if (quoted) found.add(quoted.trim());
   for (const [token] of source.matchAll(TOKEN)) if (looksLikeCode(token)) found.add(token);
+  for (const name of names(source)) found.add(name);
   return found;
 }
 

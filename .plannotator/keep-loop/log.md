@@ -7,3 +7,7 @@ review, out of 148. "Flagged" is correct texts sent to review, out of 650; the b
 | --- | --- | --- | --- | --- |
 | 0 | Empty rule (baseline) | 0 | 0 | |
 | 1 | Idea 1: keep quoted text and tokens with code shape (`.` `_` `@` `/` `+` inside, a digit, or a small letter before a capital) | 55 | 2 | Kept. Flags `iOS` (Hindi wrote it in Devanagari) and `Ctrl+K` (German writes `Strg+K`). |
+| 2 | Idea 2, raw: add runs of capitalised words that do not start a sentence | 104 | 187 | Dropped, over budget. Flags Agreement, Terms, VAT, Germany, and "He"/"They" because plural cases are joined without a full stop. Used as the base for rounds 3 to 5. |
+| 3 | Break runs at anything but one space; skip one-letter words and English function words (pronouns etc.) | 104 | 157 | Dropped, over budget. Removes "He", "They", "C" (from 21°C), and joined runs like "Berlin Germany". |
+| 4 | Skip all-caps acronyms and words with digits in runs; a run after a determiner, possessive or "of" is a title | 84 | 42 | Dropped, over budget. Removes Agreement, Terms, Privacy Policy, VAT, GDPR, Local Court. Lost 20 catches that only came from translated titles by chance. |
+| 5 | Idea 3: drop runs that are a country, capital or large city (new `places.ts`, general list) | 84 | 18 | Kept. Beats round 1 (55 / 2). Left: "Article" (15), iOS, Android, Electronics, Ctrl. |
