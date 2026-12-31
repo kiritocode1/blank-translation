@@ -830,6 +830,13 @@ describe('checkTranslation finds a word the reader must see as written', () => {
       ['yarn cache clean'],
     ],
     [
+      'command with a long option',
+      'Compile it with go build --race, then deploy.',
+      'Compilez-le avec aller construire --race, puis déployez.',
+      'fr',
+      ['go build --race'],
+    ],
+    [
       'word in capitals after type',
       'Type CONFIRM to close your account.',
       'Введите ПОДТВЕРДИТЬ, чтобы закрыть аккаунт.',

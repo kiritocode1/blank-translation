@@ -12,3 +12,4 @@ FLORES and DGT cache, `~/Library/Caches/blank-translation/bench`).
 | --- | --- | --- | --- | --- | --- |
 | 0 | Round 2's rule, scored with the fixed replay over three sets | 597 | 134 | 8 | |
 | 1 | Idea 1: a verb of writing before a quote ("wrote", "writes", "written", "published") makes it the title of a work, which is translated | 597 | 118 | 8 | Kept. 16 fewer correct texts flagged (`wrote "Why Small Shops Win"`, every answer), no catch lost. |
+| 2 | Idea 2a: a long option (`--release`) with the lowercase words right before it, up to the last function word, is a command (`with cargo build --release`) | 613 | 118 | 8 | Kept. +16 catches, nothing new flagged. |

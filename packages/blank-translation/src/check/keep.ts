@@ -93,6 +93,12 @@ function keptWords(source: string): Set<string> {
     const kept = end === -1 ? words : words.slice(0, end);
     if (kept.length >= 2) found.add(kept.join(' '));
   }
+  for (const [, before = '', flags = ''] of source.matchAll(FLAG)) {
+    const words = before.split(' ').filter(Boolean);
+    let start = words.length;
+    while (start > 0 && !FUNCTION_WORDS.has(words[start - 1] ?? '')) start--;
+    found.add([...words.slice(start), flags].join(' '));
+  }
   for (const [, caps, prefix] of source.matchAll(TYPED_WORD)) {
     const word = caps ?? prefix;
     if (word) found.add(word);
@@ -114,6 +120,13 @@ const TYPED_WORD =
  */
 const COMMAND =
   /(?:^|[.!?:;,]\s+)(?:[Rr]un|[Tt]ype)\s+(\p{Ll}(?:[\p{Ll}\p{N}._-]*[\p{Ll}\p{N}])?(?: \p{Ll}(?:[\p{Ll}\p{N}._-]*[\p{Ll}\p{N}])?)*)/gu;
+
+/**
+ * A long option such as `--release`, with the lowercase words right before it, as in "Build the
+ * binary with cargo build --release": the words up to the last function word are the command.
+ */
+const FLAG =
+  /(?<![\p{L}\p{N}._-])((?:\p{Ll}[\p{Ll}\p{N}._-]* )*)(--\p{Ll}[\p{Ll}\p{N}-]*(?: --\p{Ll}[\p{Ll}\p{N}-]*)*)/gu;
 
 /** English articles, pronouns, prepositions, conjunctions and a few adverbs that end a command. */
 const FUNCTION_WORDS = new Set(
