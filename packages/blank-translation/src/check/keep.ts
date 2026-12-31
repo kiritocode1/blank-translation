@@ -75,8 +75,19 @@ function keptWords(source: string): Set<string> {
     const kept = end === -1 ? words : words.slice(0, end);
     if (kept.length >= 2) found.add(kept.join(' '));
   }
+  for (const [, caps, prefix] of source.matchAll(TYPED_WORD)) {
+    const word = caps ?? prefix;
+    if (word) found.add(word);
+  }
   return found;
 }
+
+/**
+ * A word the user types or a prefix a value starts with: a word in capitals after "type" (`Type
+ * DELETE to confirm`), or any word after "starts with" or "begin with" (`begin with AKIA`).
+ */
+const TYPED_WORD =
+  /(?:(?:^|[.!?:;,]\s+|\b(?:then|and)\s+)[Tt]ype\s+(\p{Lu}{2,}\b)|\b(?:start|begin)s?\s+with\s+(?!(?:a|an|the|your|this|that)\b)([\p{L}\p{N}][\p{L}\p{N}_-]*))/gu;
 
 /**
  * Lowercase words after "run", "type" or "execute" at the start of a clause, as in "If it fails,
