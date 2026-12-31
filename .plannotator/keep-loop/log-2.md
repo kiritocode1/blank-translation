@@ -53,3 +53,4 @@ Deletion pass, round 8. Each line removes one part from the round 7 rule.
 | Matching: particles glued in Korean, Chinese, Japanese, Thai | 260 | 29 | 20 | stays |
 | Dotted name: parts of two characters | 243 | 2 | 31 | stays |
 | 9 | A dotted date with a four-digit year (`18.12.2003`) is not a version number | 243 | 2 | 16 | Kept. 2 fewer human false alarms (German DGT writes "18. Dezember 2003"), no catch lost. |
+| 10 | Plain words joined by a slash (`and/or`, `km/h`) are not code | 243 | 2 | 14 | Kept. 2 fewer human false alarms, no catch lost. |

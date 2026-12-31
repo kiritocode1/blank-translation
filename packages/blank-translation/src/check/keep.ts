@@ -23,7 +23,8 @@ const mention = (before: string) =>
  * True when no translator could write the token in another language:
  * - a version number, such as 2.4.1, but not a date such as 18.12.2003, which languages write
  *   their own way;
- * - a name with `_`, `@`, `/` or `+` inside, such as `sk_live_` or `Ctrl+K`;
+ * - a name with `_`, `@`, `/` or `+` inside, such as `sk_live_` or `Ctrl+K`, but not plain words
+ *   joined by a slash, such as "and/or" or "km/h";
  * - a dotted name whose every part has two characters or more, such as `docs.acme.dev`, and not an
  *   abbreviation such as "U.S" or "e.g";
  * - a small letter before a capital, such as `GitHub` or `iCloud`;
@@ -33,6 +34,7 @@ const mention = (before: string) =>
 function looksLikeCode(token: string): boolean {
   if (/^\d+(?:\.\d+){2,}$/.test(token)) return !/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(token);
   if (!/\p{L}/u.test(token)) return false;
+  if (/^\p{L}+(?:\/\p{L}+)+$/u.test(token)) return false;
   if (/[_@/+]/.test(token)) return true;
   if (token.includes('.') && token.split('.').every((part) => part.length >= 2)) return true;
   if (/\p{Ll}\p{Lu}/u.test(token)) return true;
