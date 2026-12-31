@@ -742,3 +742,99 @@ test('two dates of the same year are matched one to one', () => {
     '05/06/2026 is month/day/year, but de reads day/month/year',
   ]);
 });
+
+describe('checkTranslation finds a word the reader must see as written', () => {
+  const lost = (source: string, target: string, locale: string) =>
+    checkTranslation({ source, target, locale })
+      .issues.filter((issue) => issue.code === 'name-lost')
+      .map((issue) => issue.detail);
+
+  test.each<[string, string, string, string, string[]]>([
+    [
+      'quoted search',
+      'No results for "red shoes".',
+      'Keine Ergebnisse für „rote Schuhe“.',
+      'de',
+      ['red shoes'],
+    ],
+    [
+      'file name',
+      'Upload config_v2.yaml to continue.',
+      'Laden Sie Konfiguration_v2.yaml hoch, um fortzufahren.',
+      'de',
+      ['config_v2.yaml'],
+    ],
+    [
+      'capital inside a word',
+      'Sync your work with GitLab.',
+      'Синхронизируйте работу с ГитЛаб.',
+      'ru',
+      ['GitLab'],
+    ],
+    ['version', 'Update to 3.10.2 now.', 'Обновитесь до версии 3.10 сейчас.', 'ru', ['3.10.2']],
+    ['command', 'Run pnpm build first.', 'Führen Sie zuerst pnpm bauen aus.', 'de', ['pnpm build']],
+    [
+      'brand inside a sentence',
+      'Share the board with Figma.',
+      'Partagez le tableau avec Figmo.',
+      'fr',
+      ['Figma'],
+    ],
+    [
+      'first item of a list of names',
+      'Asana, Trello and Jira are supported.',
+      'Tâches, Trello et Jira sont pris en charge.',
+      'fr',
+      ['Asana'],
+    ],
+    ['brand kept', 'Share the board with Figma.', 'Partagez le tableau avec Figma.', 'fr', []],
+    ['brand with a word glued on', 'Pay with Klarna.', 'Zahlen Sie mit Klarnaa.', 'de', ['Klarna']],
+    [
+      'Korean particle after a kept word',
+      'Visit help.example.org today.',
+      '오늘 help.example.org에 방문하세요.',
+      'ko',
+      [],
+    ],
+  ])('keeps a %s', (_, source, target, locale, expected) => {
+    expect(lost(source, target, locale)).toEqual(expected);
+  });
+
+  test.each<[string, string, string, string]>([
+    [
+      'title after a determiner',
+      'Read our Cookie Policy before you continue.',
+      'Lesen Sie unsere Cookie-Richtlinie, bevor Sie fortfahren.',
+      'de',
+    ],
+    ['acronym', 'Prices exclude GST.', 'Les prix excluent la TPS.', 'fr'],
+    [
+      'country and city',
+      'We ship from Vienna, Austria.',
+      'Wir versenden aus Wien, Österreich.',
+      'de',
+    ],
+    [
+      'first word of a sentence',
+      'Settings are saved automatically.',
+      'Einstellungen werden automatisch gespeichert.',
+      'de',
+    ],
+  ])('lets the translator change a %s', (_, source, target, locale) => {
+    expect(lost(source, target, locale)).toEqual([]);
+  });
+
+  test('sends the translation to a person, not back to the model', () => {
+    const result = checkTranslation({
+      source: 'Share the board with Figma.',
+      target: 'Partagez le tableau avec Figmo.',
+      locale: 'fr',
+    });
+    expect(result.verdict).toBe('review');
+    expect(result.issues).toContainEqual({
+      severity: 'review',
+      code: 'name-lost',
+      detail: 'Figma',
+    });
+  });
+});

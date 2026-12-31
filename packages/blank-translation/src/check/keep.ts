@@ -117,27 +117,39 @@ function commands(text: string): string[] {
   for (const [i, word] of list.entries()) {
     if (!/^\p{Ll}{3,}$/u.test(word.text) || /[aeiouy]/.test(word.text)) continue;
     const next = list[i + 1];
-    const argument =
-      next?.joined && /^\p{Ll}+$/u.test(next.text) && !FUNCTION_WORDS.has(next.text);
+    const argument = next?.joined && /^\p{Ll}+$/u.test(next.text) && !FUNCTION_WORDS.has(next.text);
     out.push(argument ? `${word.text} ${next.text}` : word.text);
   }
   return out;
 }
 
 /**
- * Words of the source that a translation must show unchanged, such as a product name, a command or
- * a file name. The rule guesses, so a translation that changed one goes to a person, never to a retry.
+ * Sends a translation to review when it changed a word the reader must see as written. It keeps:
+ * text in double quotes, which the user typed; tokens shaped like code, such as `docs.acme.dev`,
+ * `sk_live_`, `GitHub`, `DE123456789` or `2.4.1`; a tool name with no vowel and its argument, such as
+ * `npm install`; and a run of capitalised words inside a sentence, such as a brand or a plan name.
+ *
+ * It lets the translator change what translators do write in their own language: a capitalised word
+ * after "the", "our", "this", "of" and similar words, which is a title such as "our Terms of Service";
+ * an acronym in capitals, such as VAT; a country or large city; and the first word of a sentence,
+ * unless it starts a list of names. The rule guesses from the shape of the English, so a translation
+ * that changed one goes to a person, never to a retry. `source` and `target` are plain text.
  */
 export function checkKept(source: string, target: string, report: Report): void {
-  const text = target.normalize('NFC');
-  for (const word of keptWords(source.normalize('NFC'))) {
+  const text = withoutAddresses(target.normalize('NFC'));
+  for (const word of keptWords(withoutAddresses(source.normalize('NFC')))) {
     if (!contains(text, word)) report('review', 'name-lost', word);
   }
 }
 
+/** Links and email addresses have checks of their own, and a link may point to a localized page. */
+const withoutAddresses = (text: string) =>
+  text.replace(/https?:\/\/[^\s<>"')]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g, ' ');
+
 // Korean, Chinese, Japanese and Thai write a particle or the next word right after a name.
 const JOINS = /[\p{L}\p{N}]/u;
-const NO_SPACES = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}]/u;
+const NO_SPACES =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}]/u;
 const joins = (char: string | undefined) => !!char && JOINS.test(char) && !NO_SPACES.test(char);
 
 /** True when `word` is in `text` and not the start or end of a longer word, as "Linear" in "Lineare". */

@@ -48,3 +48,13 @@ which would flag "Press". This is a false alarm the development set has no examp
 | 14 | One capitalised word followed by a number is a numbered part ("Article 6"), so translatable | 103 | 4 | Dropped: catches fall by 3, because "Friedrichstraße 123" has the same shape. |
 | 15 | Idea 4: compare with case and accents folded | 106 | 17 | Dropped. The 2 fewer alarms are French "l'article" in lowercase. Case folding also accepts a brand turned into a common word (French "notion" for Notion), the very error the rule is for, so the gain would not hold. |
 | 16 | Compare with accents folded only | 106 | 19 | Dropped: no change. |
+| 17 | Probe for human translations: in a non-Latin target with no Latin text left, do not flag a lost capitalised name (a news translation transliterates person names) | 84 | 18 | Dropped: 22 fewer catches. The risk it addresses stays open, see below. |
+
+Stopped after round 17: rounds 13 to 17 brought no gain, which is the early stop of the brief.
+
+Open risk. Human translations into Russian, Arabic, Hindi, Chinese, Japanese and Korean write person
+and place names in their own script ("Меркель"). The rule keeps any capitalised name inside a sentence
+that is not on the place list, so news sentences with person names will be flagged in those
+languages. The development set has no such text, so this was not measured.
+
+Average time: 0.011 ms per text over the 1,024 saved answers, 20 passes.
