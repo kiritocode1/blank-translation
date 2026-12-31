@@ -64,3 +64,29 @@ Deletion pass, round 8. Each line removes one part from the round 7 rule.
 | 18 | A capitalised word right after a name with a small letter before a capital belongs to it (`iCloud Drive`, `GitHub Actions`) | 249 | 2 | 8 | Kept. +5 catches (the translations kept "iCloud" and translated "Drive"), nothing new flagged. |
 | 19 | Capitalised words right before such a name, inside a sentence, belong to it too (`to Acme Logistics GmbH`); a sentence-start verb ("Open WhatsApp") does not | 250 | 2 | 8 | Kept. +1 catch (Japanese transliterated "Acme Logistics"), nothing new flagged. |
 | 20 | Fix found by a new focused test: a command word may not end in a full stop, so "run docker compose up again." stops at "again" instead of keeping "up again." | 250 | 2 | 8 | Kept as a correctness fix; same numbers. Before it, a correct translation of such a sentence would have been flagged; the development set hid this because every saved answer for that text was wrong. |
+
+## End of round 2
+
+Stopped after round 20: the misses left are brands written as plain words, `pip install` after
+"with", legal terms and Korean particles, and no general rule for them held on both sets and the
+human texts (rounds 5b, 13, 14).
+
+| | Start | End |
+| --- | --- | --- |
+| Wrong texts caught, both sets | 127 of 417 | 250 of 417 |
+| Development set (`benchmarks/results`) | 55 of 148, 2 of 650 flagged | 73 of 148, 2 of 650 flagged |
+| `benchmarks/keep/set-1` | 72 of 269, 0 of 874 flagged | 177 of 269, 0 of 874 flagged |
+| Correct texts flagged, both sets | 2 of 1,524 | 2 of 1,524 |
+| Human translations flagged | 142 of 1,400 | 8 of 1,400 |
+
+21 rounds (counting 5b), 17 kept: 13 gains, the round 8 deletion pass and its follow-up, and two
+correctness fixes (rounds 6 and 20). Average time: 0.024 ms per text over the 1,941 accepted answers
+of both sets, 20 passes (`.plannotator/keep-loop/time-2.ts`).
+
+Of the 8 human false alarms left, four are DGT pairs whose reference is a different sentence or has a
+typo (fr dgt/15, dgt/49, dgt/86; es dgt/19 writes "OhyV"), and four are quotes after a noun or at the
+start of a legal definition ("LCD", "brass", "TRANSIT OPERATION", "applicant authority").
+
+Not tried from ideas-2.md: both halves of idea 5 that need an English word list (capitalised words
+that are not English words, and capitals words that are English words as typed keywords). Round 7
+covers the second half more narrowly with "Type DELETE"; round 14 tried a different brand guess.

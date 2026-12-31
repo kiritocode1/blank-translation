@@ -794,7 +794,13 @@ describe('checkTranslation finds a word the reader must see as written', () => {
       'ko',
       [],
     ],
-    ['keyboard shortcut in symbols', 'Press ⌘K to search.', 'Drücken Sie K, um zu suchen.', 'de', ['⌘K']],
+    [
+      'keyboard shortcut in symbols',
+      'Press ⌘K to search.',
+      'Drücken Sie K, um zu suchen.',
+      'de',
+      ['⌘K'],
+    ],
     [
       'slash command',
       'Type /standup to post your update.',

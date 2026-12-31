@@ -19,7 +19,9 @@ const typed = (quote: string) => !/[,.;!?]$/.test(quote.trim());
  * translation must match the label in the translated interface or document.
  */
 const mention = (before: string) =>
-  /(?:\b(?:the|a|an|as|term|word|so-called|headed|label+ed|marked|titled|reads?)|,\s*or)\s*$/i.test(before);
+  /(?:\b(?:the|a|an|as|term|word|so-called|headed|label+ed|marked|titled|reads?)|,\s*or)\s*$/i.test(
+    before,
+  );
 
 /**
  * True when no translator could write the token in another language:
@@ -120,11 +122,18 @@ const FUNCTION_WORDS = new Set(
 );
 
 /**
- * Sends a translation to review when it changed a word the reader must see as written: short text in
- * double quotes, which the user typed, and tokens shaped like code, such as `docs.acme.dev`,
- * `sk_live_`, `GitHub` or `2.4.1`. Names written as plain words, such as a brand or a plan name, are
- * not guessed: a capitalised word is as often a month, a place or a page title that a translator
- * translates. The rule guesses, so a translation that changed one goes to a person, never to a retry.
+ * Sends a translation to review when it changed a word the reader must see as written:
+ * - text in double quotes that the user typed, such as a search term, but not speech, a scare quote
+ *   or the name of a label (`the "quiet hours"`, `labelled "Save"`);
+ * - tokens shaped like code, such as `docs.acme.dev`, `sk_live_`, `GitHub`, `2.4.1`, `A-48213`,
+ *   `⌘K`, `/remind`, `localhost:5173` or `.png`, with the capitalised words that belong to a name
+ *   such as `iCloud Drive`; of a document number such as `2007/98/EC`, only the numbers;
+ * - a command after "run" or "type" at the start of a clause (`run docker compose up`), a word in
+ *   capitals after "type" (`Type DELETE`) and the word after "starts with" (`starts with AKIA`).
+ *
+ * Names written as plain words, such as a brand or a plan name, are not guessed: a capitalised word
+ * is as often a month, a place or a page title that a translator translates. The rule guesses, so a
+ * translation that changed one goes to a person, never to a retry.
  *
  * `source` and `target` are one plural or select case of each, without tags.
  */
