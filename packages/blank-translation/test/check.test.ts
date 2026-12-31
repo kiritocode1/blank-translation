@@ -837,6 +837,13 @@ describe('checkTranslation finds a word the reader must see as written', () => {
       ['D:\\Archive\\Nightly'],
     ],
     [
+      'handle with its mark',
+      'Follow @tidewell_status for outage news.',
+      'Suivez #tidewell_status pour les pannes.',
+      'fr',
+      ['@tidewell_status'],
+    ],
+    [
       'command after run',
       'If the build fails, run yarn cache clean again.',
       'Si la compilation échoue, exécutez yarn cache nettoyer à nouveau.',
