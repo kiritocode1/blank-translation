@@ -11,3 +11,5 @@ review, out of 148. "Flagged" is correct texts sent to review, out of 650; the b
 | 3 | Break runs at anything but one space; skip one-letter words and English function words (pronouns etc.) | 104 | 157 | Dropped, over budget. Removes "He", "They", "C" (from 21°C), and joined runs like "Berlin Germany". |
 | 4 | Skip all-caps acronyms and words with digits in runs; a run after a determiner, possessive or "of" is a title | 84 | 42 | Dropped, over budget. Removes Agreement, Terms, Privacy Policy, VAT, GDPR, Local Court. Lost 20 catches that only came from translated titles by chance. |
 | 5 | Idea 3: drop runs that are a country, capital or large city (new `places.ts`, general list) | 84 | 18 | Kept. Beats round 1 (55 / 2). Left: "Article" (15), iOS, Android, Electronics, Ctrl. |
+| 6 | Idea 5, command half: a lowercase word with no vowel (a tool name like `npm`) plus the lowercase word after it is kept as one command | 99 | 27 | Changed in round 7 before deciding: it also caught the ordinal endings "st nd rd th" of a plural (9 texts). |
+| 7 | Same, but the tool name needs three letters or more | 99 | 18 | Kept. +15 catches (`npm install`), no new false alarm. |

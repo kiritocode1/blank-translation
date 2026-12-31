@@ -96,7 +96,26 @@ function keptWords(source: string): Set<string> {
   for (const [, quoted] of source.matchAll(QUOTED)) if (quoted) found.add(quoted.trim());
   for (const [token] of source.matchAll(TOKEN)) if (looksLikeCode(token)) found.add(token);
   for (const name of names(source)) found.add(name);
+  for (const command of commands(source)) found.add(command);
   return found;
+}
+
+/**
+ * A lowercase word of three letters or more with no vowel is a tool name, not English, as in "npm".
+ * With the lowercase word after it, it is a command the reader types, so the two are kept together.
+ * Two letters would catch the ordinal endings "st", "nd", "rd" and "th".
+ */
+function commands(text: string): string[] {
+  const out: string[] = [];
+  const list = words(text);
+  for (const [i, word] of list.entries()) {
+    if (!/^\p{Ll}{3,}$/u.test(word.text) || /[aeiouy]/.test(word.text)) continue;
+    const next = list[i + 1];
+    const argument =
+      next?.joined && /^\p{Ll}+$/u.test(next.text) && !FUNCTION_WORDS.has(next.text);
+    out.push(argument ? `${word.text} ${next.text}` : word.text);
+  }
+  return out;
 }
 
 /**
