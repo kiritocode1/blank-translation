@@ -788,6 +788,13 @@ describe('checkTranslation finds a word the reader must see as written', () => {
       ['GitLab'],
     ],
     [
+      'token with a letter glued before it',
+      'Live keys begin with pk_live_ and move real money.',
+      'Las claves reales empiezan por xpk_live_ y mueven dinero real.',
+      'es',
+      ['pk_live_'],
+    ],
+    [
       'Korean particle after a kept word',
       'Visit help.example.org today.',
       '오늘 help.example.org에 방문하세요.',

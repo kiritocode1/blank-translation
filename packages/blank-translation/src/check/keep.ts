@@ -202,10 +202,15 @@ const NO_SPACES =
   /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}]/u;
 const joins = (char: string | undefined) => !!char && JOINS.test(char) && !NO_SPACES.test(char);
 
-/** True when `word` is in `text` and not the start of a longer word, as "GitLab" in "GitLabs". */
+/**
+ * True when `word` is in `text` and not part of a longer word, as "GitLab" in "GitLabs" or
+ * "rk_test_" in "erk_test_".
+ */
 function contains(text: string, word: string): boolean {
+  const edgeStart = JOINS.test(word[0] ?? '');
   const edgeEnd = JOINS.test(word.at(-1) ?? '');
   for (let at = text.indexOf(word); at !== -1; at = text.indexOf(word, at + 1)) {
+    if (edgeStart && joins(text[at - 1])) continue;
     if (edgeEnd && joins(text[at + word.length])) continue;
     return true;
   }
