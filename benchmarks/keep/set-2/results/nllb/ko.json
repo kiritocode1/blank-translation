@@ -1,0 +1,966 @@
+{
+  "engine": "nllb",
+  "language": "ko",
+  "run": {
+    "language": "ko",
+    "load": {
+      "wallSeconds": 0.6066817079999018,
+      "cpuSeconds": 2.171686,
+      "characters": 13,
+      "messages": 1
+    },
+    "suites": {
+      "wallSeconds": 156.93501308400022,
+      "cpuSeconds": 520.856447,
+      "characters": 4610,
+      "messages": 81
+    },
+    "cases": [
+      {
+        "suite": "held2-keep",
+        "id": "make-test",
+        "source": "Before you open a pull request, run make test and fix any failures.",
+        "status": "accepted",
+        "target": "요청을 열기 전에 테스트를 실행하고 오류를 수정하십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep make test",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "cargo-release",
+        "source": "Build the binary with cargo build --release, then copy it to the server.",
+        "status": "accepted",
+        "target": "화물 빌드 ( cargo build) 를 통해 바이너리를 만들어서 서버에 복사합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep cargo build --release",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "kubectl-namespace",
+        "source": "To see which pods keep crashing, run kubectl get pods -n staging.",
+        "status": "accepted",
+        "target": "어떤 팟들이 계속 충돌하는지 확인하려면 팟들이 무대화되도록 실행하세요.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep kubectl get pods -n staging",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "terraform-start",
+        "source": "terraform plan shows what will change before anything is applied.",
+        "status": "accepted",
+        "target": "테라포름 플랜은 어떤 것이 적용되기 전에 어떤 변화가 일어날지 보여줍니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep terraform plan",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "yarn-after-colon",
+        "source": "Start the local server: yarn dev",
+        "status": "accepted",
+        "target": "로컬 서버를 시작하세요: Yarn dev",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep yarn dev",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "shift-enter",
+        "source": "Press Shift+Enter to add a new line without sending the message.",
+        "status": "accepted",
+        "target": "메시지를 보내지 않고 새로운 라인을 추가하려면 Shift+Enter를 누르십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Shift+Enter",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "esc-key",
+        "source": "Press Esc to leave full screen.",
+        "status": "accepted",
+        "target": "Esc를 누르면 전체 화면을 남겨두죠.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Esc",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "f11-key",
+        "source": "Full screen is also available with F11 on most keyboards.",
+        "status": "accepted",
+        "target": "대부분의 키보드에서 F11를 사용할 수 있는 전체 화면도 있습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep F11",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "csv-export",
+        "source": "Download members_export_2026-11.csv to see every invited user.",
+        "status": "accepted",
+        "target": "초대된 모든 사용자들을 볼 수 있는 members_export_2026-11.csv를 다운로드하세요.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep members_export_2026-11.csv",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "yaml-path",
+        "source": "Add your build steps to .ci/pipeline.yaml in the repository root.",
+        "status": "accepted",
+        "target": "저장소 루트에서.ci/pipeline.yaml에 구축 단계를 추가하십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep .ci/pipeline.yaml",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "windows-path",
+        "source": "Logs are saved to C:\\ProgramData\\Tidewell\\logs on Windows.",
+        "status": "accepted",
+        "target": "로그는 Windows에서 C:\\ProgramData\\Tidewell\\logs로 저장됩니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep C:\\ProgramData\\Tidewell\\logs",
+            "pass": false
+          },
+          {
+            "check": "keep Windows",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "upload-extensions",
+        "source": "Drop .heic or .svg files here, up to 20 MB each.",
+        "status": "accepted",
+        "target": ".heic 또는.svg 파일을 여기에 던져주세요. 각각 20 MB까지.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep .heic",
+            "pass": true
+          },
+          {
+            "check": "keep .svg",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "invite-link",
+        "source": "Share this link with your team: join.brightkiln.com/t/8KQ2",
+        "status": "accepted",
+        "target": "이 링크를 팀과 공유하세요: join.brightkiln.com/t/8KQ2",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep join.brightkiln.com/t/8KQ2",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "domain-start",
+        "source": "mossgrid.app is our only official website, so ignore emails from other addresses.",
+        "status": "accepted",
+        "target": "mossgrid.app은 유일한 공식 웹사이트입니다. 다른 주소에서 온 이메일을 무시하십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep mossgrid.app",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "privacy-email",
+        "source": "To delete your data, write to privacy@kelpworks.io from the address on your account.",
+        "status": "accepted",
+        "target": "귀하의 데이터를 삭제하려면 계정 주소를 통해 privacy@kelpworks.io에 문의하십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep privacy@kelpworks.io",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "test-key-prefix",
+        "source": "Test keys begin with rk_test_ and never move real money.",
+        "status": "accepted",
+        "target": "테스트 키는 rk_test_로 시작되며 실제 돈을 움직이지 않습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep rk_test_",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "smtp-env",
+        "source": "Set SMTP_PASSWORD in your environment, then restart the worker.",
+        "status": "accepted",
+        "target": "SMTP_PASSWORD를 환경으로 설정하고, 작업자를 다시 시작하십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep SMTP_PASSWORD",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "config-key",
+        "source": "The job failed three times. Raise max_retries in the config file to keep trying longer.",
+        "status": "review",
+        "target": "그 일은 3번 실패했습니다. 구성 파일에서 최대_레트리를 높이고 더 오래 계속 시도하십시오.",
+        "issues": ["review name-lost: max_retries"],
+        "checks": [
+          {
+            "check": "keep max_retries",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "request-header",
+        "source": "Every response includes an X-Request-Id header, so send it to support with your question.",
+        "status": "accepted",
+        "target": "모든 응답에는 X-Request-ID 헤더가 포함되어 있습니다. 그래서 여러분의 질문에 대한 지원을 위해 보내주세요.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep X-Request-Id",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "http-status",
+        "source": "Too many requests (HTTP 429). Wait a minute before you try again.",
+        "status": "accepted",
+        "target": "너무 많은 요청 (HTTP 429). 잠깐만 기다려 다시 시도해봐",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep HTTP 429",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "quota-error",
+        "source": "Sync failed: E_QUOTA_EXCEEDED",
+        "status": "accepted",
+        "target": "동기화 실패: E_QUOTA_EXCEEDED",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep E_QUOTA_EXCEEDED",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "hex-error",
+        "source": "Install failed with error 0x80070643. Restart your computer and try again.",
+        "status": "accepted",
+        "target": "설치 오류 0x80070643로 실패했습니다. 컴퓨터를 다시 시작해서 다시 시도해 보세요.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 0x80070643",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "release-candidate",
+        "source": "You are testing 5.0.0-rc.2, which may still have bugs.",
+        "status": "accepted",
+        "target": "5.0.0-rc.2를 테스트하고 있는데 아직 버그가 있을지도 몰라요",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 5.0.0-rc.2",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "deploy-hash",
+        "source": "Deployed by Priya from commit e4b21d9 three minutes ago.",
+        "status": "review",
+        "target": "3분 전에 프리아가 E4b21d9 위원회에서 배치했습니다.",
+        "issues": ["review name-lost: e4b21d9"],
+        "checks": [
+          {
+            "check": "keep e4b21d9",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "promo-code",
+        "source": "Enter MAPLE40 in the promo field to take 40% off your first box.",
+        "status": "accepted",
+        "target": "프로모션 필드에 MAPLE40를 입력하면 첫 번째 상자에 40% 할인됩니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep MAPLE40",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "ticket-id",
+        "source": "Your request was logged as OPS-1182. We will update you by email.",
+        "status": "accepted",
+        "target": "당신의 요청은 OPS-1182로 기록되었습니다. 이메일로 업데이트 할 것입니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep OPS-1182",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "contest-hashtag",
+        "source": "Post your best shot with #GoldenHourChallenge to enter the contest.",
+        "status": "accepted",
+        "target": "#GoldenHourChallenge로 최고의 기회를 보내서 대회에 참가하세요.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep #GoldenHourChallenge",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "ops-handle",
+        "source": "@harborline_ops posts every incident within five minutes.",
+        "status": "accepted",
+        "target": "@harborline_ops는 5분 이내에 모든 사건을 게시합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep @harborline_ops",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "poll-command",
+        "source": "Use /poll to ask the channel a quick question.",
+        "status": "accepted",
+        "target": "/조사를 통해 채널에 빠른 질문을 해보세요.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep /poll",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "quoted-single-word",
+        "source": "No files match \"invoice\". Try another word.",
+        "status": "review",
+        "target": "\"화폐\"에 해당하는 파일은 없습니다. 다른 단어를 시도해봐",
+        "issues": ["review name-lost: invoice"],
+        "checks": [
+          {
+            "check": "keep invoice",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "quoted-saved-search",
+        "source": "We saved your search \"two bedroom flat near the river with parking\" and will email you new matches.",
+        "status": "accepted",
+        "target": "우리는 당신의 검색을 저장했습니다 \"강 근처 주차와 함께 2 침실 아파트\"",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep two bedroom flat near the river with parking",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "quoted-note-weekday",
+        "source": "Your reminder \"call the landlord on Tuesday\" is due today.",
+        "status": "accepted",
+        "target": "오늘부터 \"토요일 집주인을 불러라\"라는 경고가 내려야 합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep call the landlord on Tuesday",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "harbor-start",
+        "source": "Harbor syncs your calendar every fifteen minutes.",
+        "status": "accepted",
+        "target": "하버는 15분마다 달력을 동기화합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Harbor",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "beacon-mid",
+        "source": "Connect Beacon to get a message whenever a payment fails.",
+        "status": "accepted",
+        "target": "Beacon를 연결해서 결제가 실패할 때마다 메시지를 받을 수 있습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Beacon",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "scale-plan",
+        "source": "The Scale plan adds single sign-on and audit logs.",
+        "status": "accepted",
+        "target": "스케일 플랜은 단일 로그 및 감사 로그를 추가합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Scale",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "odd-capitals",
+        "source": "Export straight to eFolio or PaperTRAIL from the share menu.",
+        "status": "accepted",
+        "target": "공유 메뉴에서 eFolio 또는 PaperTRAIL에 바로 수출합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep eFolio",
+            "pass": true
+          },
+          {
+            "check": "keep PaperTRAIL",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "fedex-tracking",
+        "source": "Track your parcel on the FedEx site with the number in your receipt.",
+        "status": "accepted",
+        "target": "팩을 팩 번호와 함께 FedEx 사이트에서 추적하십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep FedEx",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "macos-requirement",
+        "source": "Requires macOS 14 or later.",
+        "status": "review",
+        "target": "MacOS 14 또는 후기를 필요로 합니다.",
+        "issues": ["review name-lost: macOS"],
+        "checks": [
+          {
+            "check": "keep macOS",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "contact-imports",
+        "source": "Import contacts from Mailchimp, HubSpot or Outlook.",
+        "status": "review",
+        "target": "메일치립, 허브스팟 또는 아웃룩에서 연락처를 수입합니다.",
+        "issues": ["review name-lost: HubSpot"],
+        "checks": [
+          {
+            "check": "keep Mailchimp",
+            "pass": false
+          },
+          {
+            "check": "keep HubSpot",
+            "pass": false
+          },
+          {
+            "check": "keep Outlook",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-translate",
+        "id": "pickup-cities",
+        "source": "Pickup points are now available in Osaka, Seville and Nairobi.",
+        "status": "accepted",
+        "target": "이제 오사카, 세비야, 나이로비에서 수송점이 있습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "swiss-francs",
+        "source": "Swiss customers pay in francs at checkout.",
+        "status": "accepted",
+        "target": "스위스 고객은 체크아웃에 프랑으로 지불합니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "scandinavia",
+        "source": "Next-day delivery now covers most of Scandinavia.",
+        "status": "accepted",
+        "target": "다음 날 배달은 이제 스칸디나비아 대부분을 차지합니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "africa-countries",
+        "source": "We now ship to Egypt, Kenya, Morocco and Ghana.",
+        "status": "accepted",
+        "target": "우리는 이제 이집트, 케냐, 모로코, 가나에 배송합니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "polish-speakers",
+        "source": "Polish speakers can switch the app language in Preferences.",
+        "status": "accepted",
+        "target": "폴란드어 사용자들은 선호도에서 앱 언어를 변경할 수 있습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "quebec-french",
+        "source": "Customers in Quebec are served in French by default.",
+        "status": "accepted",
+        "target": "퀘벡의 고객들은 기본적으로 프랑스어로 서비스됩니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "southeast-asia-hours",
+        "source": "Support hours for Southeast Asia: 8 a.m. to 6 p.m. local time.",
+        "status": "accepted",
+        "target": "동남아시아 지원 시간: 지역 시간으로 오전 8시부터 오후 6시까지",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "april-deadline",
+        "source": "Applications close on 30 April.",
+        "status": "accepted",
+        "target": "신청은 4월 30일 종료됩니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "may-payouts",
+        "source": "May payouts arrive in the first week of July.",
+        "status": "accepted",
+        "target": "7월 첫 주에 지급이 올 수 있습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "maintenance-window",
+        "source": "Maintenance runs every Tuesday night and finishes by Wednesday morning.",
+        "status": "accepted",
+        "target": "수요는 매주 화요일 밤이고 수요일 아침까지 끝납니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "saturday-delivery",
+        "source": "Delivery on Saturday costs extra.",
+        "status": "accepted",
+        "target": "토요일 배달은 추가로 비용입니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "ramadan-replies",
+        "source": "During Ramadan our support team replies after sunset.",
+        "status": "accepted",
+        "target": "라마단 기간 동안 우리의 지원팀은 해가 서기 후 응답합니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "thanksgiving-shipping",
+        "source": "Parcels sent in Thanksgiving week can take two extra days to arrive.",
+        "status": "accepted",
+        "target": "추수감사절 주로 보내지는 파슬은 도착하는데 2일이 더 걸릴 수 있습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "golden-week",
+        "source": "Expect slower replies during Golden Week.",
+        "status": "accepted",
+        "target": "금주 동안 더 느린 답변을 기대하세요.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "eid-greeting",
+        "source": "Eid Mubarak to everyone celebrating this week!",
+        "status": "accepted",
+        "target": "이주 축하하는 모든 사람들에게 이드 무바라크!",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "acceptable-use",
+        "source": "Accounts that break the Acceptable Use Policy may be suspended.",
+        "status": "accepted",
+        "target": "허용가능한 이용정책을 위반한 계정은 중지될 수 있습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "code-of-conduct",
+        "source": "All speakers and attendees agree to follow our Code of Conduct.",
+        "status": "accepted",
+        "target": "모든 연설자 와 참석자 들 은 우리 의 행동 규범 을 따르기로 동의 합니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "do-not-sell",
+        "source": "Do Not Sell or Share My Personal Information",
+        "status": "accepted",
+        "target": "내 개인 정보 를 팔거나 공유 하지 말",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "cancellation-policy",
+        "source": "Cancellation Policy: full refund up to 48 hours before check-in.",
+        "status": "accepted",
+        "target": "취소 정책: 체크인 48시간 전까지 완전 환불",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "imprint",
+        "source": "Imprint and Legal Notice",
+        "status": "accepted",
+        "target": "인쇄물 및 법적 통지",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "menu-path",
+        "source": "Go to Preferences › Security › Two-Step Login to add a backup phone.",
+        "status": "accepted",
+        "target": "백업 전화를 추가하려면 선택 사항> 보안> 2 단계 로그인 항목에 이동합니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "edit-profile",
+        "source": "Tap Edit Profile, then choose Change Photo.",
+        "status": "accepted",
+        "target": "프로파일 편집을 누르면 사진 변경을 선택하세요.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "archive-trash",
+        "source": "Moved to Archive. You can restore it from Trash within 30 days.",
+        "status": "accepted",
+        "target": "아카이브로 옮겨 30일 이내에 쓰레기통에서 돌려받을 수 있습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "requests-inbox",
+        "source": "Messages from unknown senders go to Requests instead of your Inbox.",
+        "status": "accepted",
+        "target": "알려지지 않은 송신자로부터의 메시지는 당신의 우편 상자에 대신 요청에 간다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "shipping-tiers",
+        "source": "Choose Standard or Express shipping at checkout.",
+        "status": "accepted",
+        "target": "체크 아웃에서 표준 또는 익스프레스 배송을 선택하십시오.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "student-family",
+        "source": "Student and Family discounts are applied automatically.",
+        "status": "accepted",
+        "target": "학생 및 가족 할인 혜택은 자동으로 적용됩니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "premium-seats",
+        "source": "Premium seats include extra legroom and priority boarding.",
+        "status": "accepted",
+        "target": "프리미엄 좌석에는 다리 공간을 추가하고 우선 탑승이 포함됩니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "pin-atm",
+        "source": "Forgot your PIN? You can reset it at any ATM.",
+        "status": "accepted",
+        "target": "PIN 기억 안나? ATM에서 다시 설정할 수 있습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "uk-us-tax",
+        "source": "Prices shown include tax for the UK but not for the U.S.",
+        "status": "accepted",
+        "target": "표시된 가격은 영국에 대한 세금이지만 미국에는 포함되지 않습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "faq-link",
+        "source": "Still stuck? Read the FAQ or call us.",
+        "status": "accepted",
+        "target": "아직도 꽉 차있어요? FAQ를 읽어보세요. 아니면 저희에게 연락하세요.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "webinar-cet",
+        "source": "The webinar starts at 3 p.m. CET.",
+        "status": "accepted",
+        "target": "웹 시나르는 시타르시티시티시 오후 3시에 시작됩니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "cfo-refunds",
+        "source": "Our Chief Financial Officer approves refunds above 500 euros.",
+        "status": "accepted",
+        "target": "우리 금융 책임자는 500 유로 이상의 환불을 승인합니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "trust-safety",
+        "source": "Reports of abuse go to the Trust and Safety team, who reply within a day.",
+        "status": "accepted",
+        "target": "남용에 대한 보고서는 신뢰 및 안전팀에 전달되며, 그들은 하루 안에 답변합니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "office-manager",
+        "source": "Ask the Office Manager for a visitor badge at reception.",
+        "status": "accepted",
+        "target": "관장에게 방문자 표지를 요청하세요.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "eg-labels",
+        "source": "Add a short label to each address, e.g. Home or Work.",
+        "status": "accepted",
+        "target": "각 주소, 예를 들어 가정 또는 직장 등에 짧은 표기를 추가하십시오.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "company-suffix",
+        "source": "Enter the legal name with its suffix, such as Inc. or Ltd., as shown on your tax forms.",
+        "status": "accepted",
+        "target": "법정명과 그 후자, Inc. 또는 Ltd.를 입력하여 세금 서류에 표시된 바와 같이 입력하십시오.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "decades",
+        "source": "Browse posters from the 1970s and 1980s.",
+        "status": "accepted",
+        "target": "1970년대와 1980년대 포스터를 검색해 보세요.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "third-floor",
+        "source": "Our studio is on the 3rd floor, next to the lift.",
+        "status": "accepted",
+        "target": "우리 스튜디오는 엘리베이터 옆에 3층에 있습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "weight-distance",
+        "source": "Parcels over 2 kg go by road (the nearest depot is 5 km away).",
+        "status": "accepted",
+        "target": "2kg 이상의 파슬은 도로로 이동한다 (최근의 창고는 5km 떨어져 있다).",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "article-title",
+        "source": "Our founder wrote \"Why Small Shops Win\" for the spring issue.",
+        "status": "review",
+        "target": "창업자는 봄에 발행된 \"왜 작은 상점이 승리하는 것\"을 썼습니다.",
+        "issues": ["review name-lost: Why Small Shops Win"],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "customer-quote",
+        "source": "\"The setup took ten minutes and it just worked,\" says a café owner in Porto.",
+        "status": "accepted",
+        "target": "\"제작은 10분 정도 걸렸는데, 성공했다\"고 포르토의 카페 주인 한 명이 말합니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "nationality-menus",
+        "source": "Japanese, Korean and Thai menus are available on request.",
+        "status": "accepted",
+        "target": "일본어, 한국어, 태국어 메뉴는 요청에 따라 사용할 수 있습니다.",
+        "issues": [],
+        "checks": []
+      }
+    ],
+    "references": []
+  }
+}

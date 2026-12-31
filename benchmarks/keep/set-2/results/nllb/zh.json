@@ -1,0 +1,966 @@
+{
+  "engine": "nllb",
+  "language": "zh",
+  "run": {
+    "language": "zh",
+    "load": {
+      "wallSeconds": 0.6532230419998523,
+      "cpuSeconds": 2.360944,
+      "characters": 13,
+      "messages": 1
+    },
+    "suites": {
+      "wallSeconds": 151.52143258400005,
+      "cpuSeconds": 523.234648,
+      "characters": 4610,
+      "messages": 81
+    },
+    "cases": [
+      {
+        "suite": "held2-keep",
+        "id": "make-test",
+        "source": "Before you open a pull request, run make test and fix any failures.",
+        "status": "accepted",
+        "target": "在打开拉动请求之前,运行做测试,修复任何故障.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep make test",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "cargo-release",
+        "source": "Build the binary with cargo build --release, then copy it to the server.",
+        "status": "accepted",
+        "target": "通过货物构建,然后复制到服务器.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep cargo build --release",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "kubectl-namespace",
+        "source": "To see which pods keep crashing, run kubectl get pods -n staging.",
+        "status": "accepted",
+        "target": "为了看看哪些子继续崩, 运行到得到子的阶段.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep kubectl get pods -n staging",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "terraform-start",
+        "source": "terraform plan shows what will change before anything is applied.",
+        "status": "accepted",
+        "target": "预示任何东西在应用之前会发生什么变化.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep terraform plan",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "yarn-after-colon",
+        "source": "Start the local server: yarn dev",
+        "status": "accepted",
+        "target": "启动本地服务器:线程开发",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep yarn dev",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "shift-enter",
+        "source": "Press Shift+Enter to add a new line without sending the message.",
+        "status": "accepted",
+        "target": "按 Shift+Enter,添加一个新的行,而不发送消息.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Shift+Enter",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "esc-key",
+        "source": "Press Esc to leave full screen.",
+        "status": "accepted",
+        "target": "按 Esc 放出全屏幕.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Esc",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "f11-key",
+        "source": "Full screen is also available with F11 on most keyboards.",
+        "status": "accepted",
+        "target": "许多键盘上也可用F11的全屏幕.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep F11",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "csv-export",
+        "source": "Download members_export_2026-11.csv to see every invited user.",
+        "status": "accepted",
+        "target": "下载 members_export_2026-11.csv,查看所有邀请用户.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep members_export_2026-11.csv",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "yaml-path",
+        "source": "Add your build steps to .ci/pipeline.yaml in the repository root.",
+        "status": "accepted",
+        "target": "在存储库根中添加您的构建步骤到.ci/pipeline.yaml.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep .ci/pipeline.yaml",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "windows-path",
+        "source": "Logs are saved to C:\\ProgramData\\Tidewell\\logs on Windows.",
+        "status": "accepted",
+        "target": "记录被保存到Windows上的C:\\ProgramData\\Tidewell\\logs.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep C:\\ProgramData\\Tidewell\\logs",
+            "pass": true
+          },
+          {
+            "check": "keep Windows",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "upload-extensions",
+        "source": "Drop .heic or .svg files here, up to 20 MB each.",
+        "status": "accepted",
+        "target": "放下.heic或.svg文件,每一个高达20MB.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep .heic",
+            "pass": true
+          },
+          {
+            "check": "keep .svg",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "invite-link",
+        "source": "Share this link with your team: join.brightkiln.com/t/8KQ2",
+        "status": "accepted",
+        "target": "让你的团队分享这个链接: join.brightkiln.com/t/8KQ2",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep join.brightkiln.com/t/8KQ2",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "domain-start",
+        "source": "mossgrid.app is our only official website, so ignore emails from other addresses.",
+        "status": "review",
+        "target": "莫斯格里德.app是我们唯一的官方网站,所以忽略其他地址的电子邮件.",
+        "issues": ["review name-lost: mossgrid.app"],
+        "checks": [
+          {
+            "check": "keep mossgrid.app",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "privacy-email",
+        "source": "To delete your data, write to privacy@kelpworks.io from the address on your account.",
+        "status": "accepted",
+        "target": "为了删除您的数据,请从您的帐户地址写信到 privacy@kelpworks.io.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep privacy@kelpworks.io",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "test-key-prefix",
+        "source": "Test keys begin with rk_test_ and never move real money.",
+        "status": "accepted",
+        "target": "测试键从rk_test_开始,永远不会移动真正的钱.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep rk_test_",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "smtp-env",
+        "source": "Set SMTP_PASSWORD in your environment, then restart the worker.",
+        "status": "accepted",
+        "target": "设置 SMTP_PASSWORD 在您的环境中,然后重新启动工作者.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep SMTP_PASSWORD",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "config-key",
+        "source": "The job failed three times. Raise max_retries in the config file to keep trying longer.",
+        "status": "review",
+        "target": "这次工作失败了三次. 在配置文件中提升最大_retries,以继续尝试更长时间.",
+        "issues": ["review name-lost: max_retries"],
+        "checks": [
+          {
+            "check": "keep max_retries",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "request-header",
+        "source": "Every response includes an X-Request-Id header, so send it to support with your question.",
+        "status": "accepted",
+        "target": "每个回答都包含一个X-Request-ID标题,",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep X-Request-Id",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "http-status",
+        "source": "Too many requests (HTTP 429). Wait a minute before you try again.",
+        "status": "accepted",
+        "target": "要求太多 (HTTP 429). 等一分钟,然后再试一次.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep HTTP 429",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "quota-error",
+        "source": "Sync failed: E_QUOTA_EXCEEDED",
+        "status": "accepted",
+        "target": "失败同步: E_QUOTA_EXCEEDED",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep E_QUOTA_EXCEEDED",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "hex-error",
+        "source": "Install failed with error 0x80070643. Restart your computer and try again.",
+        "status": "accepted",
+        "target": "由于0x80070643错误,安装失败. 重新启动电脑,然后再试一次.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 0x80070643",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "release-candidate",
+        "source": "You are testing 5.0.0-rc.2, which may still have bugs.",
+        "status": "accepted",
+        "target": "你正在测试5.0.0-rc.2,可能还存在错误.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 5.0.0-rc.2",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "deploy-hash",
+        "source": "Deployed by Priya from commit e4b21d9 three minutes ago.",
+        "status": "review",
+        "target": "普里亚在3分钟前从E4b21d9委员会部署.",
+        "issues": ["review name-lost: e4b21d9"],
+        "checks": [
+          {
+            "check": "keep e4b21d9",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "promo-code",
+        "source": "Enter MAPLE40 in the promo field to take 40% off your first box.",
+        "status": "accepted",
+        "target": "输入MAPLE40的促销场,以获得40%的折扣.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep MAPLE40",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "ticket-id",
+        "source": "Your request was logged as OPS-1182. We will update you by email.",
+        "status": "accepted",
+        "target": "你的请求被记录为OPS-1182. 我们会通过电子邮件更新您.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep OPS-1182",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "contest-hashtag",
+        "source": "Post your best shot with #GoldenHourChallenge to enter the contest.",
+        "status": "accepted",
+        "target": "通过#GoldenHourChallenge发布您最好的机会,",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep #GoldenHourChallenge",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "ops-handle",
+        "source": "@harborline_ops posts every incident within five minutes.",
+        "status": "review",
+        "target": "哈尔伯莱恩_ops在五分钟内发布了每次事件.",
+        "issues": ["review name-lost: harborline_ops"],
+        "checks": [
+          {
+            "check": "keep @harborline_ops",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "poll-command",
+        "source": "Use /poll to ask the channel a quick question.",
+        "status": "accepted",
+        "target": "通过民意调查, 问一个问题.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep /poll",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "quoted-single-word",
+        "source": "No files match \"invoice\". Try another word.",
+        "status": "review",
+        "target": "没有文件符合\"发票\". 试试另一个词.",
+        "issues": ["review name-lost: invoice"],
+        "checks": [
+          {
+            "check": "keep invoice",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "quoted-saved-search",
+        "source": "We saved your search \"two bedroom flat near the river with parking\" and will email you new matches.",
+        "status": "accepted",
+        "target": "我们保存了你的搜索\"两间卧室公寓附近的河流,有停车场\"",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep two bedroom flat near the river with parking",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "quoted-note-weekday",
+        "source": "Your reminder \"call the landlord on Tuesday\" is due today.",
+        "status": "accepted",
+        "target": "你的提醒\"星期二打电话给房东\"是今天的.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep call the landlord on Tuesday",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "harbor-start",
+        "source": "Harbor syncs your calendar every fifteen minutes.",
+        "status": "accepted",
+        "target": "港湾每15分钟同步你的日历.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Harbor",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "beacon-mid",
+        "source": "Connect Beacon to get a message whenever a payment fails.",
+        "status": "accepted",
+        "target": "连接Beacon,每当支付失败时,",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Beacon",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "scale-plan",
+        "source": "The Scale plan adds single sign-on and audit logs.",
+        "status": "accepted",
+        "target": "规模计划增加了单次登录和审计日志.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Scale",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "odd-capitals",
+        "source": "Export straight to eFolio or PaperTRAIL from the share menu.",
+        "status": "accepted",
+        "target": "直接从股票菜单中出口到eFolio或PaperTRAIL.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep eFolio",
+            "pass": true
+          },
+          {
+            "check": "keep PaperTRAIL",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "fedex-tracking",
+        "source": "Track your parcel on the FedEx site with the number in your receipt.",
+        "status": "accepted",
+        "target": "随着收据的号码,在FedEx网站上追踪你的包裹.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep FedEx",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "macos-requirement",
+        "source": "Requires macOS 14 or later.",
+        "status": "accepted",
+        "target": "需要macOS 14或更后版本.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep macOS",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "contact-imports",
+        "source": "Import contacts from Mailchimp, HubSpot or Outlook.",
+        "status": "accepted",
+        "target": "从Mailchimp,HubSpot或Outlook中导入联系人.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Mailchimp",
+            "pass": true
+          },
+          {
+            "check": "keep HubSpot",
+            "pass": true
+          },
+          {
+            "check": "keep Outlook",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-translate",
+        "id": "pickup-cities",
+        "source": "Pickup points are now available in Osaka, Seville and Nairobi.",
+        "status": "accepted",
+        "target": "现在在大阪,塞维利亚和内罗毕有接收站点.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "swiss-francs",
+        "source": "Swiss customers pay in francs at checkout.",
+        "status": "accepted",
+        "target": "瑞士客户在现金处支付法郎.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "scandinavia",
+        "source": "Next-day delivery now covers most of Scandinavia.",
+        "status": "accepted",
+        "target": "现在,第二天的交货覆盖了大部分斯堪的纳维亚.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "africa-countries",
+        "source": "We now ship to Egypt, Kenya, Morocco and Ghana.",
+        "status": "accepted",
+        "target": "我们现在运往埃及,肯尼亚,摩洛哥和加纳.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "polish-speakers",
+        "source": "Polish speakers can switch the app language in Preferences.",
+        "status": "accepted",
+        "target": "波兰语使用者可以在\"偏好\"中切换应用程序语言.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "quebec-french",
+        "source": "Customers in Quebec are served in French by default.",
+        "status": "accepted",
+        "target": "默认情况下, 北克的客户以法语为服务.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "southeast-asia-hours",
+        "source": "Support hours for Southeast Asia: 8 a.m. to 6 p.m. local time.",
+        "status": "accepted",
+        "target": "东南亚的支持时间:当地时间8点至18点.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "april-deadline",
+        "source": "Applications close on 30 April.",
+        "status": "accepted",
+        "target": "申请于4月30日结束.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "may-payouts",
+        "source": "May payouts arrive in the first week of July.",
+        "status": "accepted",
+        "target": "让7月的第一周到达付款.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "maintenance-window",
+        "source": "Maintenance runs every Tuesday night and finishes by Wednesday morning.",
+        "status": "accepted",
+        "target": "维护工作每周二晚上,",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "saturday-delivery",
+        "source": "Delivery on Saturday costs extra.",
+        "status": "accepted",
+        "target": "星期六的交货额外费用.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "ramadan-replies",
+        "source": "During Ramadan our support team replies after sunset.",
+        "status": "accepted",
+        "target": "在斋月期间,我们的支持团队在日落后回复.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "thanksgiving-shipping",
+        "source": "Parcels sent in Thanksgiving week can take two extra days to arrive.",
+        "status": "accepted",
+        "target": "感恩节星期发送的包裹需要两天的时间才能到达.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "golden-week",
+        "source": "Expect slower replies during Golden Week.",
+        "status": "accepted",
+        "target": "在黄金周中,期待更慢的回复.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "eid-greeting",
+        "source": "Eid Mubarak to everyone celebrating this week!",
+        "status": "accepted",
+        "target": "祝大家的伊德穆巴拉克!",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "acceptable-use",
+        "source": "Accounts that break the Acceptable Use Policy may be suspended.",
+        "status": "accepted",
+        "target": "违反可接受使用政策的帐户可能会被暂停.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "code-of-conduct",
+        "source": "All speakers and attendees agree to follow our Code of Conduct.",
+        "status": "accepted",
+        "target": "所有演讲者和出席者都同意遵守我们的行为准则.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "do-not-sell",
+        "source": "Do Not Sell or Share My Personal Information",
+        "status": "accepted",
+        "target": "不要卖或分享我的个人信息",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "cancellation-policy",
+        "source": "Cancellation Policy: full refund up to 48 hours before check-in.",
+        "status": "accepted",
+        "target": "取消政策:在登记前48小时内退款.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "imprint",
+        "source": "Imprint and Legal Notice",
+        "status": "accepted",
+        "target": "印记和法律通知",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "menu-path",
+        "source": "Go to Preferences › Security › Two-Step Login to add a backup phone.",
+        "status": "accepted",
+        "target": "进入首选>安全> 两个步骤登录,",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "edit-profile",
+        "source": "Tap Edit Profile, then choose Change Photo.",
+        "status": "accepted",
+        "target": "按键编辑个人资料,然后选择更改照片.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "archive-trash",
+        "source": "Moved to Archive. You can restore it from Trash within 30 days.",
+        "status": "accepted",
+        "target": "搬到档案馆. 你可以在30天内从垃圾中恢复它.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "requests-inbox",
+        "source": "Messages from unknown senders go to Requests instead of your Inbox.",
+        "status": "accepted",
+        "target": "发送者发送的消息,将转到请求,而不是收件箱.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "shipping-tiers",
+        "source": "Choose Standard or Express shipping at checkout.",
+        "status": "accepted",
+        "target": "在现货时选择标准或快递运输.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "student-family",
+        "source": "Student and Family discounts are applied automatically.",
+        "status": "accepted",
+        "target": "学生和家庭优惠自动应用.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "premium-seats",
+        "source": "Premium seats include extra legroom and priority boarding.",
+        "status": "accepted",
+        "target": "优质座位包括额外的腿部空间和优先登机.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "pin-atm",
+        "source": "Forgot your PIN? You can reset it at any ATM.",
+        "status": "accepted",
+        "target": "你忘了你的密码吗? 你可以在任何ATM重新设置.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "uk-us-tax",
+        "source": "Prices shown include tax for the UK but not for the U.S.",
+        "status": "accepted",
+        "target": "显示的价格包括英国的税收,但不包括美国的税收.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "faq-link",
+        "source": "Still stuck? Read the FAQ or call us.",
+        "status": "accepted",
+        "target": "仍然着? 阅读常见问题或给我们打电话.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "webinar-cet",
+        "source": "The webinar starts at 3 p.m. CET.",
+        "status": "accepted",
+        "target": "网络研讨会将于中国时间下午3点开始.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "cfo-refunds",
+        "source": "Our Chief Financial Officer approves refunds above 500 euros.",
+        "status": "accepted",
+        "target": "我们的首席财务官批准了超过500欧元的退款.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "trust-safety",
+        "source": "Reports of abuse go to the Trust and Safety team, who reply within a day.",
+        "status": "accepted",
+        "target": "报告虐待的信息,到信任和安全团队,",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "office-manager",
+        "source": "Ask the Office Manager for a visitor badge at reception.",
+        "status": "accepted",
+        "target": "在接待会上请办公室经理提供参观者标志.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "eg-labels",
+        "source": "Add a short label to each address, e.g. Home or Work.",
+        "status": "accepted",
+        "target": "添加一个简短的标签到每个地址,例如家庭或工作.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "company-suffix",
+        "source": "Enter the legal name with its suffix, such as Inc. or Ltd., as shown on your tax forms.",
+        "status": "accepted",
+        "target": "输入法定名称及其后代,如 Inc.或 Ltd.,如您的税表中显示的.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "decades",
+        "source": "Browse posters from the 1970s and 1980s.",
+        "status": "rejected",
+        "target": "浏览70年代和80年代的海报.",
+        "issues": ["reject value-lost: 1970", "reject value-lost: 1980"],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "third-floor",
+        "source": "Our studio is on the 3rd floor, next to the lift.",
+        "status": "accepted",
+        "target": "我们的工作室位于3楼,在电梯旁边.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "weight-distance",
+        "source": "Parcels over 2 kg go by road (the nearest depot is 5 km away).",
+        "status": "accepted",
+        "target": "超过2公斤的包裹是通过道路 (最近的仓库距离5公里).",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "article-title",
+        "source": "Our founder wrote \"Why Small Shops Win\" for the spring issue.",
+        "status": "review",
+        "target": "我们的创始人为春季号写了\"小商店为什么赢得\"",
+        "issues": ["review name-lost: Why Small Shops Win"],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "customer-quote",
+        "source": "\"The setup took ten minutes and it just worked,\" says a café owner in Porto.",
+        "status": "accepted",
+        "target": "波尔图的一个咖啡馆主说:\"这一切花了十分钟,",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "nationality-menus",
+        "source": "Japanese, Korean and Thai menus are available on request.",
+        "status": "accepted",
+        "target": "根据要求可提供日本菜单,韩国菜单和泰国菜单.",
+        "issues": [],
+        "checks": []
+      }
+    ],
+    "references": []
+  }
+}

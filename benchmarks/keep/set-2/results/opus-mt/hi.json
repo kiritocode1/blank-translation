@@ -1,0 +1,969 @@
+{
+  "engine": "opus-mt",
+  "language": "hi",
+  "run": {
+    "language": "hi",
+    "load": {
+      "wallSeconds": 0.48498845800000706,
+      "cpuSeconds": 0.977849,
+      "characters": 13,
+      "messages": 1
+    },
+    "suites": {
+      "wallSeconds": 15.079670832999996,
+      "cpuSeconds": 68.32769,
+      "characters": 4610,
+      "messages": 81
+    },
+    "cases": [
+      {
+        "suite": "held2-keep",
+        "id": "make-test",
+        "source": "Before you open a pull request, run make test and fix any failures.",
+        "status": "accepted",
+        "target": "जब आप कोई अनुरोध करते हैं तो आप परीक्षा में हार मानकर बाहर निकल सकते हैं.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep make test",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "cargo-release",
+        "source": "Build the binary with cargo build --release, then copy it to the server.",
+        "status": "accepted",
+        "target": "argartविश्वास के साथ द्विचर बिल्ड करें -- passwation, तब इसे सर्वर में नक़ल करें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep cargo build --release",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "kubectl-namespace",
+        "source": "To see which pods keep crashing, run kubectl get pods -n staging.",
+        "status": "accepted",
+        "target": "यह देखने के लिए कि कौन-से विस्फोट लगातार विस्फोट करते रहते हैं, केबी.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep kubectl get pods -n staging",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "terraform-start",
+        "source": "terraform plan shows what will change before anything is applied.",
+        "status": "accepted",
+        "target": "हर चीज़ को लागू करने से पहले, खाली जगह की योजना दिखाती है कि क्या बदलाव होंगे ।",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep terraform plan",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "yarn-after-colon",
+        "source": "Start the local server: yarn dev",
+        "status": "accepted",
+        "target": "स्थानीय सर्वर प्रारंभ करें:",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep yarn dev",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "shift-enter",
+        "source": "Press Shift+Enter to add a new line without sending the message.",
+        "status": "review",
+        "target": "बिना संदेश भेजे नई पंक्ति जोड़ने के लिए शिफ़्ट+ को दबाएँ.",
+        "issues": ["review name-lost: Shift+Enter"],
+        "checks": [
+          {
+            "check": "keep Shift+Enter",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "esc-key",
+        "source": "Press Esc to leave full screen.",
+        "status": "accepted",
+        "target": "पूर्ण स्क्रीन छोड़ने के लिए Ecutic.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Esc",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "f11-key",
+        "source": "Full screen is also available with F11 on most keyboards.",
+        "status": "accepted",
+        "target": "पूर्ण स्क्रीन अधिकतर कुंजीपट पर F11 के साथ उपलब्ध होगा.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep F11",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "csv-export",
+        "source": "Download members_export_2026-11.csv to see every invited user.",
+        "status": "rejected",
+        "target": "सदस्य डाउनलोड करें (_ex)",
+        "issues": ["reject value-lost: 2026", "review name-lost: members_export_2026-11.csv"],
+        "checks": [
+          {
+            "check": "keep members_export_2026-11.csv",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "yaml-path",
+        "source": "Add your build steps to .ci/pipeline.yaml in the repository root.",
+        "status": "review",
+        "target": "अपने बिल्ड चरणों को इंच",
+        "issues": ["review name-lost: ci/pipeline.yaml"],
+        "checks": [
+          {
+            "check": "keep .ci/pipeline.yaml",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "windows-path",
+        "source": "Logs are saved to C:\\ProgramData\\Tidewell\\logs on Windows.",
+        "status": "review",
+        "target": "लॉग सी:\\ प्रोग्राम डाटा (p)\\ tidle\\ twelels विंडोज़ पर सहेजा गया है.",
+        "issues": ["review name-lost: ProgramData"],
+        "checks": [
+          {
+            "check": "keep C:\\ProgramData\\Tidewell\\logs",
+            "pass": false
+          },
+          {
+            "check": "keep Windows",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "upload-extensions",
+        "source": "Drop .heic or .svg files here, up to 20 MB each.",
+        "status": "accepted",
+        "target": "यहाँ छोड़ दें. हेक्सीक्स या.svg फ़ाइलें यहाँ पर 20 MB.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep .heic",
+            "pass": false
+          },
+          {
+            "check": "keep .svg",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "invite-link",
+        "source": "Share this link with your team: join.brightkiln.com/t/8KQ2",
+        "status": "review",
+        "target": "इस लिंक को अपनी टीम के साथ साझा करें: सम्मिलित हों.bkkkill.com/8K2",
+        "issues": ["review name-lost: join.brightkiln.com/t/8KQ2"],
+        "checks": [
+          {
+            "check": "keep join.brightkiln.com/t/8KQ2",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "domain-start",
+        "source": "mossgrid.app is our only official website, so ignore emails from other addresses.",
+        "status": "review",
+        "target": "sssssmad.apps हमारा केवल आधिकारिक वेबसाइट है, तो अन्य पते से ईमेल को अनदेखा करें.",
+        "issues": ["review name-lost: mossgrid.app"],
+        "checks": [
+          {
+            "check": "keep mossgrid.app",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "privacy-email",
+        "source": "To delete your data, write to privacy@kelpworks.io from the address on your account.",
+        "status": "rejected",
+        "target": "अपनी डाटा को मिटाने के लिए, गोपनीयता में लिखें@ salpps. Pos आपके खाते पर पता से _BAR_",
+        "issues": ["reject value-lost: privacy@kelpworks.io"],
+        "checks": [
+          {
+            "check": "keep privacy@kelpworks.io",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "test-key-prefix",
+        "source": "Test keys begin with rk_test_ and never move real money.",
+        "status": "review",
+        "target": "कुंजी की जाँच करें जो किk_t कुंजी के साथ शुरू होती है और कभी वास्तविक पैसे नहीं ले जाते.",
+        "issues": ["review name-lost: rk_test_"],
+        "checks": [
+          {
+            "check": "keep rk_test_",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "smtp-env",
+        "source": "Set SMTP_PASSWORD in your environment, then restart the worker.",
+        "status": "review",
+        "target": "अपने वातावरण में एसएमटीपी_BAR_शंस- डिवाइस सेट करें फिर कामकाजी को फिर से चालू करें.",
+        "issues": ["review name-lost: SMTP_PASSWORD"],
+        "checks": [
+          {
+            "check": "keep SMTP_PASSWORD",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "config-key",
+        "source": "The job failed three times. Raise max_retries in the config file to keep trying longer.",
+        "status": "review",
+        "target": "काम तीन बार असफल. विन्यास फ़ाइल में अधिकतम_BAR_",
+        "issues": ["review name-lost: max_retries"],
+        "checks": [
+          {
+            "check": "keep max_retries",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "request-header",
+        "source": "Every response includes an X-Request-Id header, so send it to support with your question.",
+        "status": "accepted",
+        "target": "प्रत्येक प्रतिक्रिया में एक एक्स-REREP-RES- 1 हेडर शामिल है, तो इसे अपने प्रश्न के समर्थन के लिए भेजें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep X-Request-Id",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "http-status",
+        "source": "Too many requests (HTTP 429). Wait a minute before you try again.",
+        "status": "accepted",
+        "target": "कई निवेदन (HHHH28 429). आप फिर से कोशिश करने से पहले एक मिनट रुको.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep HTTP 429",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "quota-error",
+        "source": "Sync failed: E_QUOTA_EXCEEDED",
+        "status": "review",
+        "target": "तुल्यकालित असफल: (_Q)",
+        "issues": ["review name-lost: E_QUOTA_EXCEEDED"],
+        "checks": [
+          {
+            "check": "keep E_QUOTA_EXCEEDED",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "hex-error",
+        "source": "Install failed with error 0x80070643. Restart your computer and try again.",
+        "status": "rejected",
+        "target": "त्रुटि 0x800643 के साथ संस्थापित करें. अपने कम्प्यूटर फिर से प्रारंभ करें तथा फिर से कोशिश करें.",
+        "issues": ["reject value-lost: 80070643", "review name-lost: 0x80070643"],
+        "checks": [
+          {
+            "check": "keep 0x80070643",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "release-candidate",
+        "source": "You are testing 5.0.0-rc.2, which may still have bugs.",
+        "status": "review",
+        "target": "आप जाँच रहे हैं 5. 0co2, जो अभी भी बग हो सकता है.",
+        "issues": ["review name-lost: 5.0.0-rc.2"],
+        "checks": [
+          {
+            "check": "keep 5.0.0-rc.2",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "deploy-hash",
+        "source": "Deployed by Priya from commit e4b21d9 three minutes ago.",
+        "status": "review",
+        "target": "प्रिया ने ई4बी219 से तीन मिनट पहले चोरी की थी।",
+        "issues": ["review name-lost: e4b21d9"],
+        "checks": [
+          {
+            "check": "keep e4b21d9",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "promo-code",
+        "source": "Enter MAPLE40 in the promo field to take 40% off your first box.",
+        "status": "review",
+        "target": "EPPLLO क्षेत्र में 40% अपने पहले बॉक्स से ले जाने के लिए EPPEPER में Eces.",
+        "issues": ["review name-lost: MAPLE40"],
+        "checks": [
+          {
+            "check": "keep MAPLE40",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "ticket-id",
+        "source": "Your request was logged as OPS-1182. We will update you by email.",
+        "status": "rejected",
+        "target": "आपका निवेदन ओपीएस-1194 के रूप में लॉग किया गया है. ई- मेल से हम आपको अद्यतन करेंगे.",
+        "issues": ["reject value-lost: 1182"],
+        "checks": [
+          {
+            "check": "keep OPS-1182",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "contest-hashtag",
+        "source": "Post your best shot with #GoldenHourChallenge to enter the contest.",
+        "status": "review",
+        "target": "प्रतियोगिता में प्रवेश करने के लिए # गोड्निक घंटा का सबसे अच्छा शॉट पोस्ट.",
+        "issues": ["review name-lost: GoldenHourChallenge"],
+        "checks": [
+          {
+            "check": "keep #GoldenHourChallenge",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "ops-handle",
+        "source": "@harborline_ops posts every incident within five minutes.",
+        "status": "rejected",
+        "target": "@ option: radio",
+        "issues": [
+          "review name-lost: harborline_ops",
+          "reject wrong-script: no Devanagari letters, which hi uses"
+        ],
+        "checks": [
+          {
+            "check": "keep @harborline_ops",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "poll-command",
+        "source": "Use /poll to ask the channel a quick question.",
+        "status": "accepted",
+        "target": "चैनल को त्वरित सवाल पूछने के लिए /cl प्रयोग करें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep /poll",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "quoted-single-word",
+        "source": "No files match \"invoice\". Try another word.",
+        "status": "review",
+        "target": "कोई फ़ाइल नहीं एक और शब्द की कोशिश करें.",
+        "issues": ["review name-lost: invoice"],
+        "checks": [
+          {
+            "check": "keep invoice",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "quoted-saved-search",
+        "source": "We saved your search \"two bedroom flat near the river with parking\" and will email you new matches.",
+        "status": "accepted",
+        "target": "हमने आपकी खोज \"दो बेडरूम की खिड़की के पास सड़क के पास\" बचा लिया और आप नए मैचों को ईमेल करेंगे.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep two bedroom flat near the river with parking",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "quoted-note-weekday",
+        "source": "Your reminder \"call the landlord on Tuesday\" is due today.",
+        "status": "accepted",
+        "target": "अपने अनुस्मारक \" मंगलवार को मालिक कहते हैं\" आज उचित है.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep call the landlord on Tuesday",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "harbor-start",
+        "source": "Harbor syncs your calendar every fifteen minutes.",
+        "status": "accepted",
+        "target": "सीधे अपने पंचांग को सिंक करता है.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Harbor",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "beacon-mid",
+        "source": "Connect Beacon to get a message whenever a payment fails.",
+        "status": "accepted",
+        "target": "जब भी भुगतान असफल हो तो संदेश पाने के लिए कनेक्ट करें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Beacon",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "scale-plan",
+        "source": "The Scale plan adds single sign-on and audit logs.",
+        "status": "accepted",
+        "target": "स्केल योजना एक साइन-पर और एक-एक लॉग आगे बढ़ा देती है.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Scale",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "odd-capitals",
+        "source": "Export straight to eFolio or PaperTRAIL from the share menu.",
+        "status": "review",
+        "target": "भाग मेन्यू से सीधे एओ या कागजटीआर में निर्यात करें.",
+        "issues": ["review name-lost: eFolio", "review name-lost: PaperTRAIL"],
+        "checks": [
+          {
+            "check": "keep eFolio",
+            "pass": false
+          },
+          {
+            "check": "keep PaperTRAIL",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "fedex-tracking",
+        "source": "Track your parcel on the FedEx site with the number in your receipt.",
+        "status": "review",
+        "target": "अपनी रसीद में नंबर के साथ FEX साइट पर अपनी पार्सल ट्रैक करें.",
+        "issues": ["review name-lost: FedEx"],
+        "checks": [
+          {
+            "check": "keep FedEx",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "macos-requirement",
+        "source": "Requires macOS 14 or later.",
+        "status": "review",
+        "target": "14 या बाद में.",
+        "issues": ["review name-lost: macOS"],
+        "checks": [
+          {
+            "check": "keep macOS",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "contact-imports",
+        "source": "Import contacts from Mailchimp, HubSpot or Outlook.",
+        "status": "review",
+        "target": "मेलकीस, हब्जस या आउटलुक संपर्क आयात करें.",
+        "issues": ["review name-lost: HubSpot"],
+        "checks": [
+          {
+            "check": "keep Mailchimp",
+            "pass": false
+          },
+          {
+            "check": "keep HubSpot",
+            "pass": false
+          },
+          {
+            "check": "keep Outlook",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-translate",
+        "id": "pickup-cities",
+        "source": "Pickup points are now available in Osaka, Seville and Nairobi.",
+        "status": "accepted",
+        "target": "अब सेविल और नाइरोबी में पिम - अप मुद्दों पर चर्चा की जा रही है ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "swiss-francs",
+        "source": "Swiss customers pay in francs at checkout.",
+        "status": "rejected",
+        "target": "....",
+        "issues": ["reject no-words: the translation has no words"],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "scandinavia",
+        "source": "Next-day delivery now covers most of Scandinavia.",
+        "status": "accepted",
+        "target": "अगले दिन छुट्टी अब स्कैंडिनेविया के अधिकांश कवर.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "africa-countries",
+        "source": "We now ship to Egypt, Kenya, Morocco and Ghana.",
+        "status": "accepted",
+        "target": "अब हम केन्या, मोरक्को और घाना मिस्र के लिए जहाज.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "polish-speakers",
+        "source": "Polish speakers can switch the app language in Preferences.",
+        "status": "accepted",
+        "target": "पोलिश भाषा में गड़बड़ी",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "quebec-french",
+        "source": "Customers in Quebec are served in French by default.",
+        "status": "accepted",
+        "target": "क्विबेक के कस्टमों को डिफ़ॉल्ट से फ्रेंच भाषा में सेवा करते हैं ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "southeast-asia-hours",
+        "source": "Support hours for Southeast Asia: 8 a.m. to 6 p.m. local time.",
+        "status": "accepted",
+        "target": "दक्षिण एशिया: 8 बजे 6 पेज के लिए.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "april-deadline",
+        "source": "Applications close on 30 April.",
+        "status": "accepted",
+        "target": "30 अप्रैल को अनुप्रयोग बंद.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "may-payouts",
+        "source": "May payouts arrive in the first week of July.",
+        "status": "accepted",
+        "target": "शायद जुलाई के पहले हफ्ते में ही पैसे आएँ ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "maintenance-window",
+        "source": "Maintenance runs every Tuesday night and finishes by Wednesday morning.",
+        "status": "accepted",
+        "target": "हर मंगलवार की रात को भोजन करने के लिए और बुधवार सुबह तक डटे रहना।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "saturday-delivery",
+        "source": "Delivery on Saturday costs extra.",
+        "status": "accepted",
+        "target": "शनिवार के खर्चों पर वितरण अतिरिक्त.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "ramadan-replies",
+        "source": "During Ramadan our support team replies after sunset.",
+        "status": "accepted",
+        "target": "रमज़ान के दौरान हमारे समर्थन टीम सूर्यास्त के बाद जवाब देते हैं.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "thanksgiving-shipping",
+        "source": "Parcels sent in Thanksgiving week can take two extra days to arrive.",
+        "status": "accepted",
+        "target": "धन्यवादा सप्ताह में भेजी गई परल आने के लिए दो अतिरिक्त दिन ले जा सकते हैं.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "golden-week",
+        "source": "Expect slower replies during Golden Week.",
+        "status": "accepted",
+        "target": "सुनहरा सप्ताह के दौरान धीमी गति से जवाब की उम्मीद करें.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "eid-greeting",
+        "source": "Eid Mubarak to everyone celebrating this week!",
+        "status": "rejected",
+        "target": "हर किसी को इस सप्ताह जश्न मनाने के लिए Edirkkkkkkkkkkkkks!",
+        "issues": ["reject repetition: the same text four times in a row"],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "acceptable-use",
+        "source": "Accounts that break the Acceptable Use Policy may be suspended.",
+        "status": "accepted",
+        "target": "खाता जो स्वीकार्य उपयोग पॉलिसी को तोड़ा जा सकता है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "code-of-conduct",
+        "source": "All speakers and attendees agree to follow our Code of Conduct.",
+        "status": "accepted",
+        "target": "सभी वक्‍ता और उपस्थिति हमारे आचरण के कोड का अनुकरण करने के लिए सहमत हैं ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "do-not-sell",
+        "source": "Do Not Sell or Share My Personal Information",
+        "status": "accepted",
+        "target": "बेच या मेरा निजी जानकारी मत बाँटिए",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "cancellation-policy",
+        "source": "Cancellation Policy: full refund up to 48 hours before check-in.",
+        "status": "accepted",
+        "target": "शर्त निश्चित कर सकती है: जाँच- इन 48 घंटे के पहले पूर्ण रीफ्ड.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "imprint",
+        "source": "Imprint and Legal Notice",
+        "status": "accepted",
+        "target": "आईएमप्रिंट तथा लीगल सूचना",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "menu-path",
+        "source": "Go to Preferences › Security › Two-Step Login to add a backup phone.",
+        "status": "accepted",
+        "target": "एक बैकअप फोन जोड़ने के लिए दो चरण लॉगइन.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "edit-profile",
+        "source": "Tap Edit Profile, then choose Change Photo.",
+        "status": "accepted",
+        "target": "ताप संपादन प्रोफ़ाइल, फिर फोटो चुनें.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "archive-trash",
+        "source": "Moved to Archive. You can restore it from Trash within 30 days.",
+        "status": "accepted",
+        "target": "अभिलेख को स्थानांतरित किया. आप इसे 30 दिन के भीतर रद्दी से बहाल कर सकते हैं.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "requests-inbox",
+        "source": "Messages from unknown senders go to Requests instead of your Inbox.",
+        "status": "accepted",
+        "target": "अज्ञात प्रेषक से संदेशों को आपके आई डाक के बदले निवेदन करने के लिए जाना है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "shipping-tiers",
+        "source": "Choose Standard or Express shipping at checkout.",
+        "status": "accepted",
+        "target": "जाँच से बाहर मानक या सुस्पष्ट हटानेवाले को चुनें ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "student-family",
+        "source": "Student and Family discounts are applied automatically.",
+        "status": "accepted",
+        "target": "विद्यार्थी और परिवार में कमीएँ, वे अपने - आप ही लागू होती हैं ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "premium-seats",
+        "source": "Premium seats include extra legroom and priority boarding.",
+        "status": "accepted",
+        "target": "इसमें अतिरिक्‍त पैररूम और प्राथमिकताएं सम्मिलित हैं ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "pin-atm",
+        "source": "Forgot your PIN? You can reset it at any ATM.",
+        "status": "accepted",
+        "target": "तुम्हारी PIN के लिए भूल गया? आप किसी भी एटीएम पर इसे रीसेट कर सकते हैं.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "uk-us-tax",
+        "source": "Prices shown include tax for the UK but not for the U.S.",
+        "status": "accepted",
+        "target": "मूल्य जो अमरीका के लिए कर सकते हैं, लेकिन यू. एस.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "faq-link",
+        "source": "Still stuck? Read the FAQ or call us.",
+        "status": "accepted",
+        "target": "फिर भी अटक गया? तुम देखो कि कौन सा रास्ता दिखाता है या नहीं",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "webinar-cet",
+        "source": "The webinar starts at 3 p.m. CET.",
+        "status": "accepted",
+        "target": "Whrarb 3 p पर शुरू होता है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "cfo-refunds",
+        "source": "Our Chief Financial Officer approves refunds above 500 euros.",
+        "status": "accepted",
+        "target": "हमारे प्रमुख वित्तीय कार्यालयर 500 रुपए से ऊपर रफ़िम्स को अनुमोदनित.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "trust-safety",
+        "source": "Reports of abuse go to the Trust and Safety team, who reply within a day.",
+        "status": "accepted",
+        "target": "दुर्व्यवहार की रिपोर्टें विश्‍वास और सुरक्षा दल में जाती हैं, जो एक दिन में जवाब देते हैं ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "office-manager",
+        "source": "Ask the Office Manager for a visitor badge at reception.",
+        "status": "accepted",
+        "target": "स्वागत के लिए ऑफिस के किसी मेहमान से पूछिए ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "eg-labels",
+        "source": "Add a short label to each address, e.g. Home or Work.",
+        "status": "accepted",
+        "target": "प्रत्येक पता में संक्षिप्त लेबल जोड़ें, जैसे कि घर या कार्य.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "company-suffix",
+        "source": "Enter the legal name with its suffix, such as Inc. or Ltd., as shown on your tax forms.",
+        "status": "accepted",
+        "target": "अपने प्रत्यय - पत्र के साथ वैध नाम भरें जैसे कि कि. या Leted. जैसा कि आपके कर के फ़ॉर्म पर दिखाया गया है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "decades",
+        "source": "Browse posters from the 1970s and 1980s.",
+        "status": "accepted",
+        "target": "1970 के दशक और 1980 के दशक से पोस्टर ब्राउज़ करें.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "third-floor",
+        "source": "Our studio is on the 3rd floor, next to the lift.",
+        "status": "accepted",
+        "target": "हमारा स्टूडियो 3रा फर्श पर है, ऊपर से ऊपर.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "weight-distance",
+        "source": "Parcels over 2 kg go by road (the nearest depot is 5 km away).",
+        "status": "accepted",
+        "target": "परलॆलो सड़क पर 2ns (सबसे नज़दीकी डेउना) है ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "article-title",
+        "source": "Our founder wrote \"Why Small Shops Win\" for the spring issue.",
+        "status": "review",
+        "target": "हमारे संस्थापक ने लिखा \"क्यों छोटे विज्ञापन विन.\" वसंत के अंक के लिए.",
+        "issues": ["review name-lost: Why Small Shops Win"],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "customer-quote",
+        "source": "\"The setup took ten minutes and it just worked,\" says a café owner in Porto.",
+        "status": "accepted",
+        "target": "\" सेटअप दस मिनट ले लिया और यह सिर्फ काम किया,\" पोर्टो में एक के-बैग मालिक कहते हैं.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "nationality-menus",
+        "source": "Japanese, Korean and Thai menus are available on request.",
+        "status": "accepted",
+        "target": "जापानी, कोरियाई और थाई मेनू निवेदन पर उपलब्ध हैं ।",
+        "issues": [],
+        "checks": []
+      }
+    ],
+    "references": []
+  }
+}
