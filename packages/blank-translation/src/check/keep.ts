@@ -25,11 +25,11 @@ const FUNCTION_WORDS = new Set(
   does did can could will would shall should may might must yes please`.split(/\s+/),
 );
 
-type Word = { text: string; start: boolean; joined: boolean };
+type Word = { text: string; start: boolean; joined: boolean; gap: string };
 
 /**
  * The words of the text. `start`: it starts a sentence. `joined`: only one space separates it from
- * the word before, so the two can be one name.
+ * the word before, so the two can be one name. `gap`: what separates it from the word before.
  */
 function words(text: string): Word[] {
   const out: Word[] = [];
@@ -42,6 +42,7 @@ function words(text: string): Word[] {
       text: match[0],
       start: before === '' || /[.!?:]["”)]?$/.test(before),
       joined: gap === ' ',
+      gap,
     });
   }
   return out;
@@ -78,9 +79,13 @@ function names(text: string): string[] {
     if (run.length && !title && !place) out.push(name);
     run = [];
   };
-  for (const word of words(text)) {
+  const list = words(text);
+  for (const [i, word] of list.entries()) {
     if (!word.joined) flush();
-    if (nameLike(word.text) && !word.start) {
+    const next = list[i + 1];
+    // "Notion, Slack and Linear": the first item of a list of names is a name, though it starts a sentence.
+    const listed = word.start && next?.gap === ', ' && nameLike(next.text);
+    if (nameLike(word.text) && (!word.start || listed)) {
       if (!run.length) title = TITLE_BEFORE.has(previous);
       run.push(word.text);
     } else flush();

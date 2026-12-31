@@ -14,3 +14,4 @@ review, out of 148. "Flagged" is correct texts sent to review, out of 650; the b
 | 6 | Idea 5, command half: a lowercase word with no vowel (a tool name like `npm`) plus the lowercase word after it is kept as one command | 99 | 27 | Changed in round 7 before deciding: it also caught the ordinal endings "st nd rd th" of a plural (9 texts). |
 | 7 | Same, but the tool name needs three letters or more | 99 | 18 | Kept. +15 catches (`npm install`), no new false alarm. |
 | 8 | Idea 4, matching half: a kept word must not be glued to more letters ("Linear" is not in "Lineare"), except in Korean, Chinese, Japanese and Thai, which attach particles | 101 | 19 | Kept. +2 catches. New false alarm: Polish "Androida", a declension the benchmark's own matcher also rejects. |
+| 9 | A sentence-start word followed by ", " and a name is the first item of a list of names ("Notion, Slack and Linear") | 105 | 19 | Kept. +4 catches, no new false alarm. |
