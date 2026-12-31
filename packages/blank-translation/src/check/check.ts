@@ -1,6 +1,7 @@
 import { BlankTranslationError } from '../errors.ts';
 import { type ChoiceKind, type MessageNode, parseMessage } from '../message.ts';
 import { toAscii } from '../split.ts';
+import { checkKept } from './keep.ts';
 import { checkMeaning } from './meaning.ts';
 import { pluralForms } from './plural.ts';
 import { checkTerms, type Terms } from './terms.ts';
@@ -18,6 +19,7 @@ export type IssueCode =
   | 'value-lost'
   | 'date-order'
   | 'term-missing'
+  | 'name-lost'
   | 'unchanged'
   | 'untranslated'
   | 'wrong-script'
@@ -100,6 +102,7 @@ export function checkTranslation(input: CheckInput): CheckResult {
     if (!issues.has(key)) issues.set(key, { severity, code, detail });
   };
   checkText(from, to, report);
+  checkKept(from.text, to.text, report);
   if (input.terms) checkTerms(from.text, to.text, input.terms, report);
   if (input.sourceLocale) checkDates(from.text, to.text, input.sourceLocale, locale, report);
   checkMeaning(
