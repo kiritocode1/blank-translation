@@ -98,11 +98,11 @@ function keptWords(source: string): Set<string> {
     const kept = end === -1 ? words : words.slice(0, end);
     if (kept.length >= 2) found.add(kept.join(' '));
   }
-  const ending = COLON_END.exec(source)?.[1];
+  const ending = source.includes(':') ? COLON_END.exec(source)?.[1] : undefined;
   if (ending && !ending.split(' ').some((word) => FUNCTION_WORDS.has(word))) found.add(ending);
   const subject = commandSubject(source);
   if (subject) found.add(subject);
-  for (const [, before = '', flags = ''] of source.matchAll(FLAG)) {
+  for (const [, before = '', flags = ''] of source.includes('--') ? source.matchAll(FLAG) : []) {
     const words = before.split(' ').filter(Boolean);
     let start = words.length;
     while (start > 0 && !FUNCTION_WORDS.has(words[start - 1] ?? '')) start--;

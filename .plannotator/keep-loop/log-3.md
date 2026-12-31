@@ -56,3 +56,4 @@ flagged out of 2,675, human out of 1,400; round 10 is 661, 118, 8.
 | Matching: start edge / end edge | 660 / 657 | 118 | 8 | each stays |
 | Matching: particles glued in Korean, Chinese, Japanese, Thai | 691 | 178 | 8 | stays |
 | 12 | Cleanup: a code token right after `@` or `#` is skipped, since the handle shape keeps it with its mark; a dropped handle gave two issues (`harborline_ops` and `@harborline_ops`) | 661 | 118 | 8 | Kept: same numbers, one issue per handle. |
+| 13 | Speed: the long-option pattern runs only on a text with `--`, and the colon pattern only on a text with a colon | 661 | 118 | 8 | Kept: same numbers. Over the 3,558 saved answers of the three sets, 20 passes (`time-3.ts`), the rule took 0.017 to 0.023 ms per text before this change and 0.013 ms after, the same as round 2's rule on the same answers (0.012 to 0.014 ms). |
