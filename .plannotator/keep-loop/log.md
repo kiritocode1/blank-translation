@@ -17,3 +17,31 @@ review, out of 148. "Flagged" is correct texts sent to review, out of 650; the b
 | 9 | A sentence-start word followed by ", " and a name is the first item of a list of names ("Notion, Slack and Linear") | 105 | 19 | Kept. +4 catches, no new false alarm. |
 | 10 | Probe: in matching, treat Korean like a spaced script, as the benchmark's matcher does | 108 | 20 | Dropped despite passing the score test. It only matches a benchmark quirk: correct Korean attaches a particle to a name ("docs.acme.dev에"), so human Korean translations would be flagged. |
 | 11 | Code shape also covers a version number with two dots or more (`2.4.1`) | 106 | 19 | Kept. +1 catch (Russian "2-0"). |
+| 12 | Deletion pass, one part at a time (see the table below) | 106 | 19 | Removed the "no digits in a name" clause: no change without it. Every other part lowers catches or raises false alarms when removed, except the colon as a sentence end (kept on purpose, see below). |
+| 13 | Drop "of" from the title words | 110 | 32 | Dropped. The 4 new catches come from flagging "Service" in "Terms of Service", a title a translator should translate; those texts are wrong for a legal term. 32 is also the edge of the budget. |
+
+Deletion pass, round 12. Each line removes one part from the round 11 rule.
+
+| Part removed | Caught | Flagged |
+| --- | --- | --- |
+| Quoted text | 104 | 19 |
+| All of the code shape | 77 | 19 |
+| Code shape: a digit | 104 | 19 |
+| Code shape: small letter before a capital | 104 | 19 |
+| Code shape: marks `. _ @ / +` | 92 | 19 |
+| Code shape: version number | 105 | 19 |
+| Capitalised names | 72 | 2 |
+| Commands | 90 | 19 |
+| Commands: the argument word | 93 | 19 |
+| First item of a list of names | 102 | 19 |
+| Title words before a name | 115 | 109 |
+| Place list | 106 | 43 |
+| Function words | 106 | 36 |
+| No digits in a name | 106 | 19 (removed) |
+| Acronyms skipped | 110 | 37 |
+| Edge matching | 105 | 18 |
+| Colon ends a sentence | 106 | 19 |
+
+The colon stays although removing it changes nothing here. Interface text often has a label before a
+colon ("Tip: Press Ctrl+K"), and without it the word after the colon counts as inside a sentence,
+which would flag "Press". This is a false alarm the development set has no example of.

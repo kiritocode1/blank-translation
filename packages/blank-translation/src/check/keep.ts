@@ -54,13 +54,10 @@ function words(text: string): Word[] {
 
 /**
  * A capitalised word that can be part of a name. Not an acronym in capitals, which often has a local
- * form (VAT is MwSt in German), and not a word with digits, which the code shape already covers.
+ * form (VAT is MwSt in German).
  */
 const nameLike = (word: string) =>
-  /^\p{Lu}/u.test(word) &&
-  /\p{Ll}/u.test(word) &&
-  !/\p{N}/u.test(word) &&
-  !FUNCTION_WORDS.has(word.toLowerCase());
+  /^\p{Lu}/u.test(word) && /\p{Ll}/u.test(word) && !FUNCTION_WORDS.has(word.toLowerCase());
 
 /**
  * After these words a capitalised noun is a title that translators translate, as in "this
