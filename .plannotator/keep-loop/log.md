@@ -13,3 +13,4 @@ review, out of 148. "Flagged" is correct texts sent to review, out of 650; the b
 | 5 | Idea 3: drop runs that are a country, capital or large city (new `places.ts`, general list) | 84 | 18 | Kept. Beats round 1 (55 / 2). Left: "Article" (15), iOS, Android, Electronics, Ctrl. |
 | 6 | Idea 5, command half: a lowercase word with no vowel (a tool name like `npm`) plus the lowercase word after it is kept as one command | 99 | 27 | Changed in round 7 before deciding: it also caught the ordinal endings "st nd rd th" of a plural (9 texts). |
 | 7 | Same, but the tool name needs three letters or more | 99 | 18 | Kept. +15 catches (`npm install`), no new false alarm. |
+| 8 | Idea 4, matching half: a kept word must not be glued to more letters ("Linear" is not in "Lineare"), except in Korean, Chinese, Japanese and Thai, which attach particles | 101 | 19 | Kept. +2 catches. New false alarm: Polish "Androida", a declension the benchmark's own matcher also rejects. |

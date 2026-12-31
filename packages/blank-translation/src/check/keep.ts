@@ -125,6 +125,23 @@ function commands(text: string): string[] {
 export function checkKept(source: string, target: string, report: Report): void {
   const text = target.normalize('NFC');
   for (const word of keptWords(source.normalize('NFC'))) {
-    if (!text.includes(word)) report('review', 'name-lost', word);
+    if (!contains(text, word)) report('review', 'name-lost', word);
   }
+}
+
+// Korean, Chinese, Japanese and Thai write a particle or the next word right after a name.
+const JOINS = /[\p{L}\p{N}]/u;
+const NO_SPACES = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}]/u;
+const joins = (char: string | undefined) => !!char && JOINS.test(char) && !NO_SPACES.test(char);
+
+/** True when `word` is in `text` and not the start or end of a longer word, as "Linear" in "Lineare". */
+function contains(text: string, word: string): boolean {
+  const edgeStart = JOINS.test(word[0] ?? '');
+  const edgeEnd = JOINS.test(word.at(-1) ?? '');
+  for (let at = text.indexOf(word); at !== -1; at = text.indexOf(word, at + 1)) {
+    if (edgeStart && joins(text[at - 1])) continue;
+    if (edgeEnd && joins(text[at + word.length])) continue;
+    return true;
+  }
+  return false;
 }
