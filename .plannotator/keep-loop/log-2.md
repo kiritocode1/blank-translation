@@ -46,8 +46,8 @@ Deletion pass, round 8. Each line removes one part from the round 7 rule.
 | Slash command: not after a letter | 243 | 2 | 18 | stays on purpose: "read/write access" would keep "/write" |
 | Extension: not after a letter or dot | 243 | 2 | 18 | removed |
 | Links and emails removed first | 243 | 2 | 18 | stays: two existing link tests fail without it |
-| Variable marks removed | 243 | 2 | 18 | stays: same two link tests fail |
-| NFC normalization | 243 | 2 | 18 | stays: same two link tests fail, and decomposed accents are common in copied text |
+| Variable marks removed | 243 | 2 | 18 | removed after the pass: the first test run was wrong (links were also removed then); alone, all tests pass, and the mark already keeps the words on its two sides apart |
+| NFC normalization | 243 | 2 | 18 | stays on purpose: all tests pass without it, but a name pasted with decomposed accents would no longer match |
 | Matching: start edge | 243 | 2 | 18 | removed |
 | Matching: end edge | 239 | 2 | 18 | stays |
 | Matching: particles glued in Korean, Chinese, Japanese, Thai | 260 | 29 | 20 | stays |

@@ -1,5 +1,4 @@
 import type { Report } from './check.ts';
-import { VARIABLE } from './meaning.ts';
 
 /** Text in straight or curly double quotes. */
 const QUOTED = /["“]([^"“”]+)["”]/g;
@@ -117,8 +116,8 @@ export function checkKept(source: string, target: string, report: Report): void 
   }
 }
 
-/** The text without the marks that stand for variables. */
-const plain = (text: string) => text.normalize('NFC').replaceAll(VARIABLE, '');
+/** Composed accents, so a name pasted with decomposed ones still matches. */
+const plain = (text: string) => text.normalize('NFC');
 
 /** Links and email addresses have checks of their own, and a link may point to a localized page. */
 const withoutAddresses = (text: string) =>
