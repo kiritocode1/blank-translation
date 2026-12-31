@@ -74,7 +74,8 @@ function keptWords(source: string): Set<string> {
   }
   for (const match of source.matchAll(TOKEN)) {
     const [token] = match;
-    if (!looksLikeCode(token)) continue;
+    // The handle and hashtag shape keeps the name with its mark.
+    if (!looksLikeCode(token) || /[@#]$/.test(source.slice(0, match.index))) continue;
     // An official document number such as 2007/98/EC: each language writes its own abbreviation
     // after the last slash (CE, EG, WE), so only the numbers must stay.
     const numbered = /^(\d+(?:\/\d+)+\/)\p{Lu}{1,4}$/u.exec(token);

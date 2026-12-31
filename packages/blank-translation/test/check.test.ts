@@ -844,6 +844,13 @@ describe('checkTranslation finds a word the reader must see as written', () => {
       ['@tidewell_status'],
     ],
     [
+      'handle once when it is dropped',
+      'Follow @tidewell_status for outage news.',
+      'Suivez notre compte pour les pannes.',
+      'fr',
+      ['@tidewell_status'],
+    ],
+    [
       'command after run',
       'If the build fails, run yarn cache clean again.',
       'Si la compilation échoue, exécutez yarn cache nettoyer à nouveau.',
