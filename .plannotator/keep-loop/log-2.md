@@ -61,3 +61,4 @@ Deletion pass, round 8. Each line removes one part from the round 7 rule.
 | 15 | A quote after "headed", "labelled", "marked" or "titled" names an interface label, which must match the translated interface | 244 | 2 | 11 | Kept. 1 fewer human false alarm (`the column headed "reserved for the administration"`), no catch lost. |
 | 16 | A unit with a slash and an optional power (`g/m2`, `m/s2`) is not code | 244 | 2 | 10 | Kept. 1 fewer human false alarm, no catch lost. |
 | 17 | "read" before a quote names displayed text too (`shall read "..."`, `Read "Getting started" first`) | 244 | 2 | 8 | Kept. 2 fewer human false alarms, no catch lost. |
+| 18 | A capitalised word right after a name with a small letter before a capital belongs to it (`iCloud Drive`, `GitHub Actions`) | 249 | 2 | 8 | Kept. +5 catches (the translations kept "iCloud" and translated "Drive"), nothing new flagged. |

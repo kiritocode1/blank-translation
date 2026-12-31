@@ -65,12 +65,18 @@ function keptWords(source: string): Set<string> {
     const quote = match[1];
     if (quote && typed(quote) && !mention(source.slice(0, match.index))) found.add(quote.trim());
   }
-  for (const [token] of source.matchAll(TOKEN)) {
+  for (const match of source.matchAll(TOKEN)) {
+    const [token] = match;
     if (!looksLikeCode(token)) continue;
     // An official document number such as 2007/98/EC: each language writes its own abbreviation
     // after the last slash (CE, EG, WE), so only the numbers must stay.
     const numbered = /^(\d+(?:\/\d+)+\/)\p{Lu}{1,4}$/u.exec(token);
-    found.add(numbered?.[1] ?? token);
+    // A capitalised word right after a name with a small letter before a capital is part of the
+    // product name: "iCloud Drive".
+    const next = /\p{Ll}\p{Lu}/u.test(token)
+      ? /^ (\p{Lu}\p{Ll}+)\b/u.exec(source.slice(match.index + token.length))?.[1]
+      : undefined;
+    found.add(numbered?.[1] ?? (next ? `${token} ${next}` : token));
   }
   for (const [shape] of source.matchAll(SHAPES)) found.add(shape);
   for (const [, command] of source.matchAll(COMMAND)) {
