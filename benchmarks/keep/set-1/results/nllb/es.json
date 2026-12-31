@@ -1,0 +1,811 @@
+{
+  "engine": "nllb",
+  "language": "es",
+  "run": {
+    "language": "es",
+    "load": {
+      "wallSeconds": 0.637514582999982,
+      "cpuSeconds": 2.21128,
+      "characters": 13,
+      "messages": 1
+    },
+    "suites": {
+      "wallSeconds": 137.860677167,
+      "cpuSeconds": 442.663041,
+      "characters": 3577,
+      "messages": 68
+    },
+    "cases": [
+      {
+        "suite": "held-keep",
+        "id": "git-push",
+        "source": "Run git push origin main to publish your branch.",
+        "status": "accepted",
+        "target": "Ejecutar Git push principal de origen para publicar su rama.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep git push origin main",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "pip-install",
+        "source": "Install the client with pip install tallyhq, then restart your terminal.",
+        "status": "accepted",
+        "target": "Instala el cliente con pip instalar tallyhq, luego reinicie tu terminal.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep pip install tallyhq",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "docker-compose",
+        "source": "If the page stays blank, run docker compose up again.",
+        "status": "accepted",
+        "target": "Si la página se queda en blanco, ejecuta el documento de composición de nuevo.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep docker compose up",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "brew-upgrade",
+        "source": "On a Mac, type brew upgrade quillcast to get the latest build.",
+        "status": "accepted",
+        "target": "En un Mac, escriba Brew Upgrade Quillcast para obtener la última versión.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep brew upgrade quillcast",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "function-key",
+        "source": "Select a layer and press F2 to rename it.",
+        "status": "accepted",
+        "target": "Seleccione una capa y presione F2 para cambiar su nombre.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep F2",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "mac-symbols",
+        "source": "Tip: ⌘⇧D duplicates the selected card.",
+        "status": "accepted",
+        "target": "Consejo: D duplica la tarjeta seleccionada.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ⌘⇧D",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "spreadsheet-file",
+        "source": "We could not read ledger_q3.xlsx because the file is empty.",
+        "status": "accepted",
+        "target": "No pudimos leer ledger_q3.xlsx porque el archivo está vacío.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ledger_q3.xlsx",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "config-path",
+        "source": "Your preferences are stored in ~/.config/orbitly/settings.json on this computer.",
+        "status": "accepted",
+        "target": "Sus preferencias se almacenan en ~/.config/orbitly/settings.json en este ordenador.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ~/.config/orbitly/settings.json",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "status-domain",
+        "source": "Open status.fernway.io to see live uptime for every region.",
+        "status": "accepted",
+        "target": "Abre status.fernway.io para ver el tiempo de actividad en vivo para cada región.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep status.fernway.io",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "guide-url",
+        "source": "Read the migration guide at help.pallet.so/guides/migrate before you upgrade.",
+        "status": "accepted",
+        "target": "Lea la guía de migración en help.pallet.so/guides/migrate antes de actualizar.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep help.pallet.so/guides/migrate",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "receipt-email",
+        "source": "Questions about this receipt? Write to receipts@lumora.shop.",
+        "status": "rejected",
+        "target": "¿Preguntas sobre este recibo? Escriba a la dirección recibos@lumora.shop.",
+        "issues": ["reject value-lost: receipts@lumora.shop"],
+        "checks": [
+          {
+            "check": "keep receipts@lumora.shop",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "access-key-prefix",
+        "source": "Access key IDs begin with AKIA and are 20 characters long.",
+        "status": "accepted",
+        "target": "Las claves de acceso comienzan con AKIA y tienen 20 caracteres de largo.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep AKIA",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "env-var-start",
+        "source": "DATABASE_URL is not set. Add it before you start the server.",
+        "status": "accepted",
+        "target": "DATABASE_URL no está configurado. Añade antes de iniciar el servidor.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep DATABASE_URL",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "env-var-parentheses",
+        "source": "Paste your map token (PUBLIC_MAP_TOKEN) into the project settings.",
+        "status": "accepted",
+        "target": "Pegar su token de mapa (PUBLIC_MAP_TOKEN) en las configuraciones del proyecto.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep PUBLIC_MAP_TOKEN",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "firmware-version",
+        "source": "Firmware v3.12.0 fixes the pairing bug on older speakers.",
+        "status": "accepted",
+        "target": "El firmware v3.12.0 corrige el error de emparejamiento en altavoces más antiguos.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep v3.12.0",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "hashtag",
+        "source": "Share your setup with #DeskTour for a chance to be featured.",
+        "status": "accepted",
+        "target": "Comparte tu configuración con #DeskTour para tener la oportunidad de ser presentado.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep #DeskTour",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "social-handle",
+        "source": "For outage updates, follow @quillcast_help.",
+        "status": "accepted",
+        "target": "Para actualizaciones de interrupciones, siga @quillcast_help.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep @quillcast_help",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "no-results",
+        "source": "No results for \"blue ceramic mug\". Check the spelling or try fewer words.",
+        "status": "accepted",
+        "target": "No hay resultados para \"mopa de cerámica azul\". Compruebe la ortografía o prueba menos palabras.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep blue ceramic mug",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "type-to-confirm",
+        "source": "Type DELETE to confirm that you want to remove this workspace.",
+        "status": "accepted",
+        "target": "Escriba DELETE para confirmar que desea eliminar este espacio de trabajo.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep DELETE",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "error-code",
+        "source": "Upload stopped with ERR_TIMEOUT. Check your connection and try again.",
+        "status": "accepted",
+        "target": "La carga se detuvo con ERR_TIMEOUT. Compruebe su conexión y vuelve a intentarlo.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ERR_TIMEOUT",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "icloud-dropbox",
+        "source": "Back up your notes to iCloud Drive or Dropbox.",
+        "status": "accepted",
+        "target": "Haga copias de seguridad de sus notas en iCloud Drive o Dropbox.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep iCloud Drive",
+            "pass": true
+          },
+          {
+            "check": "keep Dropbox",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "whatsapp-code",
+        "source": "We can send your login code by text message or WhatsApp.",
+        "status": "accepted",
+        "target": "Podemos enviar su código de inicio de sesión por mensaje de texto o WhatsApp.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep WhatsApp",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "basecamp-import",
+        "source": "Import your projects and to-dos from Basecamp in one step.",
+        "status": "accepted",
+        "target": "Importa sus proyectos y tareas desde Basecamp en un solo paso.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Basecamp",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "zoom-call",
+        "source": "Start a Zoom call from any task without leaving the page.",
+        "status": "accepted",
+        "target": "Inicie una llamada de Zoom desde cualquier tarea sin salir de la página.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Zoom",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "discord-invite",
+        "source": "Invite members from Discord, then assign them roles here.",
+        "status": "accepted",
+        "target": "Invita a los miembros de Discord, y luego asignales papeles aquí.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Discord",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "loom-video",
+        "source": "Record a Loom and attach it to the ticket.",
+        "status": "accepted",
+        "target": "Graba un Loom y adjunta al billete.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Loom",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "lantern-start",
+        "source": "Lantern now shows who viewed each shared page.",
+        "status": "accepted",
+        "target": "Lanterna ahora muestra quién vio cada página compartida.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Lantern",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "team-plan",
+        "source": "Your workspace moves to the Team plan on the next billing date.",
+        "status": "accepted",
+        "target": "Su espacio de trabajo se mueve al plan del equipo en la próxima fecha de facturación.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Team",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "coupon-code",
+        "source": "Use code SPRING25 at checkout to get a discount on your first order.",
+        "status": "accepted",
+        "target": "Utilice el código SPRING25 en la caja para obtener un descuento en su primer pedido.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep SPRING25",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "slash-command",
+        "source": "Type /remind in any channel to set a reminder.",
+        "status": "accepted",
+        "target": "Escriba / recordad en cualquier canal para establecer un recordatorio.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep /remind",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "image-formats",
+        "source": "Supported formats: .png, .jpg and .webp.",
+        "status": "accepted",
+        "target": "Formatos compatibles:.png,.jpg y.webp.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep .png",
+            "pass": true
+          },
+          {
+            "check": "keep .jpg",
+            "pass": true
+          },
+          {
+            "check": "keep .webp",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "commit-hash",
+        "source": "The site was rolled back to commit 7f3c9e1 at the request of an admin.",
+        "status": "accepted",
+        "target": "El sitio fue retirado para comprometerse a 7f3c9e1 a petición de un administrador.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 7f3c9e1",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "localhost-port",
+        "source": "The preview is running at localhost:5173.",
+        "status": "accepted",
+        "target": "La vista previa se ejecuta en localhost:5173.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep localhost:5173",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-translate",
+        "id": "cities-weekday",
+        "source": "Our offices in Lisbon and Toronto are closed on Monday.",
+        "status": "accepted",
+        "target": "Nuestras oficinas en Lisboa y Toronto están cerradas el lunes.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "country-list",
+        "source": "Shipping to Brazil, Mexico and Chile takes up to two weeks.",
+        "status": "accepted",
+        "target": "El envío a Brasil, México y Chile toma hasta dos semanas.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "continents",
+        "source": "Delivery is not yet available in Africa or South America.",
+        "status": "accepted",
+        "target": "La entrega aún no está disponible en África o América del Sur.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "sale-end-date",
+        "source": "The sale ends on Sunday, 14 June.",
+        "status": "accepted",
+        "target": "La venta termina el domingo 14 de junio.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "month-end",
+        "source": "This offer is valid until the end of March.",
+        "status": "accepted",
+        "target": "Esta oferta será válida hasta finales de marzo.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "weekly-summary",
+        "source": "Every Friday we send a short summary to your inbox.",
+        "status": "accepted",
+        "target": "Todos los viernes enviamos un breve resumen a su bandeja de entrada.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "cookie-policy",
+        "source": "Read our Cookie Policy to learn how we use tracking.",
+        "status": "accepted",
+        "target": "Lea nuestra Política de Cookies para aprender cómo usamos el seguimiento.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "data-processing-addendum",
+        "source": "The Data Processing Addendum is part of your contract with us.",
+        "status": "accepted",
+        "target": "El Adendum de Tratamiento de Datos forma parte de su contrato con nosotros.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "terms-of-use",
+        "source": "By signing up, you accept the Terms of Use.",
+        "status": "accepted",
+        "target": "Al inscribirse, acepta los Términos de uso.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "california-notice",
+        "source": "Privacy Notice for California Residents",
+        "status": "accepted",
+        "target": "Aviso de privacidad para los residentes de California",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "accessibility-statement",
+        "source": "Questions about access? See our Accessibility Statement.",
+        "status": "accepted",
+        "target": "¿Preguntas sobre el acceso? Véase nuestra Declaración de Accesibilidad.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "refund-policy-month",
+        "source": "Refund Policy (updated in January)",
+        "status": "accepted",
+        "target": "Política de reembolso (actualizada en enero)",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "settings-billing",
+        "source": "Open Settings, then choose Billing to change your card.",
+        "status": "accepted",
+        "target": "Abra Configuraciones, y luego seleccione facturación para cambiar su tarjeta.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "dashboard",
+        "source": "Your Dashboard shows sales from the last 30 days.",
+        "status": "accepted",
+        "target": "Su tablero muestra las ventas de los últimos 30 días.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "sign-in-account",
+        "source": "Sign in with your Account to continue.",
+        "status": "accepted",
+        "target": "Ingrese con su cuenta para continuar.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "notifications-label",
+        "source": "You can turn off these emails in Notifications at any time.",
+        "status": "accepted",
+        "target": "Puede desactivar estos correos electrónicos en Notificaciones en cualquier momento.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "help-center",
+        "source": "Search the Help Center or ask the Community.",
+        "status": "accepted",
+        "target": "Busque en el Centro de Ayuda o pregunte a la Comunidad.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "billing-period",
+        "source": "Switch from Monthly to Annual billing and pay less.",
+        "status": "accepted",
+        "target": "Cambiar de facturación mensual a facturación anual y pagar menos.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "paid-tier",
+        "source": "Free accounts include three projects. Upgrade to a Paid plan to add more.",
+        "status": "accepted",
+        "target": "Las cuentas gratuitas incluyen tres proyectos. Actualizar a un plan pagado para añadir más.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "eu-servers",
+        "source": "Your data stays on servers in the EU.",
+        "status": "accepted",
+        "target": "Sus datos se mantienen en servidores de la UE.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "un-agencies",
+        "source": "We work with UN agencies to deliver food and medicine.",
+        "status": "accepted",
+        "target": "Trabajamos con las agencias de la ONU para entregar alimentos y medicamentos.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "photo-id",
+        "source": "Upload a photo ID to verify your identity.",
+        "status": "accepted",
+        "target": "Cargue una foto de identidad para verificar su identidad.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "canada-taxes",
+        "source": "GST and HST are added to orders shipped within Canada.",
+        "status": "accepted",
+        "target": "El GST y el HST se añaden a los pedidos enviados dentro de Canadá.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "sales-tax-label",
+        "source": "Sales Tax: calculated at checkout",
+        "status": "accepted",
+        "target": "Impuesto sobre las ventas: calculado al momento de la caída",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "support-team",
+        "source": "Contact our Customer Support Team for help with refunds.",
+        "status": "accepted",
+        "target": "Póngase en contacto con nuestro equipo de atención al cliente para obtener ayuda con los reembolsos.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "head-of-product",
+        "source": "Our Head of Product will reply within a day.",
+        "status": "accepted",
+        "target": "Nuestro jefe de producto responderá en un día.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "account-owner",
+        "source": "Only the Account Owner can delete this workspace.",
+        "status": "accepted",
+        "target": "Sólo el propietario de la cuenta puede borrar este espacio de trabajo.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "doctor-title",
+        "source": "Dr. Patel is available for video visits on Thursday.",
+        "status": "accepted",
+        "target": "El Dr. Patel está disponible para visitas de video el jueves.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "table-ready",
+        "source": "Mr. and Mrs. Okafor, your table is ready.",
+        "status": "accepted",
+        "target": "Sr. y Sra. Okafor, su mesa está lista.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "holiday-closure",
+        "source": "We are closed for Christmas and New Year.",
+        "status": "accepted",
+        "target": "Estamos cerrados para Navidad y Año Nuevo.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "diwali-shipping",
+        "source": "Orders placed during Diwali may ship a little later.",
+        "status": "accepted",
+        "target": "Los pedidos realizados durante Diwali pueden enviarse un poco más tarde.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "lunar-new-year",
+        "source": "Happy Lunar New Year from all of us!",
+        "status": "accepted",
+        "target": "¡Feliz Año Nuevo Lunar de todos nosotros!",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "data-region",
+        "source": "Choose Europe (Frankfurt) as your data region.",
+        "status": "accepted",
+        "target": "Elige Europa (Frankfurt) como región de datos.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "ships-from",
+        "source": "Ships from: Rotterdam, Netherlands",
+        "status": "accepted",
+        "target": "Naves procedentes de Rotterdam, Países Bajos",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "mena-team",
+        "source": "The Middle East and North Africa team answers questions in Arabic.",
+        "status": "accepted",
+        "target": "El equipo de Oriente Medio y África del Norte responde preguntas en árabe.",
+        "issues": [],
+        "checks": []
+      }
+    ],
+    "references": []
+  }
+}

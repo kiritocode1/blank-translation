@@ -17,6 +17,8 @@ review, and how many correct ones. Only the texts the run accepted are scored.
 
   --results <dir>      Saved results, with one folder per engine. Default: benchmarks/results.
   --suites <file>      Module that exports SUITES, for each case's context. Default: benchmarks/suites.
+  --with <dir>         Also score another set: <dir>/suites.ts and <dir>/results. May be repeated.
+                       "total" then adds up every set, and "sets" has each one.
   --human <n>          Also check n human translations per language from FLORES-200 and DGT. Any
                        name-lost issue on one is a false alarm. Downloads them on first use.
   --data-cache <dir>   Folder for FLORES-200 and DGT. Default: the one pnpm bench uses.
@@ -152,6 +154,7 @@ async function main(): Promise<void> {
     options: {
       results: { type: 'string' },
       suites: { type: 'string' },
+      with: { type: 'string', multiple: true },
       human: { type: 'string' },
       'data-cache': { type: 'string' },
       details: { type: 'boolean', default: false },
@@ -168,12 +171,46 @@ async function main(): Promise<void> {
   const suitesFile = values.suites
     ? pathToFileURL(resolve(values.suites)).href
     : new URL('../suites/index.ts', import.meta.url).href;
-  const { SUITES } = (await import(suitesFile)) as { SUITES?: readonly Suite[] };
-  if (!SUITES) throw new Error(`${suitesFile} does not export SUITES`);
-
-  const { total, engines, missed, flagged } = await replayResults(resultsDir, SUITES);
-  const out: Record<string, unknown> = { total, engines };
-  if (values.details) Object.assign(out, { missed, flagged });
+  const sets = [
+    { name: values.results ?? 'benchmarks/results', resultsDir, suitesFile },
+    ...(values.with ?? []).map((dir) => ({
+      name: dir,
+      resultsDir: resolve(dir, 'results'),
+      suitesFile: pathToFileURL(resolve(dir, 'suites.ts')).href,
+    })),
+  ];
+  const scored = [];
+  for (const set of sets) {
+    const { SUITES } = (await import(set.suitesFile)) as { SUITES?: readonly Suite[] };
+    if (!SUITES) throw new Error(`${set.suitesFile} does not export SUITES`);
+    scored.push({ name: set.name, ...(await replayResults(set.resultsDir, SUITES)) });
+  }
+  const [first] = scored;
+  if (!first) throw new Error('nothing to score');
+  const out: Record<string, unknown> =
+    scored.length === 1
+      ? { total: first.total, engines: first.engines }
+      : {
+          total: finish(
+            scored.reduce(
+              (sum, { total: t }) => ({
+                wrongCaught: sum.wrongCaught + t.wrongCaught,
+                wrong: sum.wrong + t.wrong,
+                rightFlagged: sum.rightFlagged + t.rightFlagged,
+                right: sum.right + t.right,
+              }),
+              empty(),
+            ),
+          ),
+          sets: Object.fromEntries(
+            scored.map((s) => [s.name, { total: s.total, engines: s.engines }]),
+          ),
+        };
+  if (values.details)
+    Object.assign(out, {
+      missed: scored.flatMap((s) => s.missed.map((d) => ({ set: s.name, ...d }))),
+      flagged: scored.flatMap((s) => s.flagged.map((d) => ({ set: s.name, ...d }))),
+    });
   if (values.human !== undefined) {
     const sample = Number(values.human);
     if (!Number.isInteger(sample) || sample < 1)
