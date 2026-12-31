@@ -93,6 +93,8 @@ function keptWords(source: string): Set<string> {
     const kept = end === -1 ? words : words.slice(0, end);
     if (kept.length >= 2) found.add(kept.join(' '));
   }
+  const subject = commandSubject(source);
+  if (subject) found.add(subject);
   for (const [, before = '', flags = ''] of source.matchAll(FLAG)) {
     const words = before.split(' ').filter(Boolean);
     let start = words.length;
@@ -127,6 +129,22 @@ const COMMAND =
  */
 const FLAG =
   /(?<![\p{L}\p{N}._-])((?:\p{Ll}[\p{Ll}\p{N}._-]* )*)(--\p{Ll}[\p{Ll}\p{N}-]*(?: --\p{Ll}[\p{Ll}\p{N}-]*)*)/gu;
+
+/**
+ * A text that starts with a lowercase command as the subject of its verb, as in "terraform plan
+ * shows what will change": two words or more, none a function word, then a verb ending in "s".
+ * English starts a sentence with a small letter only for code; legal fragments that do ("in the
+ * adaptation text", "member states shall") have a function word or no such verb.
+ */
+const LOWERCASE_START = /^\p{Ll}[\p{Ll}\p{N}._-]*(?: \p{Ll}[\p{Ll}\p{N}._-]*)*/u;
+function commandSubject(source: string): string | undefined {
+  const words = LOWERCASE_START.exec(source)?.[0].split(' ') ?? [];
+  for (const [i, word] of words.entries()) {
+    if (FUNCTION_WORDS.has(word)) return undefined;
+    if (i >= 2 && /^\p{Ll}{2,}s$/u.test(word)) return words.slice(0, i).join(' ');
+  }
+  return undefined;
+}
 
 /** English articles, pronouns, prepositions, conjunctions and a few adverbs that end a command. */
 const FUNCTION_WORDS = new Set(

@@ -837,6 +837,13 @@ describe('checkTranslation finds a word the reader must see as written', () => {
       ['go build --race'],
     ],
     [
+      'command that starts the text',
+      'kubectl apply sets up every service in the cluster.',
+      'Kubectl Apply richtet jeden Dienst im Cluster ein.',
+      'de',
+      ['kubectl apply'],
+    ],
+    [
       'word in capitals after type',
       'Type CONFIRM to close your account.',
       'Введите ПОДТВЕРДИТЬ, чтобы закрыть аккаунт.',
@@ -952,6 +959,12 @@ describe('checkTranslation finds a word the reader must see as written', () => {
       'lowercase words after run inside a sentence',
       'You can run multiple projects at once.',
       'Sie können mehrere Projekte gleichzeitig ausführen.',
+      'de',
+    ],
+    [
+      'legal fragment that starts in lowercase',
+      'member states shall notify the Commission of these measures;',
+      'die Mitgliedstaaten teilen der Kommission diese Maßnahmen mit;',
       'de',
     ],
     [
