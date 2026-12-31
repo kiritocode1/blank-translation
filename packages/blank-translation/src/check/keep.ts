@@ -16,6 +16,14 @@ function typed(quote: string): boolean {
 }
 
 /**
+ * True when the words before a quote make it a mention or a scare quote, which a translator
+ * translates: an article (`the "invisible team"`), "as" (`referred to as "chatter"`), "term" or
+ * "word" (`the term "Community funding"`), or ", or" (`the Giza Plateau, or "Giza Necropolis"`).
+ */
+const mention = (before: string) =>
+  /(?:\b(?:the|a|an|as|term|word|so-called)|,\s*or)\s*$/i.test(before);
+
+/**
  * True when no translator could write the token in another language:
  * - a version number, such as 2.4.1;
  * - a name with `_`, `@`, `/` or `+` inside, such as `sk_live_` or `Ctrl+K`;
@@ -49,8 +57,10 @@ const SHAPES =
 /** Words of the source a translation must show unchanged. */
 function keptWords(source: string): Set<string> {
   const found = new Set<string>();
-  for (const [, quote] of source.matchAll(QUOTED))
-    if (quote && typed(quote)) found.add(quote.trim());
+  for (const match of source.matchAll(QUOTED)) {
+    const quote = match[1];
+    if (quote && typed(quote) && !mention(source.slice(0, match.index))) found.add(quote.trim());
+  }
   for (const [token] of source.matchAll(TOKEN)) {
     if (!looksLikeCode(token)) continue;
     // An official document number such as 2007/98/EC: each language writes its own abbreviation
