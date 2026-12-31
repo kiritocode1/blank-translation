@@ -921,6 +921,12 @@ describe('checkTranslation finds a word the reader must see as written', () => {
       'es',
     ],
     [
+      'title of a written work',
+      'Our editor wrote "Notes From a Small Kitchen" last winter.',
+      'Unsere Redakteurin schrieb letzten Winter „Notizen aus einer kleinen Küche“.',
+      'de',
+    ],
+    [
       'abbreviation in a document number',
       'See Directive 2010/75/EU.',
       'Voir la directive 2010/75/UE.',

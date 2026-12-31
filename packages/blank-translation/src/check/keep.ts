@@ -16,10 +16,11 @@ const typed = (quote: string) => !/[,.;!?]$/.test(quote.trim());
  * translates: an article (`the "invisible team"`), "as" (`referred to as "chatter"`), "term" or
  * "word" (`the term "Community funding"`), ", or" (`the Giza Plateau, or "Giza Necropolis"`), or a
  * word that names a label or a title ("headed", "labelled", "marked", "titled", "read"), whose
- * translation must match the label in the translated interface or document.
+ * translation must match the label in the translated interface or document, or a verb of writing
+ * ("wrote", "written", "published") before the title of a work (`wrote "Why Small Shops Win"`).
  */
 const mention = (before: string) =>
-  /(?:\b(?:the|a|an|as|term|word|so-called|headed|label+ed|marked|titled|reads?)|,\s*or)\s*$/i.test(
+  /(?:\b(?:the|a|an|as|term|word|so-called|headed|label+ed|marked|titled|reads?|wrote|writes?|written|published)|,\s*or)\s*$/i.test(
     before,
   );
 
