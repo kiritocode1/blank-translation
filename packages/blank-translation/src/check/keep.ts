@@ -170,17 +170,31 @@ const FUNCTION_WORDS = new Set(
 
 /**
  * Sends a translation to review when it changed a word the reader must see as written:
- * - text in double quotes that the user typed, such as a search term, but not speech, a scare quote
- *   or the name of a label (`the "quiet hours"`, `labelled "Save"`);
+ * - text in double quotes that the user typed, such as a search term (`No files match "invoice"`);
  * - tokens shaped like code, such as `docs.acme.dev`, `sk_live_`, `GitHub`, `2.4.1`, `A-48213`,
- *   `⌘K`, `/remind`, `localhost:5173` or `.png`, with the capitalised words that belong to a name
- *   such as `iCloud Drive`; of a document number such as `2007/98/EC`, only the numbers;
- * - a command after "run" or "type" at the start of a clause (`run docker compose up`), a word in
- *   capitals after "type" (`Type DELETE`) and the word after "starts with" (`starts with AKIA`).
+ *   `X-Request-Id`, `⌘K`, `/remind`, `localhost:5173`, `.png`, `C:\ProgramData\Acme` or
+ *   `@acme_help`, with the capitalised words that belong to a name such as `iCloud Drive`; of a
+ *   document number such as `2007/98/EC`, only the numbers;
+ * - a command: after "run" or "type" at the start of a clause (`run docker compose up`), before a
+ *   long option (`with cargo build --release`), at the start of the text before its verb
+ *   (`terraform plan shows`), or after a colon at the end of the text (`Start the local server:
+ *   yarn dev`);
+ * - a word in capitals after "type" (`Type DELETE`) and the word after "starts with" (`starts with
+ *   AKIA`).
  *
- * Names written as plain words, such as a brand or a plan name, are not guessed: a capitalised word
- * is as often a month, a place or a page title that a translator translates. The rule guesses, so a
- * translation that changed one goes to a person, never to a retry.
+ * It lets the translator change:
+ * - a quote that is speech (it ends in punctuation), a scare quote or mention (`the "quiet hours"`,
+ *   `as "done"`), the name of a label (`labelled "Save"`) or the title of a work (`wrote "Why Small
+ *   Shops Win"`);
+ * - a date with dots, words or units joined by a slash (`and/or`, `g/m2`), a two-letter unit (`pH`),
+ *   a decade (`1850s`), an abbreviation (`U.S.`), a two-part hyphenated word (`T-Shirt`) and the
+ *   abbreviation of a document number (`/EC`);
+ * - lowercase text that starts with a function word or has no verb ending in "s" (`member states
+ *   shall notify`), and the value of a short label (`Sort by: newest first`);
+ * - names written as plain words, such as a brand or a plan name, which are not guessed: a
+ *   capitalised word is as often a month, a place or a page title that a translator translates.
+ *
+ * The rule guesses, so a translation that changed one goes to a person, never to a retry.
  *
  * `source` and `target` are one plural or select case of each, without tags.
  */

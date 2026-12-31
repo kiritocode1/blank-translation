@@ -57,3 +57,46 @@ flagged out of 2,675, human out of 1,400; round 10 is 661, 118, 8.
 | Matching: particles glued in Korean, Chinese, Japanese, Thai | 691 | 178 | 8 | stays |
 | 12 | Cleanup: a code token right after `@` or `#` is skipped, since the handle shape keeps it with its mark; a dropped handle gave two issues (`harborline_ops` and `@harborline_ops`) | 661 | 118 | 8 | Kept: same numbers, one issue per handle. |
 | 13 | Speed: the long-option pattern runs only on a text with `--`, and the colon pattern only on a text with a colon | 661 | 118 | 8 | Kept: same numbers. Over the 3,558 saved answers of the three sets, 20 passes (`time-3.ts`), the rule took 0.017 to 0.023 ms per text before this change and 0.013 ms after, the same as round 2's rule on the same answers (0.012 to 0.014 ms). |
+
+## End of round 3
+
+Stopped after round 13. The misses left are names written as plain words (Team, Scale, Lantern,
+Notion, Loom, Harbor: 135 of the 222), Korean answers where the benchmark matcher rejects a particle
+glued to a kept word, legal terms, `pip install tallyhq` after "with" (round 7), `Press Esc` (round 6)
+and `HTTP 429`. `HTTP 429` was not tried: telling it apart from `EUR 500`, which DGT translators write
+as "500 EUR", needs a currency list, for 3 catches.
+
+| Set | Start: caught / flagged | End: caught / flagged | Flags from the keep rule, start / end |
+| --- | --- | --- | --- |
+| `benchmarks/results` | 199 of 274, 103 of 751 | 199 of 274, 103 of 751 | 2 / 2 |
+| `benchmarks/keep/set-1` | 190 of 282, 0 of 874 | 190 of 282, 0 of 874 | 0 / 0 |
+| `benchmarks/keep/set-2` | 208 of 327, 31 of 1,050 | 272 of 327, 15 of 1,050 | 16 / 0 |
+| Total | 597 of 883, 134 of 2,675 | 661 of 883, 118 of 2,675 | 18 / 2 |
+| Human translations | 8 of 1,400 | 8 of 1,400 | |
+
+13 rounds, 10 kept: 7 gains (rounds 1 to 5, 8 to 10, counting the restored start edge), the deletion
+pass, one cleanup and one speed change; rounds 6 and 7 dropped. The two flags left in
+`benchmarks/results` are labels the benchmark itself disagrees with: German `Strg+K` counts as correct
+while French `Maj+Entrer` counts as wrong, and Hindi `आईओएस` for iOS counts as correct. Time: 0.013
+ms per text over the 3,558 saved answers, the same as round 2's rule on the same answers.
+
+### Risks: shapes no data covers
+
+- A long label followed by a lowercase value at the end of a text is read as a command: `Choose a
+  theme for your workspace: dark mode` keeps "dark mode". Only word knowledge separates it from
+  `Start the local server: yarn dev`. The three-word clause before the colon stops short labels
+  (`Sort by: newest first`) only. The rule fires on one development text.
+- A lowercase opening with a verb ending in "s" is read as a command: `per seat pricing applies`
+  keeps "per seat pricing", and `e.g. small teams prefers` keeps "e.g. small". English rarely starts
+  a sentence this way, and no human source triggers it, but interface fragments might.
+- A quote after "wrote", "writes", "written" or "published" is let through, so `Search for what you
+  wrote "last week"` would no longer check the typed words. A quote after "called" or "named" is
+  still kept on purpose (`a folder named "Invoices"` is user data).
+- A hyphenated name of one capital and two capitalised parts is kept (`X-Request-Id`); a rare English
+  compound of that shape (`X-Ray-Vision`) would be kept too.
+- A lowercase hashtag is kept with its mark (`#launch`), so a translation that localizes a campaign
+  hashtag goes to review. In plural cases `#` is the number and the checker replaces it before this
+  rule runs, so `{#st}` is safe.
+- A long option keeps the lowercase words before it up to a function word, so `Pass your flags
+  straight --verbose` keeps "flags straight --verbose". Prose that puts English words right before
+  a flag keeps them too.
