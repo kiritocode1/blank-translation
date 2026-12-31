@@ -3,7 +3,7 @@ import type { Report } from './check.ts';
 /** Text in straight or curly double quotes. */
 const QUOTED = /["“]([^"“”]+)["”]/g;
 /** A run of letters and digits, joined by the marks code uses inside a name. */
-const TOKEN = /[\p{L}\p{N}][\p{L}\p{N}._@/+-]*[\p{L}\p{N}_]|[\p{L}\p{N}]/gu;
+const TOKEN = /[\p{L}\p{N}][\p{L}\p{N}._/+-]*[\p{L}\p{N}_]|[\p{L}\p{N}]/gu;
 
 /**
  * Text the user typed, such as a search term or a word to type back. A quote that ends in a comma or
@@ -28,7 +28,7 @@ const mention = (before: string) =>
  * True when no translator could write the token in another language:
  * - a version number, such as 2.4.1, but not a date such as 18.12.2003, which languages write
  *   their own way;
- * - a name with `_`, `@`, `/` or `+` inside, such as `sk_live_` or `Ctrl+K`, but not plain words
+ * - a name with `_`, `/` or `+` inside, such as `sk_live_` or `Ctrl+K`, but not plain words
  *   joined by a slash, such as "and/or" or "km/h", or a unit such as "g/m2";
  * - a dotted name whose every part has two characters or more, such as `docs.acme.dev`, and not an
  *   abbreviation such as "U.S" or "e.g";
@@ -44,7 +44,7 @@ function looksLikeCode(token: string): boolean {
   if (/^\d+(?:\.\d+){2,}$/.test(token)) return !/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(token);
   if (!/\p{L}/u.test(token)) return false;
   if (/^\p{L}+(?:\/\p{L}+)+$|^\p{Ll}{1,2}\d?\/\p{Ll}{1,2}\d?$/u.test(token)) return false;
-  if (/[_@/+]/.test(token)) return true;
+  if (/[_/+]/.test(token)) return true;
   if (token.includes('.') && token.split('.').every((part) => part.length >= 2)) return true;
   if (token.length > 2 && /\p{Ll}\p{Lu}/u.test(token)) return true;
   if (/^\p{Lu}+-\p{N}{3,}$/u.test(token)) return true;

@@ -21,3 +21,37 @@ FLORES and DGT cache, `~/Library/Caches/blank-translation/bench`).
 | 8 | A Windows path with a drive letter (`C:\ProgramData\Tidewell\logs`) is one shape; the token grammar split it at each backslash | 659 | 118 | 8 | Kept. +2 catches (translations that cut the path short), nothing new flagged. Measured against round 5, since rounds 6 and 7 were dropped. |
 | 9 | Matching checks the start of a word again, so `rk_test_` is not found inside `erk_test_` (round 2 removed this check when it changed no number) | 660 | 118 | 8 | Kept. +1 catch, nothing new flagged. |
 | 10 | A handle or hashtag keeps its mark (`@harborline_ops`, `#DeskTour`); before, only the name after the mark was kept, so `#harborline_ops` passed | 661 | 118 | 8 | Kept. +1 catch, nothing new flagged; no human source has a handle or hashtag. |
+| 11 | Deletion pass (table below). Removed: `@` as a mark inside a code token, which the handle shape of round 10 now covers | 661 | 118 | 8 | Kept: same numbers and the same kept words on every development and human source. |
+
+Deletion pass, round 11. Each line removes one part from the round 10 rule. Total caught out of 883,
+flagged out of 2,675, human out of 1,400; round 10 is 661, 118, 8.
+
+| Part removed | Caught | Flagged | Human | Outcome |
+| --- | --- | --- | --- | --- |
+| Quotes | 577 | 118 | 4 | stays |
+| Typed quote: ends in punctuation | 661 | 135 | 38 | stays |
+| Mention: articles / "as" / "term, word, so-called" | 661 | 118 | 28 / 18 / 12 | each stays |
+| Mention: "headed, labelled, marked, titled" / "read" / ", or" | 661 | 118 | 9 / 10 / 17 | each stays |
+| Mention: verbs of writing | 661 | 134 | 8 | stays |
+| Code: version number | 660 | 118 | 8 | stays |
+| Code: date exception / slash words and units exception | 661 | 118 | 10 / 11 | each stays |
+| Code: marks `_ / +` | 627 | 117 | 8 | stays |
+| Code: mark `@` | 661 | 118 | 8 | removed, with `@` in the token grammar |
+| Code: dotted name / its parts of two characters | 650 / 661 | 118 / 183 | 8 / 22 | each stays |
+| Code: small letter before a capital / three letters for it | 618 / 661 | 117 / 118 | 7 / 10 | each stays |
+| Code: capitals, hyphen, digits / header name | 657 / 648 | 118 | 8 | each stays |
+| Code: letters and digits mixed / decade or unit exception | 637 / 661 | 118 / 141 | 7 / 20 | each stays |
+| Document number keeps only numbers | 661 | 118 | 91 | stays |
+| Camel name: next word / words before | 656 / 660 | 118 | 8 | each stays |
+| Shapes: keys / slash command / port / extension / Windows path / handle | 644 / 635 / 649 / 655 / 659 / 660 | 118 | 8 | each stays |
+| Commands after "run" or "type" / the verb "type" | 562 / 644 | 118 | 8 | each stays |
+| Command after "run": two words or more | 661 | 118 | 8 | stays on purpose: "Run reports weekly" would keep "reports" |
+| Long option / the words before it | 645 / 658 | 118 | 8 | each stays |
+| Command after a colon | 646 | 118 | 8 | stays |
+| Colon: three words before | 661 | 118 | 8 | stays on purpose (round 4) |
+| Command that starts the text | 645 | 118 | 8 | stays |
+| Typed word: capitals after "type" / "starts with" | 658 / 659 | 118 | 8 | each stays |
+| Links and emails removed first | 661 | 118 | 8 | stays: two link tests fail without it (round 2) |
+| NFC normalization | 661 | 118 | 8 | stays on purpose (round 2) |
+| Matching: start edge / end edge | 660 / 657 | 118 | 8 | each stays |
+| Matching: particles glued in Korean, Chinese, Japanese, Thai | 691 | 178 | 8 | stays |
