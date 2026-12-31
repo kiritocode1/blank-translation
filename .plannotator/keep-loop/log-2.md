@@ -60,3 +60,4 @@ Deletion pass, round 8. Each line removes one part from the round 7 rule.
 | 14 | Idea 5, a brand guess: a capitalised first word before a verb ending in "s" ("Stripe processes"), only for Latin-script targets | 248 | 52 | 54 | Dropped. An imperative and a plural noun look the same ("Send returns", "Payment terms"), and news sentences start with names and adjectives ("Israel", "Domestic"). |
 | 15 | A quote after "headed", "labelled", "marked" or "titled" names an interface label, which must match the translated interface | 244 | 2 | 11 | Kept. 1 fewer human false alarm (`the column headed "reserved for the administration"`), no catch lost. |
 | 16 | A unit with a slash and an optional power (`g/m2`, `m/s2`) is not code | 244 | 2 | 10 | Kept. 1 fewer human false alarm, no catch lost. |
+| 17 | "read" before a quote names displayed text too (`shall read "..."`, `Read "Getting started" first`) | 244 | 2 | 8 | Kept. 2 fewer human false alarms, no catch lost. |
