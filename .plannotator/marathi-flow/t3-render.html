@@ -1,0 +1,353 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<title>Sentence to Marathi</title>
+<meta name="claude:search" content="An animated, step-by-step walkthrough of how one English interface sentence becomes Marathi in blank-translation, with a hosted model, with a local model, and how the same sentence gets Marathi in next-intl. You play or step through each stage and watch the message, the model request, the checker and the saved file change. It looks like an interactive figure from a technical explainer.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one figure. Controls and readouts on top, the step list beside a stage that shows the text as it is at that step. */
+:root {
+  --bg: #f4f5f8;
+  --surface: #ffffff;
+  --sunk: #eceef4;
+  --fg: #151824;
+  --muted: #5d6275;
+  --accent: #3446d6;
+  --accent-soft: #e3e7ff;
+  --pass: #17834d;
+  --fail: #c2362b;
+  --mar: #8a3ab9;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --deva: "Noto Sans Devanagari", "Kohinoor Devanagari", "Mangal", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1016; --surface: #171a23; --sunk: #1f2330; --fg: #e8eaf2; --muted: #9aa0b4;
+    --accent: #8d9bff; --accent-soft: #252b4d; --pass: #4fd08c; --fail: #ff7a6e; --mar: #d39bff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1016; --surface: #171a23; --sunk: #1f2330; --fg: #e8eaf2; --muted: #9aa0b4;
+  --accent: #8d9bff; --accent-soft: #252b4d; --pass: #4fd08c; --fail: #ff7a6e; --mar: #d39bff;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 56px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 24px; }
+h1 { font: 600 clamp(28px, 4vw, 40px)/1.1 var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+.lede { margin: 8px 0 0; color: var(--muted); max-width: 62ch; }
+.figure { background: var(--surface); border-radius: 18px; padding: 20px; display: grid; gap: 20px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.seg { display: inline-flex; background: var(--sunk); border-radius: 10px; padding: 3px; }
+.seg button {
+  font: 500 13px var(--body); color: var(--muted); background: transparent; border: 0;
+  padding: 7px 12px; border-radius: 8px; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.seg .lib { font-family: var(--mono); font-size: 12.5px; }
+.spacer { flex: 1; }
+.nav { display: flex; gap: 8px; align-items: center; }
+.btn {
+  font: 500 13px var(--body); color: var(--fg); background: var(--sunk); border: 0;
+  padding: 8px 12px; border-radius: 9px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center;
+}
+.btn.primary { background: var(--accent); color: var(--surface); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.counter { font: 500 13px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; min-width: 4ch; text-align: center; }
+.readouts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.readout { display: grid; gap: 2px; }
+.readout span { font-size: 12px; color: var(--muted); }
+.readout b { font: 600 22px/1.2 var(--display); font-variant-numeric: tabular-nums; }
+.readout b.pass { color: var(--pass); } .readout b.fail { color: var(--fail); }
+.stage { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; align-content: start; counter-reset: s; }
+.steps li { counter-increment: s; }
+.steps button {
+  width: 100%; text-align: left; background: transparent; border: 0; cursor: pointer;
+  font: 500 13.5px var(--body); color: var(--muted); padding: 8px 10px; border-radius: 9px;
+  display: grid; grid-template-columns: 22px 1fr; gap: 6px; position: relative; overflow: hidden;
+}
+.steps button::before { content: counter(s); font: 500 12px var(--mono); padding-top: 1px; }
+.steps button.done { color: var(--fg); }
+.steps button.now { background: var(--accent-soft); color: var(--fg); }
+.steps .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--accent); }
+.panel { background: var(--sunk); border-radius: 14px; padding: 18px; min-height: 340px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.panel h2 { font: 600 18px/1.3 var(--display); margin: 0; }
+.file { font: 500 12px var(--mono); color: var(--muted); }
+pre {
+  margin: 0; font: 13px/1.6 var(--mono); white-space: pre-wrap; word-break: break-word; font-variant-ligatures: none;
+  background: var(--surface); border-radius: 10px; padding: 14px; overflow-x: auto;
+}
+.t { color: var(--accent); font-weight: 500; }
+.m { font-family: var(--deva); color: var(--mar); font-size: 14.5px; }
+.lost { color: var(--fail); text-decoration: line-through; }
+.caption { margin: 0; max-width: 64ch; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.checks li { display: flex; gap: 8px; align-items: baseline; font-size: 13.5px; opacity: 0.35; transition: opacity 0.25s; }
+.checks li.on { opacity: 1; }
+.checks .mark { font: 600 13px var(--mono); width: 1.2em; }
+.checks .ok .mark { color: var(--pass); } .checks .bad .mark { color: var(--fail); }
+.verdict { font: 600 14px var(--mono); padding: 6px 10px; border-radius: 8px; justify-self: start; }
+.verdict.pass { color: var(--pass); background: color-mix(in srgb, var(--pass) 14%, transparent); }
+.verdict.fail { color: var(--fail); background: color-mix(in srgb, var(--fail) 14%, transparent); }
+.verdict.wait { color: var(--muted); background: var(--surface); }
+.page {
+  background: var(--surface); border-radius: 10px; padding: 22px 18px; font: 400 22px/1.6 var(--deva);
+}
+.page.en { font-family: var(--body); font-size: 20px; }
+.page a { color: var(--accent); text-underline-offset: 4px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.two > div { background: var(--surface); border-radius: 10px; padding: 14px; display: grid; gap: 4px; }
+.two b { font: 600 14px var(--display); }
+.enter { animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.note { font-size: 13px; color: var(--muted); margin: 0; max-width: 70ch; }
+@media (max-width: 760px) {
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .checks, .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enter { animation: none; }
+  .checks li { transition: none; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>How one sentence reaches Marathi</h1>
+    <p class="lede">The same line of a React app, followed through blank-translation with a hosted model, with a local model, and through next-intl.</p>
+  </header>
+
+  <section class="figure" aria-label="Animated walkthrough">
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Library">
+        <button type="button" class="lib" id="path-bt" aria-pressed="true">blank-translation</button>
+        <button type="button" class="lib" id="path-ni" aria-pressed="false">next-intl</button>
+      </div>
+      <div class="seg" role="group" aria-label="Model" id="model-seg">
+        <button type="button" id="model-hosted" aria-pressed="true">Hosted model</button>
+        <button type="button" id="model-local" aria-pressed="false">Local model</button>
+      </div>
+      <div class="spacer"></div>
+      <div class="nav">
+        <button type="button" class="btn" id="prev" aria-label="Previous step">Back</button>
+        <span class="counter" id="counter" aria-live="polite">1 / 7</span>
+        <button type="button" class="btn" id="next" aria-label="Next step">Next</button>
+        <button type="button" class="btn primary" id="play">Pause</button>
+      </div>
+    </div>
+
+    <div class="readouts" aria-live="polite">
+      <div class="readout"><span>Model calls</span><b id="r-calls">0</b></div>
+      <div class="readout"><span>Checks passed</span><b id="r-checks">none yet</b></div>
+      <div class="readout"><span>Saved as</span><b id="r-saved">nothing</b></div>
+      <div class="readout"><span>Marathi written by</span><b id="r-who">nobody yet</b></div>
+    </div>
+
+    <div class="stage">
+      <ol class="steps" id="steps"></ol>
+      <div class="panel" id="panel"></div>
+    </div>
+  </section>
+
+  <p class="note">The model's two answers are an example run written for this page, so the retry can be shown. The rules, the checks, the request format and the Marathi plural forms and digits come from the library's source and from the browser's own Marathi rules.</p>
+</div>
+
+<script>
+(() => {
+  const MSG = 'Hello <span class="t">&lt;x0&gt;</span><span class="t">{name}</span><span class="t">&lt;/x0&gt;</span>, you have <span class="t">&lt;x1&gt;</span><span class="t">{count, plural,</span> one {<span class="t">#</span> message} other {<span class="t">#</span> messages}<span class="t">}</span><span class="t">&lt;/x1&gt;</span>.';
+  const JSX = '&lt;<span class="t">T</span>&gt;\n  Hello &lt;b&gt;{user.name}&lt;/b&gt;, you have{\' \'}\n  &lt;a href="/inbox"&gt;\n    &lt;<span class="t">Plural</span> value={count} one="# message" other="# messages" /&gt;\n  &lt;/a&gt;\n  .\n&lt;/<span class="t">T</span>&gt;';
+  const ANSWER_1 = '<span class="m">नमस्कार </span><span class="lost">&lt;x0&gt;</span><span class="t">{name}</span><span class="lost">&lt;/x0&gt;</span><span class="m">, तुमच्याकडे </span><span class="t">&lt;x1&gt;{count, plural,</span> one {<span class="t">#</span> <span class="m">संदेश आहे</span>} other {<span class="t">#</span> <span class="m">संदेश आहेत</span>}<span class="t">}&lt;/x1&gt;</span><span class="m">.</span>';
+  const ANSWER_2 = '<span class="m">नमस्कार </span><span class="t">&lt;x0&gt;{name}&lt;/x0&gt;</span><span class="m">, तुमच्याकडे </span><span class="t">&lt;x1&gt;{count, plural,</span> one {<span class="t">#</span> <span class="m">संदेश आहे</span>} other {<span class="t">#</span> <span class="m">संदेश आहेत</span>}<span class="t">}&lt;/x1&gt;</span><span class="m">.</span>';
+  const CHECKS = ['Devanagari letters, no third script', '{name} kept once', '&lt;x0&gt; kept around the same words', '&lt;x1&gt; kept around the same words', 'Plural forms one and other', 'Not the English copied, no note'];
+
+  const page = (count, lang) => {
+    const n = new Intl.NumberFormat(lang === 'mr' ? 'mr' : 'en').format(count);
+    if (lang === 'en') return `<div class="page en">Hello <b>Sara</b>, you have <a href="#">${n} ${count === 1 ? 'message' : 'messages'}</a>.</div>`;
+    const form = new Intl.PluralRules('mr').select(count);
+    return `<div class="page">नमस्कार <b>Sara</b>, तुमच्याकडे <a href="#">${n} संदेश ${form === 'one' ? 'आहे' : 'आहेत'}</a>.</div>`;
+  };
+  const counter = (lang) => `<div class="row">count = <span class="seg" role="group" aria-label="Count"><button type="button" data-count="1">1</button><button type="button" data-count="5" aria-pressed="true">5</button></span> <span id="form-note"></span></div><div id="page-out">${page(5, lang)}</div>`;
+  const checks = (bad) => `<ul class="checks" id="checks">${CHECKS.map((c, i) => `<li class="${i === bad ? 'bad' : 'ok'}"><span class="mark">${i === bad ? '✕' : '✓'}</span><span>${c}</span></li>`).join('')}</ul>`;
+
+  const shared = [
+    { title: 'Your code', head: 'You wrap the sentence in <code>&lt;T&gt;</code>', body: `<div class="file">app/inbox.tsx</div><pre>${JSX}</pre>`, caption: 'There is no key to invent and no tag to number. The build plugin reads both from the code.', r: { calls: 0, checks: '', saved: 'nothing', who: 'nobody yet' } },
+    { title: 'The plugin reads it', head: 'One message, with a key made from the English', body: `<div class="file">key 7c1e94ab02d35f6e, a hash of the English (example)</div><pre>${MSG}</pre>`, caption: 'The bold tag becomes <code>&lt;x0&gt;</code>, the link becomes <code>&lt;x1&gt;</code>, <code>user.name</code> becomes <code>{name}</code> and the plural becomes one message with both English forms.', r: { calls: 0, checks: '', saved: 'nothing', who: 'nobody yet' } },
+  ];
+
+  const hosted = [
+    ...shared,
+    { title: 'The request', head: 'Sent to the model with fixed rules', body: `<pre>{
+  "from": "English (en)",
+  "to": "Marathi (mr)",
+  "pluralForms": [<span class="t">"one"</span>, <span class="t">"other"</span>],
+  "messages": [{
+    "id": "7c1e94",
+    "text": "${MSG}"
+  }]
+}</pre>`, caption: 'The rules say to copy <code>{name}</code> exactly, keep every numbered tag around the words with the same meaning, write each plural form Marathi needs, and answer only in JSON. The model may move tags where Marathi word order needs them.', r: { calls: 1, checks: '', saved: 'nothing', who: 'the model' } },
+    { title: 'First answer', head: 'The checker reads it before anything is saved', body: `<pre>${ANSWER_1}</pre>${checks(2)}<div class="verdict fail" id="verdict">rejected: tag-lost x0</div>`, caption: 'The model dropped the bold tag around the name. The answer is rejected and goes back to the model with its last answer and the problem.', anim: 'checks', r: { calls: 1, checks: '5 of 6', bad: true, saved: 'nothing', who: 'the model' } },
+    { title: 'Second answer', head: 'Every check passes', body: `<pre>${ANSWER_2}</pre>${checks(-1)}<div class="verdict pass" id="verdict">accepted</div>`, caption: 'Both tags are back. Marathi changes the verb with the number, आहे for one and आहेत for more, so the model put the verb inside each plural form. Up to three answers are tried in all.', anim: 'checks', r: { calls: 2, checks: '6 of 6', saved: 'nothing', who: 'the model' } },
+    { title: 'Saved', head: 'Written to a file in your repository', body: `<div class="file">locales/mr.json</div><pre>"7c1e94ab02d35f6e": {
+  "source": "Hello &lt;x0&gt;{name}&lt;/x0&gt;, you have …",
+  "target": "${ANSWER_2}",
+  "state": <span class="t">"accepted"</span>
+}</pre>`, caption: 'Later runs only send new text, and they never change an entry that exists, so your edits stay. An unsure answer would be saved as review, and the page would show the English until a person approves it.', r: { calls: 2, checks: '6 of 6', saved: 'accepted', who: 'the model' } },
+    { title: 'On the page', head: 'No model call when the page renders', body: counter('mr'), caption: 'The browser\'s Marathi rules pick the plural form and write the number in Marathi digits. Sara stays as typed, because it is a variable.', anim: 'count', r: { calls: 2, checks: '6 of 6', saved: 'accepted', who: 'the model' } },
+  ];
+
+  const local = [
+    ...shared,
+    { title: 'Split into sentences', head: 'A local model takes only plain sentences', body: `<pre>splitMessage(message, { from: "en", to: "mr" })
+→ { kind: <span class="t">"unsupported"</span>, reason: <span class="t">"tags"</span> }</pre>`, caption: 'The library turns each variable into a number and each plural form into its own sentence. It cannot do that when words sit inside a tag, because the plain sentence would lose which words the link covers.', r: { calls: 0, checks: '', saved: 'nothing', who: 'nobody yet' } },
+    { title: 'Which local model', head: 'Marathi has one local model, for non-commercial use', body: `<div class="two"><div><b>NLLB</b><span>Has Marathi. Licensed CC-BY-NC, so its translations can't be used commercially.</span></div><div><b>Opus-MT</b><span>No Marathi model the library can download. Helsinki's en to mr model exists, but not in the browser format it loads.</span></div></div>`, caption: 'A sentence without a link, such as "Settings", could go to NLLB. This one can\'t go to either.', r: { calls: 0, checks: '', saved: 'nothing', who: 'nobody yet' } },
+    { title: 'Left out', head: 'The text waits for the next model or a person', body: page(5, 'en'), caption: 'If your setup lists a hosted model after the local one, the text goes there. If not, nothing is saved, and the page shows the English.', r: { calls: 0, checks: '', saved: 'nothing', who: 'nobody yet' } },
+  ];
+
+  const nextIntl = [
+    { title: 'You write a key', head: 'A key you invent, in a JSON file', body: `<div class="file">messages/en.json</div><pre>{ "<span class="t">inbox</span>": "Hello &lt;b&gt;{name}&lt;/b&gt;, you have &lt;link&gt;{count, plural, one {# message} other {# messages}}&lt;/link&gt;." }</pre><div class="file">app/inbox.tsx</div><pre>t.rich(<span class="t">'inbox'</span>, { name, count, b: (s) =&gt; &lt;b&gt;{s}&lt;/b&gt;, link: (s) =&gt; &lt;a href="/inbox"&gt;{s}&lt;/a&gt; })</pre>`, caption: 'You name the key, the tags and the variables yourself, in both the JSON file and the component.', r: { calls: 0, checks: '', saved: 'en.json only', who: 'nobody yet' } },
+    { title: 'Someone writes Marathi', head: 'next-intl takes no part in this step', body: `<div class="file">messages/mr.json</div><pre id="typed"></pre>`, caption: 'A translator, a service such as Crowdin, or you with a chatbot writes the file. This page types it out to show that a person or a tool outside the library does it.', anim: 'type', r: { calls: 0, checks: '', saved: 'mr.json', who: 'a person' } },
+    { title: 'What is checked', head: 'Only that the key exists', body: `<ul class="checks"><li class="on ok"><span class="mark">✓</span><span>Key "inbox" exists, with its TypeScript types set up</span></li><li class="on"><span class="mark">?</span><span>{count} kept: not checked</span></li><li class="on"><span class="mark">?</span><span>&lt;link&gt; kept: not checked</span></li><li class="on"><span class="mark">?</span><span>Marathi plural forms present: not checked</span></li></ul>`, caption: 'next-intl does not compare the Marathi with the English. A lost variable or tag shows up when someone opens the page.', r: { calls: 0, checks: '1 of 4', saved: 'mr.json', who: 'a person' } },
+    { title: 'On the page', head: 'The same rendering as blank-translation', body: counter('mr'), caption: 'At render time both libraries do the same thing: format the message with the browser\'s Marathi plural rules.', anim: 'count', r: { calls: 0, checks: '1 of 4', saved: 'mr.json', who: 'a person' } },
+  ];
+  const TYPED = '{ "inbox": "नमस्कार <b>{name}</b>, तुमच्याकडे <link>{count, plural, one {# संदेश आहे} other {# संदेश आहेत}}</link>." }';
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const STEP_MS = 4600;
+  let path = 'bt', model = 'hosted', i = 0, playing = !reduced, timer = 0, raf = 0, started = 0, jobs = [];
+  const $ = (id) => document.getElementById(id);
+  const steps = () => (path === 'ni' ? nextIntl : model === 'hosted' ? hosted : local);
+
+  function clearJobs() { jobs.forEach(clearTimeout); jobs = []; }
+  function later(fn, ms) { jobs.push(setTimeout(fn, reduced ? 0 : ms)); }
+
+  function render() {
+    clearJobs();
+    const list = steps(), s = list[i];
+    $('steps').innerHTML = list.map((x, k) => `<li><button type="button" data-step="${k}" class="${k < i ? 'done' : ''}${k === i ? ' now' : ''}" aria-current="${k === i ? 'step' : 'false'}">${x.title}${k === i ? '<span class="bar" id="bar"></span>' : ''}</button></li>`).join('');
+    const panel = $('panel');
+    panel.innerHTML = `<h2>${s.head}</h2>${s.body}<p class="caption">${s.caption}</p>`;
+    panel.classList.remove('enter'); void panel.offsetWidth; panel.classList.add('enter');
+    $('counter').textContent = `${i + 1} / ${list.length}`;
+    $('prev').disabled = i === 0;
+    $('next').disabled = i === list.length - 1;
+    $('model-seg').hidden = path === 'ni';
+    readouts(s.r, s.anim === 'checks');
+    if (s.anim === 'checks') runChecks(s);
+    if (s.anim === 'type') typeOut();
+    if (s.anim === 'count') bindCount();
+    startClock();
+  }
+
+  function readouts(r, pending) {
+    $('r-calls').textContent = r.calls;
+    const c = $('r-checks');
+    c.textContent = pending ? 'checking…' : r.checks || 'none yet';
+    c.className = !pending && r.checks ? (r.bad ? 'fail' : 'pass') : '';
+    $('r-saved').textContent = r.saved;
+    $('r-who').textContent = r.who;
+  }
+
+  function runChecks(s) {
+    const items = [...document.querySelectorAll('#checks li')];
+    const verdict = $('verdict');
+    verdict.dataset.text = verdict.textContent; verdict.textContent = 'checking…'; verdict.className = 'verdict wait';
+    items.forEach((li, k) => later(() => li.classList.add('on'), 300 + k * 260));
+    later(() => {
+      verdict.textContent = verdict.dataset.text;
+      verdict.className = `verdict ${s.r.bad ? 'fail' : 'pass'}`;
+      readouts(s.r, false);
+    }, 300 + items.length * 260 + 200);
+  }
+
+  function typeOut() {
+    const out = $('typed');
+    // Devanagari letters are built from several code points, so type by what a reader sees as one letter.
+    const parts = [...new Intl.Segmenter('mr', { granularity: 'grapheme' }).segment(TYPED)].map((g) => g.segment);
+    if (reduced) { out.textContent = TYPED; return; }
+    parts.forEach((_, k) => later(() => { out.textContent = parts.slice(0, k + 1).join(''); }, 200 + k * 22));
+  }
+
+  function bindCount() {
+    const lang = 'mr';
+    const set = (n) => {
+      document.querySelectorAll('[data-count]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.count) === n)));
+      $('page-out').innerHTML = page(n, lang);
+      $('form-note').textContent = `plural form: ${new Intl.PluralRules('mr').select(n)}`;
+    };
+    document.querySelectorAll('[data-count]').forEach((b) => b.addEventListener('click', () => { pause(); set(Number(b.dataset.count)); }));
+    set(5);
+    if (playing) { later(() => set(1), 1500); later(() => set(5), 3000); }
+  }
+
+  function startClock() {
+    clearTimeout(timer); cancelAnimationFrame(raf);
+    const bar = $('bar');
+    if (!playing) { if (bar) bar.style.width = '0'; return; }
+    started = performance.now();
+    const tick = (t) => { if (bar) bar.style.width = `${Math.min(100, ((t - started) / STEP_MS) * 100)}%`; raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    timer = setTimeout(() => {
+      const list = steps();
+      if (i < list.length - 1) { i++; render(); }
+      else if (path === 'bt' && model === 'hosted') { model = 'local'; i = 0; syncSegs(); render(); }
+      else if (path === 'bt') { path = 'ni'; i = 0; syncSegs(); render(); }
+      else { path = 'bt'; model = 'hosted'; i = 0; syncSegs(); render(); }
+    }, STEP_MS);
+  }
+
+  function syncSegs() {
+    $('path-bt').setAttribute('aria-pressed', String(path === 'bt'));
+    $('path-ni').setAttribute('aria-pressed', String(path === 'ni'));
+    $('model-hosted').setAttribute('aria-pressed', String(model === 'hosted'));
+    $('model-local').setAttribute('aria-pressed', String(model === 'local'));
+    $('play').textContent = playing ? 'Pause' : 'Play';
+  }
+  function pause() { playing = false; syncSegs(); startClock(); }
+  function go(k) { const n = steps().length; i = Math.max(0, Math.min(n - 1, k)); render(); }
+
+  $('play').addEventListener('click', () => {
+    playing = !playing;
+    if (playing && i === steps().length - 1) i = 0;
+    syncSegs(); render();
+  });
+  $('prev').addEventListener('click', () => { pause(); go(i - 1); });
+  $('next').addEventListener('click', () => { pause(); go(i + 1); });
+  $('steps').addEventListener('click', (e) => { const b = e.target.closest('[data-step]'); if (b) { pause(); go(Number(b.dataset.step)); } });
+  const choose = (p, m) => { path = p; if (m) model = m; i = 0; syncSegs(); render(); };
+  $('path-bt').addEventListener('click', () => choose('bt'));
+  $('path-ni').addEventListener('click', () => choose('ni'));
+  $('model-hosted').addEventListener('click', () => choose('bt', 'hosted'));
+  $('model-local').addEventListener('click', () => choose('bt', 'local'));
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowRight') { pause(); go(i + 1); }
+    if (e.key === 'ArrowLeft') { pause(); go(i - 1); }
+  });
+  syncSegs(); render();
+})();
+</script>
+<style>
+:root:root, :root:root:not([data-theme]) {
+  --bg: transparent; --surface: var(--card); --sunk: var(--secondary); --fg: var(--foreground);
+  --muted: var(--muted-foreground); --accent: var(--primary); --accent-soft: var(--accent-surface, var(--secondary));
+  --pass: var(--success); --fail: var(--destructive); --mar: var(--chart-4, #8a3ab9);
+}
+body { background: transparent !important; padding: 0 !important; }
+.wrap > header { display: none; }
+.figure { padding: 16px; }
+</style>
+</body></html>

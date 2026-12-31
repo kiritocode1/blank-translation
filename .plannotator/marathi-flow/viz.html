@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentence to Marathi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap">
+<style>
+/* Kit Langton's visual-effect vocabulary, as ported in compronents/src/components/site/effect-viz.tsx. */
+:root {
+  --idle: #475569; --running: #3b82f6; --completed: #15803d; --failed: #ef4444; --death: #991b1b; --interrupted: #f97316;
+  --n400: #a3a3a3; --n500: #737373; --n600: #525252; --n700: #404040; --n800: #262626; --n950: #0a0a0a;
+  --sans: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "Geist Mono", "Noto Sans Devanagari", ui-monospace, "SF Mono", Menlo, monospace;
+  --deva: "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: transparent; color: #e5e5e5; font: 14px/1.5 var(--sans); }
+body.page { background: var(--n950); padding: 32px max(16px, env(safe-area-inset-left, 0px)) 48px max(16px, env(safe-area-inset-right, 0px)); }
+.card {
+  max-width: 760px; margin: 0 auto; border-radius: 16px; border: 1px solid rgba(64,64,64,0.5);
+  background-image: linear-gradient(to bottom right, rgba(23,23,23,0.5), rgba(23,23,23,0.2));
+  display: flex; flex-direction: column;
+}
+body.page .card { background-color: #111; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px 24px; border-bottom: 1px solid rgba(64,64,64,0.6); }
+.head .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--n500); }
+.seg { position: relative; display: flex; align-items: center; border-radius: 8px; border: 1px solid rgba(64,64,64,0.3); background: rgba(38,38,38,0.5); padding: 4px; }
+.seg button {
+  position: relative; z-index: 1; flex: 1; cursor: pointer; white-space: nowrap; border: 0; background: none;
+  border-radius: 6px; padding: 6px 12px; font: 400 14px var(--mono); color: var(--n400); transition: color 0.2s;
+}
+.seg button:hover { color: #d4d4d4; }
+.seg button[aria-pressed="true"] { color: #fff; font-weight: 500; }
+.seg .ind { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 6px; background: #2563eb; box-shadow: 0 2px 6px rgba(0,0,0,0.3); z-index: 0; }
+.body { display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+.controls { display: flex; align-items: center; gap: 12px; }
+.run {
+  width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); display: grid; place-items: center;
+  cursor: pointer; background: var(--idle); transition: background-color 0.15s, transform 0.2s cubic-bezier(.34,1.56,.64,1);
+}
+.run:hover { transform: scale(1.06); } .run:active { transform: scale(0.94); }
+.run svg { width: 16px; height: 16px; fill: rgba(255,255,255,0.95); animation: spin-in 0.35s cubic-bezier(.34,1.4,.64,1); }
+@keyframes spin-in { from { transform: scale(0) rotate(-180deg); filter: blur(8px); } to { transform: none; filter: none; } }
+.ticks { display: flex; align-items: center; gap: 6px; }
+.ticks button { height: 6px; width: 8px; border-radius: 99px; border: 0; padding: 0; cursor: pointer; background: rgba(115,115,115,0.4); transition: all 0.15s; }
+.ticks button.on { width: 20px; background: #3b82f6; }
+button:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+.stage { min-height: 120px; padding: 40px 0 8px; display: flex; flex-wrap: wrap; align-items: flex-start; row-gap: 28px; column-gap: 12px; }
+.arrow { position: relative; top: 20px; color: var(--n500); width: 24px; height: 24px; flex: none; }
+.arrow svg { width: 24px; height: 24px; fill: currentColor; }
+.col { position: relative; display: flex; flex-direction: column; align-items: center; }
+.wrap { position: relative; height: 64px; display: flex; align-items: center; justify-content: center; }
+.box {
+  position: absolute; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); will-change: transform, filter;
+  transition: background-color 0.1s;
+}
+.box.running { animation: border-pulse 1.5s ease-in-out infinite; }
+@keyframes border-pulse { 0%, 100% { border-color: rgba(255,255,255,0.1); } 50% { border-color: rgba(255,255,255,0.03); } }
+.flash { position: absolute; inset: 0; background: rgba(255,255,255,0.85); opacity: 0; pointer-events: none; z-index: 5; }
+.content { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; color: #fff; padding: 0 8px; pointer-events: none; }
+.content .inner { white-space: nowrap; display: flex; align-items: center; }
+.content .inner > * { animation: pop-in 0.3s cubic-bezier(.34,1.5,.64,1); }
+.content .deva { font-family: var(--deva); font-size: 14px; }
+.content svg { width: 30px; height: 30px; fill: rgba(255,255,255,0.9); display: block; }
+@keyframes pop-in { from { transform: scale(0); filter: blur(10px); } to { transform: none; filter: none; } }
+.under { margin-top: 8px; text-align: center; font-size: 12px; font-weight: 500; color: var(--n600); white-space: nowrap; transition: color 0.2s; }
+.under.lit { color: var(--n400); }
+.under .ms { font-family: var(--mono); }
+.badge {
+  margin-top: 6px; font: 500 11px var(--mono); padding: 2px 6px; border-radius: 6px; white-space: nowrap;
+  border: 1px solid; transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.bubble {
+  position: absolute; bottom: 100%; left: 50%; margin-bottom: 8px; z-index: 10; white-space: nowrap; pointer-events: none;
+  transform: translateX(-50%); animation: bubble-in 0.25s cubic-bezier(.34,1.4,.64,1) forwards;
+}
+.bubble.out { animation: bubble-out 0.2s ease-in forwards; }
+.bubble .pill { padding: 4px 8px; font-size: 12px; font-weight: 700; color: #fef2f2; background: rgba(239,68,68,0.95); border-radius: 8px; box-shadow: 0 0 16px rgba(0,0,0,0.5); }
+.bubble .tip { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 6px solid rgba(239,68,68,0.95); }
+@keyframes bubble-in { from { opacity: 0; transform: translate(-50%, 20px) scale(0.8); filter: blur(5px); } to { opacity: 1; transform: translate(-50%, -5px) scale(1); filter: blur(0); } }
+@keyframes bubble-out { to { opacity: 0; transform: translate(-50%, 20px) scale(0.8); filter: blur(5px); } }
+.notify { position: absolute; bottom: 100%; left: 50%; z-index: 30; pointer-events: none; transform: translateX(-50%); animation: notify-in 0.3s cubic-bezier(.34,1.2,.64,1) forwards; }
+.notify.out { animation: notify-out 0.25s ease-in forwards; }
+.notify .bob { animation: bob 1.6s ease-in-out infinite; position: relative; }
+.notify .pill { display: flex; gap: 8px; align-items: center; white-space: nowrap; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 500; color: #fff; background: #3b82f6; box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 4px 12px rgba(59,130,246,0.3); }
+.notify .tip { position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 8px solid #3b82f6; }
+@keyframes notify-in { from { opacity: 0; transform: translate(-50%, 50px) scale(0); filter: blur(10px); } to { opacity: 1; transform: translate(-50%, 0) scale(1); filter: blur(0); } }
+@keyframes notify-out { to { opacity: 0; transform: translate(-50%, 50px) scale(0); filter: blur(10px); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+pre.code {
+  position: relative; margin: 0; overflow-x: auto; border-radius: 8px; border: 1px solid var(--n800); background: rgba(10,10,10,0.7);
+  padding: 12px; font: 13px/1.65 var(--mono); color: #d4d4d4; white-space: pre-wrap; word-break: break-word; min-height: 48px;
+  font-variant-ligatures: none;
+}
+pre.code .tok { border-radius: 4px; transition: background-color 0.2s, color 0.2s; }
+pre.code .tok.new { animation: tok-in 0.28s ease-out; }
+@keyframes tok-in { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: none; } }
+.k { color: #c084fc; } .s { color: #86efac; } .p { color: #737373; } .d { font-family: var(--deva); color: #f0abfc; }
+.caption { margin: 0; font-size: 12px; line-height: 1.6; color: var(--n400); max-width: 68ch; }
+@media (prefers-reduced-motion: reduce) {
+  .box.running, .notify .bob { animation: none; }
+  .content .inner > *, .bubble, .notify, pre.code .tok.new, .run svg { animation-duration: 0.01s; }
+}
+@media (max-width: 560px) {
+  .head, .body { padding-left: 16px; padding-right: 16px; }
+  .seg button { padding: 6px 8px; font-size: 12.5px; }
+}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="head">
+    <span class="label">path</span>
+    <div class="seg" id="seg"><div class="ind" id="ind"></div></div>
+  </div>
+  <div class="body">
+    <div class="controls">
+      <button type="button" class="run" id="run" aria-label="Stop"></button>
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <div class="stage" id="stage"></div>
+    <pre class="code" id="code" aria-live="off"></pre>
+    <p class="caption" id="caption"></p>
+  </div>
+</div>
+<script>
+const ICONS = {"star":["M240,128a15.79,15.79,0,0,1-10.5,15l-63.44,23.07L143,229.5a16,16,0,0,1-30,0L89.94,166.06,26.5,143a16,16,0,0,1,0-30L89.94,89.94,113,26.5a16,16,0,0,1,30,0l23.07,63.44L229.5,113A15.79,15.79,0,0,1,240,128Z"],"skull":["M128,16C70.65,16,24,60.86,24,116c0,34.1,18.27,66,48,84.28V216a16,16,0,0,0,16,16h8a4,4,0,0,0,4-4V200.27a8.17,8.17,0,0,1,7.47-8.25,8,8,0,0,1,8.53,8v28a4,4,0,0,0,4,4h16a4,4,0,0,0,4-4V200.27a8.17,8.17,0,0,1,7.47-8.25,8,8,0,0,1,8.53,8v28a4,4,0,0,0,4,4h8a16,16,0,0,0,16-16V200.28C213.73,182,232,150.1,232,116,232,60.86,185.35,16,128,16ZM92,152a20,20,0,1,1,20-20A20,20,0,0,1,92,152Zm72,0a20,20,0,1,1,20-20A20,20,0,0,1,164,152Z"],"warning":["M227.31,80.23,175.77,28.69A16.13,16.13,0,0,0,164.45,24H91.55a16.13,16.13,0,0,0-11.32,4.69L28.69,80.23A16.13,16.13,0,0,0,24,91.55v72.9a16.13,16.13,0,0,0,4.69,11.32l51.54,51.54A16.13,16.13,0,0,0,91.55,232h72.9a16.13,16.13,0,0,0,11.32-4.69l51.54-51.54A16.13,16.13,0,0,0,232,164.45V91.55A16.13,16.13,0,0,0,227.31,80.23ZM120,80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z"],"arrow":["M221.66,133.66l-72,72A8,8,0,0,1,136,200V136H40a8,8,0,0,1,0-16h96V56a8,8,0,0,1,13.66-5.66l72,72A8,8,0,0,1,221.66,133.66Z"],"stop":["M216,56V200a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40H200A16,16,0,0,1,216,56Z"],"reset":["M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"]};
+const COLORS = { idle: "#475569", running: "#3b82f6", completed: "#15803d", failed: "#ef4444", death: "#991b1b", interrupted: "#f97316" };
+const MARK_BG = { idle: "transparent", running: "rgba(59,130,246,0.35)", completed: "rgba(21,128,61,0.4)", failed: "rgba(239,68,68,0.35)", death: "rgba(153,27,27,0.5)", interrupted: "rgba(249,115,22,0.35)" };
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const icon = (name) => `<svg viewBox="0 0 256 256" aria-hidden="true">${ICONS[name].map((d) => `<path d="${d}"/>`).join("")}</svg>`;
+
+// ---------------------------------------------------------------- motion values: springs and tweens on one clock
+// Springs take the engine's stiffness/damping/mass, or bounce + visualDuration the way motion converts them.
+const live = new Set();
+let last = 0, frame = 0;
+class MV {
+  constructor(v) { this.v = v; this.vel = 0; this.to = v; this.mode = null; }
+  spring(to, o = {}) {
+    let { stiffness = 180, damping = 25, mass = 0.8 } = o;
+    if (o.visualDuration !== undefined) {
+      const w = (2 * Math.PI) / o.visualDuration, z = 1 - (o.bounce ?? 0);
+      stiffness = w * w * mass; damping = 2 * z * w * mass;
+    }
+    Object.assign(this, { to, k: stiffness, c: damping, m: mass, mode: "spring" });
+    if (REDUCED) { this.v = to; this.vel = 0; this.mode = null; }
+    live.add(this); kick();
+  }
+  jump(v) { this.v = this.to = v; this.vel = 0; this.mode = null; live.delete(this); kick(); }
+  tween(frames, duration, ease = (t) => t) {
+    const from = this.v, keys = [from, ...[].concat(frames)];
+    if (REDUCED) { this.jump(keys[keys.length - 1]); return Promise.resolve(); }
+    return new Promise((done) => {
+      Object.assign(this, { mode: "tween", keys, start: performance.now(), dur: duration * 1000, ease, done });
+      live.add(this); kick();
+    });
+  }
+  step(now, dt) {
+    if (this.mode === "spring") {
+      for (let i = 0; i < 4; i++) {
+        const h = dt / 4, a = (-this.k * (this.v - this.to) - this.c * this.vel) / this.m;
+        this.vel += a * h; this.v += this.vel * h;
+      }
+      if (Math.abs(this.v - this.to) < 0.005 && Math.abs(this.vel) < 0.01) { this.v = this.to; this.vel = 0; this.mode = null; return false; }
+      return true;
+    }
+    if (this.mode === "tween") {
+      const t = Math.min(1, (now - this.start) / this.dur), e = this.ease(t);
+      const seg = (this.keys.length - 1) * e, i = Math.min(this.keys.length - 2, Math.floor(seg));
+      const prev = this.v;
+      this.v = this.keys[i] + (this.keys[i + 1] - this.keys[i]) * (seg - i);
+      this.vel = (this.v - prev) / Math.max(dt, 1e-3);
+      if (t >= 1) { this.mode = null; this.vel = 0; const d = this.done; this.done = null; d && d(); return false; }
+      return true;
+    }
+    return false;
+  }
+}
+const easeInOut = (t) => t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+const circInOut = (t) => t < 0.5 ? (1 - Math.sqrt(1 - (2 * t) ** 2)) / 2 : (Math.sqrt(1 - (-2 * t + 2) ** 2) + 1) / 2;
+const circOut = (t) => Math.sqrt(1 - (t - 1) ** 2);
+const painters = new Set();
+function kick() { if (!frame) frame = requestAnimationFrame(loop); }
+function loop(now) {
+  const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+  last = now;
+  for (const mv of [...live]) if (!mv.step(now, dt)) live.delete(mv);
+  for (const p of painters) p(dt);
+  frame = 0;
+  if (live.size || painters.size) frame = requestAnimationFrame(loop); else last = 0;
+}
+
+// ---------------------------------------------------------------- the task node
+const S_DEFAULT = { stiffness: 180, damping: 25, mass: 0.8 };
+const S_WIDTH = { mass: 0.8, bounce: 0.3, visualDuration: 0.6 };
+const S_CONTENT = { stiffness: 260, damping: 18, mass: 1 };
+class TaskNode {
+  constructor(spec, size = 64) {
+    this.spec = spec; this.size = size; this.state = null;
+    this.el = document.createElement("div"); this.el.className = "col";
+    this.el.innerHTML = `<div class="wrap"><div class="box"><div class="flash"></div></div><div class="content"><div class="inner"></div></div></div><div class="under"></div><div class="badge" hidden></div>`;
+    [this.wrap, this.box, this.flashEl, this.contentEl, this.inner, this.under, this.badge] =
+      ["wrap", "box", "flash", "content", "inner", "under", "badge"].map((c) => this.el.querySelector("." + c));
+    const mv = (v) => new MV(v);
+    Object.assign(this, { w: mv(size), h: mv(size), r: mv(8), rot: mv(0), x: mv(0), y: mv(0), cs: mv(1), co: mv(1), flash: mv(0), glow: mv(0), scale: mv(1), op: mv(0.6) });
+    this.lastRot = 0;
+    this.paint = (dt) => {
+      const rv = (this.rot.v - this.lastRot) / Math.max(dt, 1e-3); this.lastRot = this.rot.v;
+      const blur = Math.min(Math.min(Math.abs(rv) / 100, 1), 2);
+      this.wrap.style.width = `${this.w.v}px`;
+      const b = this.box.style;
+      b.width = `${this.w.v}px`; b.height = `${this.h.v}px`; b.borderRadius = `${this.r.v}px`;
+      b.transform = `translate(${this.x.v}px, ${this.y.v}px) rotate(${this.rot.v}deg) scale(${this.scale.v})`;
+      b.opacity = this.op.v; b.filter = `blur(${blur}px)`;
+      const g = Math.min(this.glow.v, 8); b.boxShadow = g > 0.05 ? `0 0 ${g}px rgba(100,200,255,0.2)` : "none";
+      this.flashEl.style.opacity = this.flash.v;
+      this.contentEl.style.opacity = this.co.v; this.contentEl.style.transform = `scale(${this.cs.v})`;
+    };
+    painters.add(this.paint); kick();
+  }
+  destroy() { this.stopRunning(); painters.delete(this.paint); clearTimeout(this.bubbleT); clearTimeout(this.notifyT); clearInterval(this.timer); }
+  result(step) { const r = this.spec.result; return Array.isArray(r) ? r[Math.min(step, r.length - 1)] : r; }
+  set(state, step) {
+    const prev = this.state; this.state = state;
+    const changed = prev !== state;
+    this.badgeFor(step);
+    this.notifyFor(step, state);
+    if (!changed && !(state === "completed" && this.shownResult !== this.result(step))) return;
+    this.box.style.backgroundColor = COLORS[state];
+    this.op.spring(state === "idle" ? 0.6 : 1, S_CONTENT);
+    this.scale.spring(state === "running" ? 0.95 : 1, S_CONTENT);
+    this.timerFor(state);
+    this.contentFor(state, step);
+    // running: a jittering pill with a pulsing border and glow
+    this.h.spring(state === "running" ? this.size * 0.4 : this.size, { mass: 1, bounce: state === "running" ? 0.3 : 0.5, visualDuration: 0.4 });
+    this.r.spring(state === "running" ? 15 : 8, S_DEFAULT);
+    this.co.spring(state === "running" ? 0 : 1, S_DEFAULT);
+    this.box.classList.toggle("running", state === "running");
+    if (state === "running") this.startRunning(); else this.stopRunning();
+    // a flash on completing or starting
+    if (prev && changed && (state === "completed" || state === "running"))
+      this.flash.tween(0.6, 0.02, circOut).then(() => this.flash.tween(0, 1));
+    if (state === "completed") {
+      this.cs.jump(1.3); this.cs.spring(1, S_CONTENT);
+      requestAnimationFrame(() => { const cw = this.inner.scrollWidth; this.w.spring(cw > this.size - 16 ? cw + 24 : this.size, S_WIDTH); });
+    } else this.w.spring(this.size, S_WIDTH);
+    if (state === "failed") this.fail(); else this.hideBubble();
+  }
+  contentFor(state, step) {
+    let html = "";
+    if (state === "completed") {
+      const r = this.result(step) ?? "OK"; this.shownResult = r;
+      const text = r.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      html = /[\u0900-\u097F]/.test(r) ? `<span class="deva">${text}</span>` : `<span>${text}</span>`;
+    }
+    else if (state === "failed") html = icon("skull");
+    else if (state === "interrupted") html = icon("warning");
+    else if (state === "idle") html = icon("star");
+    if (state !== "completed") this.shownResult = null;
+    this.inner.innerHTML = html;
+  }
+  timerFor(state) {
+    clearInterval(this.timer);
+    const label = this.spec.label;
+    if (state === "running") {
+      const start = Date.now();
+      this.under.classList.add("lit");
+      this.under.innerHTML = `<span class="ms">0ms</span>`;
+      this.timer = setInterval(() => { const ms = Date.now() - start; this.under.innerHTML = `<span class="ms">${ms < 1000 ? ms + "ms" : (ms / 1000).toFixed(1) + "s"}</span>`; }, 33);
+    } else if (state === "idle") { this.under.classList.remove("lit"); this.under.textContent = label; }
+    else { this.under.classList.add("lit"); this.under.textContent = label; }
+  }
+  badgeFor(step) {
+    const t = this.spec.types;
+    if (!t) return;
+    const v = Array.isArray(t) ? t[Math.min(step, t.length - 1)] : t;
+    this.badge.hidden = !v; this.badge.textContent = v ?? "";
+    const c = COLORS[this.state ?? "idle"];
+    this.badge.style.color = this.state === "idle" ? "#737373" : "#e5e5e5";
+    this.badge.style.borderColor = `color-mix(in srgb, ${c} 55%, transparent)`;
+    this.badge.style.backgroundColor = `color-mix(in srgb, ${c} 14%, transparent)`;
+  }
+  startRunning() {
+    if (this.running || REDUCED) return;
+    this.running = true;
+    this.glowLoop = () => { if (!this.running) return; this.glow.tween([5, 1], 0.5, easeInOut).then(this.glowLoop); };
+    this.glow.jump(1); this.glowLoop();
+    const sign = () => (Math.random() < 0.5 ? -1 : 1);
+    const jitter = () => {
+      if (!this.running) return;
+      const d = 0.1 + Math.random() * 0.1;
+      Promise.all([
+        this.rot.tween((Math.random() * 4 + 0.5) * sign(), d, circInOut),
+        this.x.tween((Math.random() * 1.5 + 0.5) * sign(), d),
+        this.y.tween((Math.random() * 0.6 + 0.1) * sign(), d),
+      ]).then(() => this.running && requestAnimationFrame(jitter));
+    };
+    requestAnimationFrame(jitter);
+  }
+  stopRunning() {
+    if (!this.running) return;
+    this.running = false;
+    this.glow.spring(0, S_DEFAULT);
+    for (const m of [this.rot, this.x, this.y]) m.tween(0, 0.3, (t) => 1 - (1 - t) ** 2);
+  }
+  async fail() {
+    this.showBubble(this.spec.error ?? "Error");
+    if (REDUCED) return;
+    for (let i = 0; i < 6 && this.state === "failed"; i++)
+      await Promise.all([this.x.tween((Math.random() - 0.5) * 8, 0.08), this.y.tween((Math.random() - 0.5) * 8, 0.08), this.rot.tween((Math.random() - 0.5) * 8, 0.08)]);
+    for (const m of [this.rot, this.x, this.y]) m.tween(0, 0.3, (t) => 1 - (1 - t) ** 2);
+  }
+  showBubble(text) {
+    this.hideBubble(true);
+    const b = document.createElement("div"); b.className = "bubble";
+    b.innerHTML = `<div class="pill">${text}</div><div class="tip"></div>`;
+    this.el.appendChild(b); this.bubbleEl = b;
+    // hidden inside the step, so its exit is done before the next step can raise another
+    this.bubbleT = setTimeout(() => this.hideBubble(), 1100);
+  }
+  hideBubble(now) {
+    clearTimeout(this.bubbleT);
+    const b = this.bubbleEl; if (!b) return; this.bubbleEl = null;
+    if (now) return b.remove();
+    b.classList.add("out"); setTimeout(() => b.remove(), 220);
+  }
+  notifyFor(step, state) {
+    const n = this.spec.notify;
+    const active = n && n.atStep === step && state !== "failed";
+    if (!active || this.notifyStep === step) { if (!active) this.notifyStep = null; return; }
+    this.notifyStep = step;
+    const el = document.createElement("div"); el.className = "notify";
+    el.innerHTML = `<div class="bob"><div class="tip"></div><div class="pill">${n.message}</div></div>`;
+    this.el.appendChild(el);
+    this.notifyT = setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 260); }, 1000);
+  }
+}
+
+// ---------------------------------------------------------------- the code line
+// Tokens keep their place between steps; a token that is new to this step blurs in.
+function lex(text) {
+  const re = /(\s+)|("[^"]*")|([\u0900-\u097F]+)|(\w+|[^\w\s])/gu;
+  const out = []; let m;
+  while ((m = re.exec(text))) out.push({ t: m[0], kind: m[1] ? "ws" : m[2] ? "s" : m[3] ? "d" : /^(Hello|you|have)$/.test(m[0]) ? "" : /^[{}()[\]<>/,:.=;]$/.test(m[0]) ? "p" : "" });
+  return out;
+}
+let prevTokens = [];
+function renderCode(el, line, nodeStates) {
+  const tokens = lex(line.text);
+  const seen = new Map(); for (const t of prevTokens) seen.set(t.t, (seen.get(t.t) ?? 0) + 1);
+  // character ranges of each mark
+  const ranges = (line.marks ?? []).map(([sub, node]) => { const at = line.text.indexOf(sub); return at < 0 ? null : { from: at, to: at + sub.length, state: nodeStates[node] ?? "idle" }; }).filter(Boolean);
+  let at = 0, html = "";
+  for (const tok of tokens) {
+    const from = at, to = at + tok.t.length; at = to;
+    const hit = ranges.find((r) => from < r.to && to > r.from);
+    const isNew = !(seen.get(tok.t) > 0); if (!isNew) seen.set(tok.t, seen.get(tok.t) - 1);
+    const esc = tok.t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const cls = ["tok", tok.kind === "s" ? "s" : tok.kind === "d" ? "d" : tok.kind === "p" ? "p" : "", isNew && prevTokens.length ? "new" : ""].join(" ");
+    const style = hit && hit.state !== "idle" ? ` style="background:${MARK_BG[hit.state]};color:#fff"` : "";
+    html += tok.kind === "ws" ? esc : `<span class="${cls}"${style}>${esc}</span>`;
+  }
+  el.innerHTML = html;
+  prevTokens = tokens.filter((t) => t.kind !== "ws");
+}
+
+// ---------------------------------------------------------------- specs
+const I = "idle", R = "running", C = "completed", F = "failed", X = "interrupted";
+const JSX = `<T>Hello <b>{user.name}</b>, you have <a href="/inbox"><Plural value={count} one="# message" other="# messages" /></a>.</T>`;
+const MSG = `Hello <x0>{name}</x0>, you have <x1>{count, plural, one {# message} other {# messages}}</x1>.`;
+const MR1 = `नमस्कार {name}, तुमच्याकडे <x1>{count, plural, one {# संदेश आहे} other {# संदेश आहेत}}</x1>.`;
+const MR2 = `नमस्कार <x0>{name}</x0>, तुमच्याकडे <x1>{count, plural, one {# संदेश आहे} other {# संदेश आहेत}}</x1>.`;
+const PAGE = `नमस्कार Sara, तुमच्याकडे ५ संदेश आहेत.`;
+const VARIANTS = [
+  {
+    name: "hosted model",
+    intervalMs: 1700,
+    caption: "Example run. The model's first answer dropped the bold tag around the name, so the checker rejected it and sent it back with the problem. The second answer kept both tags and was saved to locales/mr.json. Marathi changes the verb with the number, so the verb sits inside each plural form. Rendering calls no model.",
+    nodes: [
+      { label: "your code", result: "<T>", types: "JSX", states: [I, C, C, C, C, C, C, C, C, C, C, C] },
+      { label: "plugin", result: "message", types: "Message", states: [I, R, C, C, C, C, C, C, C, C, C, C] },
+      { label: "model", result: ["answer 1", "answer 1", "answer 1", "answer 1", "answer 1", "answer 1", "answer 2"], types: "string", notify: { atStep: 5, message: "again, with tag-lost: x0" }, states: [I, I, R, C, C, R, C, C, C, C, C, C] },
+      { label: "checker", result: "6 of 6", error: "tag-lost: x0", types: ["Verdict", "Verdict", "Verdict", "Verdict", '"reject"', "Verdict", "Verdict", '"accept"'], states: [I, I, I, R, F, I, R, C, C, C, C, C] },
+      { label: "mr.json", result: "accepted", types: "LocaleEntry", states: [I, I, I, I, I, I, I, R, C, C, C, C] },
+      { label: "page", result: "५ संदेश", types: "ReactNode", states: [I, I, I, I, I, I, I, I, R, C, C, C] },
+    ],
+    code: [
+      { text: JSX, marks: [["<T>", 0]] },
+      { text: JSX, marks: [["<T>", 0], ["{user.name}", 1]] },
+      { text: MSG, marks: [["<x0>{name}</x0>", 1]] },
+      { text: `{ to: "Marathi (mr)", pluralForms: ["one", "other"], text: "${MSG}" }`, marks: [['"Marathi (mr)"', 2], ['["one", "other"]', 2]] },
+      { text: MR1, marks: [["नमस्कार {name},", 3]] },
+      { text: `{ yourLastAnswer: "नमस्कार {name}, …", problems: ["tag-lost: x0"] }`, marks: [['["tag-lost: x0"]', 2]] },
+      { text: MR2, marks: [["<x0>{name}</x0>", 3]] },
+      { text: `"7c1e94ab": { target: "नमस्कार <x0>{name}</x0>, …", state: "accepted" }`, marks: [['state: "accepted"', 4]] },
+      { text: `"7c1e94ab": { target: "नमस्कार <x0>{name}</x0>, …", state: "accepted" }`, marks: [['state: "accepted"', 4]] },
+      { text: PAGE, marks: [["५ संदेश आहेत", 5]] },
+    ],
+  },
+  {
+    name: "local model",
+    intervalMs: 1700,
+    caption: "A local model takes only plain sentences. Words inside a link can't be cut out without losing which words the link covers, so this text never reaches one. For Marathi, NLLB is non-commercial and Opus-MT has no model the library can load. The page shows the English until a hosted model or a person fills it in.",
+    nodes: [
+      { label: "your code", result: "<T>", types: "JSX", states: [I, C, C, C, C, C, C, C, C] },
+      { label: "plugin", result: "message", types: "Message", states: [I, R, C, C, C, C, C, C, C] },
+      { label: "sentence split", error: "reason: tags", types: ["Split", "Split", "Split", "Split", '"unsupported"'], states: [I, I, I, R, F, F, I, I, I] },
+      { label: "local model", types: "never asked", notify: { atStep: 5, message: "NLLB: non-commercial" }, states: [I, I, I, I, X, X, X, X, X] },
+      { label: "page", result: "English", types: "ReactNode", states: [I, I, I, I, I, R, C, C, C] },
+    ],
+    code: [
+      { text: JSX, marks: [["<T>", 0]] },
+      { text: JSX, marks: [["<T>", 0], ["{user.name}", 1]] },
+      { text: MSG, marks: [["<x0>{name}</x0>", 1]] },
+      { text: `splitMessage(message, { from: "en", to: "mr" })`, marks: [["splitMessage", 2]] },
+      { text: `{ kind: "unsupported", reason: "tags" }`, marks: [['reason: "tags"', 2]] },
+      { text: `{ kind: "unsupported", reason: "tags" }`, marks: [['reason: "tags"', 2]] },
+      { text: `Hello Sara, you have 5 messages.`, marks: [["Hello Sara, you have 5 messages.", 4]] },
+    ],
+  },
+  {
+    name: "next-intl",
+    intervalMs: 1700,
+    caption: "next-intl shows the Marathi that someone else wrote: a translator, a service such as Crowdin, or you with a chatbot. With its TypeScript types set up it checks that the key exists. Nothing compares the Marathi with the English, so a lost {count} or link shows up on the page.",
+    nodes: [
+      { label: "en.json", result: "inbox", types: "string", states: [I, C, C, C, C, C, C, C, C] },
+      { label: "a person", result: "मराठी", types: "string", notify: { atStep: 2, message: "outside the library" }, states: [I, I, R, R, C, C, C, C, C] },
+      { label: "mr.json", result: "inbox", types: "string", states: [I, I, I, I, R, C, C, C, C] },
+      { label: "compared", types: "not checked", states: [I, I, I, I, I, I, I, I, I] },
+      { label: "page", result: "५ संदेश", types: "ReactNode", states: [I, I, I, I, I, R, C, C, C] },
+    ],
+    code: [
+      { text: `{ "inbox": "Hello <b>{name}</b>, you have <link>{count, plural, one {# message} other {# messages}}</link>." }`, marks: [['"inbox"', 0]] },
+      { text: `{ "inbox": "Hello <b>{name}</b>, you have <link>{count, plural, one {# message} other {# messages}}</link>." }`, marks: [['"inbox"', 0]] },
+      { text: `{ "inbox": "नमस्कार <b>{name}</b>, तुमच्याकडे <link>{count, plural, one {# संदेश आहे} other {# संदेश आहेत}}</link>." }`, marks: [['"inbox"', 1]] },
+      { text: `{ "inbox": "नमस्कार <b>{name}</b>, तुमच्याकडे <link>{count, plural, one {# संदेश आहे} other {# संदेश आहेत}}</link>." }`, marks: [['"inbox"', 1]] },
+      { text: `{ "inbox": "नमस्कार <b>{name}</b>, तुमच्याकडे <link>{count, plural, one {# संदेश आहे} other {# संदेश आहेत}}</link>." }`, marks: [['"inbox"', 2]] },
+      { text: `t.rich("inbox", { name, count, b, link })`, marks: [['t.rich("inbox"', 4]] },
+      { text: PAGE, marks: [["५ संदेश आहेत", 4]] },
+    ],
+  },
+];
+
+// ---------------------------------------------------------------- card: segmented control, step clock, run button
+const $ = (id) => document.getElementById(id);
+let variant = VARIANTS[0], nodes = [], step = 0, playing = true, clock = 0;
+const len = () => Math.max(...variant.nodes.map((n) => n.states.length));
+
+function buildSeg() {
+  const seg = $("seg");
+  for (const v of VARIANTS) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = v.name;
+    b.addEventListener("click", () => choose(v));
+    seg.appendChild(b);
+  }
+}
+const ind = { x: new MV(0), w: new MV(0) };
+painters.add(() => { $("ind").style.transform = `translateX(${ind.x.v}px)`; $("ind").style.width = `${ind.w.v}px`; });
+function placeIndicator(first) {
+  const buttons = [...$("seg").querySelectorAll("button")];
+  buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === variant.name)));
+  const b = buttons.find((x) => x.textContent === variant.name), box = $("seg").getBoundingClientRect(), r = b.getBoundingClientRect();
+  const spring = { mass: 1, bounce: 0, visualDuration: 0.3 };
+  if (first) { ind.x.jump(r.left - box.left); ind.w.jump(r.width); } else { ind.x.spring(r.left - box.left, spring); ind.w.spring(r.width, spring); }
+}
+
+function buildStage() {
+  nodes.forEach((n) => n.destroy());
+  const stage = $("stage"); stage.innerHTML = ""; prevTokens = [];
+  nodes = variant.nodes.map((spec, i) => {
+    const node = new TaskNode(spec);
+    if (i > 0) { const a = document.createElement("div"); a.className = "arrow"; a.innerHTML = icon("arrow"); stage.appendChild(a); }
+    stage.appendChild(node.el);
+    return node;
+  });
+  $("caption").textContent = variant.caption;
+  const ticks = $("ticks"); ticks.innerHTML = "";
+  for (let i = 0; i < len(); i++) {
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `Step ${i + 1}`);
+    b.addEventListener("click", () => { playing = false; go(i); });
+    ticks.appendChild(b);
+  }
+}
+
+function go(n) {
+  step = n;
+  const states = variant.nodes.map((s) => s.states[step % s.states.length] ?? "idle");
+  nodes.forEach((node, i) => node.set(states[i], step));
+  const line = variant.code[Math.min(step, variant.code.length - 1)];
+  renderCode($("code"), line, states);
+  [...$("ticks").children].forEach((b, i) => b.classList.toggle("on", i === step));
+  runButton();
+  schedule();
+}
+function schedule() {
+  clearTimeout(clock);
+  if (playing) clock = setTimeout(() => go((step + 1) % len()), variant.intervalMs);
+}
+// kit's one action button: running shows stop; stopped mid-run shows reset; stopped at the start shows run
+function runButton() {
+  const mode = playing ? "stop" : step === 0 ? "run" : "reset";
+  const b = $("run");
+  if (b.dataset.mode === mode) return;
+  b.dataset.mode = mode;
+  b.style.backgroundColor = mode === "stop" ? COLORS.running : mode === "reset" ? COLORS.completed : COLORS.idle;
+  b.setAttribute("aria-label", mode === "stop" ? "Stop" : mode === "reset" ? "Reset" : "Run");
+  b.innerHTML = icon(mode === "stop" ? "stop" : mode === "reset" ? "reset" : "star");
+}
+$("run").addEventListener("click", () => {
+  const mode = $("run").dataset.mode;
+  if (mode === "reset") { go(0); return; }
+  playing = !playing; runButton(); schedule();
+});
+function choose(v) { variant = v; step = 0; placeIndicator(false); buildStage(); go(0); }
+
+buildSeg();
+buildStage();
+requestAnimationFrame(() => { placeIndicator(true); go(0); });
+if (document.body.dataset.standalone) document.body.classList.add("page");
+</script>
+</body>
+</html>
