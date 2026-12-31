@@ -13,7 +13,8 @@ const USAGE = `Usage: pnpm --filter benchmarks replay [options]
 
 Runs today's checker on the answers saved in a benchmark run, without a model, and prints a score as
 JSON. Use it after a change to the checker to see how many accepted but wrong texts it now sends to
-review, and how many correct ones. Only the texts the run accepted are scored.
+review, and how many correct ones. Every saved translation is scored again, whatever status the run
+gave it, so a run saved with an older checker scores the same as one saved with none.
 
   --results <dir>      Saved results, with one folder per engine. Default: benchmarks/results.
   --suites <file>      Module that exports SUITES, for each case's context. Default: benchmarks/suites.
@@ -25,12 +26,12 @@ review, and how many correct ones. Only the texts the run accepted are scored.
   --details            List every missed and every falsely flagged text.
   -h, --help           Show this text.`;
 
-/** Accepted texts of a run, split by whether a benchmark check failed, and what the checker does now. */
+/** Translated texts of a run, split by whether a benchmark check failed, and what the checker does now. */
 export type Score = {
-  /** Accepted texts with a failed check that the checker now sends to review. */
+  /** Texts with a failed check that the checker now sends to review or rejects. */
   wrongCaught: number;
   wrong: number;
-  /** Accepted texts with every check passed that the checker now sends to review. */
+  /** Texts with every check passed that the checker now sends to review or rejects. */
   rightFlagged: number;
   right: number;
   /** Accepted but wrong after the change: wrong texts still accepted over all texts still accepted. */
@@ -97,7 +98,7 @@ export async function replayResults(resultsDir: string, suites: readonly Suite[]
       if (!saved.run) continue;
       const language: Language = saved.language;
       for (const c of saved.run.cases as CaseResult[]) {
-        if (c.status !== 'accepted' || c.target === undefined) continue;
+        if (c.target === undefined) continue;
         const { status, issues } = replayStatus(
           { source: c.source, target: c.target },
           language,
