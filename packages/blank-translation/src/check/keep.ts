@@ -69,8 +69,29 @@ function keptWords(source: string): Set<string> {
     found.add(numbered?.[1] ?? token);
   }
   for (const [shape] of source.matchAll(SHAPES)) found.add(shape);
+  for (const [, command] of source.matchAll(COMMAND)) {
+    const words = command?.split(' ') ?? [];
+    const end = words.findIndex((word) => FUNCTION_WORDS.has(word));
+    const kept = end === -1 ? words : words.slice(0, end);
+    if (kept.length >= 2) found.add(kept.join(' '));
+  }
   return found;
 }
+
+/**
+ * Lowercase words after "run", "type" or "execute" at the start of a clause, as in "If it fails,
+ * run docker compose up again": interface text names a command this way. The words up to the first
+ * function word are the command.
+ */
+const COMMAND =
+  /(?:^|[.!?:;,]\s+|\b(?:then|and)\s+)(?:run|type|execute)\s+(\p{Ll}[\p{Ll}\p{N}._-]*(?: \p{Ll}[\p{Ll}\p{N}._-]*)*)/giu;
+
+/** English articles, pronouns, prepositions, conjunctions and a few adverbs that end a command. */
+const FUNCTION_WORDS = new Set(
+  'a an the this that these those it its them their your my our his her any all some each every to in on at for from with by of into onto over under about before after until when while if and or but then again now once so as is are was be here there'.split(
+    ' ',
+  ),
+);
 
 /**
  * Sends a translation to review when it changed a word the reader must see as written: short text in
