@@ -110,7 +110,7 @@ const TYPED_WORD =
  * word are the command.
  */
 const COMMAND =
-  /(?:^|[.!?:;,]\s+)(?:[Rr]un|[Tt]ype)\s+(\p{Ll}[\p{Ll}\p{N}._-]*(?: \p{Ll}[\p{Ll}\p{N}._-]*)*)/gu;
+  /(?:^|[.!?:;,]\s+)(?:[Rr]un|[Tt]ype)\s+(\p{Ll}(?:[\p{Ll}\p{N}._-]*[\p{Ll}\p{N}])?(?: \p{Ll}(?:[\p{Ll}\p{N}._-]*[\p{Ll}\p{N}])?)*)/gu;
 
 /** English articles, pronouns, prepositions, conjunctions and a few adverbs that end a command. */
 const FUNCTION_WORDS = new Set(
