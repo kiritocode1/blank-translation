@@ -51,7 +51,13 @@ function keptWords(source: string): Set<string> {
   const found = new Set<string>();
   for (const [, quote] of source.matchAll(QUOTED))
     if (quote && typed(quote)) found.add(quote.trim());
-  for (const [token] of source.matchAll(TOKEN)) if (looksLikeCode(token)) found.add(token);
+  for (const [token] of source.matchAll(TOKEN)) {
+    if (!looksLikeCode(token)) continue;
+    // An official document number such as 2007/98/EC: each language writes its own abbreviation
+    // after the last slash (CE, EG, WE), so only the numbers must stay.
+    const numbered = /^(\d+(?:\/\d+)+\/)\p{Lu}{1,4}$/u.exec(token);
+    found.add(numbered?.[1] ?? token);
+  }
   for (const [shape] of source.matchAll(SHAPES)) found.add(shape);
   return found;
 }

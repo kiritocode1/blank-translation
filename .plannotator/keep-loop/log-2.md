@@ -10,3 +10,4 @@ sent to review out of 417, "flagged" is correct texts sent to review out of 1,52
 | --- | --- | --- | --- | --- | --- |
 | 0 | Starting rule: typed quotes and code shapes | 127 | 2 | 142 | |
 | 1 | Idea 1, wider: keyboard symbols (`⌘⇧D`), a slash command at a word start (`/remind`), host with port (`localhost:5173`), a lone file extension (`.png`) | 173 | 2 | 142 | Kept. +46 catches, nothing new flagged. |
+| 2 | Idea 1, stricter: an official document number such as `2007/98/EC` keeps only its numbers and slashes, since each language writes its own abbreviation (WE, EWG, CE) | 173 | 2 | 59 | Kept. 83 fewer human false alarms, no catch lost. |
