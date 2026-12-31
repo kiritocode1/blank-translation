@@ -1,0 +1,12 @@
+# Keep-rule loop, round 2 log
+
+Score is from `node benchmarks/src/replay.ts --with benchmarks/keep/set-1 --human 100 --details`
+(run with `--data-cache /tmp/bt-data`, a fresh download of the same FLORES and DGT sample, so the
+shared cache folder is never read; the baseline numbers are identical). "Caught" is wrong texts
+sent to review out of 417, "flagged" is correct texts sent to review out of 1,524 (budget 76),
+"human" is human translations with a `name-lost` issue out of 1,400.
+
+| Round | Change | Caught | Flagged | Human | Decision |
+| --- | --- | --- | --- | --- | --- |
+| 0 | Starting rule: typed quotes and code shapes | 127 | 2 | 142 | |
+| 1 | Idea 1, wider: keyboard symbols (`⌘⇧D`), a slash command at a word start (`/remind`), host with port (`localhost:5173`), a lone file extension (`.png`) | 173 | 2 | 142 | Kept. +46 catches, nothing new flagged. |

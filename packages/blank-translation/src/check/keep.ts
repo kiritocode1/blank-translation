@@ -38,12 +38,21 @@ function looksLikeCode(token: string): boolean {
     );
 }
 
+/**
+ * Shapes the token grammar does not cover, each written the same in every language: keyboard
+ * symbols (`⌘⇧D`), a slash command (`/remind`), a host with a port (`localhost:5173`) and a file
+ * extension on its own (`.png`).
+ */
+const SHAPES =
+  /[⌘⌥⇧⌃⎋⏎⌫⌦⇥]+[\p{L}\p{N}]?|(?<![\p{L}\p{N}/.~])\/\p{Ll}[\p{L}\p{N}_-]*|\p{L}[\p{L}\p{N}.-]*:\d{2,5}(?!\d)|(?<![\p{L}\p{N}.])\.\p{Ll}[\p{Ll}\p{N}]{1,4}(?![\p{L}\p{N}])/gu;
+
 /** Words of the source a translation must show unchanged. */
 function keptWords(source: string): Set<string> {
   const found = new Set<string>();
   for (const [, quote] of source.matchAll(QUOTED))
     if (quote && typed(quote)) found.add(quote.trim());
   for (const [token] of source.matchAll(TOKEN)) if (looksLikeCode(token)) found.add(token);
+  for (const [shape] of source.matchAll(SHAPES)) found.add(shape);
   return found;
 }
 
