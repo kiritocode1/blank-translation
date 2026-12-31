@@ -93,6 +93,8 @@ function keptWords(source: string): Set<string> {
     const kept = end === -1 ? words : words.slice(0, end);
     if (kept.length >= 2) found.add(kept.join(' '));
   }
+  const ending = COLON_END.exec(source)?.[1];
+  if (ending && !ending.split(' ').some((word) => FUNCTION_WORDS.has(word))) found.add(ending);
   const subject = commandSubject(source);
   if (subject) found.add(subject);
   for (const [, before = '', flags = ''] of source.matchAll(FLAG)) {
@@ -129,6 +131,14 @@ const COMMAND =
  */
 const FLAG =
   /(?<![\p{L}\p{N}._-])((?:\p{Ll}[\p{Ll}\p{N}._-]* )*)(--\p{Ll}[\p{Ll}\p{N}-]*(?: --\p{Ll}[\p{Ll}\p{N}-]*)*)/gu;
+
+/**
+ * Lowercase words after a colon that end the text with no full stop, as in "Start the local server:
+ * yarn dev": two words or more, and none may be a function word. The clause before the colon needs
+ * three words or more, so a label and its value (`Sort by: newest first`) are not read as a command.
+ */
+const COLON_END =
+  /(?:^|[.!?]\s+)(?:[^\s:]+ ){2,}[^\s:]+:\s+(\p{Ll}[\p{Ll}\p{N}._-]*(?: \p{Ll}[\p{Ll}\p{N}._-]*)*? \p{Ll}(?:[\p{Ll}\p{N}._-]*[\p{Ll}\p{N}])?)$/u;
 
 /**
  * A text that starts with a lowercase command as the subject of its verb, as in "terraform plan

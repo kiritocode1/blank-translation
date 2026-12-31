@@ -844,6 +844,13 @@ describe('checkTranslation finds a word the reader must see as written', () => {
       ['kubectl apply'],
     ],
     [
+      'command after a colon at the end',
+      'Build the docs site locally: mkdocs serve',
+      'Créez le site de documentation en local : mkdocs servir',
+      'fr',
+      ['mkdocs serve'],
+    ],
+    [
       'word in capitals after type',
       'Type CONFIRM to close your account.',
       'Введите ПОДТВЕРДИТЬ, чтобы закрыть аккаунт.',
@@ -967,6 +974,7 @@ describe('checkTranslation finds a word the reader must see as written', () => {
       'die Mitgliedstaaten teilen der Kommission diese Maßnahmen mit;',
       'de',
     ],
+    ['label and its value', 'Sort by: newest first', 'Sortieren nach: neueste zuerst', 'de'],
     [
       'word after starts with a',
       'Passwords must start with a letter.',
