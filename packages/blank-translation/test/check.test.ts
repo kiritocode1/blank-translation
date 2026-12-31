@@ -866,6 +866,13 @@ describe('checkTranslation finds a word the reader must see as written', () => {
     ],
     ['order number', 'Ticket RT-90412 is closed.', 'Тикет РТ-90412 закрыт.', 'ru', ['RT-90412']],
     [
+      'header name',
+      'Send the X-Api-Version header with every call.',
+      'Senden Sie bei jedem Aufruf den X-API-Version-Header.',
+      'de',
+      ['X-Api-Version'],
+    ],
+    [
       'product name around a capital inside a word',
       'Payments go to Northwind Traders GmbH through iCloud Pay.',
       'Les paiements vont à Northwind Commerçants GmbH via iCloud Payer.',

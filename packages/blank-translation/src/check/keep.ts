@@ -35,6 +35,8 @@ const mention = (before: string) =>
  * - a small letter before a capital, such as `GitHub` or `iOS`, but not a two-letter unit such as
  *   "pH" or "kW";
  * - capitals, a hyphen and three digits or more, such as the order number `A-48213`;
+ * - one capital and two capitalised parts or more joined by hyphens, such as the header name
+ *   `X-Request-Id`, but not "T-Shirt" or "X-Ray";
  * - letters and digits mixed inside one hyphen-free part, such as `7f3c9e1` or `F2`, but not a decade
  *   or a unit such as "1850s" or "5km", and not "4-month-old".
  */
@@ -46,6 +48,7 @@ function looksLikeCode(token: string): boolean {
   if (token.includes('.') && token.split('.').every((part) => part.length >= 2)) return true;
   if (token.length > 2 && /\p{Ll}\p{Lu}/u.test(token)) return true;
   if (/^\p{Lu}+-\p{N}{3,}$/u.test(token)) return true;
+  if (/^\p{Lu}(?:-\p{Lu}\p{Ll}*){2,}$/u.test(token)) return true;
   return token
     .split('-')
     .some(
