@@ -7,13 +7,10 @@ const QUOTED = /["“]([^"“”]+)["”]/g;
 const TOKEN = /[\p{L}\p{N}][\p{L}\p{N}._@/+-]*[\p{L}\p{N}_]|[\p{L}\p{N}]/gu;
 
 /**
- * Text the user typed, such as a search term or a word to type back: short, and not a sentence. A
- * longer quote, or one that ends in a comma or a full stop, is speech, which a translator translates.
+ * Text the user typed, such as a search term or a word to type back. A quote that ends in a comma or
+ * a full stop is speech, which a translator translates.
  */
-function typed(quote: string): boolean {
-  const words = quote.trim().split(/\s+/);
-  return words.length <= 4 && !/[,.;!?]$/.test(quote.trim());
-}
+const typed = (quote: string) => !/[,.;!?]$/.test(quote.trim());
 
 /**
  * True when the words before a quote make it a mention or a scare quote, which a translator
@@ -52,7 +49,7 @@ function looksLikeCode(token: string): boolean {
  * extension on its own (`.png`).
  */
 const SHAPES =
-  /[⌘⌥⇧⌃⎋⏎⌫⌦⇥]+[\p{L}\p{N}]?|(?<![\p{L}\p{N}/.~])\/\p{Ll}[\p{L}\p{N}_-]*|\p{L}[\p{L}\p{N}.-]*:\d{2,5}(?!\d)|(?<![\p{L}\p{N}.])\.\p{Ll}[\p{Ll}\p{N}]{1,4}(?![\p{L}\p{N}])/gu;
+  /[⌘⌥⇧⌃⎋⏎⌫⌦⇥]+[\p{L}\p{N}]?|(?<![\p{L}\p{N}/.~])\/\p{Ll}[\p{L}\p{N}_-]*|\p{L}[\p{L}\p{N}.-]*:\d{2,5}(?!\d)|\.\p{Ll}[\p{Ll}\p{N}]{1,4}(?![\p{L}\p{N}])/gu;
 
 /** Words of the source a translation must show unchanged. */
 function keptWords(source: string): Set<string> {
@@ -87,15 +84,15 @@ function keptWords(source: string): Set<string> {
  * DELETE to confirm`), or any word after "starts with" or "begin with" (`begin with AKIA`).
  */
 const TYPED_WORD =
-  /(?:(?:^|[.!?:;,]\s+|\b(?:then|and)\s+)[Tt]ype\s+(\p{Lu}{2,}\b)|\b(?:start|begin)s?\s+with\s+(?!(?:a|an|the|your|this|that)\b)([\p{L}\p{N}][\p{L}\p{N}_-]*))/gu;
+  /(?:(?:^|[.!?:;,]\s+)[Tt]ype\s+(\p{Lu}{2,}\b)|\b(?:start|begin)s?\s+with\s+(?!(?:a|an|the|your|this|that)\b)([\p{L}\p{N}][\p{L}\p{N}_-]*))/gu;
 
 /**
- * Lowercase words after "run", "type" or "execute" at the start of a clause, as in "If it fails,
- * run docker compose up again": interface text names a command this way. The words up to the first
- * function word are the command.
+ * Lowercase words after "run" or "type" at the start of a clause, as in "If it fails, run docker
+ * compose up again": interface text names a command this way. The words up to the first function
+ * word are the command.
  */
 const COMMAND =
-  /(?:^|[.!?:;,]\s+|\b(?:then|and)\s+)(?:[Rr]un|[Tt]ype|[Ee]xecute)\s+(\p{Ll}[\p{Ll}\p{N}._-]*(?: \p{Ll}[\p{Ll}\p{N}._-]*)*)/gu;
+  /(?:^|[.!?:;,]\s+)(?:[Rr]un|[Tt]ype)\s+(\p{Ll}[\p{Ll}\p{N}._-]*(?: \p{Ll}[\p{Ll}\p{N}._-]*)*)/gu;
 
 /** English articles, pronouns, prepositions, conjunctions and a few adverbs that end a command. */
 const FUNCTION_WORDS = new Set(
@@ -133,12 +130,10 @@ const NO_SPACES =
   /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}]/u;
 const joins = (char: string | undefined) => !!char && JOINS.test(char) && !NO_SPACES.test(char);
 
-/** True when `word` is in `text` and not the start or end of a longer word, as "GitLab" in "GitLabs". */
+/** True when `word` is in `text` and not the start of a longer word, as "GitLab" in "GitLabs". */
 function contains(text: string, word: string): boolean {
-  const edgeStart = JOINS.test(word[0] ?? '');
   const edgeEnd = JOINS.test(word.at(-1) ?? '');
   for (let at = text.indexOf(word); at !== -1; at = text.indexOf(word, at + 1)) {
-    if (edgeStart && joins(text[at - 1])) continue;
     if (edgeEnd && joins(text[at + word.length])) continue;
     return true;
   }

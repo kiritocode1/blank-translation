@@ -17,3 +17,38 @@ sent to review out of 417, "flagged" is correct texts sent to review out of 1,52
 | 5b | Same, only in a translation mostly in a non-Latin script, and only a plain lowercase word of three letters or more can start it | 243 | 2 | 19 | Dropped. +5 catches (pip install), but one more human false alarm: a Korean news translation kept the Hindi words "chhappan bhog bhajan" in Latin letters. The brief does not allow a rise in human false alarms. |
 | 6 | Fix: the command pattern used the `i` flag, under which `\p{Ll}` also matches capitals, so "Type Docker Compose" would have counted as a command | 238 | 2 | 18 | Kept as a correctness fix; no number changes. |
 | 7 | A word in capitals after "type" at a clause start (`Type DELETE`), and the word after "starts with" or "begin with" (`begin with AKIA`) | 243 | 2 | 18 | Kept. +5 catches, nothing new flagged. The Korean misses of the same texts are the benchmark matcher rejecting a particle after the word. |
+| 8 | Deletion pass (table below). Removed: the four-word limit on a typed quote, "then"/"and" as a clause start for commands and typed words, the verb "execute", the lookbehind before a lone file extension, and the start-edge test in matching | 243 | 2 | 18 | Kept: same numbers, simpler rule, all 514 package tests pass. |
+
+Deletion pass, round 8. Each line removes one part from the round 7 rule.
+
+| Part removed | Caught | Flagged | Human | Outcome |
+| --- | --- | --- | --- | --- |
+| Quotes | 210 | 2 | 11 | stays |
+| Typed quote: four-word limit | 243 | 2 | 18 | removed |
+| Typed quote: ends in punctuation | 243 | 2 | 18 | stays: with the limit gone it is the only test, and removing both gives human 48 |
+| Mention words before a quote | 243 | 2 | 59 | stays |
+| Mention: "as" / "term, word, so-called" / ", or" / articles | 243 | 2 | 28 / 20 / 27 / 38 | each stays |
+| Code: version number | 242 | 2 | 16 | stays (see round 9) |
+| Code: marks `_ @ / +` | 226 | 1 | 16 | stays |
+| Code: dotted name | 228 | 2 | 18 | stays |
+| Code: small letter before a capital | 225 | 1 | 15 | stays |
+| Code: letters and digits mixed | 234 | 2 | 17 | stays |
+| Code: decade or unit exception | 243 | 2 | 30 | stays |
+| Document number keeps only numbers | 243 | 2 | 101 | stays |
+| Shapes: keys / slash command / port / extension | 226 / 228 / 231 / 241 | 2 | 18 | each stays |
+| Commands | 178 | 2 | 18 | stays |
+| Command: verb "type" | 226 | 2 | 18 | stays |
+| Command: verb "execute" | 243 | 2 | 18 | removed |
+| Command and typed word: "then"/"and" start a clause | 243 | 2 | 18 | removed |
+| Command: must start a clause | 243 | 2 | 18 | stays on purpose: without it, "You can run multiple projects" reads "multiple projects" as a command |
+| Typed word: capitals after "type" / "starts with" | 240 / 241 | 2 | 18 | each stays |
+| Typed word: no article after "starts with" | 243 | 2 | 18 | stays on purpose: "must start with a letter" would keep "a" |
+| Slash command: not after a letter | 243 | 2 | 18 | stays on purpose: "read/write access" would keep "/write" |
+| Extension: not after a letter or dot | 243 | 2 | 18 | removed |
+| Links and emails removed first | 243 | 2 | 18 | stays: two existing link tests fail without it |
+| Variable marks removed | 243 | 2 | 18 | stays: same two link tests fail |
+| NFC normalization | 243 | 2 | 18 | stays: same two link tests fail, and decomposed accents are common in copied text |
+| Matching: start edge | 243 | 2 | 18 | removed |
+| Matching: end edge | 239 | 2 | 18 | stays |
+| Matching: particles glued in Korean, Chinese, Japanese, Thai | 260 | 29 | 20 | stays |
+| Dotted name: parts of two characters | 243 | 2 | 31 | stays |
