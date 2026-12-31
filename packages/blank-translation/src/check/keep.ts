@@ -14,10 +14,12 @@ const typed = (quote: string) => !/[,.;!?]$/.test(quote.trim());
 /**
  * True when the words before a quote make it a mention or a scare quote, which a translator
  * translates: an article (`the "invisible team"`), "as" (`referred to as "chatter"`), "term" or
- * "word" (`the term "Community funding"`), or ", or" (`the Giza Plateau, or "Giza Necropolis"`).
+ * "word" (`the term "Community funding"`), ", or" (`the Giza Plateau, or "Giza Necropolis"`), or a
+ * word that names a label ("headed", "labelled", "marked", "titled"), whose translation must match
+ * the label in the translated interface.
  */
 const mention = (before: string) =>
-  /(?:\b(?:the|a|an|as|term|word|so-called)|,\s*or)\s*$/i.test(before);
+  /(?:\b(?:the|a|an|as|term|word|so-called|headed|label+ed|marked|titled)|,\s*or)\s*$/i.test(before);
 
 /**
  * True when no translator could write the token in another language:
