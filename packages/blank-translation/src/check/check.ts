@@ -102,11 +102,11 @@ export function checkTranslation(input: CheckInput): CheckResult {
     if (!issues.has(key)) issues.set(key, { severity, code, detail });
   };
   checkText(from, to, report);
-  // Case by case, so the first word of a plural or select case is read as the start of a sentence.
+  // Case by case, so a word kept in one plural or select case does not excuse another case.
   for (const variant of to.variants) {
     const original = from.variants.find((o) => sameSituation(o, variant, from));
     if (original) {
-      checkKept(original.text, variant.text, input.sourceLocale ?? 'en', (severity, code, detail) =>
+      checkKept(original.text, variant.text, (severity, code, detail) =>
         report(severity, code, detail + when(variant)),
       );
     }

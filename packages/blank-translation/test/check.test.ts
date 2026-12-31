@@ -772,23 +772,21 @@ describe('checkTranslation finds a word the reader must see as written', () => {
       ['GitLab'],
     ],
     ['version', 'Update to 3.10.2 now.', 'Обновитесь до версии 3.10 сейчас.', 'ru', ['3.10.2']],
-    ['command', 'Run pnpm build first.', 'Führen Sie zuerst pnpm bauen aus.', 'de', ['pnpm build']],
+    ['commit hash', 'Reverted 7f3c9e1.', 'Revertido 7f3c9e1.', 'es', []],
     [
-      'brand inside a sentence',
-      'Share the board with Figma.',
-      'Partagez le tableau avec Figmo.',
-      'fr',
-      ['Figma'],
+      'domain',
+      'Visit status.example.io.',
+      'Besuchen Sie status.beispiel.io.',
+      'de',
+      ['status.example.io'],
     ],
     [
-      'first item of a list of names',
-      'Asana, Trello and Jira are supported.',
-      'Tâches, Trello et Jira sont pris en charge.',
+      'token with a word glued on',
+      'Use the GitLab app.',
+      'Utilisez l’application GitLabs.',
       'fr',
-      ['Asana'],
+      ['GitLab'],
     ],
-    ['brand kept', 'Share the board with Figma.', 'Partagez le tableau avec Figma.', 'fr', []],
-    ['brand with a word glued on', 'Pay with Klarna.', 'Zahlen Sie mit Klarnaa.', 'de', ['Klarna']],
     [
       'Korean particle after a kept word',
       'Visit help.example.org today.',
@@ -820,21 +818,46 @@ describe('checkTranslation finds a word the reader must see as written', () => {
       'Einstellungen werden automatisch gespeichert.',
       'de',
     ],
+    [
+      'brand written as a plain word',
+      'Share the board with Figma.',
+      'Partagez le tableau avec Figmo.',
+      'fr',
+    ],
+    [
+      'quote that is speech',
+      'She said "we will be back next spring, stronger than ever," and left.',
+      'Elle a dit « nous reviendrons au printemps, plus forts que jamais » et est partie.',
+      'fr',
+    ],
+    [
+      'abbreviation',
+      'We only ship within the U.S. for now.',
+      'Wir liefern vorerst nur in die USA.',
+      'de',
+    ],
+    ['decade', 'Popular since the 1850s.', 'Beliebt seit den 1850er-Jahren.', 'de'],
+    [
+      'number joined by hyphens',
+      'Feed the 4-month-old kitten twice.',
+      'Füttern Sie das vier Monate alte Kätzchen zweimal.',
+      'de',
+    ],
   ])('lets the translator change a %s', (_, source, target, locale) => {
     expect(lost(source, target, locale)).toEqual([]);
   });
 
   test('sends the translation to a person, not back to the model', () => {
     const result = checkTranslation({
-      source: 'Share the board with Figma.',
-      target: 'Partagez le tableau avec Figmo.',
-      locale: 'fr',
+      source: 'Upload config_v2.yaml to continue.',
+      target: 'Laden Sie Konfiguration_v2.yaml hoch, um fortzufahren.',
+      locale: 'de',
     });
     expect(result.verdict).toBe('review');
     expect(result.issues).toContainEqual({
       severity: 'review',
       code: 'name-lost',
-      detail: 'Figma',
+      detail: 'config_v2.yaml',
     });
   });
 });
