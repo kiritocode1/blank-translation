@@ -55,3 +55,4 @@ Deletion pass, round 8. Each line removes one part from the round 7 rule.
 | 9 | A dotted date with a four-digit year (`18.12.2003`) is not a version number | 243 | 2 | 16 | Kept. 2 fewer human false alarms (German DGT writes "18. Dezember 2003"), no catch lost. |
 | 10 | Plain words joined by a slash (`and/or`, `km/h`) are not code | 243 | 2 | 14 | Kept. 2 fewer human false alarms, no catch lost. |
 | 11 | A small letter before a capital counts as code only from three letters, so a unit such as `pH` or `kW` is not | 243 | 2 | 12 | Kept. 2 fewer human false alarms, no catch lost. |
+| 12 | Capitals, a hyphen and three digits or more (`A-48213`) are an ID | 244 | 2 | 12 | Kept. +1 catch. Three digits so that "COVID-19" or "F-16" in news is not read as an ID. |
