@@ -58,11 +58,11 @@ function looksLikeCode(token: string): boolean {
 
 /**
  * Shapes the token grammar does not cover, each written the same in every language: keyboard
- * symbols (`⌘⇧D`), a slash command (`/remind`), a host with a port (`localhost:5173`) and a file
- * extension on its own (`.png`).
+ * symbols (`⌘⇧D`), a slash command (`/remind`), a host with a port (`localhost:5173`), a file
+ * extension on its own (`.png`) and a Windows path (`C:\ProgramData\Acme`).
  */
 const SHAPES =
-  /[⌘⌥⇧⌃⎋⏎⌫⌦⇥]+[\p{L}\p{N}]?|(?<![\p{L}\p{N}/.~])\/\p{Ll}[\p{L}\p{N}_-]*|\p{L}[\p{L}\p{N}.-]*:\d{2,5}(?!\d)|\.\p{Ll}[\p{Ll}\p{N}]{1,4}(?![\p{L}\p{N}])/gu;
+  /[⌘⌥⇧⌃⎋⏎⌫⌦⇥]+[\p{L}\p{N}]?|(?<![\p{L}\p{N}/.~])\/\p{Ll}[\p{L}\p{N}_-]*|\p{L}[\p{L}\p{N}.-]*:\d{2,5}(?!\d)|\.\p{Ll}[\p{Ll}\p{N}]{1,4}(?![\p{L}\p{N}])|\b\p{Lu}:\\[\p{L}\p{N}._\\-]*[\p{L}\p{N}_]/gu;
 
 /** Words of the source a translation must show unchanged. */
 function keptWords(source: string): Set<string> {

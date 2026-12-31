@@ -823,6 +823,13 @@ describe('checkTranslation finds a word the reader must see as written', () => {
       ['.csv'],
     ],
     [
+      'Windows path',
+      'Backups go to D:\\Archive\\Nightly on the server.',
+      'Les sauvegardes vont dans D:\\Archive\\ sur le serveur.',
+      'fr',
+      ['D:\\Archive\\Nightly'],
+    ],
+    [
       'command after run',
       'If the build fails, run yarn cache clean again.',
       'Si la compilation échoue, exécutez yarn cache nettoyer à nouveau.',
