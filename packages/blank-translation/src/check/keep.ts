@@ -6,8 +6,12 @@ const QUOTED = /["“]([^"“”]+)["”]/g;
 /** A run of letters and digits, joined by the marks code uses inside a name. */
 const TOKEN = /[\p{L}\p{N}][\p{L}\p{N}._@/+-]*[\p{L}\p{N}_]|[\p{L}\p{N}]/gu;
 
-/** True when no translator could write the token in another language. */
+/**
+ * True when no translator could write the token in another language: a name with a mark inside, a
+ * digit or a capital inside, or a version number such as 2.4.1.
+ */
 function looksLikeCode(token: string): boolean {
+  if (/^\d+(?:\.\d+){2,}$/.test(token)) return true;
   if (!/\p{L}/u.test(token)) return false;
   return /[._@/+]/.test(token) || /\p{Ll}\p{Lu}/u.test(token) || /\p{N}/u.test(token);
 }

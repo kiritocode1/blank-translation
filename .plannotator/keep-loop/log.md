@@ -15,3 +15,5 @@ review, out of 148. "Flagged" is correct texts sent to review, out of 650; the b
 | 7 | Same, but the tool name needs three letters or more | 99 | 18 | Kept. +15 catches (`npm install`), no new false alarm. |
 | 8 | Idea 4, matching half: a kept word must not be glued to more letters ("Linear" is not in "Lineare"), except in Korean, Chinese, Japanese and Thai, which attach particles | 101 | 19 | Kept. +2 catches. New false alarm: Polish "Androida", a declension the benchmark's own matcher also rejects. |
 | 9 | A sentence-start word followed by ", " and a name is the first item of a list of names ("Notion, Slack and Linear") | 105 | 19 | Kept. +4 catches, no new false alarm. |
+| 10 | Probe: in matching, treat Korean like a spaced script, as the benchmark's matcher does | 108 | 20 | Dropped despite passing the score test. It only matches a benchmark quirk: correct Korean attaches a particle to a name ("docs.acme.dev에"), so human Korean translations would be flagged. |
+| 11 | Code shape also covers a version number with two dots or more (`2.4.1`) | 106 | 19 | Kept. +1 catch (Russian "2-0"). |
