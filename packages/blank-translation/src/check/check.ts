@@ -102,7 +102,15 @@ export function checkTranslation(input: CheckInput): CheckResult {
     if (!issues.has(key)) issues.set(key, { severity, code, detail });
   };
   checkText(from, to, report);
-  checkKept(from.text, to.text, report);
+  // Case by case, so the first word of a plural or select case is read as the start of a sentence.
+  for (const variant of to.variants) {
+    const original = from.variants.find((o) => sameSituation(o, variant, from));
+    if (original) {
+      checkKept(original.text, variant.text, input.sourceLocale ?? 'en', (severity, code, detail) =>
+        report(severity, code, detail + when(variant)),
+      );
+    }
+  }
   if (input.terms) checkTerms(from.text, to.text, input.terms, report);
   if (input.sourceLocale) checkDates(from.text, to.text, input.sourceLocale, locale, report);
   checkMeaning(

@@ -57,4 +57,13 @@ and place names in their own script ("Меркель"). The rule keeps any capit
 that is not on the place list, so news sentences with person names will be flagged in those
 languages. The development set has no such text, so this was not measured.
 
-Average time: 0.011 ms per text over the 1,024 saved answers, 20 passes.
+
+## After the loop: tests showed false alarms the replay had no example of
+
+| Round | Change | Caught | Flagged | Decision |
+| --- | --- | --- | --- | --- |
+| 18 | Remove links and email addresses from both texts before looking for kept words. The code shape took `acme.example/articles/481302` out of a localized link, which the link check already sends to review. | 106 | 19 | Kept. Fixes one existing test. |
+| 19 | Wiring, approved by the plan owner: `checkTranslation` now calls `checkKept` once per plural or select case pair (the pairs `checkMeaning` gets, with the case added to the detail), and passes `input.sourceLocale ?? 'en'`. Names and commands run only for an English source; quotes and code shapes for any. | before 106 / 19, after 106 / 19 | | Kept. Five existing tests failed before it: the first word of a second select case ("Use", "See", "Open") read as a name inside a sentence, and a German source had every noun flagged. All pass after it. |
+| 20 | Deletion check after round 19: function words in the name test | 106 | 19 | Removed from the name test: no change, because pronouns at a case join ("He", "They") no longer occur. Kept in the command test, where removing them gives 21 false alarms. |
+
+Average time: 0.015 ms per text over the 1,024 saved answers, 20 passes, after round 20.

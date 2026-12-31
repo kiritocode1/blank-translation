@@ -1,4 +1,5 @@
 import type { Report } from './check.ts';
+import { VARIABLE } from './meaning.ts';
 import { PLACES } from './places.ts';
 
 /** Text the user typed, in straight or curly double quotes. */
@@ -18,7 +19,8 @@ function looksLikeCode(token: string): boolean {
 
 /**
  * English function words: pronouns, determiners, prepositions, conjunctions and auxiliaries. Written
- * from the closed word classes of English grammar, not from any text the rule is scored on.
+ * from the closed word classes of English grammar, not from any text the rule is scored on. A command
+ * does not take one as its argument: "run npm to update" is the command "npm".
  */
 const FUNCTION_WORDS = new Set(
   `a an the this that these those my your his her its our their i you he she it we they me him us
@@ -56,8 +58,7 @@ function words(text: string): Word[] {
  * A capitalised word that can be part of a name. Not an acronym in capitals, which often has a local
  * form (VAT is MwSt in German).
  */
-const nameLike = (word: string) =>
-  /^\p{Lu}/u.test(word) && /\p{Ll}/u.test(word) && !FUNCTION_WORDS.has(word.toLowerCase());
+const nameLike = (word: string) => /^\p{Lu}/u.test(word) && /\p{Ll}/u.test(word);
 
 /**
  * After these words a capitalised noun is a title that translators translate, as in "this
@@ -96,11 +97,15 @@ function names(text: string): string[] {
   return out;
 }
 
-/** Words of the source a translation must show unchanged. */
-function keptWords(source: string): Set<string> {
+/**
+ * Words of the source a translation must show unchanged. Names and commands are read from English
+ * grammar, so only an English source has them. German capitalises every noun.
+ */
+function keptWords(source: string, english: boolean): Set<string> {
   const found = new Set<string>();
   for (const [, quoted] of source.matchAll(QUOTED)) if (quoted) found.add(quoted.trim());
   for (const [token] of source.matchAll(TOKEN)) if (looksLikeCode(token)) found.add(token);
+  if (!english) return found;
   for (const name of names(source)) found.add(name);
   for (const command of commands(source)) found.add(command);
   return found;
@@ -132,15 +137,27 @@ function commands(text: string): string[] {
  * It lets the translator change what translators do write in their own language: a capitalised word
  * after "the", "our", "this", "of" and similar words, which is a title such as "our Terms of Service";
  * an acronym in capitals, such as VAT; a country or large city; and the first word of a sentence,
- * unless it starts a list of names. The rule guesses from the shape of the English, so a translation
- * that changed one goes to a person, never to a retry. `source` and `target` are plain text.
+ * unless it starts a list of names. Names and commands are looked for only when `sourceLocale` is
+ * English; quotes and code shapes in any language. The rule guesses, so a translation that changed
+ * one goes to a person, never to a retry.
+ *
+ * `source` and `target` are one plural or select case of each, without tags.
  */
-export function checkKept(source: string, target: string, report: Report): void {
-  const text = withoutAddresses(target.normalize('NFC'));
-  for (const word of keptWords(withoutAddresses(source.normalize('NFC')))) {
+export function checkKept(
+  source: string,
+  target: string,
+  sourceLocale: string,
+  report: Report,
+): void {
+  const english = sourceLocale.toLowerCase().split(/[-_]/)[0] === 'en';
+  const text = withoutAddresses(plain(target));
+  for (const word of keptWords(withoutAddresses(plain(source)), english)) {
     if (!contains(text, word)) report('review', 'name-lost', word);
   }
 }
+
+/** The text without the marks that stand for variables. */
+const plain = (text: string) => text.normalize('NFC').replaceAll(VARIABLE, '');
 
 /** Links and email addresses have checks of their own, and a link may point to a localized page. */
 const withoutAddresses = (text: string) =>
