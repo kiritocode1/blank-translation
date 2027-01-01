@@ -55,14 +55,15 @@ export const translate = Effect.fn('translate')(function* (input: CommandInput) 
   const out = yield* Output;
   // Checked first, so that a wrong --locale changes nothing.
   const waiting = yield* targetLocales(input);
-  const { messages, warnings } = yield* (yield* SourceScanner).scan(root, config.include);
-  if (warnings.length) yield* out.line(warnings.map((w) => `warning  ${w}`).join('\n'));
-  if (input.dryRun) return yield* planTranslation(waiting, messages, input);
   const models = [config.model].flat().filter((model) => !input.localOnly || model.local);
-  if (!models.length) {
+  // Before the scan: every build of an app with only a hosted model ends here.
+  if (!models.length && !input.dryRun) {
     yield* out.line(NO_LOCAL_MODEL);
     return true;
   }
+  const { messages, warnings } = yield* (yield* SourceScanner).scan(root, config.include);
+  if (warnings.length) yield* out.line(warnings.map((w) => `warning  ${w}`).join('\n'));
+  if (input.dryRun) return yield* planTranslation(waiting, messages, input);
 
   const files = yield* LocaleFiles;
   const directory = join(root, config.directory);
