@@ -7,9 +7,10 @@ import { type BuildTranslation, translateInBuild } from './build.ts';
 import { startEditorForNext, URL_ENV } from './dev.ts';
 import { normalizePath } from './locale-files.ts';
 import type { LoaderOptions } from './next-loader.ts';
+import { localeDirectory } from './setup-file.ts';
 
 export type NextPluginOptions = {
-  /** Folder of the translation files. Default: `locales`. */
+  /** Folder of the translation files. Default: the `directory` of your setup file. */
   readonly directory?: string;
   /** The file that finds the language of a request. Default: `translation.request.ts`, also in `src`. */
   readonly request?: string;
@@ -52,7 +53,7 @@ function extend(config: NextConfig, options: NextPluginOptions): NextConfig {
     : ['translation.request.ts', 'src/translation.request.ts'];
   const request = names.map((name) => resolve(root, name)).find((path) => existsSync(path));
   const loaderOptions: LoaderOptions = {
-    directory: resolve(root, options.directory ?? 'locales'),
+    directory: localeDirectory(root, options.directory),
     // Reported when a file needs it. A production server has only the built app and must still start.
     ...(request
       ? {}

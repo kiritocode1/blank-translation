@@ -4,10 +4,11 @@ import type { Logger, Plugin } from 'vite';
 import { type BuildTranslation, translateInBuild } from './build.ts';
 import { EDITOR_PATH, forward, isLoopback, startEditor } from './dev.ts';
 import { compactLocaleFile, normalizePath } from './locale-files.ts';
+import { localeDirectory } from './setup-file.ts';
 import { transform } from './transform/transform.ts';
 
 export type VitePluginOptions = {
-  /** Folder of the translation files. Default: `locales`. */
+  /** Folder of the translation files. Default: the `directory` of your setup file. */
   readonly directory?: string;
   /**
    * Before `vite build`, translates new text with the local models of your setup file, such as
@@ -20,11 +21,13 @@ export type VitePluginOptions = {
 
 /** Makes `<T>` and `t()` work. Put it before the React plugin. */
 export function blankTranslation({
-  directory = 'locales',
+  directory: given,
   translate = {},
   editor = true,
 }: VitePluginOptions = {}): Plugin {
   let root = process.cwd();
+  /** The folder of the translation files, as a full path. */
+  let directory = '';
   let building = false;
   let logger: Logger | undefined;
   /** What the editor last wrote to each locale file. Resolves when its save is answered. */
@@ -50,9 +53,7 @@ export function blankTranslation({
         }
         const { pathname, searchParams } = new URL(request.url, 'http://localhost');
         if (pathname === `${EDITOR_PATH}/api/save`) {
-          const file = normalizePath(
-            resolve(root, directory, `${searchParams.get('locale')}.json`),
-          );
+          const file = normalizePath(resolve(directory, `${searchParams.get('locale')}.json`));
           const answered = new Promise((done) => response.once('close', done));
           editorSaves.set(
             file,
@@ -64,6 +65,7 @@ export function blankTranslation({
     },
     configResolved(config) {
       root = config.root;
+      directory = normalizePath(localeDirectory(root, given));
       building = config.command === 'build';
       logger = config.logger;
     },
@@ -90,8 +92,9 @@ export function blankTranslation({
       if (/(^|&)(raw|url)(&|$)/.test(query)) return null;
       if (path.includes('/node_modules/')) return null;
       if (path.endsWith('.json')) {
-        const folder = `${normalizePath(resolve(root, directory))}/`;
-        return path.startsWith(folder) ? { code: compactLocaleFile(code, path), map: null } : null;
+        return path.startsWith(`${directory}/`)
+          ? { code: compactLocaleFile(code, path), map: null }
+          : null;
       }
       if (!/\.[cm]?[jt]sx?$/.test(path)) return null;
       const result = transform(code, normalizePath(relative(root, path)));

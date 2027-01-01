@@ -6,6 +6,7 @@ import type * as t from '@babel/types';
 import { Effect, Schema } from 'effect';
 import MagicString from 'magic-string';
 import { blankTranslation } from '../config.ts';
+import { findSetupFile } from '../setup-file.ts';
 import { type Log, prepareLocales, runWithLog } from './commands.ts';
 import { SetupProblem } from './errors.ts';
 import { LocaleFiles, Lock, Output } from './services.ts';
@@ -35,11 +36,6 @@ type Framework = 'next' | 'vite';
 type FileChange = { readonly path: string; readonly after: string | null; readonly note?: string };
 
 const CONFIG_ENDS = ['ts', 'mts', 'js', 'mjs'];
-
-const findSetupFile = (root: string): string | undefined =>
-  CONFIG_ENDS.flatMap((end) => [`translation.${end}`, `src/translation.${end}`]).find((name) =>
-    existsSync(join(root, name)),
-  );
 
 /**
  * Sets up a Next.js or Vite app: the setup file, the locale files, the request file and the bundler plugin.

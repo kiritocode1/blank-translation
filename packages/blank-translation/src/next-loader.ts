@@ -71,7 +71,7 @@ function readLanguages(
   if (!names) {
     throw new BlankTranslationError(
       'missing-locales',
-      `Could not find ${index}. Run "npx blank-translation translate". If your translations are in another folder, pass it to withBlankTranslation as "directory".`,
+      `Could not find ${index}. Run "npx blank-translation translate". The folder comes from "directory" in your setup file.`,
     );
   }
   return names.map((name) => {

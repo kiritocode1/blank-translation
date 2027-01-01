@@ -3,11 +3,7 @@ import { createRequire, registerHooks } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { BlankTranslation } from '../config.ts';
-
-const DEFAULT_NAMES = ['ts', 'mts', 'js', 'mjs'].flatMap((end) => [
-  `translation.${end}`,
-  `src/translation.${end}`,
-]);
+import { findSetupFile } from '../setup-file.ts';
 
 /**
  * Imports the setup file, `translation.ts` by default, and returns the `blankTranslation(...)` it exports.
@@ -17,9 +13,10 @@ export async function loadConfig(
   root: string,
   file: string | undefined,
 ): Promise<BlankTranslation<string>> {
-  const names = file ? [file] : DEFAULT_NAMES;
-  const path = names.map((name) => resolve(root, name)).find((name) => existsSync(name));
-  if (!path) throw new Error(`Could not find ${file ?? 'translation.ts or src/translation.ts'}.`);
+  const name = file ?? findSetupFile(root);
+  const path = name && resolve(root, name);
+  if (!path || !existsSync(path))
+    throw new Error(`Could not find ${file ?? 'translation.ts or src/translation.ts'}.`);
   resolveLikeTypeScript(root);
   let exported: Record<string, unknown>;
   try {
