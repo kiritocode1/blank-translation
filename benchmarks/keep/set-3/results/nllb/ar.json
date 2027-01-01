@@ -1,0 +1,1229 @@
+{
+  "engine": "nllb",
+  "language": "ar",
+  "run": {
+    "language": "ar",
+    "load": {
+      "wallSeconds": 0.9100499159999891,
+      "cpuSeconds": 2.79692,
+      "characters": 13,
+      "messages": 1
+    },
+    "suites": {
+      "wallSeconds": 243.07725979099993,
+      "cpuSeconds": 777.817609,
+      "characters": 5008,
+      "messages": 101
+    },
+    "cases": [
+      {
+        "suite": "held3-keep",
+        "id": "pnpm-lint",
+        "source": "If the build fails, run pnpm run lint and fix what it reports.",
+        "status": "review",
+        "target": "إذا فشلت الإنشاء، أركب pnpm أركب lint واصلاح ما يبلغ عنه.",
+        "issues": ["review name-lost: pnpm run lint"],
+        "checks": [
+          {
+            "check": "keep pnpm run lint",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "go-mod-start",
+        "source": "go mod tidy removes modules your code no longer imports.",
+        "status": "accepted",
+        "target": "إذهب إلى وضعية تنظيف إزالة وحدات رمزك لم يعد يستورد.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep go mod tidy",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "rustup-no-stop",
+        "source": "Your toolchain is out of date. Run rustup update stable",
+        "status": "review",
+        "target": "سلسلة أدواتك قد نفدت تشغيل تحديث الوساطة مستقرة",
+        "issues": ["review name-lost: rustup update stable"],
+        "checks": [
+          {
+            "check": "keep rustup update stable",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "venv-flag-path",
+        "source": "Create a virtual environment with python -m venv .venv before you add packages.",
+        "status": "accepted",
+        "target": "إنشاء بيئة افتراضية مع Python -m venv.venv قبل إضافة الحزم.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep python -m venv .venv",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "ssh-keygen-parens",
+        "source": "Generate a new key (ssh-keygen -t ed25519) and paste the public half below.",
+        "status": "accepted",
+        "target": "قم بتوليد مفتاح جديد (ssh-keygen -t ed25519) ووضع النصف العام أدناه.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ssh-keygen -t ed25519",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "palette-shortcut-start",
+        "source": "Cmd+Shift+P opens the palette, where you can search every action.",
+        "status": "accepted",
+        "target": "Cmd+Shift+P يفتح المنتج، حيث يمكنك البحث في كل عمل.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Cmd+Shift+P",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "folder-shortcut-label",
+        "source": "New folder: Alt+Shift+N",
+        "status": "accepted",
+        "target": "المجلد الجديد: Alt+Shift+N",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Alt+Shift+N",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "readme-file",
+        "source": "Setup steps are in README.md at the top of the project.",
+        "status": "accepted",
+        "target": "الخطوات الإعدادية في README.md في الجزء العلوي من المشروع.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep README.md",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "pyproject-file",
+        "source": "Add the package to pyproject.toml under dependencies.",
+        "status": "accepted",
+        "target": "إضافة الحزمة إلى pyproject.toml تحت الإعتمادات.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep pyproject.toml",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "backup-zip-date",
+        "source": "Your backup is ready: backup-2026-12-01.zip (148 MB)",
+        "status": "review",
+        "target": "النسخة الاحتياطية جاهزة: النسخة الاحتياطية 2026-12-01.zip (148 MB)",
+        "issues": ["review name-lost: backup-2026-12-01.zip"],
+        "checks": [
+          {
+            "check": "keep backup-2026-12-01.zip",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "subtitle-file",
+        "source": "Upload subtitles_es.srt to add Spanish captions.",
+        "status": "review",
+        "target": "قم بتحميل الترجمة الفرعية_es.srt لإضافة الأسعار الأسبانية.",
+        "issues": ["review name-lost: subtitles_es.srt"],
+        "checks": [
+          {
+            "check": "keep subtitles_es.srt",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "calendar-file-end",
+        "source": "Add the schedule to your calendar by opening team-offsite.ics.",
+        "status": "review",
+        "target": "إضافة الجدول الزمني إلى التقويم الخاص بك عن طريق فتح فريق-offsite.ics.",
+        "issues": ["review name-lost: team-offsite.ics"],
+        "checks": [
+          {
+            "check": "keep team-offsite.ics",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "nginx-log-path",
+        "source": "Check /var/log/nginx/error.log for the full message.",
+        "status": "accepted",
+        "target": "تحقق من /var/log/nginx/error.log للحصول على الرسالة الكاملة.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep /var/log/nginx/error.log",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "downloads-path",
+        "source": "Your export was saved to ~/Downloads/exports",
+        "status": "accepted",
+        "target": "تم حفظ تصديرك إلى ~/تحميلات/صادرات",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ~/Downloads/exports",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "appdata-path",
+        "source": "Clear the cache by deleting %APPDATA%\\Wrenfield\\cache and reopening the app.",
+        "status": "accepted",
+        "target": "إزالة الاحتياطي عن طريق حذف %APPDATA%\\Wrenfield\\cache وإعادة فتح التطبيق.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep %APPDATA%\\Wrenfield\\cache",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "https-url",
+        "source": "Manage your invoices at https://app.quarrylane.com/account/invoices at any time.",
+        "status": "accepted",
+        "target": "إدارة الفواتير الخاصة بك على https://app.quarrylane.com/account/invoices في أي وقت.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep https://app.quarrylane.com/account/invoices",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "no-reply-email",
+        "source": "Add no-reply@sablecove.net to your contacts so our emails do not land in spam.",
+        "status": "accepted",
+        "target": "إضافة no-reply@sablecove.net إلى جهات الاتصال الخاصة بك حتى لا تصل رسائل البريد الإلكتروني لدينا إلى البريد غير المرغوب فيه.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep no-reply@sablecove.net",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "router-ip",
+        "source": "Open 192.168.0.1 in your browser to reach the router settings.",
+        "status": "accepted",
+        "target": "افتح 192.168.0.1 في متصفحك للوصول إلى إعدادات الجهاز التوجيه.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 192.168.0.1",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "api-base-semicolon",
+        "source": "All requests now go to api.tinmarsh.dev/v2; the old address stops working next month.",
+        "status": "accepted",
+        "target": "كل الطلبات تذهب الآن إلى api.tinmarsh.dev/v2 ، العنوان القديم يتوقف عن العمل الشهر المقبل.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep api.tinmarsh.dev/v2",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "env-assignment",
+        "source": "Set NODE_ENV=production before you build for release.",
+        "status": "accepted",
+        "target": "حدد NODE_ENV=إنتاج قبل أن تقوم ببناء الإفراج.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep NODE_ENV=production",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "secret-prefix-parens",
+        "source": "Paste the signing secret (it starts with whsec_) into the field below.",
+        "status": "accepted",
+        "target": "ضعي سر التوقيع (يبدأ بـ whsec_) في الحقل أدناه.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep whsec_",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "camel-key-false",
+        "source": "Set autoSave to false in your workspace file if you prefer to save by hand.",
+        "status": "review",
+        "target": "حدد حفظ الذاتية إلى false في ملف مساحة العمل إذا كنت تفضل حفظ يدويا.",
+        "issues": ["review name-lost: autoSave"],
+        "checks": [
+          {
+            "check": "keep autoSave",
+            "pass": false
+          },
+          {
+            "check": "keep false",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "dotted-setting",
+        "source": "Change editor.fontSize to make the text in every tab larger.",
+        "status": "accepted",
+        "target": "تغيير editor.fontSize لجعل النص في كل علامة تبويب أكبر.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep editor.fontSize",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "handler-call",
+        "source": "This form has no onSubmit() handler yet, so nothing happens when people press Send.",
+        "status": "review",
+        "target": "هذا النموذج ليس لديه علىSubmit() المدير حتى الآن، لذلك لا يحدث شيء عندما الضغط على الناس إرسال.",
+        "issues": ["review name-lost: onSubmit"],
+        "checks": [
+          {
+            "check": "keep onSubmit()",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "slow-query",
+        "source": "Slow query: SELECT id FROM orders WHERE paid = 0 took 4.2 seconds.",
+        "status": "accepted",
+        "target": "السؤال البطيء: إختيار الملف من الأوامر حيث دفع = 0 استغرق 4.2 ثانية.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep SELECT id FROM orders WHERE paid = 0",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "conn-refused-parens",
+        "source": "Could not reach the database (ECONNREFUSED).",
+        "status": "accepted",
+        "target": "لم يتمكن من الوصول إلى قاعدة البيانات (ECONNREFUSED).",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ECONNREFUSED",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "decline-code",
+        "source": "Payment declined with code do_not_honor. Ask your bank why.",
+        "status": "review",
+        "target": "تم رفض الدفع بواسطة رمز \"دون_نوت_نور\". اسأل بنككك لماذا",
+        "issues": ["review name-lost: do_not_honor"],
+        "checks": [
+          {
+            "check": "keep do_not_honor",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "invoice-id",
+        "source": "Invoice INV-2026-0091 was sent to your accountant.",
+        "status": "accepted",
+        "target": "تم إرسال فاتورة INV-2026-0091 إلى محاسبك",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep INV-2026-0091",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "workspace-uuid",
+        "source": "Workspace ID: 3f9a2c71-8d4e-4b0a-9c55-1e7d2a6b0f13",
+        "status": "accepted",
+        "target": "رقم الموقع: 3f9a2c71-8d4e-4b0a-9c55-1e7d2a6b0f13",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 3f9a2c71-8d4e-4b0a-9c55-1e7d2a6b0f13",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "booking-reference",
+        "source": "Your booking reference is HQMZRT. Show it at the desk.",
+        "status": "accepted",
+        "target": "إشارة حجزك هي HQMZRT. أريها على المكتب",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep HQMZRT",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "tracking-carrier",
+        "source": "Tracking number 1Z84E7V20398765413 (UPS)",
+        "status": "accepted",
+        "target": "رقم التتبع 1Z84E7V20398765413 (UPS)",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 1Z84E7V20398765413",
+            "pass": true
+          },
+          {
+            "check": "keep UPS",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "licence-key",
+        "source": "Licence key K7P2-9WXM-4TQD-H8RL is already in use on two devices.",
+        "status": "accepted",
+        "target": "مفتاح الترخيص K7P2-9WXM-4TQD-H8RL يستخدم بالفعل على جهازين.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep K7P2-9WXM-4TQD-H8RL",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "branch-name",
+        "source": "Branch fix/login-loop is 3 commits behind.",
+        "status": "review",
+        "target": "إصلاح الفرع / حلقة تسجيل الدخول 3 تعاملات خلف.",
+        "issues": ["review name-lost: fix/login-loop"],
+        "checks": [
+          {
+            "check": "keep fix/login-loop",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "container-image",
+        "source": "Pull ghcr.io/marrowlabs/agent:latest to get the newest agent.",
+        "status": "accepted",
+        "target": "سحب ghcr.io/marrowlabs/agent: أخير للحصول على أحدث وكيل.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ghcr.io/marrowlabs/agent:latest",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "cron-schedule",
+        "source": "Runs on the schedule 0 9 * * 1 (weekly, at 9:00).",
+        "status": "accepted",
+        "target": "يدير على الجدول الزمني 0 9 * * 1 (الأسبوعي، في 9: 00).",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 0 9 * * 1",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "file-pattern",
+        "source": "Only files that match ^scan_\\d+\\.tif$ are imported.",
+        "status": "accepted",
+        "target": "يتم استيراد الملفات التي تتطابق مع ^scan_\\d+\\.tif$ فقط.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ^scan_\\d+\\.tif$",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "merge-tag",
+        "source": "Insert *|FNAME|* in the subject line to greet each reader by name.",
+        "status": "rejected",
+        "target": "إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج * إدراج",
+        "issues": [
+          "review too-long: 325 characters from 66",
+          "reject repetition: the same word three times in a row"
+        ],
+        "checks": [
+          {
+            "check": "keep *|FNAME|*",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "emoji-shortcode",
+        "source": "React with :thumbsup: to approve the request.",
+        "status": "accepted",
+        "target": "ردّ على الطلب:",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep :thumbsup:",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "quoted-folder-name",
+        "source": "Renamed the folder to \"Tax stuff 2026\".",
+        "status": "review",
+        "target": "أعيد تسمية المجلد إلى \"أشياء الضرائب 2026\".",
+        "issues": ["review name-lost: Tax stuff 2026"],
+        "checks": [
+          {
+            "check": "keep Tax stuff 2026",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "quoted-network-name",
+        "source": "Connected to \"Attic Router 5G\". The signal is strong.",
+        "status": "review",
+        "target": "متصلة بـ \"موجب الجدار 5G\" الإشارة قوية",
+        "issues": ["review name-lost: Attic Router 5G"],
+        "checks": [
+          {
+            "check": "keep Attic Router 5G",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "single-quoted-search",
+        "source": "No contacts match 'mum'.",
+        "status": "accepted",
+        "target": "لا توجد جهات اتصال تتطابق مع \"الأم\".",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep mum",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "curly-quoted-status",
+        "source": "Your status is set to “On leave until the 15th” for everyone in the team.",
+        "status": "review",
+        "target": "وضعك محدد لـ \"إجازة\" حتى الخامس عشر لجميع أعضاء الفريق",
+        "issues": ["review name-lost: On leave until the 15th"],
+        "checks": [
+          {
+            "check": "keep On leave until the 15th",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "confirm-workspace-name",
+        "source": "To confirm, type the workspace name: fogbank-studio",
+        "status": "accepted",
+        "target": "للتأكيد، اكتب اسم مساحة العمل: fogbank-studio",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep fogbank-studio",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "dotted-handle",
+        "source": "Thanks to @jonah.ellery for reporting this bug.",
+        "status": "accepted",
+        "target": "شكراً على @jonah.ellery للاستعلام عن هذا الفيروس.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep @jonah.ellery",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "hashtag-parens",
+        "source": "Tag your listings (#plantswap) so neighbours can find them.",
+        "status": "accepted",
+        "target": "قم بتسمية إعلاناتك (#plantswap) حتى يجد الجيرانها.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep #plantswap",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "bang-command",
+        "source": "Type !rank in the chat to see your level.",
+        "status": "accepted",
+        "target": "النوع! رتب في المحادثة لمعرفة مستوى الخاص بك.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep !rank",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "todoist-things",
+        "source": "Sync your tasks with Todoist or Things.",
+        "status": "accepted",
+        "target": "مزامنة مهامك مع Todoist أو Things.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Todoist",
+            "pass": true
+          },
+          {
+            "check": "keep Things",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "bear-import",
+        "source": "Import notes from Bear, including tags and pinned notes.",
+        "status": "accepted",
+        "target": "استيراد الملاحظات من الدب، بما في ذلك العلامات والملاحظات المثبتة.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Bear",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "excel-numbers",
+        "source": "Open the sheet in Excel or Numbers to edit the totals.",
+        "status": "accepted",
+        "target": "افتح الصفحة في Excel أو الأرقام لتحرير الإجماليات.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Excel",
+            "pass": true
+          },
+          {
+            "check": "keep Numbers",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "monday-dot-com",
+        "source": "Sign in with your monday.com account to bring over your boards.",
+        "status": "review",
+        "target": "تسجيل الدخول مع حسابك على موقع \"مونداي\" لتقديم لوحاتك",
+        "issues": ["review name-lost: monday.com", "review name-lost: .com"],
+        "checks": [
+          {
+            "check": "keep monday.com",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "phone-models",
+        "source": "Tested on Galaxy S24 and Pixel 9.",
+        "status": "accepted",
+        "target": "اختبرت على الجالاكسي S24 و Pixel 9.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Galaxy S24",
+            "pass": false
+          },
+          {
+            "check": "keep Pixel 9",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "figma-link",
+        "source": "Paste a Figma link here to preview the frame.",
+        "status": "accepted",
+        "target": "ضعي رابط فيغما هنا لمشاهدة الإطار",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Figma",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "vscode-name",
+        "source": "Open the folder in Visual Studio Code to edit the theme.",
+        "status": "accepted",
+        "target": "افتح المجلد في Visual Studio Code لتحرير الموضوع.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Visual Studio Code",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "possessive-brand",
+        "source": "Wrenfield's new timeline shows every change in order.",
+        "status": "accepted",
+        "target": "خط زمني (ويرنفيلد) الجديد يظهر كل تغيير في الترتيب",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Wrenfield",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "bic-label",
+        "source": "BIC: COBADEFFXXX",
+        "status": "review",
+        "target": "(بيك) (كوباديففXXX)",
+        "issues": ["review no-context: a short label translated without its context"],
+        "checks": [
+          {
+            "check": "keep COBADEFFXXX",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-button-label",
+        "source": "Tap \"Add to cart\" and choose a size.",
+        "status": "review",
+        "target": "اضغط على \"إضافة إلى عربة\" واختيار الحجم.",
+        "issues": ["review name-lost: Add to cart"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-help-article",
+        "source": "Read \"How to split a bill with friends\" in the Help section.",
+        "status": "accepted",
+        "target": "اقرأ \"كيفية تقسيم الفاتورة مع الأصدقاء\" في قسم المساعدة.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "scare-quotes",
+        "source": "Our \"no questions asked\" returns cover 60 days.",
+        "status": "review",
+        "target": "عوائدنا \"لا تسأل أسئلة\" تغطي 60 يوماً.",
+        "issues": ["review name-lost: no questions asked"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-review-end",
+        "source": "One buyer in Leeds wrote: \"Arrived early and packed with care.\"",
+        "status": "rejected",
+        "target": "\"أوصلت مبكراً ومتعبئة بعناية\"",
+        "issues": ["reject commentary: the answer is in quotes that the source does not have"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-book-title",
+        "source": "This month the book club is reading \"The Quiet Orchard\".",
+        "status": "review",
+        "target": "هذا الشهر نادي الكتاب يقرأ \"بستان الأفاكهة الهادئ\"",
+        "issues": ["review name-lost: The Quiet Orchard"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-episode-title",
+        "source": "Listen to episode 12, \"Pricing Your First Product\", on any podcast app.",
+        "status": "review",
+        "target": "استمع إلى الحلقة 12، \"سعر منتجك الأول\"، على أي تطبيق البودكاست.",
+        "issues": ["review name-lost: Pricing Your First Product"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "single-quoted-advice",
+        "source": "The coach's tip for week one: 'Start slower than you think.'",
+        "status": "accepted",
+        "target": "نصيحة المدرب للأسبوع الأول: \"ابدأ أبطأ مما تظن\".",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caps-not",
+        "source": "Do NOT unplug the device while the update is running.",
+        "status": "accepted",
+        "target": "لا تقطع جهازك أثناء تشغيل التحديث.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caps-all",
+        "source": "This permanently erases ALL photos on the card.",
+        "status": "accepted",
+        "target": "هذا يُمحى بشكل دائم كل الصور على البطاقة.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caps-banner",
+        "source": "SUMMER SALE NOW ON",
+        "status": "accepted",
+        "target": "بيع الصيف الآن",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "approx-abbreviation",
+        "source": "Delivery in approx. 3 days.",
+        "status": "accepted",
+        "target": "التسليم في حوالي 3 أيام",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "ie-abbreviation",
+        "source": "Bring a valid document, i.e. a passport or driving licence.",
+        "status": "accepted",
+        "target": "إحضار وثيقة صالحة، أي جواز سفر أو رخصة قيادة.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "seat-number",
+        "source": "Seat No. 14 is by the window.",
+        "status": "accepted",
+        "target": "المقعد رقم 14 عند النافذة",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "asap",
+        "source": "Please reply ASAP so we can hold your room.",
+        "status": "accepted",
+        "target": "رجاءً أجب على الفور حتى نتمكن من احتفاظ غرفتك",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "fyi-label",
+        "source": "FYI: the office closes early before public holidays.",
+        "status": "accepted",
+        "target": "المكتب يغلق مبكراً قبل العطلات العامة",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "versus",
+        "source": "Compare plans: monthly vs. yearly",
+        "status": "accepted",
+        "target": "مقارنة الخطة: شهرية مقابل سنوية",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "cv-max-size",
+        "source": "Attach a CV or cover letter (max. 5 MB).",
+        "status": "accepted",
+        "target": "ضمنت سيرة سير الحياة أو خطاب ملف (حوالي 5 ميجا إم بي)",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "zip-code",
+        "source": "Enter your ZIP code to see delivery times.",
+        "status": "accepted",
+        "target": "ادخل رمز البريد الخاص بك لمعرفة أوقات التسليم.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "q-and-a",
+        "source": "Join the live Q&A after the talk.",
+        "status": "accepted",
+        "target": "انضموا إلى المناقشة مباشرة بعد المحادثة",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "diy-kits",
+        "source": "DIY kits ship with every tool you need.",
+        "status": "accepted",
+        "target": "أجهزة DIY شحن مع كل الأدوات التي تحتاجها.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "decades-apostrophe",
+        "source": "Denim from the '90s is back in our autumn range.",
+        "status": "accepted",
+        "target": "الدينيم من التسعينات عاد إلى نطاقنا الخريفي",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "century",
+        "source": "Restored chairs from the late 19th century.",
+        "status": "accepted",
+        "target": "كرسيات تم استعادتها من أواخر القرن التاسع عشر",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "roman-chapter",
+        "source": "Chapter IV is now available to read.",
+        "status": "accepted",
+        "target": "الفصل الرابع متاح الآن للقراءة",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "battery-watts",
+        "source": "The battery lasts up to 18 hours and charges at 65 W.",
+        "status": "accepted",
+        "target": "البطارية تستمر حتى 18 ساعة وتشحن عند 65 واط",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "imperial-units",
+        "source": "The box measures 12 x 8 inches and weighs 3 lb.",
+        "status": "accepted",
+        "target": "القنينة تبلغ 12 × 8 بوصة ويزن 3 رطل",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "storage-temperature",
+        "source": "Store below 25 °C, away from sunlight.",
+        "status": "accepted",
+        "target": "تخزن تحت 25 درجة مئوية بعيدا عن أشعة الشمس.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "us-date",
+        "source": "Your trial ends on 12/31/2026.",
+        "status": "review",
+        "target": "محاكمتك تنتهي في 12/31/2026.",
+        "issues": ["review date-order: 12/31/2026 is month/day/year, but ar reads day/month/year"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "date-range",
+        "source": "Classes start on 6 October and end in mid-December.",
+        "status": "accepted",
+        "target": "تبدأ الدورات في 6 أكتوبر وتنتهي في منتصف ديسمبر.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "short-month-label",
+        "source": "Next payment: 3 Feb 2027",
+        "status": "accepted",
+        "target": "الدفع التالي: 3 فبراير 2027",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "weekday-short-forms",
+        "source": "Open Mon to Sat, 9:00 to 18:00.",
+        "status": "accepted",
+        "target": "مفتوح من الاثنين إلى السبت، 9: 00 إلى 18: 00.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "dollar-refund",
+        "source": "Your refund of $1,249.50 is on its way.",
+        "status": "rejected",
+        "target": "استردادك البالغ 1249 دولار في الطريق",
+        "issues": ["reject value-lost: 1249.5"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "euro-shipping",
+        "source": "Shipping costs €4.99 within Ireland.",
+        "status": "accepted",
+        "target": "تكلفة الشحن 4.99 يورو داخل أيرلندا.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "pound-threshold",
+        "source": "Spend another £20 to get free delivery.",
+        "status": "accepted",
+        "target": "إنفق 20 جنيه إسترليني آخر للحصول على التسليم المجانى",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "battery-percent",
+        "source": "Battery at 12%. Plug in soon.",
+        "status": "accepted",
+        "target": "البطارية عند 12٪ -أدخل قريباً",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "million-users",
+        "source": "Over 2.5 million people use the app every month.",
+        "status": "accepted",
+        "target": "أكثر من 2.5 مليون شخص يستخدمون التطبيق كل شهر.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "feature-quick-add",
+        "source": "Use Quick Add to create a task from anywhere.",
+        "status": "accepted",
+        "target": "استخدم Quick Add لإنشاء مهمة من أي مكان.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "dark-mode-start",
+        "source": "Dark Mode is now on for all your devices.",
+        "status": "accepted",
+        "target": "وضع الظلام يعمل الآن لجميع أجهزتك",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "gold-members",
+        "source": "Gold members get early access to every sale.",
+        "status": "accepted",
+        "target": "أعضاء الذهب يحصلون على إمكانية الوصول المبكر إلى كل مبيعات",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "status-label",
+        "source": "Status: Delivered",
+        "status": "review",
+        "target": "حالة: تم تسليمها",
+        "issues": ["review no-context: a short label translated without its context"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "faq-heading",
+        "source": "Frequently Asked Questions",
+        "status": "accepted",
+        "target": "الأسئلة المتكررة",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "danube-tours",
+        "source": "Boat tours on the Danube run from spring to autumn.",
+        "status": "accepted",
+        "target": "جولات القوارب على نهر الدناوب تمر من الربيع إلى الخريف.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "professor-title",
+        "source": "Prof. Lindqvist will lead the workshop.",
+        "status": "accepted",
+        "target": "سيقود البروفيسور (ليندكفيست) ورشة العمل",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "boxing-day",
+        "source": "Orders placed after 20 December arrive after Boxing Day.",
+        "status": "accepted",
+        "target": "الطلبات التي تم تقديمها بعد 20 ديسمبر تأتي بعد يوم المباراة",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caption-languages",
+        "source": "Captions are available in Portuguese and Tamil.",
+        "status": "accepted",
+        "target": "تحتوي الرسوم باللغة البرتغالية والتاملية.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "dutch-belgian",
+        "source": "Dutch and Belgian customers can pay by bank transfer.",
+        "status": "accepted",
+        "target": "يمكن للعملاء الهولنديين والبلجيكيين دفعها عن طريق التحويل المصرفي.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "august-orders",
+        "source": "August orders ship from our new warehouse.",
+        "status": "accepted",
+        "target": "أغسطس يأمر بحرية من مستودعنا الجديد",
+        "issues": [],
+        "checks": []
+      }
+    ],
+    "references": []
+  }
+}

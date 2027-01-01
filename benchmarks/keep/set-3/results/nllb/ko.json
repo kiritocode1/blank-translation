@@ -1,0 +1,1234 @@
+{
+  "engine": "nllb",
+  "language": "ko",
+  "run": {
+    "language": "ko",
+    "load": {
+      "wallSeconds": 0.5438269170001149,
+      "cpuSeconds": 1.996287,
+      "characters": 13,
+      "messages": 1
+    },
+    "suites": {
+      "wallSeconds": 193.59493770799995,
+      "cpuSeconds": 639.9628,
+      "characters": 5008,
+      "messages": 101
+    },
+    "cases": [
+      {
+        "suite": "held3-keep",
+        "id": "pnpm-lint",
+        "source": "If the build fails, run pnpm run lint and fix what it reports.",
+        "status": "review",
+        "target": "빌드 실패하면 PNPM를 실행하고 리트를 실행하고 보고된 것을 수정하십시오.",
+        "issues": ["review name-lost: pnpm run lint"],
+        "checks": [
+          {
+            "check": "keep pnpm run lint",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "go-mod-start",
+        "source": "go mod tidy removes modules your code no longer imports.",
+        "status": "accepted",
+        "target": "Go Mod 정돈으로 이동하면 모듈을 제거하고 코드가 더 이상 수입되지 않습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep go mod tidy",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "rustup-no-stop",
+        "source": "Your toolchain is out of date. Run rustup update stable",
+        "status": "review",
+        "target": "도구 사슬은 쓸모가 없어 스톱 업데이트를 실행하는 것은 안정적입니다",
+        "issues": ["review name-lost: rustup update stable"],
+        "checks": [
+          {
+            "check": "keep rustup update stable",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "venv-flag-path",
+        "source": "Create a virtual environment with python -m venv .venv before you add packages.",
+        "status": "accepted",
+        "target": "패키지를 추가하기 전에 python -m venv.venv로 가상 환경을 생성하십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep python -m venv .venv",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "ssh-keygen-parens",
+        "source": "Generate a new key (ssh-keygen -t ed25519) and paste the public half below.",
+        "status": "accepted",
+        "target": "새로운 키 (ssh-keygen -t ed25519) 를 생성하고 아래의 공개 키를 반 붙여넣으십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ssh-keygen -t ed25519",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "palette-shortcut-start",
+        "source": "Cmd+Shift+P opens the palette, where you can search every action.",
+        "status": "rejected",
+        "target": "Cmd+Shift+P는 패レット 열고, 모든 동작을 검색할 수 있습니다.",
+        "issues": ["reject wrong-script: letters from another script: レット"],
+        "checks": [
+          {
+            "check": "keep Cmd+Shift+P",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "folder-shortcut-label",
+        "source": "New folder: Alt+Shift+N",
+        "status": "accepted",
+        "target": "새로운 폴더: Alt+Shift+N",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Alt+Shift+N",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "readme-file",
+        "source": "Setup steps are in README.md at the top of the project.",
+        "status": "accepted",
+        "target": "설비 단계들은 프로젝트의 상단에 있는 README.md에 있습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep README.md",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "pyproject-file",
+        "source": "Add the package to pyproject.toml under dependencies.",
+        "status": "accepted",
+        "target": "의존성 부문에서 pyproject.toml에 패키지를 추가하십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep pyproject.toml",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "backup-zip-date",
+        "source": "Your backup is ready: backup-2026-12-01.zip (148 MB)",
+        "status": "review",
+        "target": "백업 준비: 백업-2026-12-01.zip (148 MB)",
+        "issues": ["review name-lost: backup-2026-12-01.zip"],
+        "checks": [
+          {
+            "check": "keep backup-2026-12-01.zip",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "subtitle-file",
+        "source": "Upload subtitles_es.srt to add Spanish captions.",
+        "status": "accepted",
+        "target": "스페인어 자막을 추가하기 위해 subtitles_es.srt을 업로드하십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep subtitles_es.srt",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "calendar-file-end",
+        "source": "Add the schedule to your calendar by opening team-offsite.ics.",
+        "status": "review",
+        "target": "팀-오프시트.이츠를 열고 일정에 일정을 추가하십시오.",
+        "issues": ["review name-lost: team-offsite.ics", "review name-lost: .ics"],
+        "checks": [
+          {
+            "check": "keep team-offsite.ics",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "nginx-log-path",
+        "source": "Check /var/log/nginx/error.log for the full message.",
+        "status": "accepted",
+        "target": "전체 메시지에 대한 /var/log/nginx/error.log를 확인합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep /var/log/nginx/error.log",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "downloads-path",
+        "source": "Your export was saved to ~/Downloads/exports",
+        "status": "accepted",
+        "target": "당신의 수출은 ~/ 다운로드/ 수출에 저장되었습니다",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ~/Downloads/exports",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "appdata-path",
+        "source": "Clear the cache by deleting %APPDATA%\\Wrenfield\\cache and reopening the app.",
+        "status": "accepted",
+        "target": "%APPDATA%\\Wrenfield\\cache를 삭제하고 앱을 다시 열어 캐시를 삭제합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep %APPDATA%\\Wrenfield\\cache",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "https-url",
+        "source": "Manage your invoices at https://app.quarrylane.com/account/invoices at any time.",
+        "status": "review",
+        "target": "언제든 https://app.quarrylane.com/account/invoices에서 청구서를 관리하십시오.",
+        "issues": ["review new-url: https://app.quarrylane.com/account/invoices에서"],
+        "checks": [
+          {
+            "check": "keep https://app.quarrylane.com/account/invoices",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "no-reply-email",
+        "source": "Add no-reply@sablecove.net to your contacts so our emails do not land in spam.",
+        "status": "accepted",
+        "target": "연락처에 no-reply@sablecove.net을 추가하여 우리의 이메일들이 스팸으로 떨어지지 않도록 합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep no-reply@sablecove.net",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "router-ip",
+        "source": "Open 192.168.0.1 in your browser to reach the router settings.",
+        "status": "accepted",
+        "target": "라우터 설정에 액세스하기 위해 브라우저에서 192.168.0.1을 열십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 192.168.0.1",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "api-base-semicolon",
+        "source": "All requests now go to api.tinmarsh.dev/v2; the old address stops working next month.",
+        "status": "accepted",
+        "target": "모든 요청은 이제 api.tinmarsh.dev/v2로 이동합니다. 이전 주소는 다음 달 작동하지 않습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep api.tinmarsh.dev/v2",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "env-assignment",
+        "source": "Set NODE_ENV=production before you build for release.",
+        "status": "accepted",
+        "target": "출시하기 전에 NODE_ENV=production를 설정합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep NODE_ENV=production",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "secret-prefix-parens",
+        "source": "Paste the signing secret (it starts with whsec_) into the field below.",
+        "status": "accepted",
+        "target": "서명 비밀 (whsec_로 시작됩니다) 를 아래 필드에 붙여넣으십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep whsec_",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "camel-key-false",
+        "source": "Set autoSave to false in your workspace file if you prefer to save by hand.",
+        "status": "review",
+        "target": "작업 공간 파일에서 자동 저장을 false로 설정하면 손으로 저장하는 것을 선호합니다.",
+        "issues": ["review name-lost: autoSave"],
+        "checks": [
+          {
+            "check": "keep autoSave",
+            "pass": false
+          },
+          {
+            "check": "keep false",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "dotted-setting",
+        "source": "Change editor.fontSize to make the text in every tab larger.",
+        "status": "review",
+        "target": "각 탭의 텍스트를 더 크게 만들기 위해 editor.font 사이즈를 변경합니다.",
+        "issues": ["review name-lost: editor.fontSize"],
+        "checks": [
+          {
+            "check": "keep editor.fontSize",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "handler-call",
+        "source": "This form has no onSubmit() handler yet, so nothing happens when people press Send.",
+        "status": "review",
+        "target": "이 양식은 아직 OnSubmit (Submit) 를 처리하지 않으므로 사람들이 전송을 누르면 아무 일도 일어나지 않습니다.",
+        "issues": ["review name-lost: onSubmit"],
+        "checks": [
+          {
+            "check": "keep onSubmit()",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "slow-query",
+        "source": "Slow query: SELECT id FROM orders WHERE paid = 0 took 4.2 seconds.",
+        "status": "accepted",
+        "target": "느린 질의: 지불된 주문에서 ID를 선택하십시오 = 0은 4.2초를 걸렸습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep SELECT id FROM orders WHERE paid = 0",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "conn-refused-parens",
+        "source": "Could not reach the database (ECONNREFUSED).",
+        "status": "accepted",
+        "target": "데이터베이스에 접속할 수 없었습니다 (ECONNREFUSED).",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ECONNREFUSED",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "decline-code",
+        "source": "Payment declined with code do_not_honor. Ask your bank why.",
+        "status": "accepted",
+        "target": "지불은 코드 do_not_honor로 거절되었습니다. 왜 그런지 은행에게 물어봐",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep do_not_honor",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "invoice-id",
+        "source": "Invoice INV-2026-0091 was sent to your accountant.",
+        "status": "accepted",
+        "target": "인보 2026-0091 청구서는 회계자에게 보내졌습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep INV-2026-0091",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "workspace-uuid",
+        "source": "Workspace ID: 3f9a2c71-8d4e-4b0a-9c55-1e7d2a6b0f13",
+        "status": "review",
+        "target": "작업장 ID: 3f9a2c71-8d4e-4b0a-9c55-1e7d2a6b0f13",
+        "issues": ["review untranslated: 7 of 8 words are the same as the source"],
+        "checks": [
+          {
+            "check": "keep 3f9a2c71-8d4e-4b0a-9c55-1e7d2a6b0f13",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "booking-reference",
+        "source": "Your booking reference is HQMZRT. Show it at the desk.",
+        "status": "accepted",
+        "target": "예약 참고자료는 HQMZRT입니다. 책상에 보여줘",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep HQMZRT",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "tracking-carrier",
+        "source": "Tracking number 1Z84E7V20398765413 (UPS)",
+        "status": "accepted",
+        "target": "추적 번호 1Z84E7V20398765413 (UPS)",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 1Z84E7V20398765413",
+            "pass": true
+          },
+          {
+            "check": "keep UPS",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "licence-key",
+        "source": "Licence key K7P2-9WXM-4TQD-H8RL is already in use on two devices.",
+        "status": "accepted",
+        "target": "라이센스 키 K7P2-9WXM-4TQD-H8RL는 이미 두 장치에서 사용되고 있습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep K7P2-9WXM-4TQD-H8RL",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "branch-name",
+        "source": "Branch fix/login-loop is 3 commits behind.",
+        "status": "review",
+        "target": "분자 수정/ 로그인 루프는 3개의 컴백이 뒤쪽에 있습니다.",
+        "issues": ["review name-lost: fix/login-loop"],
+        "checks": [
+          {
+            "check": "keep fix/login-loop",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "container-image",
+        "source": "Pull ghcr.io/marrowlabs/agent:latest to get the newest agent.",
+        "status": "rejected",
+        "target": "어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어, 어,",
+        "issues": [
+          "review name-lost: ghcr.io/marrowlabs/agent",
+          "review name-lost: .io",
+          "reject repetition: the same word three times in a row"
+        ],
+        "checks": [
+          {
+            "check": "keep ghcr.io/marrowlabs/agent:latest",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "cron-schedule",
+        "source": "Runs on the schedule 0 9 * * 1 (weekly, at 9:00).",
+        "status": "accepted",
+        "target": "일정을 따라 실행됩니다 0 9 * * 1 (주간, 9: 00).",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 0 9 * * 1",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "file-pattern",
+        "source": "Only files that match ^scan_\\d+\\.tif$ are imported.",
+        "status": "accepted",
+        "target": "이산화 파일은 ^scan_\\d+\\.tif$에 해당하는 파일만 수입된다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ^scan_\\d+\\.tif$",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "merge-tag",
+        "source": "Insert *|FNAME|* in the subject line to greet each reader by name.",
+        "status": "accepted",
+        "target": "주제가 된 문자에 각 독자를 이름대로 인사하기 위해 *FNAME*를 삽입하십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep *|FNAME|*",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "emoji-shortcode",
+        "source": "React with :thumbsup: to approve the request.",
+        "status": "accepted",
+        "target": ":thumbsup: 요청에 동의하기 위해 반응합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep :thumbsup:",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "quoted-folder-name",
+        "source": "Renamed the folder to \"Tax stuff 2026\".",
+        "status": "review",
+        "target": "폴더를 \"2026년 세금 물건\"로 바꾸어",
+        "issues": ["review name-lost: Tax stuff 2026"],
+        "checks": [
+          {
+            "check": "keep Tax stuff 2026",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "quoted-network-name",
+        "source": "Connected to \"Attic Router 5G\". The signal is strong.",
+        "status": "review",
+        "target": "\"아티크 라우터 5G\"에 연결된 신호가 강해",
+        "issues": ["review name-lost: Attic Router 5G"],
+        "checks": [
+          {
+            "check": "keep Attic Router 5G",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "single-quoted-search",
+        "source": "No contacts match 'mum'.",
+        "status": "accepted",
+        "target": "'엄마'와 일치하는 연락처가 없습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep mum",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "curly-quoted-status",
+        "source": "Your status is set to “On leave until the 15th” for everyone in the team.",
+        "status": "review",
+        "target": "팀원이라면 15일까지 휴가를 받을 수 있습니다.",
+        "issues": ["review name-lost: On leave until the 15th"],
+        "checks": [
+          {
+            "check": "keep On leave until the 15th",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "confirm-workspace-name",
+        "source": "To confirm, type the workspace name: fogbank-studio",
+        "status": "accepted",
+        "target": "확인하려면 작업 공간 이름을 입력하세요: fogbank-studio",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep fogbank-studio",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "dotted-handle",
+        "source": "Thanks to @jonah.ellery for reporting this bug.",
+        "status": "accepted",
+        "target": "이 버그를 보고한 @jonah.ellery에게 감사드립니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep @jonah.ellery",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "hashtag-parens",
+        "source": "Tag your listings (#plantswap) so neighbours can find them.",
+        "status": "accepted",
+        "target": "이웃들이 찾을 수 있도록 목록 (#플랜츠스wap) 을 태그하세요.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep #plantswap",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "bang-command",
+        "source": "Type !rank in the chat to see your level.",
+        "status": "accepted",
+        "target": "- 타입! 차트에서 당신의 수준을 확인하기 위해",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep !rank",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "todoist-things",
+        "source": "Sync your tasks with Todoist or Things.",
+        "status": "accepted",
+        "target": "작업들을 Todoist 또는 Things로 동기화하세요.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Todoist",
+            "pass": true
+          },
+          {
+            "check": "keep Things",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "bear-import",
+        "source": "Import notes from Bear, including tags and pinned notes.",
+        "status": "accepted",
+        "target": "베어에서 메모를 수입하고, 태그와 꽂힌 메모를 포함합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Bear",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "excel-numbers",
+        "source": "Open the sheet in Excel or Numbers to edit the totals.",
+        "status": "accepted",
+        "target": "전체를 편집하기 위해 Excel 또는 숫자에서 시트를 열십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Excel",
+            "pass": true
+          },
+          {
+            "check": "keep Numbers",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "monday-dot-com",
+        "source": "Sign in with your monday.com account to bring over your boards.",
+        "status": "review",
+        "target": "월요일.com 계정을 통해 로그인해 보드를 가져오세요",
+        "issues": ["review name-lost: monday.com"],
+        "checks": [
+          {
+            "check": "keep monday.com",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "phone-models",
+        "source": "Tested on Galaxy S24 and Pixel 9.",
+        "status": "accepted",
+        "target": "갤럭시 S24와 픽셀 9에서 테스트되었습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Galaxy S24",
+            "pass": false
+          },
+          {
+            "check": "keep Pixel 9",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "figma-link",
+        "source": "Paste a Figma link here to preview the frame.",
+        "status": "accepted",
+        "target": "프레임을 미리 보기 위해 여기 피그마 링크를 붙여주세요.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Figma",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "vscode-name",
+        "source": "Open the folder in Visual Studio Code to edit the theme.",
+        "status": "accepted",
+        "target": "주제를 편집하기 위해 Visual Studio Code에서 폴더를 열십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Visual Studio Code",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "possessive-brand",
+        "source": "Wrenfield's new timeline shows every change in order.",
+        "status": "accepted",
+        "target": "웬필드의 새로운 시간표는 모든 순서 변화를 보여줍니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Wrenfield",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "bic-label",
+        "source": "BIC: COBADEFFXXX",
+        "status": "review",
+        "target": "BIC: COBADEFFXXX",
+        "issues": [
+          "review wrong-script: no Korean letters, which ko uses",
+          "review unchanged: same as the source",
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "keep COBADEFFXXX",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-button-label",
+        "source": "Tap \"Add to cart\" and choose a size.",
+        "status": "review",
+        "target": "\"카구에 추가\"를 누르면 크기를 선택하세요.",
+        "issues": ["review name-lost: Add to cart"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-help-article",
+        "source": "Read \"How to split a bill with friends\" in the Help section.",
+        "status": "accepted",
+        "target": "도움말 섹션 에서 \"친구 들 과 청구서를 공유 하는 방법\"을 읽어 보십시오.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "scare-quotes",
+        "source": "Our \"no questions asked\" returns cover 60 days.",
+        "status": "review",
+        "target": "우리의 \"아무 질문도 하지 않는다\"는 환불은 60일입니다.",
+        "issues": ["review name-lost: no questions asked"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-review-end",
+        "source": "One buyer in Leeds wrote: \"Arrived early and packed with care.\"",
+        "status": "accepted",
+        "target": "리즈 에 사는 한 사람 은 \"아침 에 도착 하고 조심 스럽게 포장 한 것\"이라고 썼다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-book-title",
+        "source": "This month the book club is reading \"The Quiet Orchard\".",
+        "status": "review",
+        "target": "이달 책 클럽에서는 \"침묵한 과목원\"을 읽습니다.",
+        "issues": ["review name-lost: The Quiet Orchard"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-episode-title",
+        "source": "Listen to episode 12, \"Pricing Your First Product\", on any podcast app.",
+        "status": "review",
+        "target": "에피소드 12을 들어보세요. \"첫 제품 가격을 매기는 것\"은 모든 포드캐스트 앱에서 볼 수 있습니다.",
+        "issues": ["review name-lost: Pricing Your First Product"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "single-quoted-advice",
+        "source": "The coach's tip for week one: 'Start slower than you think.'",
+        "status": "accepted",
+        "target": "주 1 에 대한 코치의 팁: '생각보다 느리게 시작하라.''",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caps-not",
+        "source": "Do NOT unplug the device while the update is running.",
+        "status": "accepted",
+        "target": "업데이트가 실행되는 동안 장치를 꺼내지 마십시오.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caps-all",
+        "source": "This permanently erases ALL photos on the card.",
+        "status": "accepted",
+        "target": "이 방법은 카드의 모든 사진을 영구적으로 삭제합니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caps-banner",
+        "source": "SUMMER SALE NOW ON",
+        "status": "accepted",
+        "target": "여름 판매가 시작되었습니다",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "approx-abbreviation",
+        "source": "Delivery in approx. 3 days.",
+        "status": "accepted",
+        "target": "약 3일 안에 배달",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "ie-abbreviation",
+        "source": "Bring a valid document, i.e. a passport or driving licence.",
+        "status": "accepted",
+        "target": "유효한 서류, 즉 여권이나 운전면허증을 가져오십시오.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "seat-number",
+        "source": "Seat No. 14 is by the window.",
+        "status": "accepted",
+        "target": "좌석 14번은 창문 옆에 있어요",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "asap",
+        "source": "Please reply ASAP so we can hold your room.",
+        "status": "accepted",
+        "target": "최대한 빨리 답해 주세요.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "fyi-label",
+        "source": "FYI: the office closes early before public holidays.",
+        "status": "accepted",
+        "target": "알수있으면 공휴일 전에 사무실이 일찍 닫습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "versus",
+        "source": "Compare plans: monthly vs. yearly",
+        "status": "accepted",
+        "target": "월간과 연간 계획을 비교",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "cv-max-size",
+        "source": "Attach a CV or cover letter (max. 5 MB).",
+        "status": "accepted",
+        "target": "CV 또는 응시 편지를 첨부하십시오 (최고. 5 MB)",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "zip-code",
+        "source": "Enter your ZIP code to see delivery times.",
+        "status": "accepted",
+        "target": "배송 시간을 확인하기 위해 우편번호를 입력하세요.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "q-and-a",
+        "source": "Join the live Q&A after the talk.",
+        "status": "accepted",
+        "target": "강연 후 실시간 Q&A에 참여하세요.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "diy-kits",
+        "source": "DIY kits ship with every tool you need.",
+        "status": "accepted",
+        "target": "필요한 모든 도구를 가지고 DIY 키트 배포.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "decades-apostrophe",
+        "source": "Denim from the '90s is back in our autumn range.",
+        "status": "accepted",
+        "target": "90년대 데니마는 가을에 다시 올랐어요",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "century",
+        "source": "Restored chairs from the late 19th century.",
+        "status": "accepted",
+        "target": "19세기 후반의 복원 의자",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "roman-chapter",
+        "source": "Chapter IV is now available to read.",
+        "status": "accepted",
+        "target": "제4장 이 이제 읽을 수 있습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "battery-watts",
+        "source": "The battery lasts up to 18 hours and charges at 65 W.",
+        "status": "accepted",
+        "target": "배터리는 최대 18시간 동안 작동하며 65W로 충전됩니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "imperial-units",
+        "source": "The box measures 12 x 8 inches and weighs 3 lb.",
+        "status": "accepted",
+        "target": "상자는 12 x 8 인치이고 무게는 3 파운드입니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "storage-temperature",
+        "source": "Store below 25 °C, away from sunlight.",
+        "status": "accepted",
+        "target": "25°C 이하로 보관하고 햇빛으로부터 멀리 떨어져 보관합니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "us-date",
+        "source": "Your trial ends on 12/31/2026.",
+        "status": "accepted",
+        "target": "재판은 2026년 31월 12일에 끝납니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "date-range",
+        "source": "Classes start on 6 October and end in mid-December.",
+        "status": "accepted",
+        "target": "수업은 10월 6일부터 12월 중순에 끝난다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "short-month-label",
+        "source": "Next payment: 3 Feb 2027",
+        "status": "accepted",
+        "target": "다음 지불: 2027년 2월 3일",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "weekday-short-forms",
+        "source": "Open Mon to Sat, 9:00 to 18:00.",
+        "status": "accepted",
+        "target": "월~토요일 9시~18시까지 오픈합니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "dollar-refund",
+        "source": "Your refund of $1,249.50 is on its way.",
+        "status": "rejected",
+        "target": "1249달러의 환불이 오고 있습니다.",
+        "issues": ["reject value-lost: 1249.5"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "euro-shipping",
+        "source": "Shipping costs €4.99 within Ireland.",
+        "status": "accepted",
+        "target": "아일랜드 내에서 배송 비용은 4.99 유로입니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "pound-threshold",
+        "source": "Spend another £20 to get free delivery.",
+        "status": "accepted",
+        "target": "무료 배송을 위해 20 파운드를 더 써보세요.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "battery-percent",
+        "source": "Battery at 12%. Plug in soon.",
+        "status": "accepted",
+        "target": "배터리 12% 곧 연결해",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "million-users",
+        "source": "Over 2.5 million people use the app every month.",
+        "status": "rejected",
+        "target": "2천500만 명이 넘는 사람들이 매달 앱을 사용합니다.",
+        "issues": ["reject value-lost: 2.5"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "feature-quick-add",
+        "source": "Use Quick Add to create a task from anywhere.",
+        "status": "accepted",
+        "target": "어디서나 작업을 생성하려면 빠른 추가를 사용하십시오.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "dark-mode-start",
+        "source": "Dark Mode is now on for all your devices.",
+        "status": "accepted",
+        "target": "이제 모든 장치에 어두운 모드가 켜져 있습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "gold-members",
+        "source": "Gold members get early access to every sale.",
+        "status": "accepted",
+        "target": "골드 멤버들은 모든 판매에 조기 접근할 수 있습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "status-label",
+        "source": "Status: Delivered",
+        "status": "review",
+        "target": "상태: 배달",
+        "issues": ["review no-context: a short label translated without its context"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "faq-heading",
+        "source": "Frequently Asked Questions",
+        "status": "accepted",
+        "target": "자주 묻는 질문",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "danube-tours",
+        "source": "Boat tours on the Danube run from spring to autumn.",
+        "status": "accepted",
+        "target": "다뉴브 강에서 보트 투어는 봄부터 가을까지 진행됩니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "professor-title",
+        "source": "Prof. Lindqvist will lead the workshop.",
+        "status": "accepted",
+        "target": "린드크비스트 교수는 워크숍을 이끌 것입니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "boxing-day",
+        "source": "Orders placed after 20 December arrive after Boxing Day.",
+        "status": "accepted",
+        "target": "12월 20일 이후 주문이 Boxing Day 이후 도착합니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caption-languages",
+        "source": "Captions are available in Portuguese and Tamil.",
+        "status": "accepted",
+        "target": "표본은 포르투갈어와 타밀어로 제공됩니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "dutch-belgian",
+        "source": "Dutch and Belgian customers can pay by bank transfer.",
+        "status": "accepted",
+        "target": "네덜란드 및 벨기에 고객은 은행 송금으로 지불 할 수 있습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "august-orders",
+        "source": "August orders ship from our new warehouse.",
+        "status": "accepted",
+        "target": "아구스트는 새로운 창고에서 배포를 주문합니다.",
+        "issues": [],
+        "checks": []
+      }
+    ],
+    "references": []
+  }
+}
