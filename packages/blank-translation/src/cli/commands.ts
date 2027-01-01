@@ -71,14 +71,15 @@ export const translate = Effect.fn('translate')(function* (input: CommandInput) 
         ...input.client,
       });
       // The models before the one that failed go on, which can take minutes. Say at once what is wrong.
-      if (models[0]?.local && models.length > 1) {
-        yield* Deferred.await(client.fatal).pipe(
-          Effect.catchTag('ModelFatal', ({ message }) =>
+      yield* Deferred.await(client.fatal).pipe(
+        Effect.catchTag('ModelFatal', ({ message }) =>
+          Effect.when(
             out.line(`A model stopped, and the ones before it go on: ${message}`),
+            client.goesOn,
           ),
-          Effect.forkScoped,
-        );
-      }
+        ),
+        Effect.forkScoped,
+      );
       const done = yield* Effect.forEach(
         waiting,
         (locale) => translateLocale(locale, messages, input, client),

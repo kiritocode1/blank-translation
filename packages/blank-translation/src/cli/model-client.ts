@@ -171,7 +171,7 @@ export const makeModelClient = Effect.fn('makeModelClient')(function* (
         Semaphore.withPermit(permits),
         Effect.tapError((error) =>
           error._tag === 'ModelFatal'
-            ? Effect.forEach([fatal, ...stops.slice(index)], (one) => Deferred.fail(one, error), {
+            ? Effect.forEach([...stops.slice(index), fatal], (one) => Deferred.fail(one, error), {
                 discard: true,
               })
             : Effect.void,
@@ -198,5 +198,8 @@ export const makeModelClient = Effect.fn('makeModelClient')(function* (
     return plain.length === 1 && plain[0] ? plain[0] : plain;
   };
 
-  return { asModel, fatal, translate };
+  /** True while the first model can work, also after a later one had a fatal error. */
+  const goesOn = Effect.map(Deferred.isDone(stops[0] ?? fatal), (stopped) => !stopped);
+
+  return { asModel, fatal, goesOn, translate };
 });
