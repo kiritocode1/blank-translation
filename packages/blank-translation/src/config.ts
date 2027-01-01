@@ -1,9 +1,8 @@
 import type { Terms } from './check/terms.ts';
 import { BlankTranslationError } from './errors.ts';
+import { type Model, modelProblem, readModels, type SourceMessage } from './model.ts';
 import {
   type MeaningCheck,
-  type Model,
-  type SourceMessage,
   type TranslateOptions,
   type TranslateResult,
   translateMessages,
@@ -16,7 +15,8 @@ export type Config<Locale extends string> = {
   readonly locales: readonly Locale[];
   /**
    * `aiSdk(...)` from `blank-translation/ai-sdk`, `localModel()` from `blank-translation/local`, or
-   * your own function. Give a list to try them in order: `[localModel(), aiSdk('...')]` translates
+   * your own: a function for a hosted model, or an object that says what it reads and where it runs, such as
+   * `{ reads: 'sentences', runsOn: 'service', translate }` for a translation API. Give a list to try them in order: `[localModel(), aiSdk('...')]` translates
    * what it can on this computer and sends the rest to the hosted model.
    */
   readonly model: Model | readonly Model[];
@@ -84,8 +84,8 @@ export function blankTranslation<const Locale extends string>(
     fail(`locales must include the source locale "${sourceLocale}"`);
   if (new Set(locales).size !== locales.length) fail('locales has the same locale twice');
   const models: readonly unknown[] = Array.isArray(model) ? model : [model];
-  if (models.length === 0 || models.some((m) => typeof m !== 'function'))
-    fail('model must be a function, such as aiSdk("provider/model"), or a list of them');
+  if (!models.length) fail('model is an empty list');
+  for (const problem of models.map(modelProblem)) if (problem) fail(problem);
   if (concurrency !== undefined && !(Number.isInteger(concurrency) && concurrency > 0))
     fail('concurrency must be a whole number above 0');
   if (meaning !== undefined && typeof meaning !== 'function')
@@ -121,7 +121,7 @@ export function blankTranslation<const Locale extends string>(
     ...(meaning ? { meaning } : {}),
     translateMessages: ({ to, messages, onBatch }) =>
       translateMessages({
-        model,
+        models: readModels(model),
         from: sourceLocale,
         to,
         messages,

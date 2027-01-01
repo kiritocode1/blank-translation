@@ -1,5 +1,10 @@
 import { printMessage } from '../../packages/blank-translation/src/message.ts';
-import { type Model, translateMessages } from '../../packages/blank-translation/src/translate.ts';
+import {
+  type Model,
+  type ReadyModel,
+  readModels,
+} from '../../packages/blank-translation/src/model.ts';
+import { translateMessages } from '../../packages/blank-translation/src/translate.ts';
 import type { Language, Suite } from './case.ts';
 import { type CheckResult, plain, runChecks } from './checks.ts';
 import { chrF } from './chrf.ts';
@@ -63,7 +68,10 @@ export async function runLanguage(options: {
   const to = language;
 
   const load = await measure(meter, () =>
-    meter.model({ from: 'en', to, messages: [{ id: 'warm-up', source: 'Hello, world.' }] }),
+    meter.model.ask(
+      { from: 'en', to, messages: [{ id: 'warm-up', source: 'Hello, world.' }] },
+      false,
+    ),
   );
 
   const messages = suites.flatMap((suite) =>
@@ -75,7 +83,7 @@ export async function runLanguage(options: {
   );
   let results: Awaited<ReturnType<typeof translateMessages>> = [];
   const suiteUsage = await measure(meter, async () => {
-    results = await translateMessages({ model: meter.model, from: 'en', to, messages });
+    results = await translateMessages({ models: [meter.model], from: 'en', to, messages });
   });
   const byId = new Map(results.map((result) => [result.id, result]));
   const cases = suites.flatMap((suite) =>
@@ -120,7 +128,7 @@ export async function runLanguage(options: {
     }));
     let done: Awaited<ReturnType<typeof translateMessages>> = [];
     const usage = await measure(meter, async () => {
-      done = await translateMessages({ model: meter.model, from: 'en', to, messages });
+      done = await translateMessages({ models: [meter.model], from: 'en', to, messages });
     });
     const hypotheses = messages.map(({ id }) => plain(meter.answers.get(id) ?? ''));
     options.onSentences?.(
@@ -146,7 +154,7 @@ export async function runLanguage(options: {
 }
 
 type Meter = {
-  readonly model: Model;
+  readonly model: ReadyModel;
   /** The last answer for each id, also when the checker rejected it. */
   readonly answers: Map<string, string>;
   characters: number;
@@ -155,13 +163,16 @@ type Meter = {
 
 /** Wraps a model to keep its raw answers and count the text it translated. */
 function metered(model: Model): Meter {
+  const [ready] = readModels(model);
+  if (!ready) throw new Error('no model');
   const meter: Meter = {
     answers: new Map(),
     characters: 0,
     messages: 0,
-    model: Object.assign(
-      async (request: Parameters<Model>[0]) => {
-        const answers = await model(request);
+    model: {
+      ...ready,
+      ask: async (request, hasFallback) => {
+        const answers = await ready.ask(request, hasFallback);
         for (const message of request.messages) {
           const answer = answers[message.id];
           if (typeof answer !== 'string') continue;
@@ -171,11 +182,7 @@ function metered(model: Model): Meter {
         }
         return answers;
       },
-      {
-        ...(model.local === undefined ? {} : { local: model.local }),
-        ...(model.usesContext === undefined ? {} : { usesContext: model.usesContext }),
-      },
-    ),
+    },
   };
   return meter;
 }

@@ -1,5 +1,5 @@
 import { formsInOrder } from './check/plural.ts';
-import type { ModelMessage, ModelRequest } from './translate.ts';
+import type { ModelMessage, ModelRequest } from './model.ts';
 
 // What every model that follows instructions is asked, and how its answer is read. Each adapter only sends it.
 

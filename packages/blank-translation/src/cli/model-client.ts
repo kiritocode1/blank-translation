@@ -1,5 +1,5 @@
 import { Deferred, type Duration, Effect, Runtime, Schedule, Schema, Semaphore } from 'effect';
-import type { Model, ModelRequest } from '../translate.ts';
+import type { ModelRequest, ReadyModel } from '../model.ts';
 
 /** The model cannot work at all, such as a missing or rejected API key. Stops the whole run once. */
 export class ModelFatal extends Schema.TaggedError<ModelFatal>()('ModelFatal', {
@@ -121,7 +121,7 @@ export type ModelClientOptions = {
 const LOCAL: ModelClientOptions = { permits: 1, timeout: null, retries: 0 };
 
 /**
- * Wraps the user's plain async `Model`, or each model of a list. Returns the same plain shape, so the
+ * Puts limits, retries and a stop around each model. Returns the same plain shape, so the
  * translation loop in translate.ts stays plain code that also runs in Workers, and `fatal`, which
  * completes on the first error that no retry can fix.
  *
@@ -129,22 +129,21 @@ const LOCAL: ModelClientOptions = { permits: 1, timeout: null, retries: 0 };
  * does its part when the hosted one has no key.
  */
 export const makeModelClient = Effect.fn('makeModelClient')(function* (
-  model: Model | readonly Model[],
+  models: readonly ReadyModel[],
   options: ModelClientOptions,
 ) {
-  const models: readonly Model[] = Array.isArray(model) ? model : [model];
   const fatal = yield* Deferred.make<never, ModelFatal>();
   // One per model. Completing it interrupts the calls of that model that are still running.
   const stops = yield* Effect.forEach(models, () => Deferred.make<never, ModelFatal>());
 
-  const lane = Effect.fnUntraced(function* (one: Model, index: number) {
+  const lane = Effect.fnUntraced(function* (one: ReadyModel, index: number) {
     const stopped = stops[index] ?? fatal;
-    const settings = one.local ? LOCAL : options;
+    const settings = one.runsOn === 'computer' ? LOCAL : options;
     const permits = yield* Semaphore.make(settings.permits);
     const limit = settings.timeout;
-    const call = (request: ModelRequest) => {
+    const call = (request: ModelRequest, hasFallback: boolean) => {
       const attempt = Effect.tryPromise({
-        try: (signal) => one({ ...request, signal }),
+        try: (signal) => one.ask({ ...request, signal }, hasFallback),
         catch: classify,
       });
       const limited =
@@ -167,11 +166,11 @@ export const makeModelClient = Effect.fn('makeModelClient')(function* (
         ),
       );
     };
-    return (request: ModelRequest) =>
+    return (request: ModelRequest, hasFallback: boolean) =>
       Effect.gen(function* () {
         // After a fatal error, a waiting batch does not call the model at all.
         if (yield* Deferred.isDone(stopped)) return yield* Deferred.await(stopped);
-        return yield* Effect.raceFirst(call(request), Deferred.await(stopped));
+        return yield* Effect.raceFirst(call(request, hasFallback), Deferred.await(stopped));
       }).pipe(
         Semaphore.withPermit(permits),
         Effect.tapError((error) =>
@@ -186,25 +185,24 @@ export const makeModelClient = Effect.fn('makeModelClient')(function* (
   const lanes = yield* Effect.forEach(models, lane);
 
   /** The first model's calls, as an Effect. */
-  const translate = (request: ModelRequest) => (lanes[0] ?? (() => Effect.succeed({})))(request);
+  const translate = (request: ModelRequest) =>
+    (lanes[0] ?? (() => Effect.succeed({})))(request, false);
 
-  /** The plain models for translate.ts. `signal` ends every call when the command is interrupted. */
-  const asModel = (signal: AbortSignal): Model | Model[] => {
-    const plain = lanes.map(
-      // The copy keeps what the user's model says about itself: translate.ts reads `usesContext`.
-      (run, index): Model =>
-        Object.assign(async (request: ModelRequest) => {
-          // runPromise starts a call before it looks at the signal. After Ctrl+C, each batch that is left
-          // would still reach a model that costs money.
-          signal.throwIfAborted();
-          return Effect.runPromise(run(request), { signal });
-        }, models[index]),
-    );
-    return plain.length === 1 && plain[0] ? plain[0] : plain;
-  };
+  /** The same models for translate.ts, each behind its lane. `signal` ends every call when the command stops. */
+  const guarded = (signal: AbortSignal): ReadyModel[] =>
+    models.map((one, index) => ({
+      ...one,
+      ask: async (request, hasFallback) => {
+        // runPromise starts a call before it looks at the signal. After Ctrl+C, each batch that is left
+        // would still reach a model that costs money.
+        signal.throwIfAborted();
+        const run = lanes[index];
+        return run ? Effect.runPromise(run(request, hasFallback), { signal }) : {};
+      },
+    }));
 
   /** True while the first model can work, also after a later one had a fatal error. */
   const goesOn = Effect.map(Deferred.isDone(stops[0] ?? fatal), (stopped) => !stopped);
 
-  return { asModel, fatal, goesOn, translate };
+  return { models: guarded, fatal, goesOn, translate };
 });

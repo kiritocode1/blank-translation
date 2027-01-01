@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { translateInBuild } from '../src/build.ts';
 import { translateCommand } from '../src/cli/commands.ts';
 import { blankTranslation, type Model } from '../src/index.ts';
-import { sentenceModel } from '../src/local.ts';
+import { sentenceModel } from './sentences.ts';
 
 let root = '';
 beforeEach(async () => {
@@ -117,9 +117,10 @@ describe('translate --local-only', () => {
       hostedCalls++;
       return {};
     };
-    const local = sentenceModel(async (s) => s.map(() => 'E-Mail-Benachrichtigungen ausschalten'), {
-      local: true,
-    });
+    const local = sentenceModel(
+      async (s) => s.map(() => 'E-Mail-Benachrichtigungen ausschalten'),
+      'computer',
+    );
     const ok = await translateCommand({
       root,
       log: () => {},
@@ -142,13 +143,10 @@ describe('translate --local-only', () => {
     );
     const inferred: string[] = [];
     const asked: string[] = [];
-    const local = sentenceModel(
-      async (s) => {
-        inferred.push(...s);
-        return s.map((_, i) => `Das ist die Antwort ${'abc'[i]} ohne das Wort`);
-      },
-      { local: true },
-    );
+    const local = sentenceModel(async (s) => {
+      inferred.push(...s);
+      return s.map((_, i) => `Das ist die Antwort ${'abc'[i]} ohne das Wort`);
+    }, 'computer');
     const hosted: Model = async (r) => {
       asked.push(...r.messages.map((m) => m.source));
       return Object.fromEntries(r.messages.map((m) => [m.id, 'Jetzt widerrufen']));
@@ -168,12 +166,13 @@ describe('translate --local-only', () => {
   });
 
   test('a local model that cannot run in a build still says why', async () => {
-    const local: Model = Object.assign(
-      async () => {
+    const local: Model = {
+      reads: 'sentences',
+      runsOn: 'computer',
+      translate: async () => {
         throw new Error('NLLB has no code for "sr-Latn"');
       },
-      { local: true },
-    );
+    };
     const log: string[] = [];
     await translateCommand({
       root,

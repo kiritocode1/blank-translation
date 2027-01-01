@@ -1,5 +1,6 @@
 import { expect, test, vi } from 'vitest';
 import { hasRoomToUnpack, localModel } from '../src/local.ts';
+import { ask } from './sentences.ts';
 
 const GB = 1e9;
 test.each([
@@ -37,7 +38,7 @@ test.each([
   memory.total = total;
   loaded.length = 0;
   const model = localModel({ engine: 'nllb', onNotice: () => {} });
-  await model({ from: 'en', to: 'de', messages: [{ id: 'a', source: 'Hello to you' }] });
+  await ask(model, { from: 'en', to: 'de', messages: [{ id: 'a', source: 'Hello to you' }] });
   expect(loaded).toHaveLength(1);
   expect('session_options' in (loaded[0] ?? {})).toBe(expected);
 });

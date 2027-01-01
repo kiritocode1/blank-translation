@@ -2,7 +2,8 @@ import { describe, expect, it } from '@effect/vitest';
 import { Deferred, Effect, Exit, Fiber } from 'effect';
 import { TestClock } from 'effect/testing';
 import { classify, makeModelClient } from '../src/cli/model-client.ts';
-import type { Model, ModelRequest } from '../src/translate.ts';
+import type { Model, ModelRequest } from '../src/model.ts';
+import { readModels } from '../src/model.ts';
 
 const request: ModelRequest = { from: 'en', to: 'de', messages: [{ id: 'a', source: 'Hi' }] };
 const named = (name: string, message = name) => Object.assign(new Error(message), { name });
@@ -55,7 +56,7 @@ describe('the model client', () => {
         if (calls <= 2) throw Object.assign(new Error('slow down'), { statusCode: 429 });
         return { a: 'Hallo' };
       };
-      const client = yield* makeModelClient(model, options);
+      const client = yield* makeModelClient(readModels(model), options);
       const fiber = yield* Effect.forkChild(client.translate(request));
       // The backoff waits seconds. On the test clock, no real time passes.
       yield* TestClock.adjust('1 minute');
@@ -69,7 +70,7 @@ describe('the model client', () => {
       const model: Model = async () => {
         throw Object.assign(new Error('overloaded'), { statusCode: 503 });
       };
-      const client = yield* makeModelClient(model, options);
+      const client = yield* makeModelClient(readModels(model), options);
       const fiber = yield* Effect.forkChild(Effect.exit(client.translate(request)));
       yield* TestClock.adjust('1 minute');
       const exit = yield* Fiber.join(fiber);
@@ -88,7 +89,7 @@ describe('the model client', () => {
             reject(new Error('aborted'));
           });
         });
-      const client = yield* makeModelClient(model, { ...options, retries: 1 });
+      const client = yield* makeModelClient(readModels(model), { ...options, retries: 1 });
       const fiber = yield* Effect.forkChild(Effect.exit(client.translate(request)));
       yield* TestClock.adjust('5 minutes');
       const exit = yield* Fiber.join(fiber);
@@ -101,14 +102,15 @@ describe('the model client', () => {
   it.effect('a local model has no time limit: a first download may take hours', () =>
     Effect.gen(function* () {
       let finish: (value: Record<string, string>) => void = () => {};
-      const local: Model = Object.assign(
-        () =>
+      const local: Model = {
+        reads: 'messages',
+        runsOn: 'computer',
+        translate: () =>
           new Promise<Record<string, string>>((resolve) => {
             finish = resolve;
           }),
-        { local: true },
-      );
-      const client = yield* makeModelClient(local, options);
+      };
+      const client = yield* makeModelClient(readModels(local), options);
       const fiber = yield* Effect.forkChild(Effect.exit(client.translate(request)));
       // Far past any limit a hosted model gets.
       yield* TestClock.adjust('6 hours');
@@ -125,9 +127,10 @@ describe('the model client', () => {
         calls++;
         return {};
       };
-      const plain = (yield* makeModelClient(model, options)).asModel(AbortSignal.abort());
+      const client = yield* makeModelClient(readModels(model), options);
+      const [guarded] = client.models(AbortSignal.abort());
       const exit = yield* Effect.exit(
-        Effect.tryPromise(() => [plain].flat()[0]?.(request) ?? Promise.resolve({})),
+        Effect.tryPromise(() => guarded?.ask(request, false) ?? Promise.resolve({})),
       );
       expect(Exit.isFailure(exit)).toBe(true);
       expect(calls).toBe(0);
@@ -146,7 +149,7 @@ describe('the model client', () => {
         running--;
         return { a: r.to };
       };
-      const client = yield* makeModelClient(model, options);
+      const client = yield* makeModelClient(readModels(model), options);
       const languages = ['de', 'pl', 'ja', 'fr', 'it', 'es'];
       yield* Effect.forEach(languages, (to) => client.translate({ ...request, to }), {
         concurrency: 'unbounded',
@@ -162,7 +165,7 @@ describe('the model client', () => {
         calls++;
         throw named('GatewayAuthenticationError', 'Unauthenticated');
       };
-      const client = yield* makeModelClient(model, { ...options, permits: 1 });
+      const client = yield* makeModelClient(readModels(model), { ...options, permits: 1 });
       const exits = yield* Effect.forEach(
         ['de', 'pl', 'ja'],
         (to) => Effect.exit(client.translate({ ...request, to })),

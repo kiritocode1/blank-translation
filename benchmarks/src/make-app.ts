@@ -36,10 +36,10 @@ export async function makeApp(folder: string, files: number): Promise<number> {
 
 const SETUP = `import { blankTranslation } from 'blank-translation';
 
-const model = Object.assign(
-  async ({ to, messages }) => Object.fromEntries(messages.map((m) => [m.id, m.source.replace('Invoice', 'Rechnung ' + to)])),
-  process.env.ONE_BY_ONE ? { local: true, usesContext: false } : {},
-);
+const inGerman = (text, to) => text.replace('Invoice', 'Rechnung ' + to);
+const model = process.env.ONE_BY_ONE
+  ? { reads: 'sentences', runsOn: 'computer', translate: async (sentences, { to }) => sentences.map((s) => inGerman(s, to)) }
+  : async ({ to, messages }) => Object.fromEntries(messages.map((m) => [m.id, inGerman(m.source, to)]));
 
 export const bt = blankTranslation({ sourceLocale: 'en', locales: ['en', 'de', 'fr', 'es'], model });
 `;

@@ -18,10 +18,13 @@ export {
 } from './locales.ts';
 export { type ChoiceKind, type MessageNode, parseMessage } from './message.ts';
 export type {
-  MeaningCheck,
+  MessageModel,
+  MessageTranslator,
   Model,
   ModelMessage,
   ModelRequest,
+  SentenceModel,
+  SentenceTranslator,
   SourceMessage,
-  TranslateResult,
-} from './translate.ts';
+} from './model.ts';
+export type { MeaningCheck, TranslateResult } from './translate.ts';

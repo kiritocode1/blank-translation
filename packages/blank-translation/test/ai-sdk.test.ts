@@ -1,6 +1,7 @@
 import { MockLanguageModelV4 } from 'ai/test';
 import { expect, test } from 'vitest';
 import { aiSdk } from '../src/ai-sdk.ts';
+import { readModels } from '../src/model.ts';
 import { translateMessages } from '../src/translate.ts';
 
 type Prompt = {
@@ -103,7 +104,7 @@ test.each<[string, (prompt: Prompt) => string]>([
       return JSON.stringify({ translations: prompt.messages.map((m) => ({ ...m, text: 'PL' })) });
     }),
   );
-  const results = await translateMessages({ ...request, model: translate });
+  const results = await translateMessages({ ...request, models: readModels(translate) });
   expect(results.map(({ status, attempts }) => [status, attempts])).toEqual([
     ['accepted', 2],
     ['accepted', 2],
@@ -112,7 +113,7 @@ test.each<[string, (prompt: Prompt) => string]>([
 
 test('gives up after three replies in the wrong shape', async () => {
   const mock = rawModel(wrongShape);
-  const [result] = await translateMessages({ ...request, model: aiSdk(mock) });
+  const [result] = await translateMessages({ ...request, models: readModels(aiSdk(mock)) });
   expect(result).toMatchObject({ status: 'failed', reason: 'the model gave no answer' });
   expect(mock.doGenerateCalls).toHaveLength(3);
 });
@@ -130,7 +131,7 @@ test('keeps the good texts when one text is missing', async () => {
 
 test('does not pay again for a reply that was cut off', async () => {
   const mock = rawModel(() => '{"translations": [{"id": "aaaa', 'length');
-  const [result] = await translateMessages({ ...request, model: aiSdk(mock) });
+  const [result] = await translateMessages({ ...request, models: readModels(aiSdk(mock)) });
   expect(result).toMatchObject({ status: 'failed', attempts: 1 });
   expect(mock.doGenerateCalls).toHaveLength(1);
 });

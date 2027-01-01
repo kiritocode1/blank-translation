@@ -7,6 +7,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { localModel } from '../../packages/blank-translation/src/local.ts';
+import { readModels } from '../../packages/blank-translation/src/model.ts';
 import { LANGUAGES } from '../src/case.ts';
 
 type Pair = {
@@ -25,7 +26,9 @@ const { PAIRS } = (await import(pathToFileURL(resolve(folder, 'pairs.ts')).href)
 };
 const out = resolve(folder, 'results', engine);
 await mkdir(out, { recursive: true });
-const model = localModel({ engine, onNotice: (m) => process.stderr.write(`${engine}: ${m}\n`) });
+const [model] = readModels(
+  localModel({ engine, onNotice: (m) => process.stderr.write(`${engine}: ${m}\n`) }),
+);
 const texts = PAIRS.flatMap((p) => [
   { id: `${p.id}:source`, source: p.source },
   { id: `${p.id}:twin`, source: p.twin },
@@ -40,7 +43,7 @@ for (const language of LANGUAGES) {
     for (let i = 0; i < texts.length; i += 20) {
       Object.assign(
         answers,
-        await model({ from: 'en', to: language, messages: texts.slice(i, i + 20) }),
+        await model?.ask({ from: 'en', to: language, messages: texts.slice(i, i + 20) }, false),
       );
     }
     const pairs = PAIRS.map((p) => ({

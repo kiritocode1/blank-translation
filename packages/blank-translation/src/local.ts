@@ -4,72 +4,10 @@ import { join } from 'node:path';
 import { setImmediate } from 'node:timers/promises';
 import { BlankTranslationError } from './errors.ts';
 import { firefoxPair, loadFirefoxModel } from './firefox.ts';
-import { isShortLabel, type Split, splitMessage } from './split.ts';
+import type { SentenceModel, SentenceTranslator } from './model.ts';
 import { defaultCacheDir, importTransformers, type Transformers } from './transformers.ts';
-import type { Model } from './translate.ts';
 
 export { type LabseMeaningOptions, labseMeaning } from './meaning.ts';
-
-/** Translates plain sentences and returns one translation for each, in the same order. */
-export type SentenceTranslator = (
-  sentences: readonly string[],
-  request: { readonly from: string; readonly to: string; readonly signal?: AbortSignal },
-) => Promise<readonly string[]>;
-
-export type SentenceModelOptions = {
-  /** Runs on this computer, so the command sends one batch at a time without a time limit. */
-  readonly local?: boolean;
-};
-
-/**
- * Makes a `Model` from a translator that only knows plain sentences, such as NLLB or a translation API.
- * Each message is split into plain sentences and put back together, so the translator never sees
- * `{count, plural, ...}`.
- *
- * It leaves out what a sentence translator would get wrong, for a later model in the list to take:
- * an element inside the text, an answer that was rejected before, and, when a later model exists,
- * a label of one or two words, whose meaning depends on its context.
- */
-export function sentenceModel(
-  translate: SentenceTranslator,
-  { local = false }: SentenceModelOptions = {},
-): Model {
-  const model = async ({
-    from,
-    to,
-    messages,
-    signal,
-    hasFallback,
-  }: Parameters<Model>[0]): Promise<Record<string, string>> => {
-    const plans: { id: string; split: Split & { kind: 'sentences' } }[] = [];
-    for (const message of messages) {
-      // The same sentences would give the same answer again.
-      if (message.rejected) continue;
-      if (hasFallback && isShortLabel(message.source)) continue;
-      let split: Split;
-      try {
-        split = splitMessage(message.source, { from, to });
-      } catch {
-        continue;
-      }
-      if (split.kind === 'sentences') plans.push({ id: message.id, split });
-    }
-    const unique = [...new Set(plans.flatMap(({ split }) => split.sentences))];
-    if (!unique.length) return {};
-    const translated = await translate(unique, { from, to, ...(signal ? { signal } : {}) });
-    if (translated.length !== unique.length) {
-      throw new Error(`the translator gave ${translated.length} sentences for ${unique.length}`);
-    }
-    const byText = new Map(unique.map((text, index) => [text, translated[index] ?? '']));
-    const answers: Record<string, string> = {};
-    for (const { id, split } of plans) {
-      answers[id] = split.join(split.sentences.map((text) => byText.get(text) ?? ''));
-    }
-    return answers;
-  };
-  // A sentence translator never sees the context, so a short label it translates waits for review.
-  return Object.assign(model, { local, usesContext: false });
-}
 
 export type LocalModelOptions = {
   /**
@@ -134,7 +72,7 @@ type Engine = (languages: { from: string; to: string }) => () => Promise<Transla
  * Translates on this computer, with no API key and no cost.
  * Put a hosted model after it to take what it cannot do: `model: [localModel(), claudeCode()]`.
  */
-export function localModel(options: LocalModelOptions = {}): Model {
+export function localModel(options: LocalModelOptions = {}): SentenceModel {
   const notice = options.onNotice ?? ((message: string) => process.stderr.write(`${message}\n`));
   const told = new Set<string>();
   const tell = (message: string) => {
@@ -147,7 +85,7 @@ export function localModel(options: LocalModelOptions = {}): Model {
   const find = engine === 'firefox' ? firefoxEngine(settings) : onnxEngine(engine, settings);
 
   let queue: Promise<unknown> = Promise.resolve();
-  const translate: SentenceTranslator = (sentences, { from, to, signal }) => {
+  const translate: SentenceTranslator = async (sentences, { from, to, signal }) => {
     const load = find({ from, to });
     // One model at a time: a second one in parallel would only share the same CPU.
     const run = queue.then(async () => {
@@ -171,7 +109,7 @@ export function localModel(options: LocalModelOptions = {}): Model {
     queue = run.catch(() => undefined);
     return run;
   };
-  return sentenceModel(translate, { local: true });
+  return { reads: 'sentences', runsOn: 'computer', translate };
 }
 
 type EngineSettings = LocalModelOptions & {

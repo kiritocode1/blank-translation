@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { classify } from '../src/cli/model-client.ts';
 import { codex } from '../src/codex.ts';
+import { readModels } from '../src/model.ts';
 import { translateMessages } from '../src/translate.ts';
 
 // A stand-in for `codex`: it writes down how it was called and prints the events that the test gives it.
@@ -66,7 +67,11 @@ describe.skipIf(process.platform === 'win32')('codex', () => {
   test('asks for one answer, without commands, settings for code or a saved session', async () => {
     await program(good);
     const model = codex('sol', { command, effort: 'high' });
-    const [result] = await translateMessages({ ...request, model, instructions: 'Say "du".' });
+    const [result] = await translateMessages({
+      ...request,
+      models: readModels(model),
+      instructions: 'Say "du".',
+    });
     expect(result).toMatchObject({ status: 'accepted', target: 'Zapisz plik' });
 
     const { args, input, config, cwd, model: name, schema, instructions } = await call();
