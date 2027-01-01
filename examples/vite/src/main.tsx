@@ -1,4 +1,4 @@
-import type { Translations } from 'blank-translation';
+import type { AppLocale, Translations } from 'blank-translation';
 import { TranslationEditor } from 'blank-translation/editor';
 import { T, TranslationProvider } from 'blank-translation/react';
 import { StrictMode, useState } from 'react';
@@ -7,7 +7,12 @@ import { locales } from '../locales';
 import { Inbox } from './inbox';
 import './style.css';
 
-const NAMES: Record<string, string> = { en: 'English', pl: 'Polski', ja: '日本語', ar: 'العربية' };
+const NAMES: Record<AppLocale, string> = {
+  en: 'English',
+  pl: 'Polski',
+  ja: '日本語',
+  ar: 'العربية',
+};
 
 const user = { name: 'Ada' };
 

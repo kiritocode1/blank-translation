@@ -1,4 +1,5 @@
 import { type ReactNode, use } from 'react';
+import type { AppLocale } from '../locales.ts';
 import type { PluralProps, SelectProps, TProps } from './props.ts';
 import { createTranslate, missingPlugin, renderMessage, type Translate } from './render.ts';
 import { requestTranslations } from './request.ts';
@@ -19,6 +20,6 @@ export function Select(_: SelectProps): ReactNode {
 export function useT(): Translate {
   return createTranslate(use(requestTranslations()));
 }
-export function useLocale(): string {
-  return use(requestTranslations()).locale;
+export function useLocale(): AppLocale {
+  return use(requestTranslations()).locale as AppLocale;
 }

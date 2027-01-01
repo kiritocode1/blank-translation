@@ -1,5 +1,6 @@
 import { TranslationProvider as ClientProvider } from 'blank-translation/react/provider';
 import { createElement, type ReactElement, type ReactNode } from 'react';
+import type { AppLocale } from '../locales.ts';
 import { createTranslate, type Translate } from './render.ts';
 import { requestTranslations } from './request.ts';
 
@@ -12,8 +13,8 @@ export async function getT(): Promise<Translate> {
 }
 
 /** The language of the current request. */
-export async function getLocale(): Promise<string> {
-  return (await requestTranslations()).locale;
+export async function getLocale(): Promise<AppLocale> {
+  return (await requestTranslations()).locale as AppLocale;
 }
 
 /** Put this in your root layout. It gives client components the language of the request. */
