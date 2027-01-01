@@ -620,12 +620,17 @@ const SKIPPED = new Set([
 
 function childrenOf(node: t.Node): t.Node[] {
   const children: t.Node[] = [];
-  for (const [key, value] of Object.entries(node)) {
-    if (SKIPPED.has(key)) continue;
-    for (const item of Array.isArray(value) ? value : [value]) {
-      if (typeof item === 'object' && item !== null && typeof item.type === 'string')
-        children.push(item);
+  const add = (value: unknown) => {
+    if (typeof value === 'object' && value !== null && 'type' in value) {
+      if (typeof value.type === 'string') children.push(value as t.Node);
     }
+  };
+  // This runs for every node of every file with messages, so it makes no list of pairs.
+  for (const key of Object.keys(node)) {
+    const value: unknown = node[key as keyof t.Node];
+    if (typeof value !== 'object' || value === null || SKIPPED.has(key)) continue;
+    if (Array.isArray(value)) value.forEach(add);
+    else add(value);
   }
   return children;
 }
