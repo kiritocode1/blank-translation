@@ -4,7 +4,7 @@
 //                  what they catch on <folder>.
 //   test <folder>  Scores <folder> with the bars the library ships (`barFor`), and the human guard.
 // Only translations the checker accepts count: the meaning check runs on those alone.
-// Usage (repo root): node benchmarks/meaning/bars.ts fit benchmarks/meaning/dev
+// Usage (repo root): node benchmarks/meaning/bars.ts fit benchmarks/meaning/set-1
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { barFor } from '../../packages/blank-translation/src/meaning.ts';

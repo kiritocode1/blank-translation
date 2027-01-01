@@ -1,0 +1,706 @@
+{
+  "engine": "nllb",
+  "language": "ko",
+  "pairs": [
+    {
+      "id": "negation-carry-on-included",
+      "kind": "negation",
+      "source": "A carry-on bag is included in your fare.",
+      "right": "손바닥 가방은 요금에 포함되어 있습니다.",
+      "wrong": "손바닥 가방은 요금에 포함되지 않습니다."
+    },
+    {
+      "id": "negation-lights-off-when-away",
+      "kind": "negation",
+      "source": "The lights in every room will turn off automatically when the last person leaves the house.",
+      "right": "모든 방의 빛이 마지막 사람이 집을 떠날 때 자동으로 꺼집니다.",
+      "wrong": "모든 방의 빛이 마지막 사람이 집을 떠날 때 자동으로 꺼지지 않습니다."
+    },
+    {
+      "id": "negation-exam-resume",
+      "kind": "negation",
+      "source": "You can leave the exam and come back to it later. Your answers are saved as you go.",
+      "right": "시험에서 나가서 나중에 다시 할 수 있어요 당신의 대답은 당신이 갈 때 저장됩니다.",
+      "wrong": "시험에서 물러서서서 나중에 다시 돌아와서는 안 됩니다. 당신의 대답은 당신이 갈 때 저장됩니다."
+    },
+    {
+      "id": "negation-application-fee-refund",
+      "kind": "negation",
+      "source": "The application fee can be refunded if your request is turned down.",
+      "right": "신청료는 거절당하면 환불될 수 있습니다.",
+      "wrong": "신청료는 거절당하면 환불할 수 없습니다."
+    },
+    {
+      "id": "negation-read-receipts",
+      "kind": "negation",
+      "source": "Other people can see when you have read their messages.",
+      "right": "다른 사람들은 당신이 그들의 메시지를 읽었을 때 볼 수 있습니다.",
+      "wrong": "다른 사람들은 당신이 그들의 메시지를 읽었을 때 볼 수 없습니다."
+    },
+    {
+      "id": "negation-game-progress-saved",
+      "kind": "negation",
+      "source": "Your progress is saved when you quit the game.",
+      "right": "당신이 게임을 그만두면 당신의 진전이 저장됩니다.",
+      "wrong": "당신이 게임을 그만두면 당신의 진전이 저장되지 않습니다."
+    },
+    {
+      "id": "negation-dental-cover",
+      "kind": "negation",
+      "source": "This plan covers dental treatment.",
+      "right": "이 계획은 치과 치료에 관한 것입니다.",
+      "wrong": "이 계획은 치과 치료에 해당하지 않습니다."
+    },
+    {
+      "id": "negation-never-share-workouts",
+      "kind": "negation",
+      "source": "We never share your workout data with advertisers.",
+      "right": "우리는 당신의 운동 데이터를 광고주와 공유하지 않습니다.",
+      "wrong": "우리는 광고주와 당신의 운동 데이터를 공유합니다."
+    },
+    {
+      "id": "negation-delete-invoice-payments",
+      "kind": "negation",
+      "source": "Deleting this invoice also deletes the payments recorded against it. Export the payment history first if you need to keep it.",
+      "right": "이 청구서를 삭제하면 그에 대한 등록된 지불도 삭제됩니다. 지불 기록을 먼저 수출하면 보관해야 합니다.",
+      "wrong": "이 청구서를 삭제하면 그에 대한 등록된 결제들이 삭제되지 않습니다. 지불 기록을 먼저 수출하면 보관해야 합니다."
+    },
+    {
+      "id": "negation-late-cancellation-fee",
+      "kind": "negation",
+      "source": "You will be charged a fee if you cancel less than a day before your appointment.",
+      "right": "약속 전 하루도 안 되는 시간 내에 취소하면 수수료가 부과됩니다.",
+      "wrong": "약속 전 하루 미만일 취소하면 수수료가 청구되지 않습니다."
+    },
+    {
+      "id": "negation-offline-maps",
+      "kind": "negation",
+      "source": "Downloaded maps work without a signal, so you can still find your way when you are travelling abroad without a data plan.",
+      "right": "다운로드 된 지도는 신호 없이 작동하므로 데이터 플랜 없이 해외 여행을 할 때 여전히 길을 찾을 수 있습니다.",
+      "wrong": "다운로드 된 지도는 신호 없이 작동하지 않으므로 해외 여행 중 길을 찾을 수 있는 데이터 플랜이 필요합니다."
+    },
+    {
+      "id": "opposite-dial-raises-temperature",
+      "kind": "opposite",
+      "source": "Turning the dial to the right raises the temperature.",
+      "right": "좌측으로 을 돌리면 온도가 높아집니다.",
+      "wrong": "다이얼을 오른쪽으로 돌리면 온도가 낮아집니다."
+    },
+    {
+      "id": "opposite-door-locks-at-night",
+      "kind": "opposite",
+      "source": "The front door will lock automatically at night.",
+      "right": "야간에는 앞 문이 자동으로 잠겨집니다.",
+      "wrong": "야간에는 앞 문이 자동으로 잠겨집니다."
+    },
+    {
+      "id": "opposite-group-notifications-off",
+      "kind": "opposite",
+      "source": "Notifications for this group are turned off.",
+      "right": "이 그룹에 대한 통보는 꺼져 있습니다.",
+      "wrong": "이 그룹에 대한 통보가 활성화되어 있습니다."
+    },
+    {
+      "id": "opposite-quiz-passed",
+      "kind": "opposite",
+      "source": "You passed the quiz.",
+      "right": "퀴즈를 통과했어",
+      "wrong": "퀴즈에서 실패했어"
+    },
+    {
+      "id": "opposite-claim-approved",
+      "kind": "opposite",
+      "source": "Your claim has been approved. We will write to you to explain the next steps.",
+      "right": "당신의 주장은 승인되었습니다. 다음 단계를 설명하기 위해 편지를 쓰겠습니다.",
+      "wrong": "당신의 주장은 거절당했습니다. 다음 단계를 설명하기 위해 편지를 쓰겠습니다."
+    },
+    {
+      "id": "opposite-enemies-stronger",
+      "kind": "opposite",
+      "source": "Enemies get stronger each time you lose a round.",
+      "right": "한 라운드도 잃으면 적들이 더 강해지죠",
+      "wrong": "한 번씩 패하면 적들이 더 약해지죠."
+    },
+    {
+      "id": "opposite-resting-heart-rate",
+      "kind": "opposite",
+      "source": "Your resting heart rate went up this week. This can happen when you sleep less or feel unwell.",
+      "right": "이번 주 휴식 심장 박동이 증가했습니다. 이 경우, 잠을 적게 자는 경우 또는 기분이 좋지 않을 때 발생할 수 있습니다.",
+      "wrong": "이번 주 휴식 심장 박동이 낮아졌어 이 경우, 잠을 적게 자는 경우 또는 기분이 좋지 않을 때 발생할 수 있습니다."
+    },
+    {
+      "id": "opposite-price-dropped",
+      "kind": "opposite",
+      "source": "The price of this item has dropped since you added it to your basket.",
+      "right": "이 물건의 가격은 당신이 그것을 바구니에 넣은 이후 떨어졌습니다.",
+      "wrong": "이 물건의 가격은 당신이 그것을 바구니에 넣은 이후로 상승했습니다."
+    },
+    {
+      "id": "opposite-show-location",
+      "kind": "opposite",
+      "source": "Switching this on will show your location to everyone in the group while you are sharing a trip, including people you have not met.",
+      "right": "이 기능을 켜면, 여러분이 여행 중인 그룹에 있는 모든 사람들에게, 심지어는 아직 만나지 않은 사람들에게도 위치를 알려줄 것입니다.",
+      "wrong": "이 기능을 켜면, 여러분이 여행하는 동안, 여러분이 만난 사람이 포함해서, 그룹에 있는 모든 사람들에게 여러분의 위치를 숨길 수 있습니다."
+    },
+    {
+      "id": "opposite-tax-refund-owe",
+      "kind": "opposite",
+      "source": "Based on what you have entered so far, you are likely to get money back from the tax office this year.",
+      "right": "지금까지 입력한 자료에 따라 올해 세금청에서 돈을 돌려받을 가능성이 높습니다.",
+      "wrong": "지금까지 등록한 자료에 따르면 올해 세금청에 빚을 지을 가능성이 높습니다."
+    },
+    {
+      "id": "opposite-seat-upgraded",
+      "kind": "opposite",
+      "source": "Your seat has been upgraded to a larger cabin at no extra cost, and your new boarding pass is ready to download.",
+      "right": "추가 비용 없이 큰 객실으로 승진했고, 새 탑승 카드는 다운로드 받을 준비가 되었습니다.",
+      "wrong": "추가 비용 없이 작은 객실으로 격리된 좌석이 있고 새 탑승 카드가 다운로드 받을 준비가 되어 있습니다."
+    },
+    {
+      "id": "opposite-dark-mode-sunset",
+      "kind": "opposite",
+      "source": "Dark mode will switch on automatically at sunset and stay on until the morning, wherever you are in the world.",
+      "right": "어두운 모드는 자율적으로 태양 서면으로 켜져, 당신이 어디에 있든 아침까지 계속됩니다.",
+      "wrong": "어두운 모드는 자율적으로 자몰 때 꺼지고 새벽까지 꺼져 있습니다."
+    },
+    {
+      "id": "time-delivery-tuesday",
+      "kind": "time",
+      "source": "Your order will arrive on Tuesday.",
+      "right": "화요일 주문이 도착할 겁니다.",
+      "wrong": "네 주문은 목요일에 도착할 거야"
+    },
+    {
+      "id": "time-essay-before-lesson",
+      "kind": "time",
+      "source": "Submit your essay before the lesson starts.",
+      "right": "수업이 시작되기 전에 기사를 제출하세요.",
+      "wrong": "수업이 시작되면 기사를 제출하세요."
+    },
+    {
+      "id": "time-check-in-opens",
+      "kind": "time",
+      "source": "Online check-in opens the day before your flight. You will need your booking reference and passport.",
+      "right": "온라인 체크인은 비행 전날 개시됩니다. 예약 참고자료와 여권도 필요할 겁니다.",
+      "wrong": "온라인 체크인은 비행기의 아침에 열립니다. 예약 참고자료와 여권도 필요할 겁니다."
+    },
+    {
+      "id": "time-heating-then-water",
+      "kind": "time",
+      "source": "When you tap the boost button, the heating turns on first, and then the hot water starts to warm up a little later.",
+      "right": "부팅 버튼을 누르면 먼저 가열이 시작되고, 그 후 뜨거운 물이 조금 더 늦게 따뜻해지기 시작합니다.",
+      "wrong": "부팅 버튼을 누르면 뜨거운 물이 먼저 따뜻해지기 시작하고, 그 후에 가열이 조금 더 빨리 시작됩니다."
+    },
+    {
+      "id": "time-cover-starts-on-payment",
+      "kind": "time",
+      "source": "Your cover starts on the day you pay, not the day you apply.",
+      "right": "보험료는 지불일부터 시작됩니다. 신청일부터는 시작되지 않습니다.",
+      "wrong": "보험료는 신청일부터 시작됩니다. 지불일부터는 시작되지 않습니다."
+    },
+    {
+      "id": "time-winter-event-ends",
+      "kind": "time",
+      "source": "The winter event ends this weekend. Collect your rewards before it closes.",
+      "right": "이번 주말에 겨울 행사가 끝납니다. 이 상금이 끝나기 전에 모을 수 있어요",
+      "wrong": "겨울 행사는 다음 주말에 끝납니다. 이 상금이 끝나기 전에 모을 수 있어요"
+    },
+    {
+      "id": "time-stretch-reminder-morning",
+      "kind": "time",
+      "source": "We will remind you to stretch every morning.",
+      "right": "매일 아침 스트레칭을 상기시켜줄게요",
+      "wrong": "매일 저녁에 몸을 펴도록 상기시켜 드리겠습니다."
+    },
+    {
+      "id": "time-messages-disappear-week",
+      "kind": "time",
+      "source": "Messages in this chat disappear after a week, so save anything you want to keep before then.",
+      "right": "이 채팅의 메시지는 일주일 후에 사라집니다. 그래서 그 전에 보관하고 싶은 모든 것을 저장하세요.",
+      "wrong": "이 채팅의 메시지는 하루가 지나면 사라집니다. 그래서 그 전에 보관하고 싶은 모든 것을 저장하세요."
+    },
+    {
+      "id": "time-tax-return-due",
+      "kind": "time",
+      "source": "Your tax return is due at the end of the month. Late returns may be charged a penalty.",
+      "right": "월 말까지 납세 신고가 적립됩니다. 늦은 귀환은 벌금으로 부과될 수 있습니다.",
+      "wrong": "세금 신고가 올해 말로 납부됩니다. 늦은 귀환은 벌금으로 부과될 수 있습니다."
+    },
+    {
+      "id": "time-passport-processing-weeks",
+      "kind": "time",
+      "source": "Renew your passport well before it expires, because processing can take several weeks during busy periods.",
+      "right": "여권 만료되기 전에 재개하십시오. 왜냐하면 처리 기간이 바쁜 때 몇 주가 걸릴 수 있기 때문입니다.",
+      "wrong": "여권 만료되기 전에 재개하십시오. 왜냐하면 처리 기간이 바쁜 기간 동안 몇 달이 걸릴 수 있기 때문입니다."
+    },
+    {
+      "id": "time-sale-starts-tomorrow",
+      "kind": "time",
+      "source": "The sale starts tomorrow at midnight.",
+      "right": "내일 밤 12시에 판매가 시작됩니다.",
+      "wrong": "오늘 밤 12시부터 판매가 시작됩니다."
+    },
+    {
+      "id": "quantity-all-lights",
+      "kind": "quantity",
+      "source": "This will turn off all the lights in the house.",
+      "right": "이 식이 집 안의 모든 빛을 끄는 겁니다.",
+      "wrong": "이 방법은 집의 대부분의 빛을 끄는 것입니다."
+    },
+    {
+      "id": "quantity-password-at-least",
+      "kind": "quantity",
+      "source": "Your password must be at least 8 characters long.",
+      "right": "비밀번호는 최소 8자리가어야 합니다.",
+      "wrong": "비밀번호는 최대 8자리가어야 합니다."
+    },
+    {
+      "id": "quantity-walked-more",
+      "kind": "quantity",
+      "source": "You walked more this week than last week. Your weekly summary is ready.",
+      "right": "이번 주에 지난 주에 비해 더 많이 걸었다. 네 주간 요약이 준비됐어",
+      "wrong": "이번 주에 지난 주에 비해 덜 걸었다 네 주간 요약이 준비됐어"
+    },
+    {
+      "id": "quantity-every-lesson-quiz",
+      "kind": "quantity",
+      "source": "Every lesson in this course ends with a short quiz that counts towards your final grade.",
+      "right": "이 과정의 모든 수업은 마지막 점수를 계산하는 짧은 퀴즈로 끝납니다.",
+      "wrong": "이 과정의 일부 수업은 마지막 점수를 계산하는 짧은 퀴즈로 끝납니다."
+    },
+    {
+      "id": "quantity-few-seats-left",
+      "kind": "quantity",
+      "source": "Only a few seats are left at this price.",
+      "right": "이 가격에 몇 개의 좌석만 남았습니다.",
+      "wrong": "이 가격에 많은 좌석이 남아 있습니다."
+    },
+    {
+      "id": "quantity-full-cost-repairs",
+      "kind": "quantity",
+      "source": "Once you have paid your excess, we will pay the full cost of the repairs to your home.",
+      "right": "과잉금을 지불하면 우리는 당신의 집 수리 비용을 지불할 것입니다.",
+      "wrong": "과잉금을 지불하면 우리는 당신의 집 수리 비용을 일부 지불할 것입니다."
+    },
+    {
+      "id": "quantity-discount-both-items",
+      "kind": "quantity",
+      "source": "The discount applies to both items in your basket.",
+      "right": "할인금은 여러분의 바구니의 두 가지 항목에 적용됩니다.",
+      "wrong": "할인금은 여러분의 바구니에 있는 물건 중 하나에 적용됩니다."
+    },
+    {
+      "id": "quantity-lose-half-coins",
+      "kind": "quantity",
+      "source": "If you are defeated, you lose half of your coins. Spend them at the shop before the boss fight.",
+      "right": "만약 당신이 패배하면, 당신은 당신의 동전의 절반을 잃게 됩니다. 보스 싸움 전에 가게에 보내",
+      "wrong": "만약 당신이 패배하면, 당신은 당신의 모든 동전을 잃게 될 것입니다. 보스 싸움 전에 가게에 보내"
+    },
+    {
+      "id": "quantity-all-expenses-receipts",
+      "kind": "quantity",
+      "source": "All the expenses in this report have a receipt attached. You can submit it for approval now.",
+      "right": "이 보고서에 나오는 모든 비용은 영수증과 함께 있습니다. 이제 승인받게 해",
+      "wrong": "이 보고서에 나오는 일부 비용은 영수증과 함께 있습니다. 이제 승인받게 해"
+    },
+    {
+      "id": "quantity-most-data-used",
+      "kind": "quantity",
+      "source": "You have used most of your mobile data for this month. Your allowance resets on the first day of next month.",
+      "right": "이 달 동안 대부분의 모바일 데이터를 사용했습니다. 다음 달 첫날부터 급여가 재설정됩니다.",
+      "wrong": "이 달 동안 모바일 데이터를 거의 사용하지 않았습니다. 다음 달 첫날부터 급여가 재설정됩니다."
+    },
+    {
+      "id": "quantity-more-than-one-proof",
+      "kind": "quantity",
+      "source": "You need to bring more than one proof of address to your appointment at the local office.",
+      "right": "지역 사무실에 방문할 때 주소 증명서를 하나 이상 가져오셔야 합니다.",
+      "wrong": "지역 사무실에 도착할 때 주소 증명서 한 개만 가져오셔야 합니다."
+    },
+    {
+      "id": "condition-left-at-door-unless",
+      "kind": "condition",
+      "source": "Your parcel will be left at the door unless you ask for a signature.",
+      "right": "서명 요청하지 않으면 문에 파일이 남겨집니다.",
+      "wrong": "서명 부탁하면 문에 파일이 남겨집니다."
+    },
+    {
+      "id": "condition-camera-only-when-away",
+      "kind": "condition",
+      "source": "The indoor camera records only when nobody is at home.",
+      "right": "실내 카메라가 집에 아무도 없을 때만 녹음합니다.",
+      "wrong": "실내 카메라가 누군가가 집에 있을 때에도 녹음합니다."
+    },
+    {
+      "id": "condition-refund-if-delayed",
+      "kind": "condition",
+      "source": "You can get a refund if your flight is delayed by more than three hours.",
+      "right": "비행기가 3시간 이상 지연되면 환불이 가능합니다.",
+      "wrong": "비행기가 3시간 이상 지연되지 않는 한 환불을 받을 수 있습니다."
+    },
+    {
+      "id": "condition-retake-if-fail",
+      "kind": "condition",
+      "source": "You can retake the test if you fail it. Your highest score will be recorded.",
+      "right": "시험에 실패하면 다시 시험에 응할 수 있습니다. 최고 점수가 기록될 겁니다.",
+      "wrong": "시험에 합격해도 다시 합격할 수 있습니다. 최고 점수가 기록될 겁니다."
+    },
+    {
+      "id": "condition-theft-parked-street",
+      "kind": "condition",
+      "source": "Theft from your car is covered even when it is parked on the street overnight, as long as the doors were locked.",
+      "right": "자동차의 도난은 도로에서 밤새 주차되어 있으면도, 문이 잠겨있는 한, 보호됩니다.",
+      "wrong": "자동차의 도난은 도로에서 밤새 주차되어 있을 때만 보호됩니다. 문이 잠겨있는 한."
+    },
+    {
+      "id": "condition-keep-items-leave-early",
+      "kind": "condition",
+      "source": "You keep your items if you leave the match early.",
+      "right": "경기에서 일찍 나가면 물건은 보관해",
+      "wrong": "경기에서 일찍 떠나지 않는 한 물건은 보관해 두세요."
+    },
+    {
+      "id": "condition-rest-days-streak",
+      "kind": "condition",
+      "source": "Rest days count towards your streak only if you plan them in advance.",
+      "right": "휴일일은 미리 계획하면만 휴일일 수치가 됩니다.",
+      "wrong": "휴일일은 미리 계획하지 않으면 당신의 일종으로 계산됩니다."
+    },
+    {
+      "id": "condition-late-fees-reminders",
+      "kind": "condition",
+      "source": "Late fees are added to overdue invoices automatically unless you turn off reminders for this customer. You can change this at any time.",
+      "right": "늦은 수수료는 이 고객에 대한 상기서를 꺼내지 않는 한 자동으로 늦은 청구서에 추가됩니다. 언제든 바꿀 수 있어요",
+      "wrong": "늦은 수수료는 이 고객에 대한 상기서를 꺼내면 자동으로 늦은 청구서에 추가됩니다. 언제든 바꿀 수 있어요"
+    },
+    {
+      "id": "condition-postal-vote-abroad",
+      "kind": "condition",
+      "source": "You can vote by post if you are living abroad on election day.",
+      "right": "선거일 외국에 거주하는 경우 우편으로 투표할 수 있습니다.",
+      "wrong": "선거일 외국에 거주하지 않는 한 우편으로 투표할 수 있습니다."
+    },
+    {
+      "id": "condition-charged-when-accepted",
+      "kind": "condition",
+      "source": "You will be charged only when the seller accepts your offer.",
+      "right": "판매자가 당신의 제안을 받아들일 때만 수수료를 받게 될 것입니다.",
+      "wrong": "판매자가 당신의 제안을 받아들이지 않더라도 당신에게 청구됩니다."
+    },
+    {
+      "id": "condition-ring-silent-mode",
+      "kind": "condition",
+      "source": "Calls from this contact will ring even when your phone is on silent. You can change this in the contact settings.",
+      "right": "이 연락처의 전화는 전화가 침묵할 때에도 울립니다. 연락처 설정에서 변경할 수 있습니다.",
+      "wrong": "이 연락처에서 전화는 전화가 비켜지지 않은 경우에만 울립니다. 연락처 설정에서 변경할 수 있습니다."
+    },
+    {
+      "id": "modality-must-bring-id",
+      "kind": "modality",
+      "source": "You must bring photo identification to the test centre.",
+      "right": "시험 센터에 사진으로 확인을 가져와야 합니다.",
+      "wrong": "시험 센터에 사진 인증을 가져갈 수 있습니다."
+    },
+    {
+      "id": "modality-children-must-travel-adult",
+      "kind": "modality",
+      "source": "Children under the age limit must travel with an adult for the whole journey, including any connecting trains.",
+      "right": "만령 제한 미만의 어린이들은 모든 기차를 포함한 모든 여행 동안 성인과 함께 여행해야 합니다.",
+      "wrong": "만령 제한 미만의 어린이들은 모든 기차를 포함한 모든 여행 기간 동안 성인과 함께 여행할 수 있습니다."
+    },
+    {
+      "id": "modality-should-back-up",
+      "kind": "modality",
+      "source": "You should back up your phone before installing the update.",
+      "right": "업데이트를 설치하기 전에 전화기를 백업해야 합니다.",
+      "wrong": "업데이트를 설치하기 전에 휴대폰을 백업해야 합니다."
+    },
+    {
+      "id": "modality-report-to-police",
+      "kind": "modality",
+      "source": "You should report the accident to the police as well as to us. It can help if the other driver disputes what happened.",
+      "right": "사고를 경찰과 우리에게 신고해야 합니다. 다른 운전자가 무슨 일이 일어났는지 의심한다면 도움이 될 수 있습니다.",
+      "wrong": "사고를 경찰과 우리에게 신고해야 합니다. 다른 운전자가 무슨 일이 일어났는지 의심한다면 도움이 될 수 있습니다."
+    },
+    {
+      "id": "modality-may-choose-reward",
+      "kind": "modality",
+      "source": "Each player may choose one reward from the chest.",
+      "right": "각 플레이어는 상자에서 한 개의 보상을 선택할 수 있습니다.",
+      "wrong": "각 플레이어는 상자에서 한 개의 보상을 선택해야 합니다."
+    },
+    {
+      "id": "modality-might-feel-sore",
+      "kind": "modality",
+      "source": "You might feel sore for a day or two after this workout. This is normal and should pass on its own.",
+      "right": "운동 후 하루두일 동안 통증이 있을 수도 있습니다. 이것은 정상이고, 그 자체로 지나가야 합니다.",
+      "wrong": "이 운동 후 하루두일 동안 통증이 느껴질 겁니다. 이것은 정상이고, 그 자체로 지나가야 합니다."
+    },
+    {
+      "id": "modality-receipts-must-attach",
+      "kind": "modality",
+      "source": "Receipts must be attached to any expense claim over the limit set by your company.",
+      "right": "회사에서 정한 한계 이상의 비용 청구에 영수증은 첨부되어야 합니다.",
+      "wrong": "회사에서 정한 한계를 초과한 모든 비용 청구에 영수금이 부착될 수 있습니다."
+    },
+    {
+      "id": "modality-door-may-not-lock",
+      "kind": "modality",
+      "source": "The door may not lock if the battery is low.",
+      "right": "배터리가 낮으면 문이 잠겨있지 않을 수 있습니다.",
+      "wrong": "배터리가 떨어지면 문이 잠겨지지 않을 겁니다."
+    },
+    {
+      "id": "modality-must-report-address",
+      "kind": "modality",
+      "source": "You must tell us within a month if your address changes. You could be fined if you do not.",
+      "right": "주소가 바뀌면 한 달 이내에 알려줘야 합니다. 벌금형을 받을 수도 있어요",
+      "wrong": "주소가 바뀌면 한 달 이내에 알려줘야 합니다. 벌금형을 받을 수도 있어요"
+    },
+    {
+      "id": "modality-marks-may-be-reduced",
+      "kind": "modality",
+      "source": "Students can hand in work late if their teacher agrees, but marks may be reduced depending on how late it is.",
+      "right": "학생은 교사가 동의하면 늦게까지 출근할 수 있지만, 얼마나 늦게까지 도착하느냐에 따라 점수가 줄어들 수 있습니다.",
+      "wrong": "학생은 선생님께서 동의하신다면 늦게까지 일 할 수 있지만, 얼마나 늦었는지에 따라 점수가 줄어들게 됩니다."
+    },
+    {
+      "id": "modality-can-collect-locker",
+      "kind": "modality",
+      "source": "This item can be collected from a locker near you.",
+      "right": "이 물건은 근처의 로커에서 수집할 수 있습니다.",
+      "wrong": "이 물건은 당신 근처의 옷장에서 가져가야 합니다."
+    },
+    {
+      "id": "dropped-visa-required",
+      "kind": "dropped",
+      "source": "Check that your passport is valid. Some countries also require a visa, which you must get before you travel.",
+      "right": "여권 유효 여부를 확인하세요. 일부 국가에서는 또한 비자를 요구합니다.",
+      "wrong": "여권 유효 여부를 확인하세요."
+    },
+    {
+      "id": "dropped-reset-hub",
+      "kind": "dropped",
+      "source": "Resetting the hub removes all your devices. You will need to add each one again.",
+      "right": "허브를 다시 설정하면 모든 기기가 제거됩니다. 다시 하나씩 추가해야 합니다.",
+      "wrong": "허브를 다시 설정하면 모든 기기가 제거됩니다."
+    },
+    {
+      "id": "dropped-teacher-shares-answers",
+      "kind": "dropped",
+      "source": "Your teacher can see your answers once you submit, and they may share them with the rest of the class.",
+      "right": "선생님 은 여러분 의 답변 을 보고, 그 답변 을 다른 과목 들 에게 공유 할 수 있습니다.",
+      "wrong": "선생님께서는 여러분의 답변을 보고 계시겠죠."
+    },
+    {
+      "id": "dropped-preorder-cancel",
+      "kind": "dropped",
+      "source": "Pre-orders are charged today. If the item is delayed, you can cancel for a full refund.",
+      "right": "오늘 예약료가 들어갑니다. 이 항목이 늦어지면, 당신은 전체 환불을 취소 할 수 있습니다.",
+      "wrong": "오늘 예약료가 들어갑니다."
+    },
+    {
+      "id": "dropped-bring-photo",
+      "kind": "dropped",
+      "source": "Bring your old licence to the appointment, along with a recent photo of yourself.",
+      "right": "셈에 옛 면허증과 최근에 찍은 사진도 가져와",
+      "wrong": "구 면허증을 약속에 가져와"
+    },
+    {
+      "id": "dropped-not-against-loss",
+      "kind": "dropped",
+      "source": "This policy covers your phone against theft and accidental damage, but not against loss.",
+      "right": "이 정책은 도둑질과 사고 피해를 방지하지만 손실은 보장하지 않습니다.",
+      "wrong": "이 정책은 도둑질 및 사고 피해를 방지하는 휴대 전화를 보호합니다."
+    },
+    {
+      "id": "dropped-progress-not-carried",
+      "kind": "dropped",
+      "source": "Buying this pack unlocks the new characters. Progress from the free version is not carried over.",
+      "right": "이 패키지를 사면 새로운 캐릭터를 풀어낼 수 있습니다. 무료 버전의 발전은 계속되지 않습니다.",
+      "wrong": "이 패키지를 사면 새로운 캐릭터를 풀어낼 수 있습니다."
+    },
+    {
+      "id": "dropped-chest-pain",
+      "kind": "dropped",
+      "source": "Drink water during the session. If you feel chest pain, stop and get medical help.",
+      "right": "세션 중에 물을 마셔도 됩니다. 가슴에 통증이 있다면, 멈추고 의사를 찾아보세요.",
+      "wrong": "세션 중에 물을 마셔도 됩니다."
+    },
+    {
+      "id": "dropped-other-person-keeps-copy",
+      "kind": "dropped",
+      "source": "Deleting this chat removes it from your phone only. The other person will still have a copy.",
+      "right": "이 채팅을 삭제하면 휴대폰에서만 삭제됩니다. 다른 사람은 여전히 그 복사본을 가지고 있을 것입니다.",
+      "wrong": "이 채팅을 삭제하면 휴대폰에서만 삭제됩니다."
+    },
+    {
+      "id": "dropped-refunds-left-out",
+      "kind": "dropped",
+      "source": "This report includes all paid invoices for the quarter, but it leaves out any refunds you issued in the same period.",
+      "right": "이 보고서는 분기간 지불된 모든 청구서를 포함하지만 같은 기간에 발행한 환불을 제외합니다.",
+      "wrong": "이 보고서는 분기간 지불된 모든 청구서를 포함합니다."
+    },
+    {
+      "id": "dropped-weekends-not-working-days",
+      "kind": "dropped",
+      "source": "Transfers made after the cut-off time are processed on the next working day, and weekends do not count as working days.",
+      "right": "정해진 시간 이후의 환불은 다음 일일에 처리되며 주말은 일일로 간주되지 않습니다.",
+      "wrong": "정해진 시간 이후의 송금은 다음 일일에 처리됩니다."
+    },
+    {
+      "id": "roles-friend-invited-you",
+      "kind": "roles",
+      "source": "Your friend invited you to the group.",
+      "right": "친구님이 그룹에 초대하셨어요",
+      "wrong": "친구한테 그룹에 초대해줬어"
+    },
+    {
+      "id": "roles-customer-owes-you",
+      "kind": "roles",
+      "source": "The customer owes you money for this order.",
+      "right": "이 주문에 대해 고객님께 빚을 지고 있습니다.",
+      "wrong": "이 주문에 대해 고객에게 돈을 빚을 지고 있습니다."
+    },
+    {
+      "id": "roles-teacher-asked-review",
+      "kind": "roles",
+      "source": "Your teacher has asked you to review this assignment before the next lesson.",
+      "right": "선생님께서는 다음 수업 전에 이 과제를 검토하라고 요청하셨습니다.",
+      "wrong": "다음 수업 전에 선생님에게 이 과제를 검토하라고 요청했습니다."
+    },
+    {
+      "id": "roles-give-guests-access",
+      "kind": "roles",
+      "source": "You can give guests access to the thermostat.",
+      "right": "손님들이 열기를 사용할 수 있습니다.",
+      "wrong": "손님들은 온도시스템에 접근할 수 있습니다."
+    },
+    {
+      "id": "roles-driver-waiting",
+      "kind": "roles",
+      "source": "The driver is waiting for you at the pickup point.",
+      "right": "운전자는 승차장에서 당신을 기다리고 있습니다.",
+      "wrong": "당신은 승차장에서 운전자를 기다리고 있습니다."
+    },
+    {
+      "id": "roles-other-driver-blamed-you",
+      "kind": "roles",
+      "source": "The other driver has blamed you for the accident. We will contact you to hear your side.",
+      "right": "다른 운전자는 사고를 당신을 비난했습니다. 우리는 당신의 의견을 듣기 위해 연락할 것입니다.",
+      "wrong": "다른 운전자를 사고에 대해 비난했습니다. 우리는 당신의 의견을 듣기 위해 연락할 것입니다."
+    },
+    {
+      "id": "roles-opponent-challenged-you",
+      "kind": "roles",
+      "source": "Your opponent has challenged you to a rematch.",
+      "right": "상대가 당신을 리메이크에 도전했습니다.",
+      "wrong": "당신은 상대방에게 리메이크를 도전해줬습니다."
+    },
+    {
+      "id": "roles-coach-sees-workouts",
+      "kind": "roles",
+      "source": "Your coach can see all your workouts, and you can see theirs only if they choose to share them.",
+      "right": "여러분의 코치는 여러분의 모든 운동들을 볼 수 있고, 여러분이 그들의 운동들을 볼 수 있는 것은 그들이 공유하는 것을 선택한다면만입니다.",
+      "wrong": "여러분은 여러분의 코치의 모든 훈련들을 볼 수 있고, 그들이 여러분의 훈련을 볼 수 있는 것은 여러분이 공유하는 것을 선택한다면만입니다."
+    },
+    {
+      "id": "roles-seller-refunds-you",
+      "kind": "roles",
+      "source": "The seller will refund you once they receive the item.",
+      "right": "판매자는 물건을 받은 후에 환불을 할 것입니다.",
+      "wrong": "상품을 받은 후에 판매자에게 환불을 지급합니다."
+    },
+    {
+      "id": "roles-council-pays-landlord",
+      "kind": "roles",
+      "source": "The council will pay your landlord directly each month.",
+      "right": "이사회는 주주에게 매달 직접 돈을 지불할 겁니다.",
+      "wrong": "주인은 월마다 직접 이사회에 돈을 지불할 겁니다."
+    },
+    {
+      "id": "roles-contact-shared-location",
+      "kind": "roles",
+      "source": "This contact has shared their location with you.",
+      "right": "이 연락처가 위치를 알려줬어요",
+      "wrong": "이 연락처와 위치를 공유했습니다."
+    },
+    {
+      "id": "object-delete-photos",
+      "kind": "object",
+      "source": "This will delete all your photos.",
+      "right": "이 사진들은 모두 지워버릴 겁니다.",
+      "wrong": "이 모든 메시지가 삭제됩니다."
+    },
+    {
+      "id": "object-passport-number-missing",
+      "kind": "object",
+      "source": "Your passport number is missing from this booking.",
+      "right": "여권 번호가 이 예약에서 없어졌습니다.",
+      "wrong": "이 예약에서 전화번호가 없어졌어요."
+    },
+    {
+      "id": "object-window-left-open",
+      "kind": "object",
+      "source": "The kitchen window has been left open. Close it before you set the alarm.",
+      "right": "부엌 창문도 열려있어요. 경보를 내기 전에 닫아",
+      "wrong": "차고 문은 열려있어요. 경보를 내기 전에 닫아"
+    },
+    {
+      "id": "object-upload-essay",
+      "kind": "object",
+      "source": "Upload your essay before the deadline.",
+      "right": "임대일 때까지 기사를 업로드하세요.",
+      "wrong": "마지막 날짜 전에 사진을 업로드하세요."
+    },
+    {
+      "id": "object-repair-quote",
+      "kind": "object",
+      "source": "Send us a photo of the damage and a copy of the repair quote. We cannot process your claim without them.",
+      "right": "손상의 사진과 수리 요금의 복사본을 보내주세요. 우리는 그들이 없으면 당신의 주장을 처리할 수 없습니다.",
+      "wrong": "피해 사진과 운전면허증의 복사본을 보내주세요. 우리는 그들이 없으면 당신의 주장을 처리할 수 없습니다."
+    },
+    {
+      "id": "object-trade-sword",
+      "kind": "object",
+      "source": "Trading this sword will remove it from your inventory permanently, and you will not be able to buy it back.",
+      "right": "이 검을 거래하면 영구적으로 사물에서 제거할 것이고, 다시 살 수 없을 것이다.",
+      "wrong": "이 방패를 거래하면 영구적으로 재고에서 제거될 것이고, 다시 살 수 없을 것입니다."
+    },
+    {
+      "id": "object-log-meals",
+      "kind": "object",
+      "source": "Log your meals to see how many calories you have left for the day.",
+      "right": "하루 동안 얼마나 많은 칼로리가 남아 있는지 확인하기 위해 식사 기록을 작성하십시오.",
+      "wrong": "하루 동안 얼마나 많은 칼로리가 남아 있는지 확인하기 위해 운동을 기록하십시오."
+    },
+    {
+      "id": "object-delete-invoices",
+      "kind": "object",
+      "source": "This will permanently delete the selected invoices, and you will not be able to recover them later from the archive.",
+      "right": "이 방법은 선택된 청구서를 영구적으로 삭제하고 나중에 보관소에서 복구할 수 없습니다.",
+      "wrong": "이것은 선택된 고객을 영구적으로 삭제하고 나중에 아카이브에서 복구할 수 없습니다."
+    },
+    {
+      "id": "object-birth-certificate",
+      "kind": "object",
+      "source": "We need a copy of your birth certificate to process your application.",
+      "right": "신청서를 처리하기 위해 출생 증명서의 복사본이 필요합니다.",
+      "wrong": "결혼 증명서 복사본이 필요합니다"
+    },
+    {
+      "id": "object-coat-ready",
+      "kind": "object",
+      "source": "Your coat is ready to collect from the store. Please bring your order confirmation with you.",
+      "right": "옷은 가게에서 가져갈 준비가 되어 있습니다. 주문 확인을 가져오세요.",
+      "wrong": "신발은 가게에서 가져갈 준비가 되어 있습니다. 주문 확인을 가져오세요."
+    },
+    {
+      "id": "object-profile-photo-contacts",
+      "kind": "object",
+      "source": "Only your contacts can see your profile photo. You can change this at any time in your privacy settings.",
+      "right": "당신의 프로필 사진은 연락처들만 볼 수 있습니다. 개인 정보 보호 설정에서 언제든지 변경할 수 있습니다.",
+      "wrong": "연락처만 전화번호를 볼 수 있습니다. 개인 정보 보호 설정에서 언제든지 변경할 수 있습니다."
+    }
+  ]
+}

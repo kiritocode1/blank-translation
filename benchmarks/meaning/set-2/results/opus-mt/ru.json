@@ -1,0 +1,706 @@
+{
+  "engine": "opus-mt",
+  "language": "ru",
+  "pairs": [
+    {
+      "id": "negation-carry-on-included",
+      "kind": "negation",
+      "source": "A carry-on bag is included in your fare.",
+      "right": "В ваш билет включён мешок для перевозки.",
+      "wrong": "В ваш талон не впишется мешок."
+    },
+    {
+      "id": "negation-lights-off-when-away",
+      "kind": "negation",
+      "source": "The lights in every room will turn off automatically when the last person leaves the house.",
+      "right": "Свет в каждой комнате автоматически выключается, когда последний человек покидает дом.",
+      "wrong": "Свет в каждой комнате не выключится автоматически, когда последний человек покинет дом."
+    },
+    {
+      "id": "negation-exam-resume",
+      "kind": "negation",
+      "source": "You can leave the exam and come back to it later. Your answers are saved as you go.",
+      "right": "Вы можете оставить экзамен и вернуться к нему позже. Ваши ответы сохранены по ходу.",
+      "wrong": "Вы не можете оставить экзамен и вернуться к нему позже. Ваши ответы сохранены по ходу."
+    },
+    {
+      "id": "negation-application-fee-refund",
+      "kind": "negation",
+      "source": "The application fee can be refunded if your request is turned down.",
+      "right": "В случае отклонения просьбы может быть возмещена плата за подачу заявления.",
+      "wrong": "В случае отклонения просьбы не может быть возмещена плата за подачу заявления."
+    },
+    {
+      "id": "negation-read-receipts",
+      "kind": "negation",
+      "source": "Other people can see when you have read their messages.",
+      "right": "Другие видят, когда вы читаете их сообщения.",
+      "wrong": "Другие не видят, когда вы читаете их сообщения."
+    },
+    {
+      "id": "negation-game-progress-saved",
+      "kind": "negation",
+      "source": "Your progress is saved when you quit the game.",
+      "right": "Твой прогресс сохранён, когда ты уходишь из игры.",
+      "wrong": "Ваш прогресс не сохранится, когда вы уйдете из игры."
+    },
+    {
+      "id": "negation-dental-cover",
+      "kind": "negation",
+      "source": "This plan covers dental treatment.",
+      "right": "Этот план охватывает стоматологическое обслуживание.",
+      "wrong": "Этот план не охватывает стоматологическое лечение."
+    },
+    {
+      "id": "negation-never-share-workouts",
+      "kind": "negation",
+      "source": "We never share your workout data with advertisers.",
+      "right": "Мы никогда не делимся вашими данными с рекламодателями.",
+      "wrong": "Мы делимся данными о ваших тренировках с рекламодателями."
+    },
+    {
+      "id": "negation-delete-invoice-payments",
+      "kind": "negation",
+      "source": "Deleting this invoice also deletes the payments recorded against it. Export the payment history first if you need to keep it.",
+      "right": "Удаление этого счета-фактуры также исключает платежи, учтенные по нему. Сначала выведите историю платежей, если нужно сохранить ее.",
+      "wrong": "Удаление этого счета-фактуры не исключает платежи, учтенные в нем. Сначала выведите историю платежей, если нужно сохранить ее."
+    },
+    {
+      "id": "negation-late-cancellation-fee",
+      "kind": "negation",
+      "source": "You will be charged a fee if you cancel less than a day before your appointment.",
+      "right": "Вам будет заплачено вознаграждение, если вы отмените встречу менее чем за день до встречи.",
+      "wrong": "Вам не будет заплатить за это, если вы отмените встречу менее чем за день до встречи."
+    },
+    {
+      "id": "negation-offline-maps",
+      "kind": "negation",
+      "source": "Downloaded maps work without a signal, so you can still find your way when you are travelling abroad without a data plan.",
+      "right": "Загруженные карты работают без сигнала, так что вы все еще можете найти путь, когда вы едете за границу без плана данных.",
+      "wrong": "Загруженные карты не работают без сигнала, поэтому вам понадобится план данных, чтобы найти путь, когда вы едете за границу."
+    },
+    {
+      "id": "opposite-dial-raises-temperature",
+      "kind": "opposite",
+      "source": "Turning the dial to the right raises the temperature.",
+      "right": "Переключение направо повышает температуру.",
+      "wrong": "Поворачивая циферблат вправо, понижает температуру."
+    },
+    {
+      "id": "opposite-door-locks-at-night",
+      "kind": "opposite",
+      "source": "The front door will lock automatically at night.",
+      "right": "Входная дверь запирается автоматически ночью.",
+      "wrong": "Входная дверь будет открываться автоматически ночью."
+    },
+    {
+      "id": "opposite-group-notifications-off",
+      "kind": "opposite",
+      "source": "Notifications for this group are turned off.",
+      "right": "Уведомления для этой группы отменяются.",
+      "wrong": "Уведомления для этой группы включаются."
+    },
+    {
+      "id": "opposite-quiz-passed",
+      "kind": "opposite",
+      "source": "You passed the quiz.",
+      "right": "Ты сдал экзамен.",
+      "wrong": "Ты провалил тест."
+    },
+    {
+      "id": "opposite-claim-approved",
+      "kind": "opposite",
+      "source": "Your claim has been approved. We will write to you to explain the next steps.",
+      "right": "Ваше требование одобрено. Мы напишем вам, чтобы вы объяснили следующие шаги.",
+      "wrong": "Ваше заявление было отклонено. Мы напишем вам, чтобы вы объяснили следующие шаги."
+    },
+    {
+      "id": "opposite-enemies-stronger",
+      "kind": "opposite",
+      "source": "Enemies get stronger each time you lose a round.",
+      "right": "Враги становятся сильнее каждый раз, когда ты проигрываешь.",
+      "wrong": "Враги становятся слабее каждый раз, когда ты теряешь раунд."
+    },
+    {
+      "id": "opposite-resting-heart-rate",
+      "kind": "opposite",
+      "source": "Your resting heart rate went up this week. This can happen when you sleep less or feel unwell.",
+      "right": "На этой неделе твой сердечный ритм поднялся. Это может случиться, когда ты спишь меньше или чувствуешь себя плохо.",
+      "wrong": "На этой неделе у тебя сердечный ритм. Это может случиться, когда ты спишь меньше или чувствуешь себя плохо."
+    },
+    {
+      "id": "opposite-price-dropped",
+      "kind": "opposite",
+      "source": "The price of this item has dropped since you added it to your basket.",
+      "right": "Цена на этот товар упала с тех пор, как ты добавила его в корзину.",
+      "wrong": "Цена на этот товар возросла с тех пор, как ты добавила его в корзину."
+    },
+    {
+      "id": "opposite-show-location",
+      "kind": "opposite",
+      "source": "Switching this on will show your location to everyone in the group while you are sharing a trip, including people you have not met.",
+      "right": "Включив это, вы покажете свое местоположение всем членам группы, пока вы будете вместе в поездке, включая людей, которых вы не видели.",
+      "wrong": "Включив это, вы скроете свое местоположение от всех членов группы, пока вы будете вместе путешествовать, включая людей, которых вы не видели."
+    },
+    {
+      "id": "opposite-tax-refund-owe",
+      "kind": "opposite",
+      "source": "Based on what you have entered so far, you are likely to get money back from the tax office this year.",
+      "right": "Судя по тому, что вы ввели, вы, скорее всего, получите деньги из налогового управления в этом году.",
+      "wrong": "Судя по тому, что вы ввели, вы, вероятно, задолжали деньги налоговому бюро в этом году."
+    },
+    {
+      "id": "opposite-seat-upgraded",
+      "kind": "opposite",
+      "source": "Your seat has been upgraded to a larger cabin at no extra cost, and your new boarding pass is ready to download.",
+      "right": "Ваше место было модернизировано до большой кабины без дополнительных затрат, и ваш новый посадочный талон готов для загрузки.",
+      "wrong": "Ваше место было понижено до меньшего каюты без дополнительных затрат, и ваш новый посадочный талон готов загрузить."
+    },
+    {
+      "id": "opposite-dark-mode-sunset",
+      "kind": "opposite",
+      "source": "Dark mode will switch on automatically at sunset and stay on until the morning, wherever you are in the world.",
+      "right": "Темный режим включается автоматически при закате и остается до утра, где бы вы ни были в мире.",
+      "wrong": "Темный режим автоматически отключается на закате и остается до утра, где бы ты ни был в мире."
+    },
+    {
+      "id": "time-delivery-tuesday",
+      "kind": "time",
+      "source": "Your order will arrive on Tuesday.",
+      "right": "Ваш заказ прибудет во вторник.",
+      "wrong": "Ваш заказ прибудет в четверг."
+    },
+    {
+      "id": "time-essay-before-lesson",
+      "kind": "time",
+      "source": "Submit your essay before the lesson starts.",
+      "right": "Представь свое эссе до начала урока.",
+      "wrong": "Представь эссе после начала урока."
+    },
+    {
+      "id": "time-check-in-opens",
+      "kind": "time",
+      "source": "Online check-in opens the day before your flight. You will need your booking reference and passport.",
+      "right": "Онлайновый прием открывается за день до вашего рейса. Вам понадобится ваша бронь и паспорт.",
+      "wrong": "Онлайновая регистрация открывает утро вашего рейса. Вам понадобится ваша бронь и паспорт."
+    },
+    {
+      "id": "time-heating-then-water",
+      "kind": "time",
+      "source": "When you tap the boost button, the heating turns on first, and then the hot water starts to warm up a little later.",
+      "right": "Когда вы нажимаете кнопку, сначала включается отопление, а затем горячая вода начинает нагреваться чуть позже.",
+      "wrong": "Когда вы нажимаете кнопку, сначала нагревается горячая вода, а потом нагревается немного позже."
+    },
+    {
+      "id": "time-cover-starts-on-payment",
+      "kind": "time",
+      "source": "Your cover starts on the day you pay, not the day you apply.",
+      "right": "Твое прикрытие начинается с того дня, когда ты платишь, а не с того дня, когда ты поступаешь.",
+      "wrong": "Ваше прикрытие начинается с дня подачи заявления, а не с дня оплаты."
+    },
+    {
+      "id": "time-winter-event-ends",
+      "kind": "time",
+      "source": "The winter event ends this weekend. Collect your rewards before it closes.",
+      "right": "Зимнее событие заканчивается на выходных. Собери свои награды, пока они не закончились.",
+      "wrong": "Зимнее событие закончится на следующих выходных. Собери свои награды, пока они не закончились."
+    },
+    {
+      "id": "time-stretch-reminder-morning",
+      "kind": "time",
+      "source": "We will remind you to stretch every morning.",
+      "right": "Мы напомним тебе, чтобы ты растянулся каждое утро.",
+      "wrong": "Мы напомним тебе, чтобы ты каждый вечер расставался."
+    },
+    {
+      "id": "time-messages-disappear-week",
+      "kind": "time",
+      "source": "Messages in this chat disappear after a week, so save anything you want to keep before then.",
+      "right": "Сообщения в этом разговоре исчезают через неделю, так что сохрани все, что ты хочешь оставить до этого.",
+      "wrong": "Сообщения в этой беседе исчезают через день, так что сохрани все, что ты хочешь сохранить до этого."
+    },
+    {
+      "id": "time-tax-return-due",
+      "kind": "time",
+      "source": "Your tax return is due at the end of the month. Late returns may be charged a penalty.",
+      "right": "Ваша налоговая декларация должна быть в конце месяца. Задержка с возвращением может быть обвинена в наказании.",
+      "wrong": "Ваша налоговая декларация должна быть в конце года. Задержка с возвращением может быть обвинена в наказании."
+    },
+    {
+      "id": "time-passport-processing-weeks",
+      "kind": "time",
+      "source": "Renew your passport well before it expires, because processing can take several weeks during busy periods.",
+      "right": "Продлите паспорт задолго до истечения срока, потому что обработка может занять несколько недель в периоды работы.",
+      "wrong": "Продлите паспорт задолго до истечения срока его действия, поскольку обработка может занять несколько месяцев в периоды работы."
+    },
+    {
+      "id": "time-sale-starts-tomorrow",
+      "kind": "time",
+      "source": "The sale starts tomorrow at midnight.",
+      "right": "Продажа начинается завтра в полночь.",
+      "wrong": "Продажа начинается сегодня в полночь."
+    },
+    {
+      "id": "quantity-all-lights",
+      "kind": "quantity",
+      "source": "This will turn off all the lights in the house.",
+      "right": "Это выключит все световые лампочки в доме.",
+      "wrong": "Это выключит большинство огней в доме."
+    },
+    {
+      "id": "quantity-password-at-least",
+      "kind": "quantity",
+      "source": "Your password must be at least 8 characters long.",
+      "right": "У вас пароль должен быть как минимум 8 символов.",
+      "wrong": "Ваш пароль должен быть не более 8 символов."
+    },
+    {
+      "id": "quantity-walked-more",
+      "kind": "quantity",
+      "source": "You walked more this week than last week. Your weekly summary is ready.",
+      "right": "Ты на этой неделе ходил больше, чем на прошлой. Ваше еженедельное резюме готово.",
+      "wrong": "Ты на этой неделе ходил меньше, чем на прошлой. Ваше еженедельное резюме готово."
+    },
+    {
+      "id": "quantity-every-lesson-quiz",
+      "kind": "quantity",
+      "source": "Every lesson in this course ends with a short quiz that counts towards your final grade.",
+      "right": "Каждый урок в этом курсе заканчивается коротким тестом, который засчитывается в ваш финальный класс.",
+      "wrong": "Некоторые уроки в этом курсе, с коротким тестом, который будет иметь значение для вашего последнего класса."
+    },
+    {
+      "id": "quantity-few-seats-left",
+      "kind": "quantity",
+      "source": "Only a few seats are left at this price.",
+      "right": "По такой цене остается лишь несколько мест.",
+      "wrong": "Многие места остаются за такую цену."
+    },
+    {
+      "id": "quantity-full-cost-repairs",
+      "kind": "quantity",
+      "source": "Once you have paid your excess, we will pay the full cost of the repairs to your home.",
+      "right": "Как только вы заплатите излишки, мы оплатим полную стоимость ремонта вашего дома.",
+      "wrong": "Как только вы заплатите излишки, мы оплатим часть расходов на ремонт вашего дома."
+    },
+    {
+      "id": "quantity-discount-both-items",
+      "kind": "quantity",
+      "source": "The discount applies to both items in your basket.",
+      "right": "Скидка распространяется на оба предмета в твоей корзине.",
+      "wrong": "Скидка распространяется на один из предметов в твоей корзине."
+    },
+    {
+      "id": "quantity-lose-half-coins",
+      "kind": "quantity",
+      "source": "If you are defeated, you lose half of your coins. Spend them at the shop before the boss fight.",
+      "right": "Если вы побеждены, вы теряете половину своих монет. Потрать их в магазине, пока босс не подрался.",
+      "wrong": "Если ты побежден, ты потеряешь все свои монеты. Потрать их в магазине, пока босс не подрался."
+    },
+    {
+      "id": "quantity-all-expenses-receipts",
+      "kind": "quantity",
+      "source": "All the expenses in this report have a receipt attached. You can submit it for approval now.",
+      "right": "Все расходы, указанные в настоящем отчете, прилагаются. Вы можете сейчас представить его на утверждение.",
+      "wrong": "Некоторые из расходов, указанных в настоящем отчете, прилагаются к расписке. Вы можете сейчас представить его на утверждение."
+    },
+    {
+      "id": "quantity-most-data-used",
+      "kind": "quantity",
+      "source": "You have used most of your mobile data for this month. Your allowance resets on the first day of next month.",
+      "right": "Вы использовали большую часть мобильной информации за этот месяц. Ваша надбавка перезаписывается в первый день следующего месяца.",
+      "wrong": "Вы мало использовали мобильные данные за этот месяц. Ваша надбавка перезаписывается в первый день следующего месяца."
+    },
+    {
+      "id": "quantity-more-than-one-proof",
+      "kind": "quantity",
+      "source": "You need to bring more than one proof of address to your appointment at the local office.",
+      "right": "Вам нужно принести несколько доказательств своего адреса на прием в местный офис.",
+      "wrong": "Вам нужно принести только одно доказательство адреса на прием в местный офис."
+    },
+    {
+      "id": "condition-left-at-door-unless",
+      "kind": "condition",
+      "source": "Your parcel will be left at the door unless you ask for a signature.",
+      "right": "Твоя посылка будет оставлена у двери, если ты не попросишь подписи.",
+      "wrong": "Твоя посылка будет оставлена у двери, если ты попросишь подпись."
+    },
+    {
+      "id": "condition-camera-only-when-away",
+      "kind": "condition",
+      "source": "The indoor camera records only when nobody is at home.",
+      "right": "Камера записывается только тогда, когда никого нет дома.",
+      "wrong": "Камера записывается, даже когда кто-то дома."
+    },
+    {
+      "id": "condition-refund-if-delayed",
+      "kind": "condition",
+      "source": "You can get a refund if your flight is delayed by more than three hours.",
+      "right": "Вы можете получить возмещение, если ваш рейс задерживается более чем на три часа.",
+      "wrong": "Вы можете получить возмещение, если только ваш рейс не задерживается более чем на три часа."
+    },
+    {
+      "id": "condition-retake-if-fail",
+      "kind": "condition",
+      "source": "You can retake the test if you fail it. Your highest score will be recorded.",
+      "right": "Ты можешь пройти повторное испытание, если провалишь его. Ваш самый высокий балл будет записан.",
+      "wrong": "Ты можешь повторно пройти тест, даже если сдашь его. Ваш самый высокий балл будет записан."
+    },
+    {
+      "id": "condition-theft-parked-street",
+      "kind": "condition",
+      "source": "Theft from your car is covered even when it is parked on the street overnight, as long as the doors were locked.",
+      "right": "Кража из вашей машины прикрыта, даже когда она припаркована на улице за ночь, пока двери были заперты.",
+      "wrong": "Кража из вашей машины покрыта только когда она припаркована на улице на ночь, пока двери заперты."
+    },
+    {
+      "id": "condition-keep-items-leave-early",
+      "kind": "condition",
+      "source": "You keep your items if you leave the match early.",
+      "right": "Оставь свои вещи, если ты рано уйдешь с матча.",
+      "wrong": "Оставь свои вещи, если не уйдешь с матча пораньше."
+    },
+    {
+      "id": "condition-rest-days-streak",
+      "kind": "condition",
+      "source": "Rest days count towards your streak only if you plan them in advance.",
+      "right": "Отдыхает в твою сторону только в том случае, если ты заранее планируешь их.",
+      "wrong": "Отдыхай, если не планируешь заранее."
+    },
+    {
+      "id": "condition-late-fees-reminders",
+      "kind": "condition",
+      "source": "Late fees are added to overdue invoices automatically unless you turn off reminders for this customer. You can change this at any time.",
+      "right": "Задержка с оплатой добавляется к просроченным счетам-фактурам автоматически, если вы не отключите напоминания для этого клиента. Ты можешь изменить это в любое время.",
+      "wrong": "Задержка с оплатой добавляется к просроченным счетам-фактурам автоматически, если вы отключаете напоминания для этого клиента. Ты можешь изменить это в любое время."
+    },
+    {
+      "id": "condition-postal-vote-abroad",
+      "kind": "condition",
+      "source": "You can vote by post if you are living abroad on election day.",
+      "right": "Вы можете голосовать по почте, если вы живете за границей в день выборов.",
+      "wrong": "Вы можете голосовать по почте, если только вы не живете за границей в день выборов."
+    },
+    {
+      "id": "condition-charged-when-accepted",
+      "kind": "condition",
+      "source": "You will be charged only when the seller accepts your offer.",
+      "right": "Вам будет предъявлено обвинение только в том случае, если продавец примет ваше предложение.",
+      "wrong": "Вам будет предъявлено обвинение независимо от того, принимает ли продавец ваше предложение."
+    },
+    {
+      "id": "condition-ring-silent-mode",
+      "kind": "condition",
+      "source": "Calls from this contact will ring even when your phone is on silent. You can change this in the contact settings.",
+      "right": "Звонки с этого контакта будут звонить даже когда ваш телефон будет молчать. Вы можете изменить это в контактной настройке.",
+      "wrong": "Звонки с этого контакта будут звонить только тогда, когда ваш телефон не будет включён. Вы можете изменить это в контактной настройке."
+    },
+    {
+      "id": "modality-must-bring-id",
+      "kind": "modality",
+      "source": "You must bring photo identification to the test centre.",
+      "right": "Вы должны принести удостоверение личности в испытательный центр.",
+      "wrong": "Вы можете принести удостоверение личности в испытательный центр."
+    },
+    {
+      "id": "modality-children-must-travel-adult",
+      "kind": "modality",
+      "source": "Children under the age limit must travel with an adult for the whole journey, including any connecting trains.",
+      "right": "Дети, не достигшие установленного возраста, должны путешествовать вместе со взрослыми на протяжении всего пути, включая любые соединительные поезда.",
+      "wrong": "Дети, не достигшие установленного возраста, могут путешествовать вместе со взрослыми на протяжении всего пути, включая любые соединительные поезда."
+    },
+    {
+      "id": "modality-should-back-up",
+      "kind": "modality",
+      "source": "You should back up your phone before installing the update.",
+      "right": "Перед тем, как устанавливать обновление, нужно вернуть телефон.",
+      "wrong": "Перед тем, как устанавливать обновление, вы должны вернуть телефон."
+    },
+    {
+      "id": "modality-report-to-police",
+      "kind": "modality",
+      "source": "You should report the accident to the police as well as to us. It can help if the other driver disputes what happened.",
+      "right": "Ты должен сообщить об аварии полиции, как и нам. Это может помочь, если другой водитель будет оспаривать произошедшее.",
+      "wrong": "Вы должны сообщить об аварии полиции, а также нам. Это может помочь, если другой водитель будет оспаривать произошедшее."
+    },
+    {
+      "id": "modality-may-choose-reward",
+      "kind": "modality",
+      "source": "Each player may choose one reward from the chest.",
+      "right": "Каждый игрок может выбрать одну награду из груди.",
+      "wrong": "Каждый игрок должен выбрать одну награду из груди."
+    },
+    {
+      "id": "modality-might-feel-sore",
+      "kind": "modality",
+      "source": "You might feel sore for a day or two after this workout. This is normal and should pass on its own.",
+      "right": "После тренировки ты можешь чувствовать боль. Это нормально и должно пройти само по себе.",
+      "wrong": "После тренировки ты будешь чувствовать боль на день или два. Это нормально и должно пройти само по себе."
+    },
+    {
+      "id": "modality-receipts-must-attach",
+      "kind": "modality",
+      "source": "Receipts must be attached to any expense claim over the limit set by your company.",
+      "right": "Получение должно быть приложено к любой претензии в отношении расходов сверх предела, установленного вашей компанией.",
+      "wrong": "Получение может быть приложено к любой претензии в отношении расходов сверх предела, установленного вашей компанией."
+    },
+    {
+      "id": "modality-door-may-not-lock",
+      "kind": "modality",
+      "source": "The door may not lock if the battery is low.",
+      "right": "Дверь не может закрываться, если аккумулятор низок.",
+      "wrong": "Дверь не запирается, если батарея низкая."
+    },
+    {
+      "id": "modality-must-report-address",
+      "kind": "modality",
+      "source": "You must tell us within a month if your address changes. You could be fined if you do not.",
+      "right": "Вы должны сообщить нам в течение месяца, если ваш адрес изменится. Если не поймешь, тебя могут оштрафовать.",
+      "wrong": "Ты должен сказать нам в течение месяца, если твой адрес изменится. Если не поймешь, тебя могут оштрафовать."
+    },
+    {
+      "id": "modality-marks-may-be-reduced",
+      "kind": "modality",
+      "source": "Students can hand in work late if their teacher agrees, but marks may be reduced depending on how late it is.",
+      "right": "Учащиеся могут сдавать работу с опозданием, если их учитель согласен, но баллы могут быть уменьшены в зависимости от того, насколько поздно это.",
+      "wrong": "Учащиеся могут сдавать работу с опозданием, если их учитель согласен, но баллы будут уменьшены в зависимости от того, насколько поздно это будет."
+    },
+    {
+      "id": "modality-can-collect-locker",
+      "kind": "modality",
+      "source": "This item can be collected from a locker near you.",
+      "right": "Этот предмет можно забрать из шкафчика рядом с вами.",
+      "wrong": "Этот предмет должен быть взят из шкафчика рядом с вами."
+    },
+    {
+      "id": "dropped-visa-required",
+      "kind": "dropped",
+      "source": "Check that your passport is valid. Some countries also require a visa, which you must get before you travel.",
+      "right": "Проверь, действительны ли у тебя паспорт. В некоторых странах также требуется виза, которую вы должны получить до поездки.",
+      "wrong": "Проверь, действительны ли у тебя паспорт."
+    },
+    {
+      "id": "dropped-reset-hub",
+      "kind": "dropped",
+      "source": "Resetting the hub removes all your devices. You will need to add each one again.",
+      "right": "Перезапуск узла удаляет все ваши устройства. Тебе нужно будет добавить каждый снова.",
+      "wrong": "Перезапуск узла удаляет все ваши устройства."
+    },
+    {
+      "id": "dropped-teacher-shares-answers",
+      "kind": "dropped",
+      "source": "Your teacher can see your answers once you submit, and they may share them with the rest of the class.",
+      "right": "Учитель может увидеть ответы, когда вы подаете, и они могут поделиться ими с остальными членами класса.",
+      "wrong": "Твой учитель может увидеть твои ответы, как только ты отдашь их."
+    },
+    {
+      "id": "dropped-preorder-cancel",
+      "kind": "dropped",
+      "source": "Pre-orders are charged today. If the item is delayed, you can cancel for a full refund.",
+      "right": "Сегодня заряжены предварительные заказы. Если задержка в пункте, вы можете отменить его для полного возмещения.",
+      "wrong": "Сегодня заряжены предварительные заказы."
+    },
+    {
+      "id": "dropped-bring-photo",
+      "kind": "dropped",
+      "source": "Bring your old licence to the appointment, along with a recent photo of yourself.",
+      "right": "Принеси свои старые права на встречу, вместе с недавним фото себя.",
+      "wrong": "Принеси свои старые права на приём."
+    },
+    {
+      "id": "dropped-not-against-loss",
+      "kind": "dropped",
+      "source": "This policy covers your phone against theft and accidental damage, but not against loss.",
+      "right": "Этот полис покрывает ваш телефон от кражи и случайного повреждения, но не от потери.",
+      "wrong": "Этот полис распространяется на ваш телефон против кражи и случайного повреждения."
+    },
+    {
+      "id": "dropped-progress-not-carried",
+      "kind": "dropped",
+      "source": "Buying this pack unlocks the new characters. Progress from the free version is not carried over.",
+      "right": "Покупка этой стаи открывает новые персонажи. Прогресс, достигнутый в результате использования бесплатной версии, не переносится.",
+      "wrong": "Покупка этой стаи открывает новые персонажи."
+    },
+    {
+      "id": "dropped-chest-pain",
+      "kind": "dropped",
+      "source": "Drink water during the session. If you feel chest pain, stop and get medical help.",
+      "right": "Пей воду во время сеанса. Если ты чувствуешь боль в груди, остановись и получишь медицинскую помощь.",
+      "wrong": "Пей воду во время сеанса."
+    },
+    {
+      "id": "dropped-other-person-keeps-copy",
+      "kind": "dropped",
+      "source": "Deleting this chat removes it from your phone only. The other person will still have a copy.",
+      "right": "Удаление этого разговора удаляет его только с вашего телефона. У другого человека все еще будет копия.",
+      "wrong": "Удаление этого разговора удаляет его только с вашего телефона."
+    },
+    {
+      "id": "dropped-refunds-left-out",
+      "kind": "dropped",
+      "source": "This report includes all paid invoices for the quarter, but it leaves out any refunds you issued in the same period.",
+      "right": "В этом отчете содержатся все оплаченные счета-фактуры за этот квартал, но в нем не указываются любые суммы, возвращенные вами за тот же период.",
+      "wrong": "В настоящий отчет включены все оплаченные счета-фактуры за квартал."
+    },
+    {
+      "id": "dropped-weekends-not-working-days",
+      "kind": "dropped",
+      "source": "Transfers made after the cut-off time are processed on the next working day, and weekends do not count as working days.",
+      "right": "Переводы, произведенные после завершения рабочего дня, рассматриваются в следующий рабочий день, а выходные дни не считаются рабочими днями.",
+      "wrong": "Переводы, произведенные после истечения установленного срока, обрабатываются в следующий рабочий день."
+    },
+    {
+      "id": "roles-friend-invited-you",
+      "kind": "roles",
+      "source": "Your friend invited you to the group.",
+      "right": "Ваш друг пригласил вас на группу.",
+      "wrong": "Ты пригласила своего друга на встречу."
+    },
+    {
+      "id": "roles-customer-owes-you",
+      "kind": "roles",
+      "source": "The customer owes you money for this order.",
+      "right": "Клиент должен вам деньги за этот заказ.",
+      "wrong": "Ты должен клиенту деньги за этот заказ."
+    },
+    {
+      "id": "roles-teacher-asked-review",
+      "kind": "roles",
+      "source": "Your teacher has asked you to review this assignment before the next lesson.",
+      "right": "Ваш учитель попросил вас пересмотреть это задание до следующего урока.",
+      "wrong": "Вы попросили учителя пересмотреть это задание до следующего урока."
+    },
+    {
+      "id": "roles-give-guests-access",
+      "kind": "roles",
+      "source": "You can give guests access to the thermostat.",
+      "right": "Вы можете дать доступ гостям к термостату.",
+      "wrong": "Гости могут дать вам доступ к термостату."
+    },
+    {
+      "id": "roles-driver-waiting",
+      "kind": "roles",
+      "source": "The driver is waiting for you at the pickup point.",
+      "right": "Водитель ждет тебя на месте сбора.",
+      "wrong": "Вы ждете водителя на пункте сбора."
+    },
+    {
+      "id": "roles-other-driver-blamed-you",
+      "kind": "roles",
+      "source": "The other driver has blamed you for the accident. We will contact you to hear your side.",
+      "right": "Другой водитель обвинил тебя в аварии. Мы свяжемся с вами, чтобы услышать вашу сторону.",
+      "wrong": "Вы обвинили другого водителя в аварии. Мы свяжемся с вами, чтобы услышать вашу сторону."
+    },
+    {
+      "id": "roles-opponent-challenged-you",
+      "kind": "roles",
+      "source": "Your opponent has challenged you to a rematch.",
+      "right": "Ваш противник бросил вам вызов на реванш.",
+      "wrong": "Вы бросили вызов своему противнику на матч."
+    },
+    {
+      "id": "roles-coach-sees-workouts",
+      "kind": "roles",
+      "source": "Your coach can see all your workouts, and you can see theirs only if they choose to share them.",
+      "right": "Твой тренер может видеть все твои тренировки, и ты можешь видеть их только если они решат поделиться ими.",
+      "wrong": "Вы можете увидеть все тренерские тренировки, и они могут видеть ваши, только если вы решите поделиться ими."
+    },
+    {
+      "id": "roles-seller-refunds-you",
+      "kind": "roles",
+      "source": "The seller will refund you once they receive the item.",
+      "right": "Продавец возместит вам, как только получит товар.",
+      "wrong": "Вы вернете продавцу товар, как только получите его."
+    },
+    {
+      "id": "roles-council-pays-landlord",
+      "kind": "roles",
+      "source": "The council will pay your landlord directly each month.",
+      "right": "Совет будет платить вам хозяину каждый месяц.",
+      "wrong": "Ваш арендодатель будет платить совет каждый месяц напрямую."
+    },
+    {
+      "id": "roles-contact-shared-location",
+      "kind": "roles",
+      "source": "This contact has shared their location with you.",
+      "right": "Этот контакт рассказал вам о том, где они находятся.",
+      "wrong": "Вы делились своим местоположением с этим контактом."
+    },
+    {
+      "id": "object-delete-photos",
+      "kind": "object",
+      "source": "This will delete all your photos.",
+      "right": "Это удалит все ваши фотографии.",
+      "wrong": "Это удалит все ваши сообщения."
+    },
+    {
+      "id": "object-passport-number-missing",
+      "kind": "object",
+      "source": "Your passport number is missing from this booking.",
+      "right": "Номер вашего паспорта отсутствует из-за этого заказа.",
+      "wrong": "Ваш номер телефона отсутствует из-за этого заказа."
+    },
+    {
+      "id": "object-window-left-open",
+      "kind": "object",
+      "source": "The kitchen window has been left open. Close it before you set the alarm.",
+      "right": "Окно на кухне было оставлено открытым. Закрой его, пока не включил сигнализацию.",
+      "wrong": "Дверь гаража была оставлена открытой. Закрой его, пока не включил сигнализацию."
+    },
+    {
+      "id": "object-upload-essay",
+      "kind": "object",
+      "source": "Upload your essay before the deadline.",
+      "right": "Загрузите эссе до истечения срока.",
+      "wrong": "Загрузите фото до истечения срока."
+    },
+    {
+      "id": "object-repair-quote",
+      "kind": "object",
+      "source": "Send us a photo of the damage and a copy of the repair quote. We cannot process your claim without them.",
+      "right": "Пришлите нам фото повреждения и копию цитаты из ремонта. Мы не можем обработать ваше заявление без них.",
+      "wrong": "Пришлите нам фото повреждения и копию ваших водительских прав. Мы не можем обработать ваше заявление без них."
+    },
+    {
+      "id": "object-trade-sword",
+      "kind": "object",
+      "source": "Trading this sword will remove it from your inventory permanently, and you will not be able to buy it back.",
+      "right": "Обмен мечом навсегда уберёт его из вашей инвентарной ведомости, и вы не сможете его выкупить.",
+      "wrong": "Обмен щитом навсегда уберёт его из вашей описи, и вы не сможете его выкупить."
+    },
+    {
+      "id": "object-log-meals",
+      "kind": "object",
+      "source": "Log your meals to see how many calories you have left for the day.",
+      "right": "Загляните в еду, чтобы узнать, сколько калорий у вас осталось на день.",
+      "wrong": "Запиши свои тренировки, чтобы узнать, сколько калорий у тебя осталось на день."
+    },
+    {
+      "id": "object-delete-invoices",
+      "kind": "object",
+      "source": "This will permanently delete the selected invoices, and you will not be able to recover them later from the archive.",
+      "right": "Это навсегда удалит выбранные счета-фактуры, и вы не сможете получить их позже из архива.",
+      "wrong": "Это навсегда удалит выбранных клиентов, и вы не сможете их найти позже из архива."
+    },
+    {
+      "id": "object-birth-certificate",
+      "kind": "object",
+      "source": "We need a copy of your birth certificate to process your application.",
+      "right": "Нам нужна копия вашего свидетельства о рождении, чтобы обработать ваше заявление.",
+      "wrong": "Нам нужна копия вашего свидетельства о браке, чтобы обработать ваше заявление."
+    },
+    {
+      "id": "object-coat-ready",
+      "kind": "object",
+      "source": "Your coat is ready to collect from the store. Please bring your order confirmation with you.",
+      "right": "Ваш пальто готов забрать из магазина. Пожалуйста, принесите подтверждение вашего заказа.",
+      "wrong": "Ваши ботинки готовы забрать из магазина. Пожалуйста, принесите подтверждение вашего заказа."
+    },
+    {
+      "id": "object-profile-photo-contacts",
+      "kind": "object",
+      "source": "Only your contacts can see your profile photo. You can change this at any time in your privacy settings.",
+      "right": "Только ваши контакты могут видеть ваше фото. Вы можете изменить это в любое время в своих личных условиях.",
+      "wrong": "Только ваши контакты могут увидеть ваш номер телефона. Вы можете изменить это в любое время в своих личных условиях."
+    }
+  ]
+}

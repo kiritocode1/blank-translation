@@ -1,0 +1,706 @@
+{
+  "engine": "opus-mt",
+  "language": "zh",
+  "pairs": [
+    {
+      "id": "negation-carry-on-included",
+      "kind": "negation",
+      "source": "A carry-on bag is included in your fare.",
+      "right": "行李袋包括在你的票价里",
+      "wrong": "行李袋不包括在你的票价里"
+    },
+    {
+      "id": "negation-lights-off-when-away",
+      "kind": "negation",
+      "source": "The lights in every room will turn off automatically when the last person leaves the house.",
+      "right": "每个房间的灯光都会自动关掉 当最后一个人离开房子的时候",
+      "wrong": "每个房间的灯光不会自动关上 当最后一个人离开房子的时候"
+    },
+    {
+      "id": "negation-exam-resume",
+      "kind": "negation",
+      "source": "You can leave the exam and come back to it later. Your answers are saved as you go.",
+      "right": "你可以离开考试,稍后再回来 答案在你走的时候就保存好了",
+      "wrong": "你不能离开考试, 稍后再来看考试。答案在你走的时候就保存好了"
+    },
+    {
+      "id": "negation-application-fee-refund",
+      "kind": "negation",
+      "source": "The application fee can be refunded if your request is turned down.",
+      "right": "若您申请被拒绝,申请费可退还。",
+      "wrong": "若您申请被拒绝, 申请费无法退还 。"
+    },
+    {
+      "id": "negation-read-receipts",
+      "kind": "negation",
+      "source": "Other people can see when you have read their messages.",
+      "right": "别人读过他们的信息后 就能看见",
+      "wrong": "其他人看不见你读过他们的信息。"
+    },
+    {
+      "id": "negation-game-progress-saved",
+      "kind": "negation",
+      "source": "Your progress is saved when you quit the game.",
+      "right": "退出游戏后您的进展会保存 。",
+      "wrong": "退出游戏时您的进展没有被保存 。"
+    },
+    {
+      "id": "negation-dental-cover",
+      "kind": "negation",
+      "source": "This plan covers dental treatment.",
+      "right": "该计划涵盖牙科治疗。",
+      "wrong": "该计划不包括牙科治疗。"
+    },
+    {
+      "id": "negation-never-share-workouts",
+      "kind": "negation",
+      "source": "We never share your workout data with advertisers.",
+      "right": "我们从来不和广告商分享你的健身数据",
+      "wrong": "我们和广告商分享你的健身数据"
+    },
+    {
+      "id": "negation-delete-invoice-payments",
+      "kind": "negation",
+      "source": "Deleting this invoice also deletes the payments recorded against it. Export the payment history first if you need to keep it.",
+      "right": "取消发票也删除了所记录的付款。如果您需要保存, 先将支付历史导出 。",
+      "wrong": "将发票删除并不删除所记录的付款。如果您需要保存, 先将支付历史导出 。"
+    },
+    {
+      "id": "negation-late-cancellation-fee",
+      "kind": "negation",
+      "source": "You will be charged a fee if you cancel less than a day before your appointment.",
+      "right": "预约前不到一天取消合同,会收取费用。",
+      "wrong": "不到预约前一天取消合同,您无需缴纳任何费用。"
+    },
+    {
+      "id": "negation-offline-maps",
+      "kind": "negation",
+      "source": "Downloaded maps work without a signal, so you can still find your way when you are travelling abroad without a data plan.",
+      "right": "下载地图在没有信号的情况下运作,所以在没有数据计划的情况下出国旅行时,你仍然可以找到自己的路。",
+      "wrong": "下载地图没有信号就无法工作,所以在出国旅行时,你需要一个数据计划来寻找路。"
+    },
+    {
+      "id": "opposite-dial-raises-temperature",
+      "kind": "opposite",
+      "source": "Turning the dial to the right raises the temperature.",
+      "right": "把拨号向右转会提高温度",
+      "wrong": "把拨号向右转会降低温度"
+    },
+    {
+      "id": "opposite-door-locks-at-night",
+      "kind": "opposite",
+      "source": "The front door will lock automatically at night.",
+      "right": "门在晚上会自动锁上",
+      "wrong": "门在晚上会自动打开"
+    },
+    {
+      "id": "opposite-group-notifications-off",
+      "kind": "opposite",
+      "source": "Notifications for this group are turned off.",
+      "right": "此组的通知已被关闭 。",
+      "wrong": "启用该组的通知 。"
+    },
+    {
+      "id": "opposite-quiz-passed",
+      "kind": "opposite",
+      "source": "You passed the quiz.",
+      "right": "你通过了测验",
+      "wrong": "你没有通过测验"
+    },
+    {
+      "id": "opposite-claim-approved",
+      "kind": "opposite",
+      "source": "Your claim has been approved. We will write to you to explain the next steps.",
+      "right": "您的诉求已经获得批准 我们会写信给你解释下一步行动",
+      "wrong": "你的要求被驳回了 我们会写信给你解释下一步行动"
+    },
+    {
+      "id": "opposite-enemies-stronger",
+      "kind": "opposite",
+      "source": "Enemies get stronger each time you lose a round.",
+      "right": "敌人每次输一回合就会变强",
+      "wrong": "敌人每输一发就会变弱"
+    },
+    {
+      "id": "opposite-resting-heart-rate",
+      "kind": "opposite",
+      "source": "Your resting heart rate went up this week. This can happen when you sleep less or feel unwell.",
+      "right": "你休息的心率 这周上升了。睡得少或者感觉不舒服时,这种情况就会发生。",
+      "wrong": "你休息的心率 这周下降。睡得少或者感觉不舒服时,这种情况就会发生。"
+    },
+    {
+      "id": "opposite-price-dropped",
+      "kind": "opposite",
+      "source": "The price of this item has dropped since you added it to your basket.",
+      "right": "这东西的价格已经下跌了 自从你把它加进篮子之后",
+      "wrong": "这东西的价格已经上涨了 自从你把它加进篮子之后"
+    },
+    {
+      "id": "opposite-show-location",
+      "kind": "opposite",
+      "source": "Switching this on will show your location to everyone in the group while you are sharing a trip, including people you have not met.",
+      "right": "切换这个功能 将会向大家展示你的位置 当你在共享旅行时, 包括你没见过的人。",
+      "wrong": "换上这个 就能隐藏你的位置 与整个团体的所有人 一起旅行 包括你没见过的人"
+    },
+    {
+      "id": "opposite-tax-refund-owe",
+      "kind": "opposite",
+      "source": "Based on what you have entered so far, you are likely to get money back from the tax office this year.",
+      "right": "根据你迄今所输入的信息, 你今年很可能从税务局得到回扣。",
+      "wrong": "根据你迄今所输入的信息, 你今年很可能欠税务局钱。"
+    },
+    {
+      "id": "opposite-seat-upgraded",
+      "kind": "opposite",
+      "source": "Your seat has been upgraded to a larger cabin at no extra cost, and your new boarding pass is ready to download.",
+      "right": "你的座位已经升级到更大的舱房 免费免费,新的登机证可以下载了",
+      "wrong": "你的座位已经降级到一个小舱 免费免费,新的登机证 准备下载"
+    },
+    {
+      "id": "opposite-dark-mode-sunset",
+      "kind": "opposite",
+      "source": "Dark mode will switch on automatically at sunset and stay on until the morning, wherever you are in the world.",
+      "right": "黑暗模式将在日落时自动开关 并一直持续到早上 无论你身处何地",
+      "wrong": "黑暗模式会在日落时自动关闭 并保持到早上, 无论你身处何地"
+    },
+    {
+      "id": "time-delivery-tuesday",
+      "kind": "time",
+      "source": "Your order will arrive on Tuesday.",
+      "right": "您的订单将在星期二到来。",
+      "wrong": "星期四会收到你的订单"
+    },
+    {
+      "id": "time-essay-before-lesson",
+      "kind": "time",
+      "source": "Submit your essay before the lesson starts.",
+      "right": "在课程开始之前提交您的论文 。",
+      "wrong": "课程开始后提交您的论文 。"
+    },
+    {
+      "id": "time-check-in-opens",
+      "kind": "time",
+      "source": "Online check-in opens the day before your flight. You will need your booking reference and passport.",
+      "right": "在线登机登机时间是航班前一天 您需要您的预订参考书和护照。",
+      "wrong": "在线登机手续在航班的早上开始 您需要您的预订参考书和护照。"
+    },
+    {
+      "id": "time-heating-then-water",
+      "kind": "time",
+      "source": "When you tap the boost button, the heating turns on first, and then the hot water starts to warm up a little later.",
+      "right": "当你按下提振按钮, 暖气首先打开, 然后热水开始热起来, 稍晚一点。",
+      "wrong": "当你按下推力按钮时,热水开始先热,然后加热稍晚一点。"
+    },
+    {
+      "id": "time-cover-starts-on-payment",
+      "kind": "time",
+      "source": "Your cover starts on the day you pay, not the day you apply.",
+      "right": "盖子从你付钱的那天开始 而不是申请的那天",
+      "wrong": "盖盖从申请之日开始,而不是从支付之日开始。"
+    },
+    {
+      "id": "time-winter-event-ends",
+      "kind": "time",
+      "source": "The winter event ends this weekend. Collect your rewards before it closes.",
+      "right": "冬天的事本周末结束 收收酬劳,免得收不到",
+      "wrong": "冬季活动下周结束 收收酬劳,免得收不到"
+    },
+    {
+      "id": "time-stretch-reminder-morning",
+      "kind": "time",
+      "source": "We will remind you to stretch every morning.",
+      "right": "我们每天早上都会提醒你 宽展时间",
+      "wrong": "我们提醒你们每天晚上都要展翅"
+    },
+    {
+      "id": "time-messages-disappear-week",
+      "kind": "time",
+      "source": "Messages in this chat disappear after a week, so save anything you want to keep before then.",
+      "right": "一周后,这个聊天中的信息就消失了 所以,省省任何你想在之前保存的东西",
+      "wrong": "一天后,这个聊天中的信息就消失了 所以,省省任何你想在一天前保存的东西"
+    },
+    {
+      "id": "time-tax-return-due",
+      "kind": "time",
+      "source": "Your tax return is due at the end of the month. Late returns may be charged a penalty.",
+      "right": "您的纳税申报在月底到期。迟返回者可处以罚款。",
+      "wrong": "您的纳税申报在年底到期。迟返回者可处以罚款。"
+    },
+    {
+      "id": "time-passport-processing-weeks",
+      "kind": "time",
+      "source": "Renew your passport well before it expires, because processing can take several weeks during busy periods.",
+      "right": "您可在护照过期前提前续签护照,因为办理护照可能需要数周时间。",
+      "wrong": "您可在护照过期前提前续签护照,因为办理护照可能需要几个月的时间。"
+    },
+    {
+      "id": "time-sale-starts-tomorrow",
+      "kind": "time",
+      "source": "The sale starts tomorrow at midnight.",
+      "right": "明天午夜开始买卖",
+      "wrong": "今晚午夜开始拍卖"
+    },
+    {
+      "id": "quantity-all-lights",
+      "kind": "quantity",
+      "source": "This will turn off all the lights in the house.",
+      "right": "这会把屋子里的灯都关了",
+      "wrong": "这会关掉房子大部分灯光"
+    },
+    {
+      "id": "quantity-password-at-least",
+      "kind": "quantity",
+      "source": "Your password must be at least 8 characters long.",
+      "right": "您的密码必须至少8个字符长 。",
+      "wrong": "您的密码最多必须长8个字符 。"
+    },
+    {
+      "id": "quantity-walked-more",
+      "kind": "quantity",
+      "source": "You walked more this week than last week. Your weekly summary is ready.",
+      "right": "你这星期走的比上周多 你的每周简报已经准备好",
+      "wrong": "你这星期走路比上个星期少 你的每周简报已经准备好"
+    },
+    {
+      "id": "quantity-every-lesson-quiz",
+      "kind": "quantity",
+      "source": "Every lesson in this course ends with a short quiz that counts towards your final grade.",
+      "right": "课程中的每一课都以短短的测验结束 算上你最后一年级的成绩",
+      "wrong": "课程结束时,有些课程最后会有一个短短的测验,该测验算上你最后的成绩。"
+    },
+    {
+      "id": "quantity-few-seats-left",
+      "kind": "quantity",
+      "source": "Only a few seats are left at this price.",
+      "right": "仅留下少数席位,",
+      "wrong": "许多席位以这种价格留下。"
+    },
+    {
+      "id": "quantity-full-cost-repairs",
+      "kind": "quantity",
+      "source": "Once you have paid your excess, we will pay the full cost of the repairs to your home.",
+      "right": "一旦你付清了多余的房租 我们就会支付你家的修缮费",
+      "wrong": "一旦你支付了你的多余款项,我们将支付部分修缮你家的费用。"
+    },
+    {
+      "id": "quantity-discount-both-items",
+      "kind": "quantity",
+      "source": "The discount applies to both items in your basket.",
+      "right": "折扣适用于篮子上的两个物品。",
+      "wrong": "折扣适用于篮子中的一种物品。"
+    },
+    {
+      "id": "quantity-lose-half-coins",
+      "kind": "quantity",
+      "source": "If you are defeated, you lose half of your coins. Spend them at the shop before the boss fight.",
+      "right": "如果你被打败了,你就会失去一半的硬币 在老板打架前,在商店花掉",
+      "wrong": "如果你被打败了,你就会失去所有硬币 在老板打架前,在商店花掉"
+    },
+    {
+      "id": "quantity-all-expenses-receipts",
+      "kind": "quantity",
+      "source": "All the expenses in this report have a receipt attached. You can submit it for approval now.",
+      "right": "本报告中的所有费用均附有收据。你可以马上提交批准",
+      "wrong": "本报告中的一些开支附有收据。你可以马上提交批准"
+    },
+    {
+      "id": "quantity-most-data-used",
+      "kind": "quantity",
+      "source": "You have used most of your mobile data for this month. Your allowance resets on the first day of next month.",
+      "right": "您已经使用大部分移动数据 本月。下个月第一天,您重新发放津贴。",
+      "wrong": "你本月的移动数据很少用 下个月第一天,您重新发放津贴。"
+    },
+    {
+      "id": "quantity-more-than-one-proof",
+      "kind": "quantity",
+      "source": "You need to bring more than one proof of address to your appointment at the local office.",
+      "right": "您需要携带多个地址证明 来赴当地办公室",
+      "wrong": "您只需提供地址的证明 来证明您在本地办公室的任命"
+    },
+    {
+      "id": "condition-left-at-door-unless",
+      "kind": "condition",
+      "source": "Your parcel will be left at the door unless you ask for a signature.",
+      "right": "除非您要求签名 否则您的包裹将留在门口",
+      "wrong": "如果你要求签名,你的包裹将留在门口"
+    },
+    {
+      "id": "condition-camera-only-when-away",
+      "kind": "condition",
+      "source": "The indoor camera records only when nobody is at home.",
+      "right": "室内摄像头记录 只有当没有人在家。",
+      "wrong": "室内摄像头记录 即使有人在家"
+    },
+    {
+      "id": "condition-refund-if-delayed",
+      "kind": "condition",
+      "source": "You can get a refund if your flight is delayed by more than three hours.",
+      "right": "航班延误超过三小时的,可以报销。",
+      "wrong": "飞机飞行推迟三小时以上,可以退款。"
+    },
+    {
+      "id": "condition-retake-if-fail",
+      "kind": "condition",
+      "source": "You can retake the test if you fail it. Your highest score will be recorded.",
+      "right": "失败后可以重新接受测试。记录你的最高分",
+      "wrong": "即使你通过了考试,也可以重新接受考试。记录你的最高分"
+    },
+    {
+      "id": "condition-theft-parked-street",
+      "kind": "condition",
+      "source": "Theft from your car is covered even when it is parked on the street overnight, as long as the doors were locked.",
+      "right": "偷车时,即使车停在街上过夜,也盖住,只要门是锁着的。",
+      "wrong": "只有在车停在街上过夜时,车门才盖上盗窃的保险,只要门是锁着的。"
+    },
+    {
+      "id": "condition-keep-items-leave-early",
+      "kind": "condition",
+      "source": "You keep your items if you leave the match early.",
+      "right": "提前离开比赛,就留着东西",
+      "wrong": "东西留着,除非提前离开比赛"
+    },
+    {
+      "id": "condition-rest-days-streak",
+      "kind": "condition",
+      "source": "Rest days count towards your streak only if you plan them in advance.",
+      "right": "休息日数数在时间上只有提前计划好",
+      "wrong": "休息日数数在时间上,除非事先计划。"
+    },
+    {
+      "id": "condition-late-fees-reminders",
+      "kind": "condition",
+      "source": "Late fees are added to overdue invoices automatically unless you turn off reminders for this customer. You can change this at any time.",
+      "right": "逾期的发票自动加上逾期的收费,除非你为客户关掉提醒通知。你可以随时改变这个",
+      "wrong": "过期费用在过期发票中自动加收,如果您关闭给客户的提醒通知。你可以随时改变这个"
+    },
+    {
+      "id": "condition-postal-vote-abroad",
+      "kind": "condition",
+      "source": "You can vote by post if you are living abroad on election day.",
+      "right": "在国外居留的人,在选举日当天,您可以通过职位投票。",
+      "wrong": "在国外工作的人,除非在选举日在国外居住,否则您可以通过职位投票。"
+    },
+    {
+      "id": "condition-charged-when-accepted",
+      "kind": "condition",
+      "source": "You will be charged only when the seller accepts your offer.",
+      "right": "只有在卖方接受你的提议时,才会向您收取费用。",
+      "wrong": "无论卖方是否接受你的报价,都将起诉你。"
+    },
+    {
+      "id": "condition-ring-silent-mode",
+      "kind": "condition",
+      "source": "Calls from this contact will ring even when your phone is on silent. You can change this in the contact settings.",
+      "right": "电话通话时 电话会响 甚至手机没信号 您可以在联系人设置中更改此选项 。",
+      "wrong": "只有在电话没停电时 才能打电话 您可以在联系人设置中更改此选项 。"
+    },
+    {
+      "id": "modality-must-bring-id",
+      "kind": "modality",
+      "source": "You must bring photo identification to the test centre.",
+      "right": "您必须把照片身份证明带至测试中心。",
+      "wrong": "您可以将照片标识带至测试中心。"
+    },
+    {
+      "id": "modality-children-must-travel-adult",
+      "kind": "modality",
+      "source": "Children under the age limit must travel with an adult for the whole journey, including any connecting trains.",
+      "right": "年龄限制以下的儿童必须同成年人一起旅行,整个行程,包括任何连接火车。",
+      "wrong": "年龄限制以下的儿童可与成年人一起旅行,整个旅程,包括任何连接列车。"
+    },
+    {
+      "id": "modality-should-back-up",
+      "kind": "modality",
+      "source": "You should back up your phone before installing the update.",
+      "right": "安装更新前,你应该备份你的电话",
+      "wrong": "安装更新前,请在安装更新前备份手机。"
+    },
+    {
+      "id": "modality-report-to-police",
+      "kind": "modality",
+      "source": "You should report the accident to the police as well as to us. It can help if the other driver disputes what happened.",
+      "right": "你应该向警方和我们报告事故 如果其他司机对所发生的事情有争议,这可以有所帮助。",
+      "wrong": "你必须向警方和我们报告事故 如果其他司机对所发生的事情有争议,这可以有所帮助。"
+    },
+    {
+      "id": "modality-may-choose-reward",
+      "kind": "modality",
+      "source": "Each player may choose one reward from the chest.",
+      "right": "每个球员可以从胸口中选择一个奖赏。",
+      "wrong": "每个球员必须从胸口中选择一个奖赏。"
+    },
+    {
+      "id": "modality-might-feel-sore",
+      "kind": "modality",
+      "source": "You might feel sore for a day or two after this workout. This is normal and should pass on its own.",
+      "right": "等这个训练结束 你可能一两天会觉得很痛 这是正常的,应该自行解决。",
+      "wrong": "等这个训练结束一两天 你会感到痛 这是正常的,应该自行解决。"
+    },
+    {
+      "id": "modality-receipts-must-attach",
+      "kind": "modality",
+      "source": "Receipts must be attached to any expense claim over the limit set by your company.",
+      "right": "超过贵公司设定限额的任何费用报销必须附有收据。",
+      "wrong": "超过贵公司设定限额的任何费用索赔均可附有收据。"
+    },
+    {
+      "id": "modality-door-may-not-lock",
+      "kind": "modality",
+      "source": "The door may not lock if the battery is low.",
+      "right": "如果电池不足,门不能锁上。",
+      "wrong": "电池不足时门不会锁上"
+    },
+    {
+      "id": "modality-must-report-address",
+      "kind": "modality",
+      "source": "You must tell us within a month if your address changes. You could be fined if you do not.",
+      "right": "如果地址有变化,您必须在一个月内告诉我们。如果你不这样做,你可能会被罚款。",
+      "wrong": "如果地址有变化,您应该在一个月内告诉我们。如果你不这样做,你可能会被罚款。"
+    },
+    {
+      "id": "modality-marks-may-be-reduced",
+      "kind": "modality",
+      "source": "Students can hand in work late if their teacher agrees, but marks may be reduced depending on how late it is.",
+      "right": "学生若老师同意,可以很晚才交工,但根据时间有多晚,分数可以减少。",
+      "wrong": "学生若老师同意,可以晚点交工,但根据时间有多晚,分数会减少。"
+    },
+    {
+      "id": "modality-can-collect-locker",
+      "kind": "modality",
+      "source": "This item can be collected from a locker near you.",
+      "right": "这东西可以从你附近的储物柜里收集",
+      "wrong": "这东西必须从你附近的储物柜里拿"
+    },
+    {
+      "id": "dropped-visa-required",
+      "kind": "dropped",
+      "source": "Check that your passport is valid. Some countries also require a visa, which you must get before you travel.",
+      "right": "检查护照有效 有些国家还要求签证,您在旅行前必须先获得签证。",
+      "wrong": "检查护照有效"
+    },
+    {
+      "id": "dropped-reset-hub",
+      "kind": "dropped",
+      "source": "Resetting the hub removes all your devices. You will need to add each one again.",
+      "right": "重设中枢会移除所有设备 。你需要再加一次每一个",
+      "wrong": "重设中枢会移除所有设备 。"
+    },
+    {
+      "id": "dropped-teacher-shares-answers",
+      "kind": "dropped",
+      "source": "Your teacher can see your answers once you submit, and they may share them with the rest of the class.",
+      "right": "你老师一旦屈服,就会看到你的答案, 他们可以和其余的班级分享。",
+      "wrong": "老师一提交你就会看到你的答案"
+    },
+    {
+      "id": "dropped-preorder-cancel",
+      "kind": "dropped",
+      "source": "Pre-orders are charged today. If the item is delayed, you can cancel for a full refund.",
+      "right": "今天要起诉预科命令 如果项目延迟,您可以取消全额退款。",
+      "wrong": "今天要起诉预科命令"
+    },
+    {
+      "id": "dropped-bring-photo",
+      "kind": "dropped",
+      "source": "Bring your old licence to the appointment, along with a recent photo of yourself.",
+      "right": "带上你以前的执照 和一张你最近的照片一起去预约",
+      "wrong": "带上你的旧执照去预约"
+    },
+    {
+      "id": "dropped-not-against-loss",
+      "kind": "dropped",
+      "source": "This policy covers your phone against theft and accidental damage, but not against loss.",
+      "right": "电话服务包括电话防盗和意外损坏,但不包括损失。",
+      "wrong": "这项政策涵盖您的电话,防止被盗和意外损坏。"
+    },
+    {
+      "id": "dropped-progress-not-carried",
+      "kind": "dropped",
+      "source": "Buying this pack unlocks the new characters. Progress from the free version is not carried over.",
+      "right": "买下这包新字能解开新字眼 免费版本的进展不会继续。",
+      "wrong": "买下这包新字能解开新字眼"
+    },
+    {
+      "id": "dropped-chest-pain",
+      "kind": "dropped",
+      "source": "Drink water during the session. If you feel chest pain, stop and get medical help.",
+      "right": "会议期间喝水。如果你觉得胸痛,请停下来,得到医疗帮助。",
+      "wrong": "会议期间喝水。"
+    },
+    {
+      "id": "dropped-other-person-keeps-copy",
+      "kind": "dropped",
+      "source": "Deleting this chat removes it from your phone only. The other person will still have a copy.",
+      "right": "删除此聊天只从您的手机上删除 。另一人仍会收到副本。",
+      "wrong": "删除此聊天只从您的手机上删除 。"
+    },
+    {
+      "id": "dropped-refunds-left-out",
+      "kind": "dropped",
+      "source": "This report includes all paid invoices for the quarter, but it leaves out any refunds you issued in the same period.",
+      "right": "本报告包括季度的所有已付发票,但不包括你在同一期间退款。",
+      "wrong": "本报告包括本季度所有已付款发票。"
+    },
+    {
+      "id": "dropped-weekends-not-working-days",
+      "kind": "dropped",
+      "source": "Transfers made after the cut-off time are processed on the next working day, and weekends do not count as working days.",
+      "right": "截止日期后转拨的工作时间在下一个工作日处理,周末不算为工作日。",
+      "wrong": "截止日期后转让的付款在下一个工作日处理。"
+    },
+    {
+      "id": "roles-friend-invited-you",
+      "kind": "roles",
+      "source": "Your friend invited you to the group.",
+      "right": "你的朋友邀请你加入小组",
+      "wrong": "你邀请你的朋友加入小组"
+    },
+    {
+      "id": "roles-customer-owes-you",
+      "kind": "roles",
+      "source": "The customer owes you money for this order.",
+      "right": "客户欠你钱 来订货",
+      "wrong": "你欠客户钱 订货。"
+    },
+    {
+      "id": "roles-teacher-asked-review",
+      "kind": "roles",
+      "source": "Your teacher has asked you to review this assignment before the next lesson.",
+      "right": "你的老师叫你在下课前 重新考核一下这个任务",
+      "wrong": "您已经要求您的老师在下堂课之前 重新审视一下这个任务。"
+    },
+    {
+      "id": "roles-give-guests-access",
+      "kind": "roles",
+      "source": "You can give guests access to the thermostat.",
+      "right": "你可以让客人使用自动调温器",
+      "wrong": "客人可以让你使用自动调温器"
+    },
+    {
+      "id": "roles-driver-waiting",
+      "kind": "roles",
+      "source": "The driver is waiting for you at the pickup point.",
+      "right": "司机在接车点等你",
+      "wrong": "你在接车点等司机"
+    },
+    {
+      "id": "roles-other-driver-blamed-you",
+      "kind": "roles",
+      "source": "The other driver has blamed you for the accident. We will contact you to hear your side.",
+      "right": "另一司机把事故怪罪于你 我们会联系你 倾听你的意见",
+      "wrong": "你把事故归咎于了另一个司机 我们会联系你 倾听你的意见"
+    },
+    {
+      "id": "roles-opponent-challenged-you",
+      "kind": "roles",
+      "source": "Your opponent has challenged you to a rematch.",
+      "right": "你的对手已经挑战你再比赛",
+      "wrong": "你挑战对手再比赛"
+    },
+    {
+      "id": "roles-coach-sees-workouts",
+      "kind": "roles",
+      "source": "Your coach can see all your workouts, and you can see theirs only if they choose to share them.",
+      "right": "你的教练可以看到你所有的健身, 只有他们选择分享, 你才能看见他们的健身。",
+      "wrong": "你可以看到你教练的所有训练 他们只能看到你的训练 只有你选择分享"
+    },
+    {
+      "id": "roles-seller-refunds-you",
+      "kind": "roles",
+      "source": "The seller will refund you once they receive the item.",
+      "right": "卖方收到货后会退货",
+      "wrong": "收到货后,卖方会退款"
+    },
+    {
+      "id": "roles-council-pays-landlord",
+      "kind": "roles",
+      "source": "The council will pay your landlord directly each month.",
+      "right": "议会会每月直接付给房东",
+      "wrong": "你的房东每月直接支付理事会的薪水"
+    },
+    {
+      "id": "roles-contact-shared-location",
+      "kind": "roles",
+      "source": "This contact has shared their location with you.",
+      "right": "联络人已经和你们分享了他们的位置",
+      "wrong": "您已经与此联系人共享了您的位置 。"
+    },
+    {
+      "id": "object-delete-photos",
+      "kind": "object",
+      "source": "This will delete all your photos.",
+      "right": "这将删除您的所有照片 。",
+      "wrong": "这将删除您的所有信件 。"
+    },
+    {
+      "id": "object-passport-number-missing",
+      "kind": "object",
+      "source": "Your passport number is missing from this booking.",
+      "right": "订票时你的护照号码不见了",
+      "wrong": "订票时你的电话号码不见了"
+    },
+    {
+      "id": "object-window-left-open",
+      "kind": "object",
+      "source": "The kitchen window has been left open. Close it before you set the alarm.",
+      "right": "厨房的窗户一直开着 在设定提醒前关闭它 。",
+      "wrong": "车库门一直开着 在设定提醒前关闭它 。"
+    },
+    {
+      "id": "object-upload-essay",
+      "kind": "object",
+      "source": "Upload your essay before the deadline.",
+      "right": "在截止日期前上传您的论文 。",
+      "wrong": "在截止日期前上传你的照片"
+    },
+    {
+      "id": "object-repair-quote",
+      "kind": "object",
+      "source": "Send us a photo of the damage and a copy of the repair quote. We cannot process your claim without them.",
+      "right": "给我们发一张损坏照片和修复报价的副本 没有他们,我们无法处理你的诉求。",
+      "wrong": "发一张损坏照片和一张驾照副本给我们 没有他们,我们无法处理你的诉求。"
+    },
+    {
+      "id": "object-trade-sword",
+      "kind": "object",
+      "source": "Trading this sword will remove it from your inventory permanently, and you will not be able to buy it back.",
+      "right": "这笔剑的交易会永久地从你的库存中移除 并且你无法买回它",
+      "wrong": "交易屏蔽将永久从你的库存中移除, 无法再买回。"
+    },
+    {
+      "id": "object-log-meals",
+      "kind": "object",
+      "source": "Log your meals to see how many calories you have left for the day.",
+      "right": "记录一下你的饭菜 看看今天还剩多少卡路里",
+      "wrong": "记录你的锻炼结果 看看你今天还剩下多少卡路里"
+    },
+    {
+      "id": "object-delete-invoices",
+      "kind": "object",
+      "source": "This will permanently delete the selected invoices, and you will not be able to recover them later from the archive.",
+      "right": "这将永久删除选中的发票, 您以后无法从档案中收回这些发票 。",
+      "wrong": "这将永久删除选中的客户, 您以后无法从档案中找到客户 。"
+    },
+    {
+      "id": "object-birth-certificate",
+      "kind": "object",
+      "source": "We need a copy of your birth certificate to process your application.",
+      "right": "我们需要一份出生证明的副本 来处理你的申请",
+      "wrong": "我们需要一份结婚证的副本 来办理你的申请"
+    },
+    {
+      "id": "object-coat-ready",
+      "kind": "object",
+      "source": "Your coat is ready to collect from the store. Please bring your order confirmation with you.",
+      "right": "你的外套可以从商店里拿了 请随身携带订单确认文件",
+      "wrong": "你的鞋子准备好从商店里取了 请随身携带订单确认文件"
+    },
+    {
+      "id": "object-profile-photo-contacts",
+      "kind": "object",
+      "source": "Only your contacts can see your profile photo. You can change this at any time in your privacy settings.",
+      "right": "只有联系人才能看到你的简介照片 您可以在您的隐私设置中随时更改此选项 。",
+      "wrong": "只有联系人才能看到你的电话号码 您可以在您的隐私设置中随时更改此选项 。"
+    }
+  ]
+}
