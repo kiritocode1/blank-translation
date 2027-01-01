@@ -70,6 +70,15 @@ export const translate = Effect.fn('translate')(function* (input: CommandInput) 
         ...(config.concurrency ? { permits: config.concurrency } : {}),
         ...input.client,
       });
+      // The models before the one that failed go on, which can take minutes. Say at once what is wrong.
+      if (models[0]?.local && models.length > 1) {
+        yield* Deferred.await(client.fatal).pipe(
+          Effect.catchTag('ModelFatal', ({ message }) =>
+            out.line(`A model stopped, and the ones before it go on: ${message}`),
+          ),
+          Effect.forkScoped,
+        );
+      }
       const done = yield* Effect.forEach(
         waiting,
         (locale) => translateLocale(locale, messages, input, client),
@@ -123,6 +132,9 @@ const translateLocale = Effect.fn('translateLocale')(function* (
   const files = yield* LocaleFiles;
   const out = yield* Output;
   const path = localePath(input, locale);
+  // A build runs only the local models. What they leave out must stay missing, or the next
+  // `translate` would not send it to the hosted model.
+  const laterModel = input.localOnly === true && ![config.model].flat().at(-1)?.local;
   const entries = yield* files.read(path);
   const missing = [...messages.values()].filter((message) => !Object.hasOwn(entries, message.id));
   const unused = Object.keys(entries).filter((id) => !messages.has(id));
@@ -135,6 +147,7 @@ const translateLocale = Effect.fn('translateLocale')(function* (
     try: (signal) =>
       translateMessages({
         model: client.asModel(signal),
+        laterModel,
         from: config.sourceLocale,
         to: locale,
         ...(config.instructions ? { instructions: config.instructions } : {}),

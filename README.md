@@ -204,13 +204,13 @@ terms: {
 
 A hosted model gets the words of each batch in its prompt. A translation of a text with the source word must contain one of the given words, without case, so the stem `widerruf` covers "Widerruf" and "widerrufen". A source word is found at the start of a word, so `withdraw` also covers "withdrawal". A translation without the word goes back to the model with the reason, or to the next model in the list. When no model gets it right, the last answer waits for review with the issue `term-missing`, so a person can fix one word instead of writing the whole text. A text without the word cannot be approved, in `review` or in the editor, and `check` fails on an accepted text without it, such as one translated before you added the word. When the right translation uses another form, add that form to the list.
 
-`npx blank-translation review` lists the texts that wait, each with its key and the reason. Approve one with `--accept <key>`, or delete it with `--reject <key>` so that the next `translate` tries again. The first characters of a key are enough, and `--accept all` approves every text that passes the checks. You can also set `state` to `accepted` in the file yourself.
+`npx blank-translation review` lists the texts that wait, each with its key and what the checks say about it. The file does not keep the reason for a low meaning score, so `review` says that it was not saved. Approve one with `--accept <key>`, or delete it with `--reject <key>` so that the next `translate` tries again. The first characters of a key are enough, and `--accept all` approves every text that passes the checks. You can also set `state` to `accepted` in the file yourself.
 
 In a monorepo, list the other folders with text in your setup file: `include: ['../../packages/ui/src']`.
 
 ### When something goes wrong
 
-- **A wrong API key or model name stops the run once**, with the model's own message, and exits with 2. It does not repeat the error under every text.
+- **A wrong API key or model name stops the run once**, with the model's own message, and exits with 2. It does not repeat the error under every text. Models before it in the list, such as `localModel()`, finish their part first.
 - **A rate limit, a server error or a call that takes longer than 90 seconds is tried again** after a pause, twice at most. A model call that fails after that fails only its batch. The other batches go on, and texts that fail for the same reason are listed under it once.
 - **Ctrl+C stops the model calls that are running** and keeps every batch that is saved. The next run continues where this one stopped.
 - **At most 6 model calls run at once, over all languages.** For a strict rate limit, set `concurrency: 2` in your setup file.
@@ -262,7 +262,7 @@ Without a model after it, the local model also translates the short labels, but 
 
 ### In the build
 
-With a local model in the list, `vite build` and `next build` translate new text before they bundle, for up to 120 seconds. A build never calls a hosted model, so it needs no key and costs nothing. A text that the build leaves out shows the source text, and the build lists it. Run `npx blank-translation translate` to send those texts to the hosted model.
+With a local model in the list, `vite build` and `next build` translate new text before they bundle, for up to 120 seconds. A build never calls a hosted model, so it needs no key and costs nothing. A text that the build leaves out shows the source text, and the build lists it. With a hosted model after the local one, that includes the short labels and the texts that lack a glossary word. Run `npx blank-translation translate` to send those texts to the hosted model.
 
 Change the time limit, or turn it off with `false`:
 

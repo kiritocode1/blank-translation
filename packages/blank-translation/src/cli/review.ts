@@ -4,6 +4,7 @@ import { checkTranslation, type Issue } from '../check/check.ts';
 import type { Terms } from '../check/terms.ts';
 import { termsOf } from '../config.ts';
 import type { LocaleEntry } from '../locales.ts';
+import { isShortLabel } from '../split.ts';
 import {
   type CommandInput,
   type CommandOptions,
@@ -206,6 +207,7 @@ function listing(waiting: ReadonlyMap<string, readonly Waiting[]>): string[] {
       lines.push(`  "${id}"`, `    source  ${entry.source}`, `    target  ${entry.target}`);
       for (const issue of issues)
         lines.push(`    ${issue.severity.padEnd(6)}  ${issue.code}: ${issue.detail}`);
+      if (!issues.length) lines.push(`    review  ${unsavedReason(entry.source)}`);
     }
   }
   if (total) {
@@ -216,6 +218,12 @@ function listing(waiting: ReadonlyMap<string, readonly Waiting[]>): string[] {
   }
   return lines;
 }
+
+/** For a text that the checks accept. A locale file does not say why `translate` sent it to review. */
+const unsavedReason = (source: string): string =>
+  isShortLabel(source)
+    ? 'a label of one or two words: make sure that it fits its place in the app'
+    : 'the reason was not saved: the meaning check, or an edit that nobody approved yet';
 
 /** Resolves to false when a key is wrong or a text cannot be approved. */
 export const reviewCommand = (options: ReviewOptions): Promise<boolean> =>

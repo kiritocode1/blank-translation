@@ -217,6 +217,66 @@ describe('the command with a model list', () => {
   });
 });
 
+test('the command also keeps a short label for review when only a local model translated it', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'bt-label-'));
+  try {
+    await mkdir(join(root, 'src'));
+    await writeFile(
+      join(root, 'src/page.tsx'),
+      "import { T } from 'blank-translation/react';\nexport const P = () => <T>Search messages</T>;",
+    );
+    await translateCommand({
+      root,
+      log: () => {},
+      config: blankTranslation({
+        sourceLocale: 'en',
+        locales: ['en', 'de'],
+        model: sentenceModel(async () => ['Suchmeldungen'], { local: true }),
+      }),
+    });
+    const file = JSON.parse(await readFile(join(root, 'locales/de.json'), 'utf8'));
+    expect(Object.values(file)).toMatchObject([{ target: 'Suchmeldungen', state: 'review' }]);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('a hosted model without a key does not stop the local one before it', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'bt-keyless-'));
+  try {
+    await mkdir(join(root, 'src'));
+    const texts = Array.from({ length: 45 }, (_, i) => `<T>Save file ${i} before you go</T>`);
+    await writeFile(
+      join(root, 'src/page.tsx'),
+      `import { T } from 'blank-translation/react';\nexport const P = () => <><T>Open</T>${texts.join('')}</>;`,
+    );
+    const local = sentenceModel(
+      async (s) => s.map((x) => `Sichern Sie Datei ${x.match(/\d+/)?.[0]} zuerst`),
+      { local: true },
+    );
+    const hosted: Model = async () => {
+      throw Object.assign(new Error('Unauthenticated'), { name: 'GatewayAuthenticationError' });
+    };
+    const log: string[] = [];
+    await expect(
+      translateCommand({
+        root,
+        log: (line) => log.push(line),
+        config: blankTranslation({
+          sourceLocale: 'en',
+          locales: ['en', 'de'],
+          model: [local, hosted],
+        }),
+      }),
+    ).rejects.toThrow('Unauthenticated');
+    const file = JSON.parse(await readFile(join(root, 'locales/de.json'), 'utf8'));
+    expect(Object.keys(file)).toHaveLength(45);
+    expect(log).toEqual(['A model stopped, and the ones before it go on: Unauthenticated']);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
 describe('nllbCode', () => {
   test.each([
     ['pl', 'pol_Latn'],

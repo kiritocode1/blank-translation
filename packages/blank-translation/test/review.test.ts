@@ -86,3 +86,15 @@ test('a text without a glossary word cannot be approved', async () => {
     'review',
   );
 });
+
+test.each([
+  ['a short label', 'Save', 'a label of one or two words'],
+  ['a longer text', 'Your order was sent today', 'the reason was not saved'],
+])('%s that no check objects to still says why it may wait', async (_, source, reason) => {
+  await writeFile(
+    join(root, 'locales/de.json'),
+    JSON.stringify({ aaaa1111: { source, target: 'Heute verschickt', state: 'review' } }),
+  );
+  expect(await review({})).toBe(true);
+  expect(log.join('\n')).toContain(reason);
+});
