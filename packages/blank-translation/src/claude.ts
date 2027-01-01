@@ -124,7 +124,8 @@ const SESSION = [
  * `claudeCode('sonnet')`. It needs no API key and no package, and counts toward your own Claude plan.
  *
  * Runs `claude -p` once per batch. Claude gets no tools and sees none of your CLAUDE.md files, hooks or MCP
- * servers, so your rules for writing code do not change a translation.
+ * servers, so your rules for writing code do not change a translation. Hooks and settings that an organization
+ * manages stay on, because no flag can turn them off.
  */
 export function claudeCode(
   model: ClaudeModel = 'haiku',
