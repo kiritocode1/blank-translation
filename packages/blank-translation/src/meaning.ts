@@ -78,8 +78,8 @@ export function labseMeaning(options: LabseMeaningOptions = {}): MeaningCheck {
 const pair = (source: string | undefined, target: string | undefined) =>
   source && target ? [source, target] : undefined;
 
-/** The bar for a locale, then for its language, then the default. */
-function barFor(locale: string): number {
+/** The bar for a locale, then for its language, then the default. The benchmark scores with it too. */
+export function barFor(locale: string): number {
   let language = locale;
   try {
     language = new Intl.Locale(locale).language;
