@@ -105,10 +105,14 @@ Wrap your root layout, so that client components get the language as well.
 ```tsx
 import { TranslationProvider } from 'blank-translation/server';
 
+export const generateStaticParams = () => [{ locale: 'en' }, { locale: 'pl' }, { locale: 'ja' }];
+
 <body>
   <TranslationProvider>{children}</TranslationProvider>
 </body>;
 ```
+
+`generateStaticParams` names the languages, so that Next.js builds each page once per language. If you read a cookie or a header instead, leave it out and put `<Suspense>` from `react` around `<TranslationProvider>`. With `cacheComponents`, which `create-next-app` turns on, the build fails without either one.
 
 `<T>` now works in server and client components. See the [complete example](examples/next).
 
@@ -126,9 +130,11 @@ import { blankTranslation } from 'blank-translation/vite';
 export default defineConfig({ plugins: [blankTranslation(), react()] });
 ```
 
+In `src/main.tsx`:
+
 ```tsx
 import { TranslationProvider } from 'blank-translation/react';
-import { locales } from './locales';
+import { locales } from '../locales';
 
 const translations = await locales.load('pl');
 
@@ -248,7 +254,7 @@ export const bt = blankTranslation({
 });
 ```
 
-It needs one more package: `npm install -D @huggingface/transformers`. The first run downloads the model to your cache folder, about 900 MB, once.
+It needs one more package, about 485 MB with what it depends on: `npm install -D @huggingface/transformers`. The first run downloads the model to your cache folder, about 900 MB, once.
 
 A translation model knows sentences, not the message format. So each message is split into plain sentences, one for each plural form and select case, with a number in place of each variable. The answers are put back together and go through the same checks as any other answer.
 
@@ -385,7 +391,7 @@ This is what models and translators see, and what `t()` accepts, without the ele
 
 ## Contributing
 
-`pnpm install`, then `pnpm check` runs everything that CI runs. The rules for the package are in [CONTRIBUTING.md](CONTRIBUTING.md).
+`pnpm install`, then `pnpm check` runs what CI runs, except the browser tests: `pnpm test:e2e` and `pnpm test:e2e:webpack`. The rules for the package are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

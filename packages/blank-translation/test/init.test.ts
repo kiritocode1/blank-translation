@@ -136,3 +136,28 @@ describe('addVitePlugin', () => {
     expect(addVitePlugin('export default makeConfig();', 'vite.config.ts')).toBeNull();
   });
 });
+
+describe('the printed steps build in a new app', () => {
+  test('a cookie is read inside <Suspense>, which cacheComponents needs', async () => {
+    await app({ ...NEXT, next: '16.5.3' }, { 'app/layout.tsx': '' });
+    await init();
+    expect(log.join('\n')).toContain('<Suspense><TranslationProvider>');
+    expect(log.join('\n')).not.toContain('generateStaticParams');
+  });
+
+  test('a [locale] folder names its languages, and needs no <Suspense>', async () => {
+    await app({ ...NEXT, next: '16.5.3' }, { 'app/[locale]/layout.tsx': '' });
+    await init(['pl', 'ja']);
+    expect(log.join('\n')).toContain("[{ locale: 'en' }, { locale: 'pl' }, { locale: 'ja' }]");
+    expect(log.join('\n')).not.toContain('Suspense');
+  });
+
+  test.each([
+    ['src/main.tsx', "from '../locales'"],
+    ['main.tsx', "from './locales'"],
+  ])('with the Vite entry %s, the locales are imported %s', async (entry, line) => {
+    await app({ ...NEXT, vite: '8.4.6' }, { [entry]: '' });
+    await init();
+    expect(log.join('\n')).toContain(line);
+  });
+});
