@@ -146,21 +146,41 @@ async function planInit({ root, sourceLocale, ...options }: InitInput) {
       'app/layout.tsx',
       'src/app/layout.tsx',
     ].find((path) => existsSync(join(root, path)));
-    const provided =
-      layout && (await readFile(join(root, layout), 'utf8')).includes('TranslationProvider');
-    if (!provided) {
+    // A request file that was kept can read a cookie, also when the routes have a [locale] folder.
+    const readsFolder = requestFile
+      ? (await readFile(join(root, requestFile), 'utf8')).includes('next/root-params')
+      : rootParams;
+    const layoutCode = layout ? await readFile(join(root, layout), 'utf8') : '';
+    if (!layoutCode.includes('TranslationProvider')) {
+      // With cacheComponents, which create-next-app turns on, a build fails when a page reads a cookie
+      // outside <Suspense>.
+      const provider = '<TranslationProvider>{children}</TranslationProvider>';
       steps.push(
         `Wrap the content of <body> in ${layout ?? 'your root layout'}, so that client components get the language:\n` +
+          (readsFolder ? '' : `       import { Suspense } from 'react';\n`) +
           `       import { TranslationProvider } from 'blank-translation/server';\n` +
-          '       <body><TranslationProvider>{children}</TranslationProvider></body>',
+          `       <body>${readsFolder ? provider : `<Suspense>${provider}</Suspense>`}</body>`,
+      );
+    }
+    if (rootParams && layout && !layoutCode.includes('generateStaticParams')) {
+      // From the locale index, because a setup file that was kept can have other languages than --locale.
+      const index = `${'../'.repeat(layout.split('/').length - 1)}locales`;
+      steps.push(
+        `Name the languages in ${layout}, so that Next.js builds each page once per language:\n` +
+          `       import { locales } from '${index}';\n` +
+          '       export const generateStaticParams = () => locales.locales.map((locale) => ({ locale }));',
       );
     }
   } else {
     changes.push(await bundlerConfig(root, 'vite', steps));
+    // The locales folder is next to package.json, and the entry of a Vite app is usually in src.
+    const entry = ['src/main.tsx', 'src/main.jsx', 'src/main.ts', 'src/main.js'].find((path) =>
+      existsSync(join(root, path)),
+    );
     steps.push(
-      'Load a language and give it to your app:\n' +
+      `Load a language and give it to your app${entry ? ` in ${entry}` : ''}:\n` +
         `       import { TranslationProvider } from 'blank-translation/react';\n` +
-        `       import { locales } from './locales';\n` +
+        `       import { locales } from '${entry ? '..' : '.'}/locales';\n` +
         `       const translations = await locales.load(navigator.language.split('-')[0]);\n` +
         '       <TranslationProvider translations={translations}><App /></TranslationProvider>',
     );
