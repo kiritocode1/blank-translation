@@ -1,0 +1,1229 @@
+{
+  "engine": "opus-mt",
+  "language": "zh",
+  "run": {
+    "language": "zh",
+    "load": {
+      "wallSeconds": 0.8006752080000006,
+      "cpuSeconds": 1.294624,
+      "characters": 13,
+      "messages": 1
+    },
+    "suites": {
+      "wallSeconds": 21.429781042000002,
+      "cpuSeconds": 87.574832,
+      "characters": 5008,
+      "messages": 101
+    },
+    "cases": [
+      {
+        "suite": "held3-keep",
+        "id": "pnpm-lint",
+        "source": "If the build fails, run pnpm run lint and fix what it reports.",
+        "status": "review",
+        "target": "如果建筑失败, 运行 pnpm 运行 lint 并修正它的报告 。",
+        "issues": ["review name-lost: pnpm run lint"],
+        "checks": [
+          {
+            "check": "keep pnpm run lint",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "go-mod-start",
+        "source": "go mod tidy removes modules your code no longer imports.",
+        "status": "accepted",
+        "target": "移动式清洁删除模块 您的代码不再导入 。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep go mod tidy",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "rustup-no-stop",
+        "source": "Your toolchain is out of date. Run rustup update stable",
+        "status": "review",
+        "target": "你的连锁工具已经过时了 锈锈运行更新稳定",
+        "issues": ["review name-lost: rustup update stable"],
+        "checks": [
+          {
+            "check": "keep rustup update stable",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "venv-flag-path",
+        "source": "Create a virtual environment with python -m venv .venv before you add packages.",
+        "status": "accepted",
+        "target": "在添加软件包前先创建 python - m venv.venv 的虚拟环境 。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep python -m venv .venv",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "ssh-keygen-parens",
+        "source": "Generate a new key (ssh-keygen -t ed25519) and paste the public half below.",
+        "status": "accepted",
+        "target": "生成一个新的密钥( ssh-keygen -t ed25519) 并粘贴下半块公众。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ssh-keygen -t ed25519",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "palette-shortcut-start",
+        "source": "Cmd+Shift+P opens the palette, where you can search every action.",
+        "status": "accepted",
+        "target": "Cmd+Shift+P 打开调色板, 您可以搜索每个动作 。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Cmd+Shift+P",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "folder-shortcut-label",
+        "source": "New folder: Alt+Shift+N",
+        "status": "review",
+        "target": "新文件夹: Alt+Shifft+N",
+        "issues": ["review name-lost: Alt+Shift+N"],
+        "checks": [
+          {
+            "check": "keep Alt+Shift+N",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "readme-file",
+        "source": "Setup steps are in README.md at the top of the project.",
+        "status": "accepted",
+        "target": "设置步骤在项目顶端的 README.md 中。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep README.md",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "pyproject-file",
+        "source": "Add the package to pyproject.toml under dependencies.",
+        "status": "review",
+        "target": "将软件包添加到 Pyproject.toml 上, 依附关系 。",
+        "issues": ["review name-lost: pyproject.toml"],
+        "checks": [
+          {
+            "check": "keep pyproject.toml",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "backup-zip-date",
+        "source": "Your backup is ready: backup-2026-12-01.zip (148 MB)",
+        "status": "review",
+        "target": "您的备份已就绪 : 备份 2026-12-01.zip (148 MB)",
+        "issues": ["review name-lost: backup-2026-12-01.zip"],
+        "checks": [
+          {
+            "check": "keep backup-2026-12-01.zip",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "subtitle-file",
+        "source": "Upload subtitles_es.srt to add Spanish captions.",
+        "status": "review",
+        "target": "上传字幕. strt 添加西班牙字幕",
+        "issues": ["review name-lost: subtitles_es.srt", "review name-lost: .srt"],
+        "checks": [
+          {
+            "check": "keep subtitles_es.srt",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "calendar-file-end",
+        "source": "Add the schedule to your calendar by opening team-offsite.ics.",
+        "status": "review",
+        "target": "将时间表添加到日历中, 开始团队外的 ics 。",
+        "issues": ["review name-lost: team-offsite.ics", "review name-lost: .ics"],
+        "checks": [
+          {
+            "check": "keep team-offsite.ics",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "nginx-log-path",
+        "source": "Check /var/log/nginx/error.log for the full message.",
+        "status": "accepted",
+        "target": "检查/var/log/nginx/error.log 以获取完整信息。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep /var/log/nginx/error.log",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "downloads-path",
+        "source": "Your export was saved to ~/Downloads/exports",
+        "status": "accepted",
+        "target": "您的导出被保存到~/ 下载/ 输出",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ~/Downloads/exports",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "appdata-path",
+        "source": "Clear the cache by deleting %APPDATA%\\Wrenfield\\cache and reopening the app.",
+        "status": "accepted",
+        "target": "删除 APPDATA%\\ Wrenfield\\ ache 并重新打开应用程序来清除缓存 。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep %APPDATA%\\Wrenfield\\cache",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "https-url",
+        "source": "Manage your invoices at https://app.quarrylane.com/account/invoices at any time.",
+        "status": "review",
+        "target": "随时在https://app.quarrylane.com/ccount/invoices管理您的发票。",
+        "issues": [
+          "review new-url: https://app.quarrylane.com/ccount/invoices管理您的发票",
+          "review value-lost: https://app.quarrylane.com/account/invoices"
+        ],
+        "checks": [
+          {
+            "check": "keep https://app.quarrylane.com/account/invoices",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "no-reply-email",
+        "source": "Add no-reply@sablecove.net to your contacts so our emails do not land in spam.",
+        "status": "rejected",
+        "target": "无法在联系人中添加 reply@ sablecove. net, 这样我们的电子邮件不会在垃圾邮件中降落 。",
+        "issues": ["reject value-lost: no-reply@sablecove.net"],
+        "checks": [
+          {
+            "check": "keep no-reply@sablecove.net",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "router-ip",
+        "source": "Open 192.168.0.1 in your browser to reach the router settings.",
+        "status": "rejected",
+        "target": "以可达度的硬度,可到达路由器位置。",
+        "issues": ["reject value-lost: 192168", "review name-lost: 192.168.0.1"],
+        "checks": [
+          {
+            "check": "keep 192.168.0.1",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "api-base-semicolon",
+        "source": "All requests now go to api.tinmarsh.dev/v2; the old address stops working next month.",
+        "status": "accepted",
+        "target": "所有请求现在都转到api.tinmarsh.dev/v2;旧地址下个月停止工作。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep api.tinmarsh.dev/v2",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "env-assignment",
+        "source": "Set NODE_ENV=production before you build for release.",
+        "status": "review",
+        "target": "在您建立释放前设定NODE_ ENV= 生产 。",
+        "issues": ["review name-lost: NODE_ENV"],
+        "checks": [
+          {
+            "check": "keep NODE_ENV=production",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "secret-prefix-parens",
+        "source": "Paste the signing secret (it starts with whsec_) into the field below.",
+        "status": "review",
+        "target": "将签名秘密(从whsce_开始)粘贴到下面的字段中。",
+        "issues": ["review name-lost: whsec_"],
+        "checks": [
+          {
+            "check": "keep whsec_",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "camel-key-false",
+        "source": "Set autoSave to false in your workspace file if you prefer to save by hand.",
+        "status": "review",
+        "target": "如果您想要手动保存, 设定自动安全到工作空间文件中的错误 。",
+        "issues": ["review name-lost: autoSave"],
+        "checks": [
+          {
+            "check": "keep autoSave",
+            "pass": false
+          },
+          {
+            "check": "keep false",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "dotted-setting",
+        "source": "Change editor.fontSize to make the text in every tab larger.",
+        "status": "review",
+        "target": "更改编辑器. fontSize 使每个标签页的文本更大 。",
+        "issues": ["review name-lost: editor.fontSize"],
+        "checks": [
+          {
+            "check": "keep editor.fontSize",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "handler-call",
+        "source": "This form has no onSubmit() handler yet, so nothing happens when people press Send.",
+        "status": "review",
+        "target": "此表格在子程序上还没有显示, 所以当人们按发件人时不会发生 。",
+        "issues": ["review name-lost: onSubmit"],
+        "checks": [
+          {
+            "check": "keep onSubmit()",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "slow-query",
+        "source": "Slow query: SELECT id FROM orders WHERE paid = 0 took 4.2 seconds.",
+        "status": "accepted",
+        "target": "慢询问:根据支付单位的订单, 安全选择= 0 花费4.2秒。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep SELECT id FROM orders WHERE paid = 0",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "conn-refused-parens",
+        "source": "Could not reach the database (ECONNREFUSED).",
+        "status": "accepted",
+        "target": "无法访问数据库( 无法访问 ONONREFUSD ) 。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ECONNREFUSED",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "decline-code",
+        "source": "Payment declined with code do_not_honor. Ask your bank why.",
+        "status": "review",
+        "target": "付款被密码DO -NO -HONO拒绝 问问你的银行为什么",
+        "issues": ["review name-lost: do_not_honor"],
+        "checks": [
+          {
+            "check": "keep do_not_honor",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "invoice-id",
+        "source": "Invoice INV-2026-0091 was sent to your accountant.",
+        "status": "accepted",
+        "target": "INV-2026-0091号发票被寄给了你的会计",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep INV-2026-0091",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "workspace-uuid",
+        "source": "Workspace ID: 3f9a2c71-8d4e-4b0a-9c55-1e7d2a6b0f13",
+        "status": "accepted",
+        "target": "工作空间编号: 3f9a2c71-8d4e-4b0a-9c55-1e7d2a6b0f13",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 3f9a2c71-8d4e-4b0a-9c55-1e7d2a6b0f13",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "booking-reference",
+        "source": "Your booking reference is HQMZRT. Show it at the desk.",
+        "status": "accepted",
+        "target": "您的订票参考是总部MZRT 放在桌子上看吧",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep HQMZRT",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "tracking-carrier",
+        "source": "Tracking number 1Z84E7V20398765413 (UPS)",
+        "status": "accepted",
+        "target": "跟踪编号 1Z84E7V20398765413(UPS)",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 1Z84E7V20398765413",
+            "pass": true
+          },
+          {
+            "check": "keep UPS",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "licence-key",
+        "source": "Licence key K7P2-9WXM-4TQD-H8RL is already in use on two devices.",
+        "status": "review",
+        "target": "许可密钥 K7P2- 9WXM-4TQD-H8RL 已经在两个设备上使用。",
+        "issues": ["review name-lost: K7P2-9WXM-4TQD-H8RL"],
+        "checks": [
+          {
+            "check": "keep K7P2-9WXM-4TQD-H8RL",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "branch-name",
+        "source": "Branch fix/login-loop is 3 commits behind.",
+        "status": "review",
+        "target": "分行修理/后行通道是3个承诺。",
+        "issues": ["review name-lost: fix/login-loop"],
+        "checks": [
+          {
+            "check": "keep fix/login-loop",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "container-image",
+        "source": "Pull ghcr.io/marrowlabs/agent:latest to get the newest agent.",
+        "status": "review",
+        "target": "拉出hhcr.io/rowlabs/agent: 最晚得到最新的agents。",
+        "issues": ["review name-lost: ghcr.io/marrowlabs/agent"],
+        "checks": [
+          {
+            "check": "keep ghcr.io/marrowlabs/agent:latest",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "cron-schedule",
+        "source": "Runs on the schedule 0 9 * * 1 (weekly, at 9:00).",
+        "status": "accepted",
+        "target": "运行于计划 0 9 1. 1. 1. 1 (每周9: 00) 。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 0 9 * * 1",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "file-pattern",
+        "source": "Only files that match ^scan_\\d+\\.tif$ are imported.",
+        "status": "accepted",
+        "target": "只导入符合 scan_\\d+\\.tif$的文件 。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ^scan_\\d+\\.tif$",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "merge-tag",
+        "source": "Insert *|FNAME|* in the subject line to greet each reader by name.",
+        "status": "accepted",
+        "target": "* 插入FNAME,* 以向每个读者致以姓名问候。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep *|FNAME|*",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "emoji-shortcode",
+        "source": "React with :thumbsup: to approve the request.",
+        "status": "accepted",
+        "target": "与: thumbsup 重写: 批准请求 。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep :thumbsup:",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "quoted-folder-name",
+        "source": "Renamed the folder to \"Tax stuff 2026\".",
+        "status": "review",
+        "target": "重命名文件夹为“ 2026 年的税务数据 ” 。",
+        "issues": ["review name-lost: Tax stuff 2026"],
+        "checks": [
+          {
+            "check": "keep Tax stuff 2026",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "quoted-network-name",
+        "source": "Connected to \"Attic Router 5G\". The signal is strong.",
+        "status": "review",
+        "target": "连接到“航空路由器 5G”。信号很强烈",
+        "issues": ["review name-lost: Attic Router 5G"],
+        "checks": [
+          {
+            "check": "keep Attic Router 5G",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "single-quoted-search",
+        "source": "No contacts match 'mum'.",
+        "status": "accepted",
+        "target": "没有匹配'mum' 的联系人 。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep mum",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "curly-quoted-status",
+        "source": "Your status is set to “On leave until the 15th” for everyone in the team.",
+        "status": "review",
+        "target": "准备为全体队员“离开15号前”",
+        "issues": ["review name-lost: On leave until the 15th"],
+        "checks": [
+          {
+            "check": "keep On leave until the 15th",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "confirm-workspace-name",
+        "source": "To confirm, type the workspace name: fogbank-studio",
+        "status": "accepted",
+        "target": "要确认, 请输入工作空间名称: 雾库- 研究",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep fogbank-studio",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "dotted-handle",
+        "source": "Thanks to @jonah.ellery for reporting this bug.",
+        "status": "review",
+        "target": "多亏了 @jonah.",
+        "issues": ["review name-lost: jonah.ellery"],
+        "checks": [
+          {
+            "check": "keep @jonah.ellery",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "hashtag-parens",
+        "source": "Tag your listings (#plantswap) so neighbours can find them.",
+        "status": "accepted",
+        "target": "标记列表(#plantswap),让邻居能找到。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep #plantswap",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "bang-command",
+        "source": "Type !rank in the chat to see your level.",
+        "status": "accepted",
+        "target": "类型! 列到聊天级别以查看您的级别 。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep !rank",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "todoist-things",
+        "source": "Sync your tasks with Todoist or Things.",
+        "status": "accepted",
+        "target": "与托伊斯坦主义者或事物同步任务 。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Todoist",
+            "pass": false
+          },
+          {
+            "check": "keep Things",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "bear-import",
+        "source": "Import notes from Bear, including tags and pinned notes.",
+        "status": "accepted",
+        "target": "从贝尔进口票据,包括标签和钉章纸条。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Bear",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "excel-numbers",
+        "source": "Open the sheet in Excel or Numbers to edit the totals.",
+        "status": "accepted",
+        "target": "打开Excel或数字中的工作表以编辑总计。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Excel",
+            "pass": true
+          },
+          {
+            "check": "keep Numbers",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "monday-dot-com",
+        "source": "Sign in with your monday.com account to bring over your boards.",
+        "status": "review",
+        "target": "与周一的通讯帐户签约 来把董事会交给你",
+        "issues": ["review name-lost: monday.com", "review name-lost: .com"],
+        "checks": [
+          {
+            "check": "keep monday.com",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "phone-models",
+        "source": "Tested on Galaxy S24 and Pixel 9.",
+        "status": "accepted",
+        "target": "在银河系统S24和像素9上测试。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Galaxy S24",
+            "pass": false
+          },
+          {
+            "check": "keep Pixel 9",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "figma-link",
+        "source": "Paste a Figma link here to preview the frame.",
+        "status": "accepted",
+        "target": "在此粘贴一个 Figma 链接以预览框架 。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Figma",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "vscode-name",
+        "source": "Open the folder in Visual Studio Code to edit the theme.",
+        "status": "accepted",
+        "target": "打开视频工作室代码中的文件夹以编辑主题 。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Visual Studio Code",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "possessive-brand",
+        "source": "Wrenfield's new timeline shows every change in order.",
+        "status": "accepted",
+        "target": "瑞菲尔德的新时间表显示 每一个变化的顺序。",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Wrenfield",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "bic-label",
+        "source": "BIC: COBADEFFXXX",
+        "status": "review",
+        "target": "英国:COBADEFFXXX",
+        "issues": ["review no-context: a short label translated without its context"],
+        "checks": [
+          {
+            "check": "keep COBADEFFXXX",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-button-label",
+        "source": "Tap \"Add to cart\" and choose a size.",
+        "status": "review",
+        "target": "挂载“ 添加到车” 并选择一个大小 。",
+        "issues": ["review name-lost: Add to cart"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-help-article",
+        "source": "Read \"How to split a bill with friends\" in the Help section.",
+        "status": "accepted",
+        "target": "帮助栏中读到\"如何和朋友分帐\"",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "scare-quotes",
+        "source": "Our \"no questions asked\" returns cover 60 days.",
+        "status": "review",
+        "target": "我们的\"不问问题\"的回信长达60天",
+        "issues": ["review name-lost: no questions asked"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-review-end",
+        "source": "One buyer in Leeds wrote: \"Arrived early and packed with care.\"",
+        "status": "accepted",
+        "target": "利兹一家买主写道:\"早到,小心翼翼\"",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-book-title",
+        "source": "This month the book club is reading \"The Quiet Orchard\".",
+        "status": "review",
+        "target": "本月书社正在读《静悄悄的果园》",
+        "issues": ["review name-lost: The Quiet Orchard"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-episode-title",
+        "source": "Listen to episode 12, \"Pricing Your First Product\", on any podcast app.",
+        "status": "review",
+        "target": "听12集\"为首种产品定价\" 任何播客应用",
+        "issues": ["review name-lost: Pricing Your First Product"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "single-quoted-advice",
+        "source": "The coach's tip for week one: 'Start slower than you think.'",
+        "status": "accepted",
+        "target": "教练第一周的提示是:\"开始慢于你想象的\"",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caps-not",
+        "source": "Do NOT unplug the device while the update is running.",
+        "status": "accepted",
+        "target": "在更新运行期间不要解开设备 。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caps-all",
+        "source": "This permanently erases ALL photos on the card.",
+        "status": "accepted",
+        "target": "这永久地抹去卡片上的所有照片。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caps-banner",
+        "source": "SUMMER SALE NOW ON",
+        "status": "accepted",
+        "target": "卖 蒸卖现在",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "approx-abbreviation",
+        "source": "Delivery in approx. 3 days.",
+        "status": "accepted",
+        "target": "大约三天内交货。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "ie-abbreviation",
+        "source": "Bring a valid document, i.e. a passport or driving licence.",
+        "status": "accepted",
+        "target": "出示有效证件,即护照或驾驶执照。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "seat-number",
+        "source": "Seat No. 14 is by the window.",
+        "status": "accepted",
+        "target": "14号座位在窗户旁边",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "asap",
+        "source": "Please reply ASAP so we can hold your room.",
+        "status": "accepted",
+        "target": "请尽快回话,我们可以住你的房间",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "fyi-label",
+        "source": "FYI: the office closes early before public holidays.",
+        "status": "accepted",
+        "target": "财政年度一:办公室在公共假日之前提前关闭。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "versus",
+        "source": "Compare plans: monthly vs. yearly",
+        "status": "accepted",
+        "target": "比较计划:月度与年年计划",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "cv-max-size",
+        "source": "Attach a CV or cover letter (max. 5 MB).",
+        "status": "accepted",
+        "target": "附上一份履历或封面信件(最大值为: (5 MB))",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "zip-code",
+        "source": "Enter your ZIP code to see delivery times.",
+        "status": "accepted",
+        "target": "输入您的 ZIP 代码以查看交付时间 。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "q-and-a",
+        "source": "Join the live Q&A after the talk.",
+        "status": "accepted",
+        "target": "谈话后加入现场问答。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "diy-kits",
+        "source": "DIY kits ship with every tool you need.",
+        "status": "accepted",
+        "target": "装满所有工具的DIY装具船",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "decades-apostrophe",
+        "source": "Denim from the '90s is back in our autumn range.",
+        "status": "accepted",
+        "target": "90年代的丹尼姆 回到了我们的秋天射程",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "century",
+        "source": "Restored chairs from the late 19th century.",
+        "status": "accepted",
+        "target": "19世纪末的恢复椅",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "roman-chapter",
+        "source": "Chapter IV is now available to read.",
+        "status": "accepted",
+        "target": "第四章现可读取。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "battery-watts",
+        "source": "The battery lasts up to 18 hours and charges at 65 W.",
+        "status": "accepted",
+        "target": "电池持续18小时,电量为65瓦。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "imperial-units",
+        "source": "The box measures 12 x 8 inches and weighs 3 lb.",
+        "status": "accepted",
+        "target": "框中测量12x8英寸,重量3磅。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "storage-temperature",
+        "source": "Store below 25 °C, away from sunlight.",
+        "status": "accepted",
+        "target": "储存在25°C以下,远离阳光。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "us-date",
+        "source": "Your trial ends on 12/31/2026.",
+        "status": "review",
+        "target": "审判于12/31/2026结束",
+        "issues": ["review date-order: 12/31/2026 is month/day/year, but zh reads year/month/day"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "date-range",
+        "source": "Classes start on 6 October and end in mid-December.",
+        "status": "accepted",
+        "target": "课程从10月6日开始,到12月中旬结束。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "short-month-label",
+        "source": "Next payment: 3 Feb 2027",
+        "status": "accepted",
+        "target": "下次付款:2027年2月3日",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "weekday-short-forms",
+        "source": "Open Mon to Sat, 9:00 to 18:00.",
+        "status": "accepted",
+        "target": "周一到周六,九点到六点",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "dollar-refund",
+        "source": "Your refund of $1,249.50 is on its way.",
+        "status": "accepted",
+        "target": "1249.50美元你退款 马上就到",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "euro-shipping",
+        "source": "Shipping costs €4.99 within Ireland.",
+        "status": "accepted",
+        "target": "爱尔兰国内的航运费为4.99欧元。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "pound-threshold",
+        "source": "Spend another £20 to get free delivery.",
+        "status": "accepted",
+        "target": "再花20英镑免费送货",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "battery-percent",
+        "source": "Battery at 12%. Plug in soon.",
+        "status": "accepted",
+        "target": "电池在. 很快插进去",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "million-users",
+        "source": "Over 2.5 million people use the app every month.",
+        "status": "rejected",
+        "target": "每月有250多万人使用该应用软件。",
+        "issues": ["reject value-lost: 2.5"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "feature-quick-add",
+        "source": "Use Quick Add to create a task from anywhere.",
+        "status": "accepted",
+        "target": "使用快速添加从任何地方创建任务 。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "dark-mode-start",
+        "source": "Dark Mode is now on for all your devices.",
+        "status": "accepted",
+        "target": "暗色模式现在打开了 你们所有装置",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "gold-members",
+        "source": "Gold members get early access to every sale.",
+        "status": "accepted",
+        "target": "黄金会员可以提前获得每一笔买卖的准入权",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "status-label",
+        "source": "Status: Delivered",
+        "status": "review",
+        "target": "现况:已交付",
+        "issues": ["review no-context: a short label translated without its context"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "faq-heading",
+        "source": "Frequently Asked Questions",
+        "status": "accepted",
+        "target": "常见问题",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "danube-tours",
+        "source": "Boat tours on the Danube run from spring to autumn.",
+        "status": "accepted",
+        "target": "多瑙河上的船游从春季到秋季。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "professor-title",
+        "source": "Prof. Lindqvist will lead the workshop.",
+        "status": "accepted",
+        "target": "林德奎斯特教授将领导研讨会。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "boxing-day",
+        "source": "Orders placed after 20 December arrive after Boxing Day.",
+        "status": "accepted",
+        "target": "12月20日之后发出的命令在拳击日之后送达。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caption-languages",
+        "source": "Captions are available in Portuguese and Tamil.",
+        "status": "accepted",
+        "target": "现有葡萄牙语和泰米尔语的字幕。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "dutch-belgian",
+        "source": "Dutch and Belgian customers can pay by bank transfer.",
+        "status": "accepted",
+        "target": "荷兰和比利时的客户可以通过银行转账支付。",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "august-orders",
+        "source": "August orders ship from our new warehouse.",
+        "status": "accepted",
+        "target": "八月号的船从我们的新仓库里运来",
+        "issues": [],
+        "checks": []
+      }
+    ],
+    "references": []
+  }
+}

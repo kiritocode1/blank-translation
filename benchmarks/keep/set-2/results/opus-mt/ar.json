@@ -1,0 +1,969 @@
+{
+  "engine": "opus-mt",
+  "language": "ar",
+  "run": {
+    "language": "ar",
+    "load": {
+      "wallSeconds": 0.60640925,
+      "cpuSeconds": 1.085316,
+      "characters": 13,
+      "messages": 1
+    },
+    "suites": {
+      "wallSeconds": 16.143003209000003,
+      "cpuSeconds": 66.824668,
+      "characters": 4610,
+      "messages": 81
+    },
+    "cases": [
+      {
+        "suite": "held2-keep",
+        "id": "make-test",
+        "source": "Before you open a pull request, run make test and fix any failures.",
+        "status": "accepted",
+        "target": "قبل أن تفتح طلب سحب، تشغيل إجراء الاختبار وإصلاح أي فشل.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep make test",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "cargo-release",
+        "source": "Build the binary with cargo build --release, then copy it to the server.",
+        "status": "accepted",
+        "target": "بناء ثنائي مع شحن بناء release، ثم نسخه إلى الخادم.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep cargo build --release",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "kubectl-namespace",
+        "source": "To see which pods keep crashing, run kubectl get pods -n staging.",
+        "status": "accepted",
+        "target": "لمعرفة أي من النوافذ تستمر في التحطم، تشغيل المكعب يحصل على نوف - بدء التشغيل.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep kubectl get pods -n staging",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "terraform-start",
+        "source": "terraform plan shows what will change before anything is applied.",
+        "status": "accepted",
+        "target": "خطة terraform تبين ما سوف يتغير قبل تطبيق أي شيء.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep terraform plan",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "yarn-after-colon",
+        "source": "Start the local server: yarn dev",
+        "status": "rejected",
+        "target": "جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري جاري: ing  ing ing",
+        "issues": [
+          "reject too-long: 193 characters from 32",
+          "reject repetition: the same word three times in a row"
+        ],
+        "checks": [
+          {
+            "check": "keep yarn dev",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "shift-enter",
+        "source": "Press Shift+Enter to add a new line without sending the message.",
+        "status": "review",
+        "target": "مُحَاوِل::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::",
+        "issues": ["review name-lost: Shift+Enter"],
+        "checks": [
+          {
+            "check": "keep Shift+Enter",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "esc-key",
+        "source": "Press Esc to leave full screen.",
+        "status": "accepted",
+        "target": "إضغط على إسك لمغادرة الشاشة الكاملة",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Esc",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "f11-key",
+        "source": "Full screen is also available with F11 on most keyboards.",
+        "status": "accepted",
+        "target": "كما أن الشاشة الكاملة متاحة أيضاً مع F11 على معظم لوحات المفاتيح.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep F11",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "csv-export",
+        "source": "Download members_export_2026-11.csv to see every invited user.",
+        "status": "review",
+        "target": "نزّل الأعضاء_Export_2026-1.csv لرؤية كل مستخدم مدعو.",
+        "issues": ["review name-lost: members_export_2026-11.csv"],
+        "checks": [
+          {
+            "check": "keep members_export_2026-11.csv",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "yaml-path",
+        "source": "Add your build steps to .ci/pipeline.yaml in the repository root.",
+        "status": "review",
+        "target": "إضافة بناء خطوات إلى.ci/pipline.yaml بوصة مستودع جذر.",
+        "issues": ["review name-lost: ci/pipeline.yaml"],
+        "checks": [
+          {
+            "check": "keep .ci/pipeline.yaml",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "windows-path",
+        "source": "Logs are saved to C:\\ProgramData\\Tidewell\\logs on Windows.",
+        "status": "review",
+        "target": "الـ إلى C.% 1.",
+        "issues": ["review name-lost: ProgramData"],
+        "checks": [
+          {
+            "check": "keep C:\\ProgramData\\Tidewell\\logs",
+            "pass": false
+          },
+          {
+            "check": "keep Windows",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "upload-extensions",
+        "source": "Drop .heic or .svg files here, up to 20 MB each.",
+        "status": "accepted",
+        "target": "إسقاط ملفات Heic أو svg هنا، حتى 20 بروميد الميثيل لكل منها.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep .heic",
+            "pass": false
+          },
+          {
+            "check": "keep .svg",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "invite-link",
+        "source": "Share this link with your team: join.brightkiln.com/t/8KQ2",
+        "status": "review",
+        "target": "شارك في هذا الرابط مع فريقك::: انضم. bwwo. bwwwitwitwo. bwwwoit. bwwoft.com/t/8KQ2",
+        "issues": ["review name-lost: join.brightkiln.com/t/8KQ2"],
+        "checks": [
+          {
+            "check": "keep join.brightkiln.com/t/8KQ2",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "domain-start",
+        "source": "mossgrid.app is our only official website, so ignore emails from other addresses.",
+        "status": "review",
+        "target": "progress mossgrid. ap هو موقعنا الرسمي الوحيد على الإنترنت، لذا تجاهل البريد الإلكتروني من عناوين أخرى.",
+        "issues": ["review name-lost: mossgrid.app"],
+        "checks": [
+          {
+            "check": "keep mossgrid.app",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "privacy-email",
+        "source": "To delete your data, write to privacy@kelpworks.io from the address on your account.",
+        "status": "rejected",
+        "target": "إلى حذف البيانات، اكتب إلى خاصية@kelpworks.io من عنوان حسابك.",
+        "issues": ["reject value-lost: privacy@kelpworks.io"],
+        "checks": [
+          {
+            "check": "keep privacy@kelpworks.io",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "test-key-prefix",
+        "source": "Test keys begin with rk_test_ and never move real money.",
+        "status": "review",
+        "target": "تبدأ مفاتيح الاختبار بـ erk_test_ ولا تنقل أبداً المال الحقيقي.",
+        "issues": ["review name-lost: rk_test_"],
+        "checks": [
+          {
+            "check": "keep rk_test_",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "smtp-env",
+        "source": "Set SMTP_PASSWORD in your environment, then restart the worker.",
+        "status": "review",
+        "target": "اضبط SMTP_ PasSword في بيئتك ثم اعيد تشغيل العامل.",
+        "issues": ["review name-lost: SMTP_PASSWORD"],
+        "checks": [
+          {
+            "check": "keep SMTP_PASSWORD",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "config-key",
+        "source": "The job failed three times. Raise max_retries in the config file to keep trying longer.",
+        "status": "review",
+        "target": "فشل العمل ثلاث مرات رفع__مرتّبات في ملفّ التهيئة لمواصلة المحاولة لفترة أطول.",
+        "issues": ["review name-lost: max_retries"],
+        "checks": [
+          {
+            "check": "keep max_retries",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "request-header",
+        "source": "Every response includes an X-Request-Id header, so send it to support with your question.",
+        "status": "accepted",
+        "target": "كل رد يتضمن عنواناً لـ X-طلب-Id، لذا أرسله لدعم سؤالك.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep X-Request-Id",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "http-status",
+        "source": "Too many requests (HTTP 429). Wait a minute before you try again.",
+        "status": "accepted",
+        "target": "الكثير من الطلبات (HTTTP 429). انتظر دقيقة قبل أن تحاول مرة أخرى.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep HTTP 429",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "quota-error",
+        "source": "Sync failed: E_QUOTA_EXCEEDED",
+        "status": "review",
+        "target": "تمّ تنفيذ",
+        "issues": ["review name-lost: E_QUOTA_EXCEEDED"],
+        "checks": [
+          {
+            "check": "keep E_QUOTA_EXCEEDED",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "hex-error",
+        "source": "Install failed with error 0x80070643. Restart your computer and try again.",
+        "status": "rejected",
+        "target": "فشل الضبط مع خطأ. أعيد تشغيل حاسوبك وحاول مرة أخرى",
+        "issues": ["reject value-lost: 80070643", "review name-lost: 0x80070643"],
+        "checks": [
+          {
+            "check": "keep 0x80070643",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "release-candidate",
+        "source": "You are testing 5.0.0-rc.2, which may still have bugs.",
+        "status": "accepted",
+        "target": "أنت تختبر 5.0.0-rc.2، الذي قد يكون لا يزال لديه حشرات.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 5.0.0-rc.2",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "deploy-hash",
+        "source": "Deployed by Priya from commit e4b21d9 three minutes ago.",
+        "status": "review",
+        "target": "تم نشرها من قبل بريا من is4b21d9 قبل ثلاث دقائق.",
+        "issues": ["review name-lost: e4b21d9"],
+        "checks": [
+          {
+            "check": "keep e4b21d9",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "promo-code",
+        "source": "Enter MAPLE40 in the promo field to take 40% off your first box.",
+        "status": "accepted",
+        "target": "أدخل MAPLE40 في حقل برومو لأخذ 40% من أول صندوق.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep MAPLE40",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "ticket-id",
+        "source": "Your request was logged as OPS-1182. We will update you by email.",
+        "status": "rejected",
+        "target": "طلبك كان مسجل كـ \"أبس-182\" سوف نحدثك بالبريد الإلكتروني",
+        "issues": ["reject value-lost: 1182"],
+        "checks": [
+          {
+            "check": "keep OPS-1182",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "contest-hashtag",
+        "source": "Post your best shot with #GoldenHourChallenge to enter the contest.",
+        "status": "review",
+        "target": "ضع أفضل ما لديك مع #Golden Hour challenge لدخول المسابقة.",
+        "issues": ["review name-lost: GoldenHourChallenge"],
+        "checks": [
+          {
+            "check": "keep #GoldenHourChallenge",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "ops-handle",
+        "source": "@harborline_ops posts every incident within five minutes.",
+        "status": "review",
+        "target": "كل حادثة في غضون 5 دقائق",
+        "issues": ["review name-lost: harborline_ops"],
+        "checks": [
+          {
+            "check": "keep @harborline_ops",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "poll-command",
+        "source": "Use /poll to ask the channel a quick question.",
+        "status": "accepted",
+        "target": "استخدم /poll لطرح على القناة سؤال سريع.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep /poll",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "quoted-single-word",
+        "source": "No files match \"invoice\". Try another word.",
+        "status": "review",
+        "target": "لا توجد ملفات مطابقة \"في\" جرب كلمة أخرى",
+        "issues": ["review name-lost: invoice"],
+        "checks": [
+          {
+            "check": "keep invoice",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "quoted-saved-search",
+        "source": "We saved your search \"two bedroom flat near the river with parking\" and will email you new matches.",
+        "status": "accepted",
+        "target": "لقد أنقذنا بحثك \"بيتان من غرفة النوم مُشقّتان قرب النهر مع موقف السيارات\" وسوف نرسل لك مباريات جديدة",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep two bedroom flat near the river with parking",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "quoted-note-weekday",
+        "source": "Your reminder \"call the landlord on Tuesday\" is due today.",
+        "status": "accepted",
+        "target": "تذكيرك \"اتصلي بصاحب العقار يوم الثلاثاء\" سيكون اليوم",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep call the landlord on Tuesday",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "harbor-start",
+        "source": "Harbor syncs your calendar every fifteen minutes.",
+        "status": "accepted",
+        "target": "يتزامن تقويمك كل 15 دقيقة",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Harbor",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "beacon-mid",
+        "source": "Connect Beacon to get a message whenever a payment fails.",
+        "status": "accepted",
+        "target": "اتصل بـ (بيكون) للحصول على رسالة عندما تفشل الدفعات",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Beacon",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "scale-plan",
+        "source": "The Scale plan adds single sign-on and audit logs.",
+        "status": "accepted",
+        "target": "وتضيف الخطة علامة واحدة وسجلات مراجعة الحسابات.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Scale",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "odd-capitals",
+        "source": "Export straight to eFolio or PaperTRAIL from the share menu.",
+        "status": "review",
+        "target": "تصدير إلى eFolio أو ورقيTRilil من الـ مشاركة قائمة.",
+        "issues": ["review name-lost: PaperTRAIL"],
+        "checks": [
+          {
+            "check": "keep eFolio",
+            "pass": true
+          },
+          {
+            "check": "keep PaperTRAIL",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "fedex-tracking",
+        "source": "Track your parcel on the FedEx site with the number in your receipt.",
+        "status": "review",
+        "target": "تعقب طردك في موقع (فيديكس) مع الرقم في إيصالك.",
+        "issues": ["review name-lost: FedEx"],
+        "checks": [
+          {
+            "check": "keep FedEx",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "macos-requirement",
+        "source": "Requires macOS 14 or later.",
+        "status": "review",
+        "target": "متطلبات ماكيوس 14 أو لاحقاً",
+        "issues": ["review name-lost: macOS"],
+        "checks": [
+          {
+            "check": "keep macOS",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-keep",
+        "id": "contact-imports",
+        "source": "Import contacts from Mailchimp, HubSpot or Outlook.",
+        "status": "review",
+        "target": "(أ) الاتصالات المستوردة من البريد أو الموقع أو التوقعات.",
+        "issues": ["review name-lost: HubSpot"],
+        "checks": [
+          {
+            "check": "keep Mailchimp",
+            "pass": false
+          },
+          {
+            "check": "keep HubSpot",
+            "pass": false
+          },
+          {
+            "check": "keep Outlook",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held2-translate",
+        "id": "pickup-cities",
+        "source": "Pickup points are now available in Osaka, Seville and Nairobi.",
+        "status": "accepted",
+        "target": "وتوجد حاليا نقاط للرفع في أوساكا وإشبيلية ونيروبي.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "swiss-francs",
+        "source": "Swiss customers pay in francs at checkout.",
+        "status": "accepted",
+        "target": "يدفع الزبائن السويسريون بالفرنك عند المغادرة.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "scandinavia",
+        "source": "Next-day delivery now covers most of Scandinavia.",
+        "status": "accepted",
+        "target": "ويغطي الآن تسليم الطلبات في اليوم التالي معظم الاسكندنافية.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "africa-countries",
+        "source": "We now ship to Egypt, Kenya, Morocco and Ghana.",
+        "status": "accepted",
+        "target": "ونحن نبحر الآن إلى مصر وكينيا والمغرب وغانا.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "polish-speakers",
+        "source": "Polish speakers can switch the app language in Preferences.",
+        "status": "accepted",
+        "target": "ويمكن للمتكلمين البولنديين أن يغيروا لغة التطبيق في الأفضليات.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "quebec-french",
+        "source": "Customers in Quebec are served in French by default.",
+        "status": "accepted",
+        "target": "ويُقدَّم الزبائن في كيبيك باللغة الفرنسية في حالة افتراضية.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "southeast-asia-hours",
+        "source": "Support hours for Southeast Asia: 8 a.m. to 6 p.m. local time.",
+        "status": "accepted",
+        "target": "ساعات الدعم في جنوب شرق آسيا: من الساعة 00/8 إلى الساعة 00/18 بالتوقيت المحلي.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "april-deadline",
+        "source": "Applications close on 30 April.",
+        "status": "accepted",
+        "target": "وينتهي تقديم الطلب في 30 نيسان/أبريل.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "may-payouts",
+        "source": "May payouts arrive in the first week of July.",
+        "status": "accepted",
+        "target": "وقد تصل المدفوعات في الأسبوع الأول من تموز/يوليه.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "maintenance-window",
+        "source": "Maintenance runs every Tuesday night and finishes by Wednesday morning.",
+        "status": "accepted",
+        "target": "الصيانة تتم كل ليلة ثلاثاء و تنتهي بحلول صباح الأربعاء",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "saturday-delivery",
+        "source": "Delivery on Saturday costs extra.",
+        "status": "accepted",
+        "target": "تسليم على حساب تكاليف السبت",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "ramadan-replies",
+        "source": "During Ramadan our support team replies after sunset.",
+        "status": "accepted",
+        "target": "وخلال شهر رمضان، يرد فريق الدعم بعد غروب الشمس.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "thanksgiving-shipping",
+        "source": "Parcels sent in Thanksgiving week can take two extra days to arrive.",
+        "status": "accepted",
+        "target": "Parcels أرسلت في عيد الشكر الأسبوع يمكن أن يستغرق يومين إضافيين للوصول.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "golden-week",
+        "source": "Expect slower replies during Golden Week.",
+        "status": "accepted",
+        "target": "الردود التي يتوقع أن تكون أبطأ خلال الأسبوع الذهبي.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "eid-greeting",
+        "source": "Eid Mubarak to everyone celebrating this week!",
+        "status": "accepted",
+        "target": "عيد مبارك للجميع يحتفلون هذا الأسبوع!",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "acceptable-use",
+        "source": "Accounts that break the Acceptable Use Policy may be suspended.",
+        "status": "accepted",
+        "target": "يجوز تعليق الحسابات التي تكسر سياسة الاستخدام المقبول.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "code-of-conduct",
+        "source": "All speakers and attendees agree to follow our Code of Conduct.",
+        "status": "accepted",
+        "target": "ويتفق جميع المتكلمين والمشاركين على اتباع مدونة قواعد السلوك.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "do-not-sell",
+        "source": "Do Not Sell or Share My Personal Information",
+        "status": "accepted",
+        "target": "لا تبيع او تتشارك معلوماتي الشخصية",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "cancellation-policy",
+        "source": "Cancellation Policy: full refund up to 48 hours before check-in.",
+        "status": "accepted",
+        "target": "سياسة إلغاء: استرداد كامل المبلغ حتى 48 ساعة قبل تسجيل الدخول.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "imprint",
+        "source": "Imprint and Legal Notice",
+        "status": "accepted",
+        "target": "المطبوع والإشعار القانوني",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "menu-path",
+        "source": "Go to Preferences › Security › Two-Step Login to add a backup phone.",
+        "status": "accepted",
+        "target": "اذهب إلى Petstites(Security)",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "edit-profile",
+        "source": "Tap Edit Profile, then choose Change Photo.",
+        "status": "accepted",
+        "target": "حرّر ملفّات الشّهادات، ثمّ اختر تغيير الصورة.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "archive-trash",
+        "source": "Moved to Archive. You can restore it from Trash within 30 days.",
+        "status": "accepted",
+        "target": "انتقل إلى الأرشيف. يمكنك إعادته من القمامة في غضون 30 يوما.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "requests-inbox",
+        "source": "Messages from unknown senders go to Requests instead of your Inbox.",
+        "status": "accepted",
+        "target": "الرسائل من المرسلين المجهولين تذهب إلى الطلبات بدلا من صندوقك الداخلي.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "shipping-tiers",
+        "source": "Choose Standard or Express shipping at checkout.",
+        "status": "accepted",
+        "target": "اختر المعيار أو اكسبريس الشحن عند الخروج.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "student-family",
+        "source": "Student and Family discounts are applied automatically.",
+        "status": "accepted",
+        "target": "وتُطبق تلقائياً التخفيضات في عدد الطلاب والأسر.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "premium-seats",
+        "source": "Premium seats include extra legroom and priority boarding.",
+        "status": "accepted",
+        "target": "وتشمل المقاعد التي تُدفع في الفترة السابقة زيادة في حجم العمل وأولوية الصعود إلى الطائرة.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "pin-atm",
+        "source": "Forgot your PIN? You can reset it at any ATM.",
+        "status": "accepted",
+        "target": "هل نسيتي بندقك؟ يمكنك إعادة ضبطه في أي جهاز صرف.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "uk-us-tax",
+        "source": "Prices shown include tax for the UK but not for the U.S.",
+        "status": "accepted",
+        "target": "تشمل الأسعار المبينة ضريبة للمملكة المتحدة ولكن ليس للولايات المتحدة.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "faq-link",
+        "source": "Still stuck? Read the FAQ or call us.",
+        "status": "accepted",
+        "target": "-أما زال عالقاً؟ إقرأ القاعدة أو اتصل بنا",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "webinar-cet",
+        "source": "The webinar starts at 3 p.m. CET.",
+        "status": "accepted",
+        "target": "تبدأ الحلقة الشبكية في الساعة 00/15 بعد الظهر.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "cfo-refunds",
+        "source": "Our Chief Financial Officer approves refunds above 500 euros.",
+        "status": "accepted",
+        "target": "ويوافق كبير مسؤولينا الماليين على المبالغ المستردة التي تزيد على 500 يورو.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "trust-safety",
+        "source": "Reports of abuse go to the Trust and Safety team, who reply within a day.",
+        "status": "accepted",
+        "target": "وتحال التقارير عن حالات إساءة المعاملة إلى فريق الثقة والسلامة الذي يرد في غضون يوم واحد.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "office-manager",
+        "source": "Ask the Office Manager for a visitor badge at reception.",
+        "status": "accepted",
+        "target": "اطلب من مدير المكتب شارة الزائر في الاستقبال.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "eg-labels",
+        "source": "Add a short label to each address, e.g. Home or Work.",
+        "status": "accepted",
+        "target": "إضافة a قصير شارة إلى عنوان مثل البيت أو العمل.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "company-suffix",
+        "source": "Enter the legal name with its suffix, such as Inc. or Ltd., as shown on your tax forms.",
+        "status": "accepted",
+        "target": "أدخل الاسم القانوني مع suffix مثل Inc. أو Ltd. كما هو مبين في استمارات الضريبة.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "decades",
+        "source": "Browse posters from the 1970s and 1980s.",
+        "status": "rejected",
+        "target": "ملصقات من السبعينات والثمانينات.",
+        "issues": ["reject value-lost: 1970", "reject value-lost: 1980"],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "third-floor",
+        "source": "Our studio is on the 3rd floor, next to the lift.",
+        "status": "accepted",
+        "target": "الاستوديو الخاص بنا في الطابق الثالث بجانب المصعد",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "weight-distance",
+        "source": "Parcels over 2 kg go by road (the nearest depot is 5 km away).",
+        "status": "accepted",
+        "target": "وتذهب البارسيلات التي تزيد على 2 كغم عن طريق البر (أقرب مستودع يبعد 5 كيلومترات).",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "article-title",
+        "source": "Our founder wrote \"Why Small Shops Win\" for the spring issue.",
+        "status": "review",
+        "target": "مؤسسنا كتب \"لماذا يفوز صغار الشووب\" لمجلة الربيع.",
+        "issues": ["review name-lost: Why Small Shops Win"],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "customer-quote",
+        "source": "\"The setup took ten minutes and it just worked,\" says a café owner in Porto.",
+        "status": "accepted",
+        "target": "\"الإعداد استغرق عشر دقائق ونجحت فقط،\" يقول صاحب مقهى في بورتو.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held2-translate",
+        "id": "nationality-menus",
+        "source": "Japanese, Korean and Thai menus are available on request.",
+        "status": "accepted",
+        "target": "وقوائم الطعام اليابانية والكورية والتايلندية متاحة عند الطلب.",
+        "issues": [],
+        "checks": []
+      }
+    ],
+    "references": []
+  }
+}

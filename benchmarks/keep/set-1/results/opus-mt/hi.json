@@ -1,0 +1,811 @@
+{
+  "engine": "opus-mt",
+  "language": "hi",
+  "run": {
+    "language": "hi",
+    "load": {
+      "wallSeconds": 13.49741737499999,
+      "cpuSeconds": 4.329885,
+      "characters": 13,
+      "messages": 1
+    },
+    "suites": {
+      "wallSeconds": 11.510464542000001,
+      "cpuSeconds": 51.718003,
+      "characters": 3577,
+      "messages": 68
+    },
+    "cases": [
+      {
+        "suite": "held-keep",
+        "id": "git-push",
+        "source": "Run git push origin main to publish your branch.",
+        "status": "accepted",
+        "target": "अपनी शाखा को प्रकाशित करने के लिए gtue पुश्व दबाएँ.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep git push origin main",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "pip-install",
+        "source": "Install the client with pip install tallyhq, then restart your terminal.",
+        "status": "accepted",
+        "target": "अपने टर्मिनल को पिप संस्थापित करें, फिर अपने टर्मिनल को चालू करें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep pip install tallyhq",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "docker-compose",
+        "source": "If the page stays blank, run docker compose up again.",
+        "status": "accepted",
+        "target": "यदि पृष्ठ खाली रहता है, कवरर फिर से निर्माण करता है.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep docker compose up",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "brew-upgrade",
+        "source": "On a Mac, type brew upgrade quillcast to get the latest build.",
+        "status": "accepted",
+        "target": "एक मैज पर, नए निर्माण को पाने के लिए टाइप किस्म का ब्वैक्स बम्पम (goverters) का उपयोग करने के लिए.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep brew upgrade quillcast",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "function-key",
+        "source": "Select a layer and press F2 to rename it.",
+        "status": "accepted",
+        "target": "इसे नया नाम देने के लिए एक परत चुनें तथा F2 दबाएँ.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep F2",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "mac-symbols",
+        "source": "Tip: ⌘⇧D duplicates the selected card.",
+        "status": "accepted",
+        "target": "युक्ति:, gdD चयनित कार्ड को नक़ल करें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ⌘⇧D",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "spreadsheet-file",
+        "source": "We could not read ledger_q3.xlsx because the file is empty.",
+        "status": "rejected",
+        "target": "हम बुक_Q3.xsxxxxxxxxxx क्योंकि फ़ाइल खाली है.",
+        "issues": ["reject repetition: the same text four times in a row"],
+        "checks": [
+          {
+            "check": "keep ledger_q3.xlsx",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "config-path",
+        "source": "Your preferences are stored in ~/.config/orbitly/settings.json on this computer.",
+        "status": "accepted",
+        "target": "अपनी पसंद ~/.config/याबी/संत्र में जमा हैं इस कंप्यूटर पर.jjon.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ~/.config/orbitly/settings.json",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "status-domain",
+        "source": "Open status.fernway.io to see live uptime for every region.",
+        "status": "accepted",
+        "target": "हर क्षेत्र के लिए जीवित समय देखने के लिए.fernwnw..o हर स्थिति देखें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep status.fernway.io",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "guide-url",
+        "source": "Read the migration guide at help.pallet.so/guides/migrate before you upgrade.",
+        "status": "accepted",
+        "target": "मदद पर उत्प्रवासन गाइड पढ़ें. boret. sos/  प्रतिज्ञाsss/  प्रतिज्ञा. आप उन्नयन के पहले",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep help.pallet.so/guides/migrate",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "receipt-email",
+        "source": "Questions about this receipt? Write to receipts@lumora.shop.",
+        "status": "rejected",
+        "target": "इस रसीद के बारे में जानकारी? प्राप्ति में लिखें@ somoror.",
+        "issues": ["reject value-lost: receipts@lumora.shop"],
+        "checks": [
+          {
+            "check": "keep receipts@lumora.shop",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "access-key-prefix",
+        "source": "Access key IDs begin with AKIA and are 20 characters long.",
+        "status": "accepted",
+        "target": "पहुँच कुंजी आईडी तिबिरिया से शुरू होता है और 20 अक्षर लंबे हैं.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep AKIA",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "env-var-start",
+        "source": "DATABASE_URL is not set. Add it before you start the server.",
+        "status": "accepted",
+        "target": "आंकड़ा_ यूआरएल सेट नहीं है. सर्वर प्रारंभ करने से पहले इसे जोड़ें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep DATABASE_URL",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "env-var-parentheses",
+        "source": "Paste your map token (PUBLIC_MAP_TOKEN) into the project settings.",
+        "status": "accepted",
+        "target": "अपना नक्शा टोकन चिपकाएँ (पि.Pigigigial_ CPP) को परियोजना सेटिंग में चिपकाएँ.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep PUBLIC_MAP_TOKEN",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "firmware-version",
+        "source": "Firmware v3.12.0 fixes the pairing bug on older speakers.",
+        "status": "accepted",
+        "target": "दृढ़ फुलवेयर v3. 1 2.0 पुराने स्पीकरों पर जोड़े बग सुधार.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep v3.12.0",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "hashtag",
+        "source": "Share your setup with #DeskTour for a chance to be featured.",
+        "status": "accepted",
+        "target": "# Dskekour के साथ अपने सेटअप साझा करें एक मौका पर सेट करने के लिए.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep #DeskTour",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "social-handle",
+        "source": "For outage updates, follow @quillcast_help.",
+        "status": "accepted",
+        "target": "अद्यतन के लिए, अद्यतन करें@ewit_help_help",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep @quillcast_help",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "no-results",
+        "source": "No results for \"blue ceramic mug\". Check the spelling or try fewer words.",
+        "status": "accepted",
+        "target": "\"बस्तिम्मा\" के लिए कोई परिणाम नहीं है. वर्तनी जांचें या कम शब्द करने की कोशिश करें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep blue ceramic mug",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "type-to-confirm",
+        "source": "Type DELETE to confirm that you want to remove this workspace.",
+        "status": "accepted",
+        "target": "सत्यापित करने के लिए टाइप करें कि आप इस वर्क को हटाना चाहते हैं.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep DELETE",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "error-code",
+        "source": "Upload stopped with ERR_TIMEOUT. Check your connection and try again.",
+        "status": "accepted",
+        "target": "एआर_timeता पथ के साथ अपलोड करना बन्द कर दिया गया. अपना कनेक्शन जांचें और फिर कोशिश करें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ERR_TIMEOUT",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "icloud-dropbox",
+        "source": "Back up your notes to iCloud Drive or Dropbox.",
+        "status": "accepted",
+        "target": "ICCC ड्राइव या ड्रॉपबॉक्स करने के लिए अपने नोट्स ऊपर.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep iCloud Drive",
+            "pass": false
+          },
+          {
+            "check": "keep Dropbox",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "whatsapp-code",
+        "source": "We can send your login code by text message or WhatsApp.",
+        "status": "accepted",
+        "target": "हम पाठ संदेश द्वारा अपने लॉगइन कोड को भेज सकते हैं या क्या आन्तरिक.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep WhatsApp",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "basecamp-import",
+        "source": "Import your projects and to-dos from Basecamp in one step.",
+        "status": "accepted",
+        "target": "एक चरण में अपने परियोजनाओं तथा कार्य सूची को आयात करें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Basecamp",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "zoom-call",
+        "source": "Start a Zoom call from any task without leaving the page.",
+        "status": "accepted",
+        "target": "पृष्ठ छोड़ने के बिना किसी कार्य से ज़ूम कॉल प्रारंभ करें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Zoom",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "discord-invite",
+        "source": "Invite members from Discord, then assign them roles here.",
+        "status": "accepted",
+        "target": "डिस्केंट से सदस्य आमंत्रित करें, फिर उन्हें भूमिका निभाइए ।",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Discord",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "loom-video",
+        "source": "Record a Loom and attach it to the ticket.",
+        "status": "accepted",
+        "target": "रिकॉर्ड और उसे टिकट में संलग्न करें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Loom",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "lantern-start",
+        "source": "Lantern now shows who viewed each shared page.",
+        "status": "accepted",
+        "target": "अब नैशनल पोस्ट दिखाते हैं कि हर भाग के पेज पर कौन - कौन - से पन्‍ने रखे हैं ।",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Lantern",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "team-plan",
+        "source": "Your workspace moves to the Team plan on the next billing date.",
+        "status": "accepted",
+        "target": "आपका वर्क टीम की अगली बिलिंग तारीख पर योजना की ओर ले जाता है.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Team",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "coupon-code",
+        "source": "Use code SPRING25 at checkout to get a discount on your first order.",
+        "status": "accepted",
+        "target": "अपने प्रथम अनुक्रम पर एक रिपर पाने के लिए कोड भाषण- अनुग्रह का प्रयोग करें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep SPRING25",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "slash-command",
+        "source": "Type /remind in any channel to set a reminder.",
+        "status": "accepted",
+        "target": "अनुस्मारक सेट करने के लिए किसी भी चैनल में टाइप करें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep /remind",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "image-formats",
+        "source": "Supported formats: .png, .jpg and .webp.",
+        "status": "accepted",
+        "target": "समर्थित फ़ॉर्मेट:.png,.jpg और.blim.net",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep .png",
+            "pass": true
+          },
+          {
+            "check": "keep .jpg",
+            "pass": true
+          },
+          {
+            "check": "keep .webp",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "commit-hash",
+        "source": "The site was rolled back to commit 7f3c9e1 at the request of an admin.",
+        "status": "accepted",
+        "target": "एक व्यवस्थापक की मांग पर इस साइट को 7फ3C11 करने के लिए वापस घुमाया गया.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 7f3c9e1",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-keep",
+        "id": "localhost-port",
+        "source": "The preview is running at localhost:5173.",
+        "status": "accepted",
+        "target": "पूर्वावलोकन स्थानीयहोल पर चल रहा है: 5173.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep localhost:5173",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held-translate",
+        "id": "cities-weekday",
+        "source": "Our offices in Lisbon and Toronto are closed on Monday.",
+        "status": "accepted",
+        "target": "सन्‌ लिस्बन और लिस्बन में हमारे ऑफिस सोमवार को बंद कर दिए गए हैं ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "country-list",
+        "source": "Shipping to Brazil, Mexico and Chile takes up to two weeks.",
+        "status": "accepted",
+        "target": "ब्राज़ील से शिमडा शहर, मेक्सिको और चिली दो हफ्ते तक जाते हैं ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "continents",
+        "source": "Delivery is not yet available in Africa or South America.",
+        "status": "accepted",
+        "target": "अब तक अफ्रीका या दक्षिण अमरीका में डिस्ट्रिक्ट उपलब्ध नहीं है ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "sale-end-date",
+        "source": "The sale ends on Sunday, 14 June.",
+        "status": "accepted",
+        "target": "यह बिक्री रविवार, १४ जून को समाप्त होती है ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "month-end",
+        "source": "This offer is valid until the end of March.",
+        "status": "accepted",
+        "target": "यह पेशकश मार्च के अंत तक वैध है ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "weekly-summary",
+        "source": "Every Friday we send a short summary to your inbox.",
+        "status": "accepted",
+        "target": "हर शुक्रवार हम अपने आईओओ इनबॉक्स में एक छोटा सा सारांश भेजें.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "cookie-policy",
+        "source": "Read our Cookie Policy to learn how we use tracking.",
+        "status": "accepted",
+        "target": "हमारी कुकी नीति पढ़ें हम ट्रैक का इस्तेमाल कैसे करना है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "data-processing-addendum",
+        "source": "The Data Processing Addendum is part of your contract with us.",
+        "status": "accepted",
+        "target": "डाटा प्रक्रिया एडपोम हमारे साथ अपने अनुबंध का हिस्सा है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "terms-of-use",
+        "source": "By signing up, you accept the Terms of Use.",
+        "status": "accepted",
+        "target": "साइन करने के द्वारा, आप प्रयोग की शर्तों को स्वीकार करते हैं ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "california-notice",
+        "source": "Privacy Notice for California Residents",
+        "status": "accepted",
+        "target": "कैलिफ़ोर्निया के लिए गोपनीयता",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "accessibility-statement",
+        "source": "Questions about access? See our Accessibility Statement.",
+        "status": "accepted",
+        "target": "पहुँच के बारे में सवाल? हमारी पहुँच की चर्चा देखें.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "refund-policy-month",
+        "source": "Refund Policy (updated in January)",
+        "status": "accepted",
+        "target": "रीफ्ली पॉलिसी ( जनवरी में अप किए गए)",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "settings-billing",
+        "source": "Open Settings, then choose Billing to change your card.",
+        "status": "accepted",
+        "target": "विन्यास (S)",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "dashboard",
+        "source": "Your Dashboard shows sales from the last 30 days.",
+        "status": "accepted",
+        "target": "अपने डीशबोर्ड अंतिम 30 दिनों से बिक्री दिखाता है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "sign-in-account",
+        "source": "Sign in with your Account to continue.",
+        "status": "accepted",
+        "target": "अपने खाते में लगातार हस्ताक्षर करें.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "notifications-label",
+        "source": "You can turn off these emails in Notifications at any time.",
+        "status": "accepted",
+        "target": "आप इन ईमेलों को कभी भी सूचनाएँ बन्द कर सकते हैं.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "help-center",
+        "source": "Search the Help Center or ask the Community.",
+        "status": "accepted",
+        "target": "मदद केंद्र ढूंढें या समुदाय से पूछें.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "billing-period",
+        "source": "Switch from Monthly to Annual billing and pay less.",
+        "status": "accepted",
+        "target": "महीने - दर - महीने सालाना बिल में और खर्च करने के लिए भी कुछ कीजिए ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "paid-tier",
+        "source": "Free accounts include three projects. Upgrade to a Paid plan to add more.",
+        "status": "accepted",
+        "target": "* इसके लिए उसे तीन परियोजनाओं में से एक होना था । अधिक जोड़ने के लिए Pidid योजना में अद्यतन करें.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "eu-servers",
+        "source": "Your data stays on servers in the EU.",
+        "status": "accepted",
+        "target": "आपका डाटा mbox रुईस में सर्वर पर रहता है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "un-agencies",
+        "source": "We work with UN agencies to deliver food and medicine.",
+        "status": "accepted",
+        "target": "हम संयुक्‍त राष्ट्र संघों के साथ काम करते हैं ताकि भोजन और दवा को वितरित कर सकें ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "photo-id",
+        "source": "Upload a photo ID to verify your identity.",
+        "status": "accepted",
+        "target": "अपनी पहचान की जांच करने के लिए एक फोटो आईडी अपलोड करें.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "canada-taxes",
+        "source": "GST and HST are added to orders shipped within Canada.",
+        "status": "accepted",
+        "target": "कनाडा के अंदर इन्हें आर.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "sales-tax-label",
+        "source": "Sales Tax: calculated at checkout",
+        "status": "accepted",
+        "target": "आय का ख़र्च: चेकआउट में गणना",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "support-team",
+        "source": "Contact our Customer Support Team for help with refunds.",
+        "status": "accepted",
+        "target": "रीकर्स के साथ मदद के लिए हमारे अनुकूलित समर्थन टीम से सम्पर्क करें.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "head-of-product",
+        "source": "Our Head of Product will reply within a day.",
+        "status": "accepted",
+        "target": "उत्पाद के हमारे सिर एक दिन में जवाब देंगे.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "account-owner",
+        "source": "Only the Account Owner can delete this workspace.",
+        "status": "accepted",
+        "target": "सिर्फ खाता मालिक इस वर्क को मिटा सकता है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "doctor-title",
+        "source": "Dr. Patel is available for video visits on Thursday.",
+        "status": "accepted",
+        "target": "डॉ. पटेल गुरुवार को वीडियो भेंट के लिए उपलब्ध है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "table-ready",
+        "source": "Mr. and Mrs. Okafor, your table is ready.",
+        "status": "accepted",
+        "target": "श्री और श्रीमती ओका के लिए, अपनी मेज तैयार है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "holiday-closure",
+        "source": "We are closed for Christmas and New Year.",
+        "status": "accepted",
+        "target": "हम क्रिसमस और नए साल के लिए बंद कर दिया गया है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "diwali-shipping",
+        "source": "Orders placed during Diwali may ship a little later.",
+        "status": "accepted",
+        "target": "रानी ने जो आदेश रखे थे, वे शायद कुछ समय बाद जहाज़ को एक छोटी - सी जगह पर ले जाएँ ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "lunar-new-year",
+        "source": "Happy Lunar New Year from all of us!",
+        "status": "accepted",
+        "target": "हम सब से नए साल धन्य हैं!",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "data-region",
+        "source": "Choose Europe (Frankfurt) as your data region.",
+        "status": "accepted",
+        "target": "अपने डाटा क्षेत्र के रूप में यूरोप चुनें (फुलर).",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "ships-from",
+        "source": "Ships from: Rotterdam, Netherlands",
+        "status": "accepted",
+        "target": "जहाज़: रॉटरड, नेदरलैंड्‌स",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held-translate",
+        "id": "mena-team",
+        "source": "The Middle East and North Africa team answers questions in Arabic.",
+        "status": "accepted",
+        "target": "मध्य पूर्व और उत्तर अफ्रीका टीम अरबी में सवालों का जवाब देती है ।",
+        "issues": [],
+        "checks": []
+      }
+    ],
+    "references": []
+  }
+}

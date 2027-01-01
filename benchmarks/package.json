@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "bench": "node src/main.ts",
+    "replay": "node src/replay.ts",
     "test": "vitest run",
     "typecheck": "tsc"
   },

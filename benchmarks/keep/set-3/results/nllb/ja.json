@@ -1,0 +1,1229 @@
+{
+  "engine": "nllb",
+  "language": "ja",
+  "run": {
+    "language": "ja",
+    "load": {
+      "wallSeconds": 0.6025992499999993,
+      "cpuSeconds": 2.115667,
+      "characters": 13,
+      "messages": 1
+    },
+    "suites": {
+      "wallSeconds": 191.28297050000003,
+      "cpuSeconds": 604.000865,
+      "characters": 5008,
+      "messages": 101
+    },
+    "cases": [
+      {
+        "suite": "held3-keep",
+        "id": "pnpm-lint",
+        "source": "If the build fails, run pnpm run lint and fix what it reports.",
+        "status": "review",
+        "target": "ビルドが失敗したら,PNPMを実行して,リントを修正する.",
+        "issues": ["review name-lost: pnpm run lint"],
+        "checks": [
+          {
+            "check": "keep pnpm run lint",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "go-mod-start",
+        "source": "go mod tidy removes modules your code no longer imports.",
+        "status": "accepted",
+        "target": "プログラムが削除され,コードが輸入されなくなります.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep go mod tidy",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "rustup-no-stop",
+        "source": "Your toolchain is out of date. Run rustup update stable",
+        "status": "review",
+        "target": "道具の鎖は時代遅れだ スタブルアップデートを実行する",
+        "issues": ["review name-lost: rustup update stable"],
+        "checks": [
+          {
+            "check": "keep rustup update stable",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "venv-flag-path",
+        "source": "Create a virtual environment with python -m venv .venv before you add packages.",
+        "status": "accepted",
+        "target": "パッケージを追加する前に python -m venv.venv で仮想環境を作成します.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep python -m venv .venv",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "ssh-keygen-parens",
+        "source": "Generate a new key (ssh-keygen -t ed25519) and paste the public half below.",
+        "status": "accepted",
+        "target": "新しいキー (ssh-keygen -t ed25519) を生成し,下面の公開の半分をペストします.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ssh-keygen -t ed25519",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "palette-shortcut-start",
+        "source": "Cmd+Shift+P opens the palette, where you can search every action.",
+        "status": "accepted",
+        "target": "Cmd+Shift+P はパレットを開き,各アクションを検索できます.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Cmd+Shift+P",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "folder-shortcut-label",
+        "source": "New folder: Alt+Shift+N",
+        "status": "accepted",
+        "target": "新しいフォルダ: Alt+Shift+N",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Alt+Shift+N",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "readme-file",
+        "source": "Setup steps are in README.md at the top of the project.",
+        "status": "accepted",
+        "target": "設定手順は,プロジェクトの上部にある README.md にあります.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep README.md",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "pyproject-file",
+        "source": "Add the package to pyproject.toml under dependencies.",
+        "status": "accepted",
+        "target": "依存症の項目の pyproject.toml にパッケージを追加する.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep pyproject.toml",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "backup-zip-date",
+        "source": "Your backup is ready: backup-2026-12-01.zip (148 MB)",
+        "status": "review",
+        "target": "バックアップは準備済みです: バックアップ2026-12-01.zip (148 MB)",
+        "issues": ["review name-lost: backup-2026-12-01.zip"],
+        "checks": [
+          {
+            "check": "keep backup-2026-12-01.zip",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "subtitle-file",
+        "source": "Upload subtitles_es.srt to add Spanish captions.",
+        "status": "review",
+        "target": "スペイン語字幕を追加するために,字幕_es.srt をアップロードします.",
+        "issues": ["review name-lost: subtitles_es.srt"],
+        "checks": [
+          {
+            "check": "keep subtitles_es.srt",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "calendar-file-end",
+        "source": "Add the schedule to your calendar by opening team-offsite.ics.",
+        "status": "review",
+        "target": "チーム-offsite.ics を開くことでスケジュールをカレンダーに追加します.",
+        "issues": ["review name-lost: team-offsite.ics"],
+        "checks": [
+          {
+            "check": "keep team-offsite.ics",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "nginx-log-path",
+        "source": "Check /var/log/nginx/error.log for the full message.",
+        "status": "accepted",
+        "target": "完全なメッセージの確認を /var/log/nginx/error.logにしてください.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep /var/log/nginx/error.log",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "downloads-path",
+        "source": "Your export was saved to ~/Downloads/exports",
+        "status": "accepted",
+        "target": "輸出は ~/ダウンロード/輸出に保存されました",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ~/Downloads/exports",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "appdata-path",
+        "source": "Clear the cache by deleting %APPDATA%\\Wrenfield\\cache and reopening the app.",
+        "status": "accepted",
+        "target": "%APPDATA%\\Wrenfield\\cacheを削除して,アプリを再開してキャッシュを削除します.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep %APPDATA%\\Wrenfield\\cache",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "https-url",
+        "source": "Manage your invoices at https://app.quarrylane.com/account/invoices at any time.",
+        "status": "review",
+        "target": "請求書管理は,いつでも https://app.quarrylane.com/account/invoicesで行う.",
+        "issues": ["review new-url: https://app.quarrylane.com/account/invoicesで行う"],
+        "checks": [
+          {
+            "check": "keep https://app.quarrylane.com/account/invoices",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "no-reply-email",
+        "source": "Add no-reply@sablecove.net to your contacts so our emails do not land in spam.",
+        "status": "accepted",
+        "target": "連絡先に no-reply@sablecove.net を追加して,メールがスパムに落ちないようにします.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep no-reply@sablecove.net",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "router-ip",
+        "source": "Open 192.168.0.1 in your browser to reach the router settings.",
+        "status": "accepted",
+        "target": "192.168.0.1をブラウザで開いてルーターの設定にアクセスします.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 192.168.0.1",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "api-base-semicolon",
+        "source": "All requests now go to api.tinmarsh.dev/v2; the old address stops working next month.",
+        "status": "accepted",
+        "target": "すべての要求は api.tinmarsh.dev/v2へ移動します. 古いアドレスは今月停止します.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep api.tinmarsh.dev/v2",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "env-assignment",
+        "source": "Set NODE_ENV=production before you build for release.",
+        "status": "accepted",
+        "target": "リリースのために構築する前に NODE_ENV=production を設定します.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep NODE_ENV=production",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "secret-prefix-parens",
+        "source": "Paste the signing secret (it starts with whsec_) into the field below.",
+        "status": "accepted",
+        "target": "署名秘密を (whsec_ で始まる) 下のフィールドに貼る.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep whsec_",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "camel-key-false",
+        "source": "Set autoSave to false in your workspace file if you prefer to save by hand.",
+        "status": "review",
+        "target": "自動保存を手作業で保存することを好む場合は,作業空間ファイルに false に設定します.",
+        "issues": ["review name-lost: autoSave"],
+        "checks": [
+          {
+            "check": "keep autoSave",
+            "pass": false
+          },
+          {
+            "check": "keep false",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "dotted-setting",
+        "source": "Change editor.fontSize to make the text in every tab larger.",
+        "status": "review",
+        "target": "editor.font サイズを変更して,各タブのテキストを大きくします.",
+        "issues": ["review name-lost: editor.fontSize"],
+        "checks": [
+          {
+            "check": "keep editor.fontSize",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "handler-call",
+        "source": "This form has no onSubmit() handler yet, so nothing happens when people press Send.",
+        "status": "review",
+        "target": "このフォームにはまだOnSubmit (送信) 処理者がありませんので,送信を押すときに何も起こらない.",
+        "issues": ["review name-lost: onSubmit"],
+        "checks": [
+          {
+            "check": "keep onSubmit()",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "slow-query",
+        "source": "Slow query: SELECT id FROM orders WHERE paid = 0 took 4.2 seconds.",
+        "status": "accepted",
+        "target": "遅い問い合わせ: 注文からIDを選択する 支払った場所 = 0 は 4.2 秒かかりました.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep SELECT id FROM orders WHERE paid = 0",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "conn-refused-parens",
+        "source": "Could not reach the database (ECONNREFUSED).",
+        "status": "accepted",
+        "target": "データベースにアクセスできませんでした (ECONNREFUSED).",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ECONNREFUSED",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "decline-code",
+        "source": "Payment declined with code do_not_honor. Ask your bank why.",
+        "status": "accepted",
+        "target": "代号は\"do_not_honor\"で支払いを拒否した. なぜか銀行に聞いてみてください",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep do_not_honor",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "invoice-id",
+        "source": "Invoice INV-2026-0091 was sent to your accountant.",
+        "status": "accepted",
+        "target": "請求書 INV-2026-0091は会計士に送られた.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep INV-2026-0091",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "workspace-uuid",
+        "source": "Workspace ID: 3f9a2c71-8d4e-4b0a-9c55-1e7d2a6b0f13",
+        "status": "accepted",
+        "target": "作業場ID: 3f9a2c71-8d4e-4b0a-9c55-1e7d2a6b0f13",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 3f9a2c71-8d4e-4b0a-9c55-1e7d2a6b0f13",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "booking-reference",
+        "source": "Your booking reference is HQMZRT. Show it at the desk.",
+        "status": "accepted",
+        "target": "予約の参考番号はHQMZRTです テーブルで見せて",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep HQMZRT",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "tracking-carrier",
+        "source": "Tracking number 1Z84E7V20398765413 (UPS)",
+        "status": "accepted",
+        "target": "追跡番号 1Z84E7V20398765413 (UPS)",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 1Z84E7V20398765413",
+            "pass": true
+          },
+          {
+            "check": "keep UPS",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "licence-key",
+        "source": "Licence key K7P2-9WXM-4TQD-H8RL is already in use on two devices.",
+        "status": "accepted",
+        "target": "ライセンスキーK7P2-9WXM-4TQD-H8RLは既に2つのデバイスで使用されている.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep K7P2-9WXM-4TQD-H8RL",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "branch-name",
+        "source": "Branch fix/login-loop is 3 commits behind.",
+        "status": "review",
+        "target": "支部修正/ログインループは3回後です",
+        "issues": ["review name-lost: fix/login-loop"],
+        "checks": [
+          {
+            "check": "keep fix/login-loop",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "container-image",
+        "source": "Pull ghcr.io/marrowlabs/agent:latest to get the newest agent.",
+        "status": "review",
+        "target": "ローラブス/エージェント 最新エージェントを 探す",
+        "issues": ["review name-lost: ghcr.io/marrowlabs/agent", "review name-lost: .io"],
+        "checks": [
+          {
+            "check": "keep ghcr.io/marrowlabs/agent:latest",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "cron-schedule",
+        "source": "Runs on the schedule 0 9 * * 1 (weekly, at 9:00).",
+        "status": "accepted",
+        "target": "予定表 0 9 * * 1 (週9時) に行われます.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 0 9 * * 1",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "file-pattern",
+        "source": "Only files that match ^scan_\\d+\\.tif$ are imported.",
+        "status": "accepted",
+        "target": "^scan_\\d+\\.tif$ に一致するファイルのみが輸入されます.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ^scan_\\d+\\.tif$",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "merge-tag",
+        "source": "Insert *|FNAME|* in the subject line to greet each reader by name.",
+        "status": "accepted",
+        "target": "テーマ行にFNAMEを入力して,各読者を名前で挨拶します.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep *|FNAME|*",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "emoji-shortcode",
+        "source": "React with :thumbsup: to approve the request.",
+        "status": "accepted",
+        "target": "要求の承認を: thumbsup で反応する.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep :thumbsup:",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "quoted-folder-name",
+        "source": "Renamed the folder to \"Tax stuff 2026\".",
+        "status": "review",
+        "target": "フォルダの名前を変えて\"税務物2026\"に",
+        "issues": ["review name-lost: Tax stuff 2026"],
+        "checks": [
+          {
+            "check": "keep Tax stuff 2026",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "quoted-network-name",
+        "source": "Connected to \"Attic Router 5G\". The signal is strong.",
+        "status": "review",
+        "target": "\"アテックルーター5G\"に接続 信号が強い",
+        "issues": ["review name-lost: Attic Router 5G"],
+        "checks": [
+          {
+            "check": "keep Attic Router 5G",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "single-quoted-search",
+        "source": "No contacts match 'mum'.",
+        "status": "accepted",
+        "target": "\"ママ\"と一致する連絡先は無い",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep mum",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "curly-quoted-status",
+        "source": "Your status is set to “On leave until the 15th” for everyone in the team.",
+        "status": "review",
+        "target": "チーム全員に15日までの休みです",
+        "issues": ["review name-lost: On leave until the 15th"],
+        "checks": [
+          {
+            "check": "keep On leave until the 15th",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "confirm-workspace-name",
+        "source": "To confirm, type the workspace name: fogbank-studio",
+        "status": "accepted",
+        "target": "確認するには,作業場名を入力します: fogbank-studio",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep fogbank-studio",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "dotted-handle",
+        "source": "Thanks to @jonah.ellery for reporting this bug.",
+        "status": "accepted",
+        "target": "このバグを報告した @jonah.elleryに感謝します",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep @jonah.ellery",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "hashtag-parens",
+        "source": "Tag your listings (#plantswap) so neighbours can find them.",
+        "status": "accepted",
+        "target": "隣人が見つけられるように,あなたのリストを (#プラントスワップ) にタグ付けしてください.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep #plantswap",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "bang-command",
+        "source": "Type !rank in the chat to see your level.",
+        "status": "accepted",
+        "target": "タイプ! レベルを見るためにチャットにランク付け",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep !rank",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "todoist-things",
+        "source": "Sync your tasks with Todoist or Things.",
+        "status": "accepted",
+        "target": "トードオリストや ザ・ザックスとタスクを同期する",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Todoist",
+            "pass": false
+          },
+          {
+            "check": "keep Things",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "bear-import",
+        "source": "Import notes from Bear, including tags and pinned notes.",
+        "status": "accepted",
+        "target": "ベルとタグを含む Bearからメモを輸入する",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Bear",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "excel-numbers",
+        "source": "Open the sheet in Excel or Numbers to edit the totals.",
+        "status": "accepted",
+        "target": "合計を編集するには Excel または Numbers のシートを開きます.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Excel",
+            "pass": true
+          },
+          {
+            "check": "keep Numbers",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "monday-dot-com",
+        "source": "Sign in with your monday.com account to bring over your boards.",
+        "status": "accepted",
+        "target": "掲示板を運び出すために monday.comアカウントでサインインしてください",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep monday.com",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "phone-models",
+        "source": "Tested on Galaxy S24 and Pixel 9.",
+        "status": "accepted",
+        "target": "試行錯誤は Galaxy S24とPixel 9で",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Galaxy S24",
+            "pass": true
+          },
+          {
+            "check": "keep Pixel 9",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "figma-link",
+        "source": "Paste a Figma link here to preview the frame.",
+        "status": "accepted",
+        "target": "フレームを表示するために,Figmaリンクをここに貼る.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Figma",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "vscode-name",
+        "source": "Open the folder in Visual Studio Code to edit the theme.",
+        "status": "accepted",
+        "target": "テーマを編集するには,Visual Studio Code のフォルダを開きます.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Visual Studio Code",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "possessive-brand",
+        "source": "Wrenfield's new timeline shows every change in order.",
+        "status": "accepted",
+        "target": "レンフィールドの新しいタイムラインは 順序の変化をすべて示しています",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Wrenfield",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "bic-label",
+        "source": "BIC: COBADEFFXXX",
+        "status": "review",
+        "target": "BIC:COBADEFFXXX",
+        "issues": [
+          "review wrong-script: no Japanese letters, which ja uses",
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "keep COBADEFFXXX",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-button-label",
+        "source": "Tap \"Add to cart\" and choose a size.",
+        "status": "review",
+        "target": "\"カートに追加\"をタップしてサイズを選択します.",
+        "issues": ["review name-lost: Add to cart"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-help-article",
+        "source": "Read \"How to split a bill with friends\" in the Help section.",
+        "status": "accepted",
+        "target": "援助 の セクション で \"友人 と 請求書 を 共有 する 方法\" を 読む.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "scare-quotes",
+        "source": "Our \"no questions asked\" returns cover 60 days.",
+        "status": "review",
+        "target": "返済は60日です",
+        "issues": ["review name-lost: no questions asked"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-review-end",
+        "source": "One buyer in Leeds wrote: \"Arrived early and packed with care.\"",
+        "status": "accepted",
+        "target": "リーズ の ある 買い物 者 は\",早 に 到着 し,注意 を 払っ て 荷物 を 詰め た\"と 書き まし た.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-book-title",
+        "source": "This month the book club is reading \"The Quiet Orchard\".",
+        "status": "review",
+        "target": "本月,本クラブは\"静かな果園\"を読んでいる.",
+        "issues": ["review name-lost: The Quiet Orchard"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-episode-title",
+        "source": "Listen to episode 12, \"Pricing Your First Product\", on any podcast app.",
+        "status": "review",
+        "target": "\"最初の製品価格\"を ポッドキャストアプリで聴く",
+        "issues": ["review name-lost: Pricing Your First Product"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "single-quoted-advice",
+        "source": "The coach's tip for week one: 'Start slower than you think.'",
+        "status": "accepted",
+        "target": "コーチのアドバイスは\"思ったよりゆっくりスタート\"",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caps-not",
+        "source": "Do NOT unplug the device while the update is running.",
+        "status": "accepted",
+        "target": "更新が実行されている間にデバイスを断断絶しないでください.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caps-all",
+        "source": "This permanently erases ALL photos on the card.",
+        "status": "accepted",
+        "target": "これはカード上のすべての写真を永久に消します",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caps-banner",
+        "source": "SUMMER SALE NOW ON",
+        "status": "accepted",
+        "target": "夏の販売開始",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "approx-abbreviation",
+        "source": "Delivery in approx. 3 days.",
+        "status": "accepted",
+        "target": "およそ3日以内に配達します",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "ie-abbreviation",
+        "source": "Bring a valid document, i.e. a passport or driving licence.",
+        "status": "accepted",
+        "target": "有効な書類,すなわちパスポートや運転免許証を持って来てください.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "seat-number",
+        "source": "Seat No. 14 is by the window.",
+        "status": "accepted",
+        "target": "14番席は窓のそばにある",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "asap",
+        "source": "Please reply ASAP so we can hold your room.",
+        "status": "accepted",
+        "target": "できるだけ早く返信してください 部屋を待機できます",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "fyi-label",
+        "source": "FYI: the office closes early before public holidays.",
+        "status": "accepted",
+        "target": "公式休日前に 早くも閉店します",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "versus",
+        "source": "Compare plans: monthly vs. yearly",
+        "status": "accepted",
+        "target": "プランを比較する: 月額対年",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "cv-max-size",
+        "source": "Attach a CV or cover letter (max. 5 MB).",
+        "status": "accepted",
+        "target": "履歴書または求人書 (最大. 5 MB)",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "zip-code",
+        "source": "Enter your ZIP code to see delivery times.",
+        "status": "accepted",
+        "target": "配達時間を表示するために 郵便番号を入力します.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "q-and-a",
+        "source": "Join the live Q&A after the talk.",
+        "status": "accepted",
+        "target": "話す後 直接Q&Aに参加してください",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "diy-kits",
+        "source": "DIY kits ship with every tool you need.",
+        "status": "accepted",
+        "target": "必要な道具をすべて持って 荷造り",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "decades-apostrophe",
+        "source": "Denim from the '90s is back in our autumn range.",
+        "status": "accepted",
+        "target": "90年代のデニムが 秋のレアラインに戻りました",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "century",
+        "source": "Restored chairs from the late 19th century.",
+        "status": "accepted",
+        "target": "19世紀後半から復元された椅子",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "roman-chapter",
+        "source": "Chapter IV is now available to read.",
+        "status": "accepted",
+        "target": "第4章は読めるようになりました",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "battery-watts",
+        "source": "The battery lasts up to 18 hours and charges at 65 W.",
+        "status": "accepted",
+        "target": "バッテリーは18時間まで持続し 65Wで充電します",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "imperial-units",
+        "source": "The box measures 12 x 8 inches and weighs 3 lb.",
+        "status": "accepted",
+        "target": "箱は12x8インチで 3ポンドの重さがあります",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "storage-temperature",
+        "source": "Store below 25 °C, away from sunlight.",
+        "status": "accepted",
+        "target": "25°C以下に保存し,太陽から遠ざけます.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "us-date",
+        "source": "Your trial ends on 12/31/2026.",
+        "status": "accepted",
+        "target": "あなたの裁判は2026年31月12日に終了します",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "date-range",
+        "source": "Classes start on 6 October and end in mid-December.",
+        "status": "accepted",
+        "target": "授業は10月6日から12月中旬に終了します",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "short-month-label",
+        "source": "Next payment: 3 Feb 2027",
+        "status": "accepted",
+        "target": "次の支払いは2027年2月3日",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "weekday-short-forms",
+        "source": "Open Mon to Sat, 9:00 to 18:00.",
+        "status": "accepted",
+        "target": "営業時間: 月~土 9時~18時",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "dollar-refund",
+        "source": "Your refund of $1,249.50 is on its way.",
+        "status": "rejected",
+        "target": "124950ドルの返済が即です",
+        "issues": ["reject value-lost: 1249", "reject value-lost: 1249.5"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "euro-shipping",
+        "source": "Shipping costs €4.99 within Ireland.",
+        "status": "accepted",
+        "target": "アイルランド内での運送費用は4.99ユーロ.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "pound-threshold",
+        "source": "Spend another £20 to get free delivery.",
+        "status": "accepted",
+        "target": "送料無料の送料のために £20を費やしてください.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "battery-percent",
+        "source": "Battery at 12%. Plug in soon.",
+        "status": "accepted",
+        "target": "バッテリー12% すぐ接続する",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "million-users",
+        "source": "Over 2.5 million people use the app every month.",
+        "status": "rejected",
+        "target": "年間250万人以上がアプリを利用しています",
+        "issues": ["reject value-lost: 2.5"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "feature-quick-add",
+        "source": "Use Quick Add to create a task from anywhere.",
+        "status": "accepted",
+        "target": "任意の場所からタスクを作成するには,Quick Add を使用します.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "dark-mode-start",
+        "source": "Dark Mode is now on for all your devices.",
+        "status": "accepted",
+        "target": "暗黒モードは全てのデバイスに オンになっています",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "gold-members",
+        "source": "Gold members get early access to every sale.",
+        "status": "accepted",
+        "target": "ゴールドメンバーは 売り場を早期に入手できる",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "status-label",
+        "source": "Status: Delivered",
+        "status": "review",
+        "target": "状態: 届いた",
+        "issues": ["review no-context: a short label translated without its context"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "faq-heading",
+        "source": "Frequently Asked Questions",
+        "status": "accepted",
+        "target": "よく 聞かれる 質問",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "danube-tours",
+        "source": "Boat tours on the Danube run from spring to autumn.",
+        "status": "accepted",
+        "target": "ダンウーブ川のボートツアーは春から秋まで行われます.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "professor-title",
+        "source": "Prof. Lindqvist will lead the workshop.",
+        "status": "accepted",
+        "target": "リンドクヴィスト教授がワークショップを指揮します",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "boxing-day",
+        "source": "Orders placed after 20 December arrive after Boxing Day.",
+        "status": "accepted",
+        "target": "12月20日以降の注文は,ボクシングの日以降に届きます.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caption-languages",
+        "source": "Captions are available in Portuguese and Tamil.",
+        "status": "accepted",
+        "target": "字幕はポルトガル語とタミル語で提供されています.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "dutch-belgian",
+        "source": "Dutch and Belgian customers can pay by bank transfer.",
+        "status": "accepted",
+        "target": "オランダとベルギーでは銀行転送で支払いできます.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "august-orders",
+        "source": "August orders ship from our new warehouse.",
+        "status": "accepted",
+        "target": "オーガストは新しい倉庫から船を注文する",
+        "issues": [],
+        "checks": []
+      }
+    ],
+    "references": []
+  }
+}

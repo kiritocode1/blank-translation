@@ -1,0 +1,5 @@
+{
+  "engine": "opus-mt",
+  "language": "ja",
+  "unavailable": "Opus-MT has no usable Japanese model: its \"jap\" models were trained on the Bible. For Japanese, use localModel() or a hosted model."
+}

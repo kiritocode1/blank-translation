@@ -1,0 +1,1236 @@
+{
+  "engine": "opus-mt",
+  "language": "hi",
+  "run": {
+    "language": "hi",
+    "load": {
+      "wallSeconds": 0.5274308330000058,
+      "cpuSeconds": 0.977312,
+      "characters": 13,
+      "messages": 1
+    },
+    "suites": {
+      "wallSeconds": 22.367353832999985,
+      "cpuSeconds": 92.596129,
+      "characters": 5008,
+      "messages": 101
+    },
+    "cases": [
+      {
+        "suite": "held3-keep",
+        "id": "pnpm-lint",
+        "source": "If the build fails, run pnpm run lint and fix what it reports.",
+        "status": "review",
+        "target": "यदि बिल्ड असफल हो, तो लिंक लिंक लिंक करें और जो रिपोर्ट वह बताता है उसे ठीक करें.",
+        "issues": ["review name-lost: pnpm run lint"],
+        "checks": [
+          {
+            "check": "keep pnpm run lint",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "go-mod-start",
+        "source": "go mod tidy removes modules your code no longer imports.",
+        "status": "accepted",
+        "target": "मोड साफ करें",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep go mod tidy",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "rustup-no-stop",
+        "source": "Your toolchain is out of date. Run rustup update stable",
+        "status": "review",
+        "target": "तुम्हारा औज़ारीन तारीख से बाहर है. जंग अप अद्यतन करें",
+        "issues": ["review name-lost: rustup update stable"],
+        "checks": [
+          {
+            "check": "keep rustup update stable",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "venv-flag-path",
+        "source": "Create a virtual environment with python -m venv .venv before you add packages.",
+        "status": "review",
+        "target": "पायथन - mvv के साथ एक आभासी वातावरण बनाएँ इससे पहले कि आप पैकेज जोड़ सकें.",
+        "issues": ["review name-lost: .venv"],
+        "checks": [
+          {
+            "check": "keep python -m venv .venv",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "ssh-keygen-parens",
+        "source": "Generate a new key (ssh-keygen -t ed25519) and paste the public half below.",
+        "status": "rejected",
+        "target": "नई कुंजी तैयार करें ( निकले- tv5519) और नीचे दिए गए आधे लोगों को चिपकाओ.",
+        "issues": ["reject value-lost: 25519", "review name-lost: ed25519"],
+        "checks": [
+          {
+            "check": "keep ssh-keygen -t ed25519",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "palette-shortcut-start",
+        "source": "Cmd+Shift+P opens the palette, where you can search every action.",
+        "status": "review",
+        "target": "CMM+RW+P पैलेट खोलता है, जहाँ आप हर क्रिया को ढूंढ सकते हैं.",
+        "issues": ["review name-lost: Cmd+Shift+P"],
+        "checks": [
+          {
+            "check": "keep Cmd+Shift+P",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "folder-shortcut-label",
+        "source": "New folder: Alt+Shift+N",
+        "status": "review",
+        "target": "नया फ़ोल्डर: ऑल्ट+SR+N",
+        "issues": ["review name-lost: Alt+Shift+N"],
+        "checks": [
+          {
+            "check": "keep Alt+Shift+N",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "readme-file",
+        "source": "Setup steps are in README.md at the top of the project.",
+        "status": "review",
+        "target": "परियोजना के शीर्ष पर सेटअप कदम पढ़ रहे हैं.",
+        "issues": ["review name-lost: README.md", "review name-lost: .md"],
+        "checks": [
+          {
+            "check": "keep README.md",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "pyproject-file",
+        "source": "Add the package to pyproject.toml under dependencies.",
+        "status": "review",
+        "target": "निर्भरता के अंतर्गत पैकेज को जोड़ें.",
+        "issues": ["review name-lost: pyproject.toml", "review name-lost: .toml"],
+        "checks": [
+          {
+            "check": "keep pyproject.toml",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "backup-zip-date",
+        "source": "Your backup is ready: backup-2026-12-01.zip (148 MB)",
+        "status": "review",
+        "target": "आपका बैकअप तैयार है: बैकअप- 2026-12- 01.zip (48 MB)",
+        "issues": ["review name-lost: backup-2026-12-01.zip"],
+        "checks": [
+          {
+            "check": "keep backup-2026-12-01.zip",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "subtitle-file",
+        "source": "Upload subtitles_es.srt to add Spanish captions.",
+        "status": "review",
+        "target": "सबटाइटल डाउनलोड करें. स्पेनी शीर्षक जोड़ने के लिएडीवीएस को सक्षम करें.",
+        "issues": ["review name-lost: subtitles_es.srt", "review name-lost: .srt"],
+        "checks": [
+          {
+            "check": "keep subtitles_es.srt",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "calendar-file-end",
+        "source": "Add the schedule to your calendar by opening team-offsite.ics.",
+        "status": "review",
+        "target": "टीम- ऑफ-फ़ाइट द्वारा अपने कैलेण्डर में समय जोड़ें.ics",
+        "issues": ["review name-lost: team-offsite.ics"],
+        "checks": [
+          {
+            "check": "keep team-offsite.ics",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "nginx-log-path",
+        "source": "Check /var/log/nginx/error.log for the full message.",
+        "status": "review",
+        "target": "पूरे संदेश के लिए / वेवर/ लॉग/GLex/त्रुटि जांचें.",
+        "issues": [
+          "review name-lost: var/log/nginx/error.log",
+          "review name-lost: /var",
+          "review name-lost: .log"
+        ],
+        "checks": [
+          {
+            "check": "keep /var/log/nginx/error.log",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "downloads-path",
+        "source": "Your export was saved to ~/Downloads/exports",
+        "status": "accepted",
+        "target": "आपका निर्यात ~/ localport में सहेजा गया था",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ~/Downloads/exports",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "appdata-path",
+        "source": "Clear the cache by deleting %APPDATA%\\Wrenfield\\cache and reopening the app.",
+        "status": "accepted",
+        "target": "%AP अटकल से कैश साफ करें\\ twide\\ two\\ cowol और app फिर से खोला.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep %APPDATA%\\Wrenfield\\cache",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "https-url",
+        "source": "Manage your invoices at https://app.quarrylane.com/account/invoices at any time.",
+        "status": "review",
+        "target": "अपने इन शामिल को https://apps.serrow.com/ins किसी भी समय पर प्रबंधित करें.",
+        "issues": [
+          "review new-url: https://apps.serrow.com/ins",
+          "review value-lost: https://app.quarrylane.com/account/invoices"
+        ],
+        "checks": [
+          {
+            "check": "keep https://app.quarrylane.com/account/invoices",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "no-reply-email",
+        "source": "Add no-reply@sablecove.net to your contacts so our emails do not land in spam.",
+        "status": "rejected",
+        "target": "कोई स्वतः जवाब जोड़ें",
+        "issues": ["reject value-lost: no-reply@sablecove.net"],
+        "checks": [
+          {
+            "check": "keep no-reply@sablecove.net",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "router-ip",
+        "source": "Open 192.168.0.1 in your browser to reach the router settings.",
+        "status": "rejected",
+        "target": "ओपन 192. 192. 0 अपने ब्राउज़र में ताकि राउटर सेटिंग तक पहुँच सके.",
+        "issues": ["reject value-lost: 192168", "review name-lost: 192.168.0.1"],
+        "checks": [
+          {
+            "check": "keep 192.168.0.1",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "api-base-semicolon",
+        "source": "All requests now go to api.tinmarsh.dev/v2; the old address stops working next month.",
+        "status": "review",
+        "target": "सभी निवेदन अब एक हामारश में जाना बंद हो जाता है.dev/v2; पुराने पता अगले महीने काम करना बंद हो जाता है.",
+        "issues": ["review name-lost: api.tinmarsh.dev/v2"],
+        "checks": [
+          {
+            "check": "keep api.tinmarsh.dev/v2",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "env-assignment",
+        "source": "Set NODE_ENV=production before you build for release.",
+        "status": "review",
+        "target": "रिलीज के लिए निर्माण से पहले NE_V_ InELEG_ InEREMENT=आयस्ट सेट करें.",
+        "issues": ["review name-lost: NODE_ENV"],
+        "checks": [
+          {
+            "check": "keep NODE_ENV=production",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "secret-prefix-parens",
+        "source": "Paste the signing secret (it starts with whsec_) into the field below.",
+        "status": "review",
+        "target": "हस्ताक्षर गुप्त नीचे दिए गए क्षेत्र में चिपकाएँ (यह JPUN_ सेकण्ड से शुरू होता है).",
+        "issues": ["review name-lost: whsec_"],
+        "checks": [
+          {
+            "check": "keep whsec_",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "camel-key-false",
+        "source": "Set autoSave to false in your workspace file if you prefer to save by hand.",
+        "status": "review",
+        "target": "यदि आप हाथ से सहेजना चाहते हैं तो स्वचालित सहेजने के लिए आपके वर्क फ़ाइल में स्वतः सहेजें.",
+        "issues": ["review name-lost: autoSave"],
+        "checks": [
+          {
+            "check": "keep autoSave",
+            "pass": false
+          },
+          {
+            "check": "keep false",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "dotted-setting",
+        "source": "Change editor.fontSize to make the text in every tab larger.",
+        "status": "review",
+        "target": "संपादक बदलें.",
+        "issues": ["review name-lost: editor.fontSize"],
+        "checks": [
+          {
+            "check": "keep editor.fontSize",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "handler-call",
+        "source": "This form has no onSubmit() handler yet, so nothing happens when people press Send.",
+        "status": "review",
+        "target": "इस फ़ॉर्म में कोई हैंडलर पर नहीं है, तो जब लोग भेजें तो कुछ नहीं होगा.",
+        "issues": ["review name-lost: onSubmit"],
+        "checks": [
+          {
+            "check": "keep onSubmit()",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "slow-query",
+        "source": "Slow query: SELECT id FROM orders WHERE paid = 0 took 4.2 seconds.",
+        "status": "rejected",
+        "target": "धीमी क्वैरी आईडी: आदेशों से जहां भुगतान = 0 लिया.2 सेकंड लिया.",
+        "issues": ["reject value-lost: 4.2"],
+        "checks": [
+          {
+            "check": "keep SELECT id FROM orders WHERE paid = 0",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "conn-refused-parens",
+        "source": "Could not reach the database (ECONNREFUSED).",
+        "status": "accepted",
+        "target": "डाटाबेस तक पहुँच नहीं सका (एन.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep ECONNREFUSED",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "decline-code",
+        "source": "Payment declined with code do_not_honor. Ask your bank why.",
+        "status": "review",
+        "target": "भुगतान कोड का उपयोग करें (_n) अपने बैंक से पूछो क्यों.",
+        "issues": ["review name-lost: do_not_honor"],
+        "checks": [
+          {
+            "check": "keep do_not_honor",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "invoice-id",
+        "source": "Invoice INV-2026-0091 was sent to your accountant.",
+        "status": "rejected",
+        "target": "INV-2026-03 आपके खाते के लिए भेजा गया था।",
+        "issues": ["reject value-lost: 0091"],
+        "checks": [
+          {
+            "check": "keep INV-2026-0091",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "workspace-uuid",
+        "source": "Workspace ID: 3f9a2c71-8d4e-4b0a-9c55-1e7d2a6b0f13",
+        "status": "review",
+        "target": "वर्क- वर्क- स्पेस आईडी: 3f9A18888-488-9C55-9C3973",
+        "issues": ["review name-lost: 3f9a2c71-8d4e-4b0a-9c55-1e7d2a6b0f13"],
+        "checks": [
+          {
+            "check": "keep 3f9a2c71-8d4e-4b0a-9c55-1e7d2a6b0f13",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "booking-reference",
+        "source": "Your booking reference is HQMZRT. Show it at the desk.",
+        "status": "accepted",
+        "target": "आपका पुस्तक संदर्भ है HQMMZRT. मेज़ पर इसे दिखाओ.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep HQMZRT",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "tracking-carrier",
+        "source": "Tracking number 1Z84E7V20398765413 (UPS)",
+        "status": "rejected",
+        "target": "ट्रैकिंग संख्या १ जेड८-४- ५०७५ (यूपीयूपीएस)",
+        "issues": ["reject value-lost: 20398765413", "review name-lost: 1Z84E7V20398765413"],
+        "checks": [
+          {
+            "check": "keep 1Z84E7V20398765413",
+            "pass": false
+          },
+          {
+            "check": "keep UPS",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "licence-key",
+        "source": "Licence key K7P2-9WXM-4TQD-H8RL is already in use on two devices.",
+        "status": "review",
+        "target": "लाइसेंस कुंजी के 7P2-9WXM-4TQ-8RL पहले से ही दो उपकरणों पर उपयोग में है.",
+        "issues": ["review name-lost: K7P2-9WXM-4TQD-H8RL"],
+        "checks": [
+          {
+            "check": "keep K7P2-9WXM-4TQD-H8RL",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "branch-name",
+        "source": "Branch fix/login-loop is 3 commits behind.",
+        "status": "review",
+        "target": "शाखा ठीक/लॉग-ओ-लोप 3 पीछे है.",
+        "issues": ["review name-lost: fix/login-loop"],
+        "checks": [
+          {
+            "check": "keep fix/login-loop",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "container-image",
+        "source": "Pull ghcr.io/marrowlabs/agent:latest to get the newest agent.",
+        "status": "review",
+        "target": "नए एजेंट प्राप्त करने के लिए.oowows/ mpews: cates.",
+        "issues": ["review name-lost: ghcr.io/marrowlabs/agent", "review name-lost: .io"],
+        "checks": [
+          {
+            "check": "keep ghcr.io/marrowlabs/agent:latest",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "cron-schedule",
+        "source": "Runs on the schedule 0 9 * * 1 (weekly, at 9:00).",
+        "status": "accepted",
+        "target": "इस तारीख को 1 9 * ( हफ्ते के लिए, 9: 00 पर) चलाता है ।",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 0 9 * * 1",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "file-pattern",
+        "source": "Only files that match ^scan_\\d+\\.tif$ are imported.",
+        "status": "review",
+        "target": "केवल वही फ़ाइलें जो ^ तज्परिक्षणों से मेल खाती हैं\\d+\\ @ gtt$t$ आयात की जाती हैं.",
+        "issues": ["review name-lost: scan_", "review name-lost: .tif"],
+        "checks": [
+          {
+            "check": "keep ^scan_\\d+\\.tif$",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "merge-tag",
+        "source": "Insert *|FNAME|* in the subject line to greet each reader by name.",
+        "status": "accepted",
+        "target": "* नाम से पाठक को नमस्कार करने के विषय में * प्रविष्ट करें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep *|FNAME|*",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "emoji-shortcode",
+        "source": "React with :thumbsup: to approve the request.",
+        "status": "accepted",
+        "target": ": thbbbit अप के साथ बातचीत कीजिए: निवेदन स्वीकार करने के लिए.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep :thumbsup:",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "quoted-folder-name",
+        "source": "Renamed the folder to \"Tax stuff 2026\".",
+        "status": "review",
+        "target": "\"टीएसएक्स सामग्री 2026\" में फ़ोल्डर का नाम बदल दिया.",
+        "issues": ["review name-lost: Tax stuff 2026"],
+        "checks": [
+          {
+            "check": "keep Tax stuff 2026",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "quoted-network-name",
+        "source": "Connected to \"Attic Router 5G\". The signal is strong.",
+        "status": "review",
+        "target": "\"परिकरी राउटर 5जी\" से जुड़ा हुआ है। संकेत मजबूत है.",
+        "issues": ["review name-lost: Attic Router 5G"],
+        "checks": [
+          {
+            "check": "keep Attic Router 5G",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "single-quoted-search",
+        "source": "No contacts match 'mum'.",
+        "status": "accepted",
+        "target": "कोई संपर्क जोड़ नहीं",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep mum",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "curly-quoted-status",
+        "source": "Your status is set to “On leave until the 15th” for everyone in the team.",
+        "status": "review",
+        "target": "आपकी स्थिति \"बार छोड़ दिया जाता है टीम के सभी लोगों के लिए 15 वीं\"।",
+        "issues": ["review name-lost: On leave until the 15th"],
+        "checks": [
+          {
+            "check": "keep On leave until the 15th",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "confirm-workspace-name",
+        "source": "To confirm, type the workspace name: fogbank-studio",
+        "status": "accepted",
+        "target": "पुष्टि के लिए, वर्क स्पेस नाम टाइप करें: धुंध-stafol",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep fogbank-studio",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "dotted-handle",
+        "source": "Thanks to @jonah.ellery for reporting this bug.",
+        "status": "review",
+        "target": "इस बग को रिपोर्ट करने के लिए Gjonah.com",
+        "issues": ["review name-lost: jonah.ellery"],
+        "checks": [
+          {
+            "check": "keep @jonah.ellery",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "hashtag-parens",
+        "source": "Tag your listings (#plantswap) so neighbours can find them.",
+        "status": "accepted",
+        "target": "अपने सूची को (0-2 किलो) टैग करना ताकि पड़ोसी उन्हें पा सकें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep #plantswap",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "bang-command",
+        "source": "Type !rank in the chat to see your level.",
+        "status": "accepted",
+        "target": "क़िस्म! अपने स्तर को देखने के लिए चैट में स्थान दें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep !rank",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "todoist-things",
+        "source": "Sync your tasks with Todoist or Things.",
+        "status": "accepted",
+        "target": "कार्य - स्थल या मामलों में अपना काम व्यवस्थित करें ।",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Todoist",
+            "pass": false
+          },
+          {
+            "check": "keep Things",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "bear-import",
+        "source": "Import notes from Bear, including tags and pinned notes.",
+        "status": "accepted",
+        "target": "भालू से नोट्स आयात करें, जिसमें टैग तथा पिन नोट्स सम्मिलित हैं.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Bear",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "excel-numbers",
+        "source": "Open the sheet in Excel or Numbers to edit the totals.",
+        "status": "accepted",
+        "target": "शीट को सुप्त अवस्था में खोलें ताकि कुल्स संपादित करें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Excel",
+            "pass": false
+          },
+          {
+            "check": "keep Numbers",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "monday-dot-com",
+        "source": "Sign in with your monday.com account to bring over your boards.",
+        "status": "review",
+        "target": "अपने दिन में अपने तख्तों पर लाने के लिए साइन करें.",
+        "issues": ["review name-lost: monday.com", "review name-lost: .com"],
+        "checks": [
+          {
+            "check": "keep monday.com",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "phone-models",
+        "source": "Tested on Galaxy S24 and Pixel 9.",
+        "status": "review",
+        "target": "आकाशगंगा एस24 और पिक्सेल 9 पर जाँच की.",
+        "issues": ["review name-lost: S24"],
+        "checks": [
+          {
+            "check": "keep Galaxy S24",
+            "pass": false
+          },
+          {
+            "check": "keep Pixel 9",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "figma-link",
+        "source": "Paste a Figma link here to preview the frame.",
+        "status": "accepted",
+        "target": "फ्रेम पूर्वावलोकन के लिए यहाँ एक अंजीरमा लिंक चिपकाएँ.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Figma",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "vscode-name",
+        "source": "Open the folder in Visual Studio Code to edit the theme.",
+        "status": "accepted",
+        "target": "प्रसंग संपादित करने के लिए फ़ोल्डर को दृश्य Stchange कोड में खोलें.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Visual Studio Code",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "possessive-brand",
+        "source": "Wrenfield's new timeline shows every change in order.",
+        "status": "accepted",
+        "target": "Warghanvins का नया समय निर्धारित करता है - क्रम में हर परिवर्तन.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Wrenfield",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-keep",
+        "id": "bic-label",
+        "source": "BIC: COBADEFFXXX",
+        "status": "review",
+        "target": "BIC: COMEFX",
+        "issues": [
+          "review wrong-script: no Devanagari letters, which hi uses",
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "keep COBADEFFXXX",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-button-label",
+        "source": "Tap \"Add to cart\" and choose a size.",
+        "status": "review",
+        "target": "TBp \" गाड़ी में जोड़ें\" तथा एक आकार चुनें.",
+        "issues": ["review name-lost: Add to cart"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-help-article",
+        "source": "Read \"How to split a bill with friends\" in the Help section.",
+        "status": "accepted",
+        "target": "\"कैसे एक बिल को दोस्तों के साथ विभाजित करें\" का मदद भाग में पढ़ें.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "scare-quotes",
+        "source": "Our \"no questions asked\" returns cover 60 days.",
+        "status": "review",
+        "target": "\"कोई सवाल नहीं\" का परिणाम 60 दिन कवर होता है.",
+        "issues": ["review name-lost: no questions asked"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-review-end",
+        "source": "One buyer in Leeds wrote: \"Arrived early and packed with care.\"",
+        "status": "accepted",
+        "target": "लेडों में एक व्यापारी ने लिखा: \"पहले और ध्यानपूर्वक पैक किया.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-book-title",
+        "source": "This month the book club is reading \"The Quiet Orchard\".",
+        "status": "review",
+        "target": "इस महीने क्लब \"चुपचाप\" पढ़ रहा है।",
+        "issues": ["review name-lost: The Quiet Orchard"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "quoted-episode-title",
+        "source": "Listen to episode 12, \"Pricing Your First Product\", on any podcast app.",
+        "status": "review",
+        "target": "घटनाओं को 12 सुनो \"अपने पहले उत्पाद को तैयार कर\" किसी भी विस्फोट ए.",
+        "issues": ["review name-lost: Pricing Your First Product"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "single-quoted-advice",
+        "source": "The coach's tip for week one: 'Start slower than you think.'",
+        "status": "accepted",
+        "target": "कोच एक सप्ताह के लिए प्रस्ताव: 'आप जितना सोचते हैं उतना धीमी गति से शुरू हो जाता है.''",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caps-not",
+        "source": "Do NOT unplug the device while the update is running.",
+        "status": "accepted",
+        "target": "जब अद्यतन चल रहा हो तो उपकरण को अनछछित नहीं करें.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caps-all",
+        "source": "This permanently erases ALL photos on the card.",
+        "status": "accepted",
+        "target": "यह कार्ड के सभी फोटो को स्थायी रूप से मिटा देता है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caps-banner",
+        "source": "SUMMER SALE NOW ON",
+        "status": "accepted",
+        "target": "28 अब पर मौत",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "approx-abbreviation",
+        "source": "Delivery in approx. 3 days.",
+        "status": "accepted",
+        "target": "एरोक्स में वितरण 3 दिनों.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "ie-abbreviation",
+        "source": "Bring a valid document, i.e. a passport or driving licence.",
+        "status": "accepted",
+        "target": "एक वैध दस्तावेज़ लाओ, यानी एक पासपोर्ट या लाइसेंस ले आओ.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "seat-number",
+        "source": "Seat No. 14 is by the window.",
+        "status": "accepted",
+        "target": "14 विंडो के पास है ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "asap",
+        "source": "Please reply ASAP so we can hold your room.",
+        "status": "accepted",
+        "target": "कृपया EASP का जवाब दें ताकि हम अपने कमरे पकड़ सकते हैं.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "fyi-label",
+        "source": "FYI: the office closes early before public holidays.",
+        "status": "accepted",
+        "target": "फॆरा: आम त्योहारों से पहले दफ्तर के पास ही है ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "versus",
+        "source": "Compare plans: monthly vs. yearly",
+        "status": "accepted",
+        "target": "योजना से तुलना करें: मासिक वि. प्रति वर्ष.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "cv-max-size",
+        "source": "Attach a CV or cover letter (max. 5 MB).",
+        "status": "accepted",
+        "target": "एक सीवी या कवर अक्षर संलग्न करें (उदा. 5 MB.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "zip-code",
+        "source": "Enter your ZIP code to see delivery times.",
+        "status": "accepted",
+        "target": "Empathy ने अपने जिप कोड को बीच में समय देने के लिए कहा.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "q-and-a",
+        "source": "Join the live Q&A after the talk.",
+        "status": "accepted",
+        "target": "भाषण के बाद जीवित क्यूटी शामिल हो जाओ.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "diy-kits",
+        "source": "DIY kits ship with every tool you need.",
+        "status": "accepted",
+        "target": "हर औज़ार के साथ विभिन्न किट जहाज की जरूरत है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "decades-apostrophe",
+        "source": "Denim from the '90s is back in our autumn range.",
+        "status": "accepted",
+        "target": "'90ssss से Danm वापस हमारे पत सीमा में है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "century",
+        "source": "Restored chairs from the late 19th century.",
+        "status": "accepted",
+        "target": "उन्‍नीसवीं सदी के आखिरी सालों में, फिर से कुर्सी पर ठीक से रोशनी डाली गयी ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "roman-chapter",
+        "source": "Chapter IV is now available to read.",
+        "status": "accepted",
+        "target": "अध्याय ईवी अब पढ़ने के लिए उपलब्ध है ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "battery-watts",
+        "source": "The battery lasts up to 18 hours and charges at 65 W.",
+        "status": "accepted",
+        "target": "बैटरी का आखिरी 18 घंटे तक और 65 डब्ल्यू.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "imperial-units",
+        "source": "The box measures 12 x 8 inches and weighs 3 lb.",
+        "status": "accepted",
+        "target": "बॉक्स 12 x 8 इंच और वज़न 3 lb मापता है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "storage-temperature",
+        "source": "Store below 25 °C, away from sunlight.",
+        "status": "accepted",
+        "target": "सूरज से 25 डिग्री तक का भंडार है ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "us-date",
+        "source": "Your trial ends on 12/31/2026.",
+        "status": "accepted",
+        "target": "आपके जाँच 12/ 31/2026 पर समाप्त होता है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "date-range",
+        "source": "Classes start on 6 October and end in mid-December.",
+        "status": "accepted",
+        "target": "वर्ग 6 अक्टूबर और अंत के मध्य में शुरू होता है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "short-month-label",
+        "source": "Next payment: 3 Feb 2027",
+        "status": "accepted",
+        "target": "अगला भुगतान: 3 फाँके 2027",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "weekday-short-forms",
+        "source": "Open Mon to Sat, 9:00 to 18:00.",
+        "status": "accepted",
+        "target": "शनि के लिए अवस्था खोलें, 9: 00 से 18: 00.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "dollar-refund",
+        "source": "Your refund of $1,249.50 is on its way.",
+        "status": "rejected",
+        "target": "आपके रीफ्रेक्ट का $२४९ अपने रास्ते पर है.",
+        "issues": ["reject value-lost: 1249", "reject value-lost: 1249.5"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "euro-shipping",
+        "source": "Shipping costs €4.99 within Ireland.",
+        "status": "rejected",
+        "target": "आयरलैंड के भीतर शिव लागत 499.99.",
+        "issues": ["reject value-lost: 4.99"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "pound-threshold",
+        "source": "Spend another £20 to get free delivery.",
+        "status": "accepted",
+        "target": "एक और पाउंड 20....",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "battery-percent",
+        "source": "Battery at 12%. Plug in soon.",
+        "status": "accepted",
+        "target": "बैटरी 12% पर. जल्द ही प्लगइन.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "million-users",
+        "source": "Over 2.5 million people use the app every month.",
+        "status": "rejected",
+        "target": "हर महीने 2 करोड़ से ज़्यादा लोग ऐप का इस्तेमाल करते हैं ।",
+        "issues": ["reject value-lost: 2.5"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "feature-quick-add",
+        "source": "Use Quick Add to create a task from anywhere.",
+        "status": "accepted",
+        "target": "कहीं से भी एक कार्य बनाने के लिए त्वरित जोड़ें.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "dark-mode-start",
+        "source": "Dark Mode is now on for all your devices.",
+        "status": "accepted",
+        "target": "गहरे मोड में अब आपके सभी उपकरणों के लिए है.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "gold-members",
+        "source": "Gold members get early access to every sale.",
+        "status": "accepted",
+        "target": "सोने के सदस्य जल्दी से हर बिक्री तक पहुँच जाते हैं ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "status-label",
+        "source": "Status: Delivered",
+        "status": "review",
+        "target": "स्थिति:",
+        "issues": ["review no-context: a short label translated without its context"],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "faq-heading",
+        "source": "Frequently Asked Questions",
+        "status": "accepted",
+        "target": "बार बार पूछे जाने वाले प्रश्न",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "danube-tours",
+        "source": "Boat tours on the Danube run from spring to autumn.",
+        "status": "accepted",
+        "target": "वसंत से पतझड़ तक, नाव पर सवार होकर चलते हैं ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "professor-title",
+        "source": "Prof. Lindqvist will lead the workshop.",
+        "status": "accepted",
+        "target": "मूल दृश्य. लिंडीस्ट कार्य को नेतृत्व करेगा.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "boxing-day",
+        "source": "Orders placed after 20 December arrive after Boxing Day.",
+        "status": "accepted",
+        "target": "20 दिसंबर के बाद, यह आदेश दिया गया कि हम बक्सिंग के बाद भी, 20 दिसंबर तक पहुँच जाएँ ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "caption-languages",
+        "source": "Captions are available in Portuguese and Tamil.",
+        "status": "accepted",
+        "target": "शीर्षक पुर्तगाली और तमिल में उपलब्ध हैं ।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "dutch-belgian",
+        "source": "Dutch and Belgian customers can pay by bank transfer.",
+        "status": "accepted",
+        "target": "डच और विकल्पकल ग्राहक बैंक बैंक ट्रांसफर द्वारा भुगतान कर सकते हैं।",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "held3-translate",
+        "id": "august-orders",
+        "source": "August orders ship from our new warehouse.",
+        "status": "accepted",
+        "target": "अगस्त को हमारे नए गोदाम से आदेश जहाज.",
+        "issues": [],
+        "checks": []
+      }
+    ],
+    "references": []
+  }
+}

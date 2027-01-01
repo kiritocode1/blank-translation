@@ -62,6 +62,8 @@ describe('runChecks', () => {
     expect(runChecks([command], '', 'npm installieren', 'de')[0]?.pass).toBe(false);
     expect(runChecks([command], '', 'Führen Sie „npm install“ aus.', 'de')[0]?.pass).toBe(true);
     expect(runChecks([command], '', 'npm installを実行します', 'ja')[0]?.pass).toBe(true);
+    expect(runChecks([keep('F2')], '', 'F2를 누르세요', 'ko')[0]?.pass).toBe(true);
+    expect(runChecks([keep('F2')], '', 'ファンクションキーF2を押す', 'ja')[0]?.pass).toBe(true);
     expect(runChecks([email], '', 'confinance@acme.example', 'ar')[0]?.pass).toBe(false);
     expect(runChecks([email], '', '(finance@acme.example).', 'ar')[0]?.pass).toBe(true);
   });

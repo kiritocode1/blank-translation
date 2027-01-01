@@ -21,6 +21,16 @@ pnpm bench --help
 
 Each engine and language runs in its own process, so the load time and peak memory of one run do not leak into the next. A second process per language scores meaning with LaBSE, so LaBSE's memory stays out of the translation's peak. A run with `--suite` or another `--sample` is partial: its results and report go to `runs/<scope>/` in the data cache, where the scope names the suites and the sample. Partial runs never replace the full results here, and runs with different scopes never share a report. A language whose run crashes or cannot start is marked in the report, and the command exits with an error. A full run with both engines took 80 minutes on an Apple M2: about 6 for Opus-MT and 74 for NLLB. The first run downloads the models, about 25 MB of FLORES-200 and about 12 MB of DGT.
 
+To see what a change to the checker does without translating again, replay the saved answers:
+
+```sh
+pnpm --filter benchmarks replay                                  # the saved results
+pnpm --filter benchmarks replay --with keep/set-1 --with keep/set-2 --with keep/set-3
+pnpm --filter benchmarks replay --human 100 --details            # also count false alarms on human translations
+```
+
+It runs today's checker on every saved translation in under a second and prints, as JSON, how many wrong texts it sends to review and how many correct ones. `--human` counts `name-lost` issues on FLORES-200 and DGT human translations, where each one is a false alarm.
+
 CI does not run the models. `pnpm test` checks the suites, the scoring, the KPI verdicts and the report with a stand-in translator and a stand-in embedder.
 
 ### On a GitHub Actions runner
@@ -76,6 +86,8 @@ Each suite holds English texts that are hard for a translation library. Every ca
 | `terms`    | Product names, commands, shortcuts and domains that must not be translated.                                                                                                  |
 | `tone`     | Error messages and the formal or informal "you".                                                                                                                             |
 | `embedded` | Version numbers, codes and API keys inside text in another script.                                                                                                           |
+
+`keep/set-1` to `keep/set-3` hold more interface texts with both local models' saved answers, for the checker's `name-lost` rule, which guesses which words must reach the reader unchanged. Each was written as held-out data by someone who had not read the rule, and became development data once it had shaped a change. Text to keep and text a translator should change are about even, so the sets measure false alarms as well as misses. `pnpm bench` does not run them; `replay --with` scores them.
 
 ### Checks
 

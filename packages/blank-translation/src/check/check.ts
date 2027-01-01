@@ -1,6 +1,7 @@
 import { BlankTranslationError } from '../errors.ts';
 import { type ChoiceKind, type MessageNode, parseMessage } from '../message.ts';
 import { toAscii } from '../split.ts';
+import { checkKept } from './keep.ts';
 import { checkMeaning } from './meaning.ts';
 import { pluralForms } from './plural.ts';
 import { checkTerms, type Terms } from './terms.ts';
@@ -18,6 +19,7 @@ export type IssueCode =
   | 'value-lost'
   | 'date-order'
   | 'term-missing'
+  | 'name-lost'
   | 'unchanged'
   | 'untranslated'
   | 'wrong-script'
@@ -100,6 +102,16 @@ export function checkTranslation(input: CheckInput): CheckResult {
     if (!issues.has(key)) issues.set(key, { severity, code, detail });
   };
   checkText(from, to, report);
+  // Case by case, so a word kept in one plural or select case does not excuse another case. A case
+  // of the translation that stands for several of the source must keep the words of each.
+  for (const variant of to.variants) {
+    for (const original of from.variants) {
+      if (!sameSituation(original, variant, from)) continue;
+      checkKept(original.text, variant.text, (severity, code, detail) =>
+        report(severity, code, detail + when(variant)),
+      );
+    }
+  }
   if (input.terms) checkTerms(from.text, to.text, input.terms, report);
   if (input.sourceLocale) checkDates(from.text, to.text, input.sourceLocale, locale, report);
   checkMeaning(

@@ -742,3 +742,335 @@ test('two dates of the same year are matched one to one', () => {
     '05/06/2026 is month/day/year, but de reads day/month/year',
   ]);
 });
+
+describe('checkTranslation finds a word the reader must see as written', () => {
+  const lost = (source: string, target: string, locale: string) =>
+    checkTranslation({ source, target, locale })
+      .issues.filter((issue) => issue.code === 'name-lost')
+      .map((issue) => issue.detail);
+
+  test.each<[string, string, string, string, string[]]>([
+    [
+      'quoted search',
+      'No results for "red shoes".',
+      'Keine Ergebnisse für „rote Schuhe“.',
+      'de',
+      ['red shoes'],
+    ],
+    [
+      'quoted name the user gave',
+      'You created a project called "Spring launch".',
+      'Vous avez créé un projet appelé « Lancement de printemps ».',
+      'fr',
+      ['Spring launch'],
+    ],
+    [
+      'quoted item of the user',
+      'Your note "pick up paint" is due today.',
+      'Ihre Notiz „Farbe abholen“ ist heute fällig.',
+      'de',
+      ['pick up paint'],
+    ],
+    [
+      'file name',
+      'Upload config_v2.yaml to continue.',
+      'Laden Sie Konfiguration_v2.yaml hoch, um fortzufahren.',
+      'de',
+      ['config_v2.yaml'],
+    ],
+    [
+      'capital inside a word',
+      'Sync your work with GitLab.',
+      'Синхронизируйте работу с ГитЛаб.',
+      'ru',
+      ['GitLab'],
+    ],
+    ['version', 'Update to 3.10.2 now.', 'Обновитесь до версии 3.10 сейчас.', 'ru', ['3.10.2']],
+    ['commit hash', 'Reverted 7f3c9e1.', 'Revertido 7f3c9e1.', 'es', []],
+    [
+      'domain',
+      'Visit status.example.io.',
+      'Besuchen Sie status.beispiel.io.',
+      'de',
+      ['status.example.io'],
+    ],
+    [
+      'token with a word glued on',
+      'Use the GitLab app.',
+      'Utilisez l’application GitLabs.',
+      'fr',
+      ['GitLab'],
+    ],
+    [
+      'token with a letter glued before it',
+      'Live keys begin with pk_live_ and move real money.',
+      'Las claves reales empiezan por xpk_live_ y mueven dinero real.',
+      'es',
+      ['pk_live_'],
+    ],
+    [
+      'Korean particle after a kept word',
+      'Visit help.example.org today.',
+      '오늘 help.example.org에 방문하세요.',
+      'ko',
+      [],
+    ],
+    [
+      'Japanese long vowel mark before a kept word',
+      'Press F2.',
+      'ファンクションキーF2を押してください。',
+      'ja',
+      [],
+    ],
+    [
+      'word of every plural case one case stands for',
+      '{n, plural, one {Open {n} file in GitLab} other {Open {n} files in GitHub}}',
+      '{n} 個のファイルを GitLab で開く',
+      'ja',
+      ['GitHub'],
+    ],
+    [
+      'keyboard shortcut in symbols',
+      'Press ⌘K to search.',
+      'Drücken Sie K, um zu suchen.',
+      'de',
+      ['⌘K'],
+    ],
+    [
+      'slash command',
+      'Type /standup to post your update.',
+      'Tapez /réunion pour publier votre mise à jour.',
+      'fr',
+      ['/standup'],
+    ],
+    [
+      'host with a port',
+      'The app runs at localhost:3000.',
+      'Die App läuft unter Localhost:3000.',
+      'de',
+      ['localhost:3000'],
+    ],
+    [
+      'file extension on its own',
+      'Only .csv files can be imported.',
+      'Solo se pueden importar archivos csv.',
+      'es',
+      ['.csv'],
+    ],
+    [
+      'Windows path',
+      'Backups go to D:\\Archive\\Nightly on the server.',
+      'Les sauvegardes vont dans D:\\Archive\\ sur le serveur.',
+      'fr',
+      ['D:\\Archive\\Nightly'],
+    ],
+    [
+      'handle with its mark',
+      'Follow @tidewell_status for outage news.',
+      'Suivez #tidewell_status pour les pannes.',
+      'fr',
+      ['@tidewell_status'],
+    ],
+    [
+      'handle once when it is dropped',
+      'Follow @tidewell_status for outage news.',
+      'Suivez notre compte pour les pannes.',
+      'fr',
+      ['@tidewell_status'],
+    ],
+    [
+      'command after run',
+      'If the build fails, run yarn cache clean again.',
+      'Si la compilation échoue, exécutez yarn cache nettoyer à nouveau.',
+      'fr',
+      ['yarn cache clean'],
+    ],
+    [
+      'command with a long option',
+      'Compile it with go build --race, then deploy.',
+      'Compilez-le avec aller construire --race, puis déployez.',
+      'fr',
+      ['go build --race'],
+    ],
+    [
+      'command that starts the text',
+      'kubectl apply sets up every service in the cluster.',
+      'Kubectl Apply richtet jeden Dienst im Cluster ein.',
+      'de',
+      ['kubectl apply'],
+    ],
+    [
+      'command after a colon at the end',
+      'Build the docs site locally: mkdocs serve',
+      'Créez le site de documentation en local : mkdocs servir',
+      'fr',
+      ['mkdocs serve'],
+    ],
+    [
+      'word in capitals after type',
+      'Type CONFIRM to close your account.',
+      'Введите ПОДТВЕРДИТЬ, чтобы закрыть аккаунт.',
+      'ru',
+      ['CONFIRM'],
+    ],
+    [
+      'prefix after starts with',
+      'Every invoice number starts with INV.',
+      'Jede Rechnungsnummer beginnt mit RE.',
+      'de',
+      ['INV'],
+    ],
+    ['order number', 'Ticket RT-90412 is closed.', 'Тикет РТ-90412 закрыт.', 'ru', ['RT-90412']],
+    [
+      'header name',
+      'Send the X-Api-Version header with every call.',
+      'Senden Sie bei jedem Aufruf den X-API-Version-Header.',
+      'de',
+      ['X-Api-Version'],
+    ],
+    [
+      'product name around a capital inside a word',
+      'Payments go to Northwind Traders GmbH through iCloud Pay.',
+      'Les paiements vont à Northwind Commerçants GmbH via iCloud Payer.',
+      'fr',
+      ['Northwind Traders GmbH', 'iCloud Pay'],
+    ],
+    [
+      'document number, by its numbers',
+      'See Directive 2010/75/EU.',
+      'Voir la directive 2010/57/UE.',
+      'fr',
+      ['2010/75/'],
+    ],
+  ])('keeps a %s', (_, source, target, locale, expected) => {
+    expect(lost(source, target, locale)).toEqual(expected);
+  });
+
+  test.each<[string, string, string, string]>([
+    [
+      'title after a determiner',
+      'Read our Cookie Policy before you continue.',
+      'Lesen Sie unsere Cookie-Richtlinie, bevor Sie fortfahren.',
+      'de',
+    ],
+    ['acronym', 'Prices exclude GST.', 'Les prix excluent la TPS.', 'fr'],
+    [
+      'country and city',
+      'We ship from Vienna, Austria.',
+      'Wir versenden aus Wien, Österreich.',
+      'de',
+    ],
+    [
+      'first word of a sentence',
+      'Settings are saved automatically.',
+      'Einstellungen werden automatisch gespeichert.',
+      'de',
+    ],
+    [
+      'brand written as a plain word',
+      'Share the board with Figma.',
+      'Partagez le tableau avec Figmo.',
+      'fr',
+    ],
+    [
+      'quote that is speech',
+      'She said "we will be back next spring, stronger than ever," and left.',
+      'Elle a dit « nous reviendrons au printemps, plus forts que jamais » et est partie.',
+      'fr',
+    ],
+    [
+      'abbreviation',
+      'We only ship within the U.S. for now.',
+      'Wir liefern vorerst nur in die USA.',
+      'de',
+    ],
+    ['decade', 'Popular since the 1850s.', 'Beliebt seit den 1850er-Jahren.', 'de'],
+    [
+      'number joined by hyphens',
+      'Feed the 4-month-old kitten twice.',
+      'Füttern Sie das vier Monate alte Kätzchen zweimal.',
+      'de',
+    ],
+    [
+      'scare quote after an article',
+      'The "quiet hours" start at ten.',
+      'Die „Ruhezeiten“ beginnen um zehn.',
+      'de',
+    ],
+    ['quote after as', 'Mark the task as "done".', 'Marquez la tâche comme « terminée ».', 'fr'],
+    [
+      'quote that names a label',
+      'Click the button labelled "Save draft".',
+      'Haga clic en el botón con la etiqueta "Guardar borrador".',
+      'es',
+    ],
+    [
+      'title of a written work',
+      'Our editor wrote "Notes From a Small Kitchen" last winter.',
+      'Unsere Redakteurin schrieb letzten Winter „Notizen aus einer kleinen Küche“.',
+      'de',
+    ],
+    [
+      'quoted button label',
+      'Press "Send invoice" when you are ready.',
+      'Drücken Sie auf „Rechnung senden“, wenn Sie bereit sind.',
+      'de',
+    ],
+    [
+      'quoted title with no verb of writing',
+      'Watch part 3, "Cooking With Leftovers", tonight.',
+      'Regardez la partie 3, « Cuisiner avec les restes », ce soir.',
+      'fr',
+    ],
+    [
+      'abbreviation in a document number',
+      'See Directive 2010/75/EU.',
+      'Voir la directive 2010/75/UE.',
+      'fr',
+    ],
+    ['date written with dots', 'Valid until 31.12.2027.', 'Gültig bis 31. Dezember 2027.', 'de'],
+    [
+      'pair of words joined by a slash',
+      'Add and/or remove members.',
+      'Mitglieder hinzufügen und/oder entfernen.',
+      'de',
+    ],
+    ['unit with a slash', 'Use paper of 80 g/m2.', 'Utilisez du papier de 80 g/m².', 'fr'],
+    ['two-letter unit', 'Check the pH first.', 'Prüfen Sie zuerst den PH-Wert.', 'de'],
+    [
+      'lowercase words after run inside a sentence',
+      'You can run multiple projects at once.',
+      'Sie können mehrere Projekte gleichzeitig ausführen.',
+      'de',
+    ],
+    [
+      'legal fragment that starts in lowercase',
+      'member states shall notify the Commission of these measures;',
+      'die Mitgliedstaaten teilen der Kommission diese Maßnahmen mit;',
+      'de',
+    ],
+    ['label and its value', 'Sort by: newest first', 'Sortieren nach: neueste zuerst', 'de'],
+    [
+      'word after starts with a',
+      'Passwords must start with a letter.',
+      'Les mots de passe doivent commencer par une lettre.',
+      'fr',
+    ],
+  ])('lets the translator change a %s', (_, source, target, locale) => {
+    expect(lost(source, target, locale)).toEqual([]);
+  });
+
+  test('sends the translation to a person, not back to the model', () => {
+    const result = checkTranslation({
+      source: 'Upload config_v2.yaml to continue.',
+      target: 'Laden Sie Konfiguration_v2.yaml hoch, um fortzufahren.',
+      locale: 'de',
+    });
+    expect(result.verdict).toBe('review');
+    expect(result.issues).toContainEqual({
+      severity: 'review',
+      code: 'name-lost',
+      detail: 'config_v2.yaml',
+    });
+  });
+});
