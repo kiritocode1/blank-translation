@@ -6,6 +6,13 @@ export type FixedTextOnly = string & {
   readonly 'blank-translation': "t() needs fixed text, such as t('Hi {name}', { name }). To pass t on, give the parameter the type Translate.";
 };
 
+/**
+ * False for `string` and for a text with a changing part, such as `Hello ${string}`. An object must have every
+ * key that is one fixed text, but none of the keys that a pattern allows.
+ */
+export type IsFixed<Source extends string> =
+  Record<never, never> extends Record<Source, unknown> ? false : true;
+
 /** The values that a message needs: a number for a plural, and a text or a number for anything else. */
 export type MessageValues<Source extends string> = Source extends `${string}'${Special}${string}`
   ? Readonly<Record<string, string | number>>
