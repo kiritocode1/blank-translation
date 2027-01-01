@@ -42,6 +42,10 @@ t("Write '{'name'}' for {what}", { what: 'a variable' });
 
 // @ts-expect-error the text is not fixed
 t(text);
+// @ts-expect-error a part of the text changes
+t(`Hello ${text}`);
+// @ts-expect-error the same with a number
+t(`Row ${text.length} of {total}`, { total: 2 });
 // @ts-expect-error the plugin cannot follow t into this function, so its texts would stay untranslated
 const lost: (source: string) => string = t;
 declare function Row(props: { readonly t: (source: string) => string }): void;

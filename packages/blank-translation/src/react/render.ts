@@ -4,7 +4,7 @@ import { createElement, Fragment, type ReactElement, type ReactNode } from 'reac
 import { BlankTranslationError } from '../errors.ts';
 import { findMessage, formatText, type MessageId, type Values } from '../format.ts';
 import type { Translations } from '../locales.ts';
-import type { FixedTextOnly, ValuesArgument } from './message-values.ts';
+import type { FixedTextOnly, IsFixed, ValuesArgument } from './message-values.ts';
 import { crossing, crossingElements, renderNodes } from './nodes.ts';
 
 /** What the bundler plugin writes in place of the children of `<T>`. */
@@ -24,7 +24,7 @@ export type CompiledProps = {
  */
 export type Translate = <const Source extends string>(
   /** Fixed text in your source language. `{name}` is a variable. */
-  source: string extends Source ? FixedTextOnly : Source,
+  source: IsFixed<Source> extends true ? Source : FixedTextOnly,
   ...values: ValuesArgument<NoInfer<Source>>
 ) => string;
 
