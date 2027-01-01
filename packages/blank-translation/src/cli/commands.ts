@@ -406,17 +406,21 @@ export function modelContext({ context, elements, file }: FoundMessage): string 
 }
 
 function indexSource({ sourceLocale, locales }: Setup): string {
+  const keyOf = (locale: string) => (/^\w+$/.test(locale) ? locale : `'${locale}'`);
   const loaders = locales
     .filter((locale) => locale !== sourceLocale)
-    .map(
-      (locale) =>
-        `  ${/^\w+$/.test(locale) ? locale : `'${locale}'`}: () => import('./${locale}.json'),\n`,
-    );
+    .map((locale) => `  ${keyOf(locale)}: () => import('./${locale}.json'),\n`);
   return `// Written by \`blank-translation translate\` from your setup file. Commit it, but do not edit it.
 import { defineLocales } from 'blank-translation';
 
 export const locales = defineLocales('${sourceLocale}', {
 ${loaders.join('')}});
+
+// Gives useLocale() and getLocale() the type of your languages.
+declare module 'blank-translation' {
+  interface AppLocales {
+${locales.map((locale) => `    ${keyOf(locale)}: true;\n`).join('')}  }
+}
 `;
 }
 

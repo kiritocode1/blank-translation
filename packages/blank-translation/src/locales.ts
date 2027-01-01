@@ -1,5 +1,15 @@
 import { BlankTranslationError } from './errors.ts';
 
+/**
+ * The languages of your app, as keys. The generated `locales/index.ts` adds them, so that `useLocale()` is
+ * `'en' | 'pl'` instead of any text. Keys, because two apps in one type check then add up and do not conflict.
+ */
+// biome-ignore lint/suspicious/noEmptyInterface: the app fills it
+export interface AppLocales {}
+
+/** One of your app's languages, or any text until `locales/index.ts` is generated. */
+export type AppLocale = [keyof AppLocales] extends [never] ? string : keyof AppLocales;
+
 /** One entry in `locales/<locale>.json`. Only `accepted` entries are shown in the app. */
 export type LocaleEntry = {
   readonly source: string;

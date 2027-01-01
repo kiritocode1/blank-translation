@@ -6,3 +6,13 @@ export const locales = defineLocales('en', {
   ja: () => import('./ja.json'),
   ar: () => import('./ar.json'),
 });
+
+// Gives useLocale() and getLocale() the type of your languages.
+declare module 'blank-translation' {
+  interface AppLocales {
+    en: true;
+    pl: true;
+    ja: true;
+    ar: true;
+  }
+}

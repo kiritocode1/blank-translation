@@ -173,6 +173,8 @@ const t = useT();
 
 In async server code, such as `generateMetadata`, use `const t = await getT()` from `blank-translation/server`.
 
+`useLocale()` returns the language on screen, and `await getLocale()` from `blank-translation/server` does the same in async server code. Their type is your own languages, such as `'en' | 'pl' | 'ja'`, so a misspelled one is a type error. The type `AppLocale` from `blank-translation` names it, for example in `Record<AppLocale, string>`. It comes from `locales/index.ts`, which `translate` writes.
+
 The plugin has to see where `t` comes from. If you pass it to a helper or a component, give it the type `Translate`:
 
 ```tsx

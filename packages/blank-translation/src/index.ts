@@ -10,6 +10,8 @@ export type { Terms } from './check/terms.ts';
 export { type BlankTranslation, blankTranslation, type Config } from './config.ts';
 export { BlankTranslationError, type ErrorCode } from './errors.ts';
 export {
+  type AppLocale,
+  type AppLocales,
   defineLocales,
   type LocaleEntry,
   type LocaleFile,

@@ -1,5 +1,6 @@
 'use client';
 import { type ReactNode, use, useMemo } from 'react';
+import type { AppLocale } from '../locales.ts';
 import { TranslationContext } from './context.ts';
 import type { PluralProps, SelectProps, TProps } from './props.ts';
 import { createTranslate, missingPlugin, renderMessage, type Translate } from './render.ts';
@@ -29,6 +30,6 @@ export function useT(): Translate {
 }
 
 /** The language on screen. */
-export function useLocale(): string {
-  return use(TranslationContext).locale;
+export function useLocale(): AppLocale {
+  return use(TranslationContext).locale as AppLocale;
 }
