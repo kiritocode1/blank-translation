@@ -3,3 +3,5 @@
 interface AbortSignal {
   readonly aborted: boolean;
 }
+declare function setTimeout(run: () => void, milliseconds: number): unknown;
+declare function clearTimeout(timer: unknown): void;

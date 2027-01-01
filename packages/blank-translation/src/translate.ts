@@ -68,7 +68,10 @@ export type TranslateOptions = {
   readonly instructions?: string;
   /** The glossary for `to`. A translation without a required word gets another try, then waits for review. */
   readonly terms?: Terms;
-  /** Called after each batch, so that finished work can be saved before the next one. */
+  /**
+   * Called after each batch, so that finished work can be saved before the next one. For a local model it is
+   * called with every text of the last quarter of a second.
+   */
   readonly onBatch?: (results: readonly TranslateResult[]) => void | Promise<void>;
   /** Checks each accepted translation's meaning. One that fails waits for review with `meaning-lost`. */
   readonly meaning?: MeaningCheck;
@@ -89,6 +92,8 @@ export type MeaningCheck = (
 const BATCH_SIZE = 20;
 const PARALLEL = 3;
 const MAX_ATTEMPTS = 3;
+/** In milliseconds. A stop loses at most this much work of a local model. */
+const SAVE_EVERY = 250;
 
 /** Translates messages and checks every answer. A rejected answer goes back to the model with its issues. */
 export async function translateMessages(options: TranslateOptions): Promise<TranslateResult[]> {
@@ -116,16 +121,42 @@ export async function translateMessages(options: TranslateOptions): Promise<Tran
   const size = alone ? 1 : BATCH_SIZE;
   for (let i = 0; i < messages.length; i += size) batches.push(messages.slice(i, i + size));
 
+  const save = alone ? grouped(options.onBatch) : options.onBatch;
   const worker = async () => {
     for (let batch = batches.shift(); batch; batch = batches.shift()) {
       const done = await translateBatch(batch, options);
       results.push(...done);
-      await options.onBatch?.(done);
+      await save?.(done, !batches.length);
     }
   };
-  await Promise.all(Array.from({ length: PARALLEL }, worker));
+  await Promise.all(Array.from({ length: alone ? 1 : PARALLEL }, worker));
   const order = new Map(options.messages.map((message, index) => [message.id, index]));
   return results.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+}
+
+/**
+ * Collects the texts of a quarter of a second into one save, because a small model on this computer translates
+ * a text faster than a large locale file is written. A timer saves them, so a finished text never waits for a
+ * slow one after it. A save that fails rejects the next call.
+ */
+function grouped(onBatch: TranslateOptions['onBatch']) {
+  let unsaved: TranslateResult[] = [];
+  let saving: Promise<void> = Promise.resolve();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const flush = () => {
+    clearTimeout(timer);
+    timer = undefined;
+    const batch = unsaved;
+    unsaved = [];
+    saving = saving.then(() => onBatch?.(batch));
+    saving.catch(() => {});
+  };
+  return (done: readonly TranslateResult[], last: boolean): Promise<void> => {
+    unsaved.push(...done);
+    if (last) flush();
+    else timer ??= setTimeout(flush, SAVE_EVERY);
+    return saving;
+  };
 }
 
 async function translateBatch(
