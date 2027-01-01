@@ -273,7 +273,7 @@ It runs the models that Firefox translates web pages with. The first run downloa
 
 On an Apple M2, 2,000 short texts took 38 seconds on one core, with 330 MB of memory. In [our benchmark](benchmarks/results/README.md) of ten languages, 3.4% of the accepted texts failed a check, such as a product name that was translated. For NLLB it was 16%.
 
-Mozilla runs the storage of these models for Firefox, and can change it. Each file is checked against a checksum in this package. If your team or your CI depends on it, keep a copy of the files and pass its address: `localModel({ host: 'https://models.example.com' })`.
+The models come from [our copy](https://github.com/kiritocode1/blank-translation-models) of Mozilla's files, and each file is checked against a checksum in this package. If your network blocks GitHub, serve the files of a release yourself and pass the address: `localModel({ host: 'https://models.example.com' })`.
 
 A translation model knows sentences, not the message format. So each message is split into plain sentences, one for each plural form and select case, with a number in place of each variable. The answers are put back together and go through the same checks as any other answer.
 
