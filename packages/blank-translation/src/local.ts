@@ -1,9 +1,11 @@
 import { existsSync } from 'node:fs';
-import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { BlankTranslationError } from './errors.ts';
 import { isShortLabel, type Split, splitMessage } from './split.ts';
+import { defaultCacheDir, importTransformers, type Transformers } from './transformers.ts';
 import type { Model } from './translate.ts';
+
+export { type LabseMeaningOptions, labseMeaning } from './meaning.ts';
 
 /** Translates plain sentences and returns one translation for each, in the same order. */
 export type SentenceTranslator = (
@@ -81,7 +83,6 @@ export type LocalModelOptions = {
   readonly onNotice?: (message: string) => void;
 };
 
-type Transformers = typeof import('@huggingface/transformers');
 type Pipeline = (
   texts: string[],
   options?: Record<string, unknown>,
@@ -240,28 +241,6 @@ function sentencesOf(text: string, locale: string): { sentence: string; space: s
   }
   if (carry.trim()) parts.push({ sentence: carry.trim(), space: '' });
   return parts;
-}
-
-async function importTransformers(): Promise<Transformers> {
-  try {
-    return await import('@huggingface/transformers');
-  } catch {
-    throw new BlankTranslationError(
-      'missing-dependency',
-      'Local translation needs @huggingface/transformers. Install it: npm install -D @huggingface/transformers',
-    );
-  }
-}
-
-function defaultCacheDir(): string {
-  const base =
-    process.env.XDG_CACHE_HOME ??
-    (process.platform === 'win32'
-      ? (process.env.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local'))
-      : process.platform === 'darwin'
-        ? join(homedir(), 'Library', 'Caches')
-        : join(homedir(), '.cache'));
-  return join(base, 'blank-translation', 'models');
 }
 
 const describe = (error: unknown) => (error instanceof Error ? error.message : String(error));

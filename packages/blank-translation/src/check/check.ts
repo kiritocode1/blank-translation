@@ -20,6 +20,7 @@ export type IssueCode =
   | 'date-order'
   | 'term-missing'
   | 'name-lost'
+  | 'meaning-lost'
   | 'unchanged'
   | 'untranslated'
   | 'wrong-script'

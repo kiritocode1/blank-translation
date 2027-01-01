@@ -123,3 +123,60 @@ test.each([null, undefined, 'text', 3, [], { a: null }, { __proto__: { a: 'Hallo
     expect(result).toMatchObject({ status: 'failed', reason: 'the model gave no answer' });
   },
 );
+
+test('sends an accepted translation to review when its meaning check fails', async () => {
+  const checked: unknown[] = [];
+  const bt = blankTranslation({
+    sourceLocale: 'en',
+    locales: ['en', 'de'],
+    model: async () => ({ a: 'Ihre Karte wurde belastet.', b: 'Gespeichert.' }),
+    meaning: async (translations) => {
+      checked.push(...translations);
+      return translations.map((t) => (t.source.includes('not') ? 'scored low' : undefined));
+    },
+  });
+  const results = await bt.translateMessages({
+    to: 'de',
+    messages: [
+      { id: 'a', source: 'Your card was not charged.' },
+      { id: 'b', source: 'Saved.' },
+    ],
+  });
+  expect(results).toEqual([
+    {
+      id: 'a',
+      status: 'review',
+      target: 'Ihre Karte wurde belastet.',
+      issues: [{ severity: 'review', code: 'meaning-lost', detail: 'scored low' }],
+      attempts: 1,
+    },
+    { id: 'b', status: 'accepted', target: 'Gespeichert.', issues: [], attempts: 1 },
+  ]);
+  expect(checked).toEqual([
+    { source: 'Your card was not charged.', target: 'Ihre Karte wurde belastet.', to: 'de' },
+    { source: 'Saved.', target: 'Gespeichert.', to: 'de' },
+  ]);
+});
+
+test('keeps the translations when the meaning check cannot run', async () => {
+  const bt = blankTranslation({
+    sourceLocale: 'en',
+    locales: ['en', 'de'],
+    model: async () => ({ a: 'Hallo {name}' }),
+    meaning: async () => {
+      throw new Error('download failed');
+    },
+  });
+  const [result] = await bt.translateMessages({ to: 'de', messages });
+  expect(result).toMatchObject({
+    status: 'review',
+    target: 'Hallo {name}',
+    issues: [
+      {
+        severity: 'review',
+        code: 'meaning-lost',
+        detail: 'the meaning check failed: download failed',
+      },
+    ],
+  });
+});

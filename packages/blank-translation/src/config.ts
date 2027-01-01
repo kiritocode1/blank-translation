@@ -1,6 +1,7 @@
 import type { Terms } from './check/terms.ts';
 import { BlankTranslationError } from './errors.ts';
 import {
+  type MeaningCheck,
   type Model,
   type SourceMessage,
   type TranslateOptions,
@@ -37,6 +38,11 @@ export type Config<Locale extends string> = {
   readonly include?: readonly string[];
   /** Model calls at the same time, over all languages together. Lower it for a strict rate limit. Default: 6. */
   readonly concurrency?: number;
+  /**
+   * `labseMeaning()` from `blank-translation/local`, or your own function: checks each accepted
+   * translation's meaning, and one that fails waits for review. Off by default.
+   */
+  readonly meaning?: MeaningCheck;
 };
 
 export type BlankTranslation<Locale extends string> = {
@@ -48,6 +54,7 @@ export type BlankTranslation<Locale extends string> = {
   readonly instructions?: string;
   readonly concurrency?: number;
   readonly terms?: Config<Locale>['terms'];
+  readonly meaning?: MeaningCheck;
   /** Translates messages from your source language and checks every answer. */
   translateMessages(input: {
     readonly to: Locale;
@@ -60,7 +67,15 @@ export type BlankTranslation<Locale extends string> = {
 export function blankTranslation<const Locale extends string>(
   config: Config<Locale>,
 ): BlankTranslation<Locale> {
-  const { locales, model, instructions, directory = 'locales', include = [], concurrency } = config;
+  const {
+    locales,
+    model,
+    instructions,
+    directory = 'locales',
+    include = [],
+    concurrency,
+    meaning,
+  } = config;
   const sourceLocale: Locale = config.sourceLocale;
   const fail = (why: string): never => {
     throw new BlankTranslationError('invalid-config', why);
@@ -73,6 +88,8 @@ export function blankTranslation<const Locale extends string>(
     fail('model must be a function, such as aiSdk("provider/model"), or a list of them');
   if (concurrency !== undefined && !(Number.isInteger(concurrency) && concurrency > 0))
     fail('concurrency must be a whole number above 0');
+  if (meaning !== undefined && typeof meaning !== 'function')
+    fail('meaning must be a function, such as labseMeaning()');
   const terms = config.terms ?? {};
   for (const [term, byLocale] of Object.entries(terms)) {
     if (!term.trim()) fail('terms has an empty source word');
@@ -101,6 +118,7 @@ export function blankTranslation<const Locale extends string>(
     ...(instructions ? { instructions } : {}),
     ...(concurrency ? { concurrency } : {}),
     ...(config.terms ? { terms: config.terms } : {}),
+    ...(meaning ? { meaning } : {}),
     translateMessages: ({ to, messages, onBatch }) =>
       translateMessages({
         model,
@@ -110,6 +128,7 @@ export function blankTranslation<const Locale extends string>(
         ...(instructions ? { instructions } : {}),
         ...withTerms(termsFor(terms, to)),
         ...(onBatch ? { onBatch } : {}),
+        ...(meaning ? { meaning } : {}),
       }),
   };
 }

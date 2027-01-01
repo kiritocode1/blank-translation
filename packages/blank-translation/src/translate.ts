@@ -68,7 +68,21 @@ export type TranslateOptions = {
   readonly terms?: Terms;
   /** Called after each batch, so that finished work can be saved before the next one. */
   readonly onBatch?: (results: readonly TranslateResult[]) => void | Promise<void>;
+  /** Checks each accepted translation's meaning. One that fails waits for review with `meaning-lost`. */
+  readonly meaning?: MeaningCheck;
 };
+
+/**
+ * Says for each translation whether it kept its source's meaning: `undefined` when it did, otherwise
+ * why not. `labseMeaning()` from `blank-translation/local` is one.
+ */
+export type MeaningCheck = (
+  translations: readonly {
+    readonly source: string;
+    readonly target: string;
+    readonly to: string;
+  }[],
+) => Promise<readonly (string | undefined)[]>;
 
 const BATCH_SIZE = 20;
 const PARALLEL = 3;
@@ -121,7 +135,39 @@ async function translateBatch(
     if (!open.length) break;
     open = await askModel(open, model, index < models.length - 1, options, results, attempts);
   }
+  if (options.meaning) await checkMeaning(results, batch, options.meaning, options.to);
   return results;
+}
+
+/**
+ * Sends each accepted translation that fails the meaning check to review. A check that throws, such
+ * as a failed download, sends all of them to review with its reason: the translations are kept.
+ */
+async function checkMeaning(
+  results: TranslateResult[],
+  batch: readonly SourceMessage[],
+  meaning: MeaningCheck,
+  to: string,
+): Promise<void> {
+  const sources = new Map(batch.map(({ id, source }) => [id, source]));
+  const accepted = results.flatMap((result, index) =>
+    result.status === 'accepted' ? [{ result, index, source: sources.get(result.id) ?? '' }] : [],
+  );
+  if (!accepted.length) return;
+  let verdicts: readonly (string | undefined)[];
+  try {
+    verdicts = await meaning(
+      accepted.map(({ result, source }) => ({ source, target: result.target, to })),
+    );
+  } catch (error) {
+    verdicts = accepted.map(() => `the meaning check failed: ${describeError(error)}`);
+  }
+  for (const [i, { result, index }] of accepted.entries()) {
+    const detail = verdicts[i];
+    if (!detail) continue;
+    const issue: Issue = { severity: 'review', code: 'meaning-lost', detail };
+    results[index] = { ...result, status: 'review', issues: [...result.issues, issue] };
+  }
 }
 
 /**
