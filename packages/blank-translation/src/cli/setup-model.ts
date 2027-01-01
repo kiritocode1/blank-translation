@@ -163,7 +163,8 @@ const knowsAll = ({ from, to }: { readonly from: string; readonly to: readonly s
   Effect.promise(async () => {
     const { firefoxPair } = await import('../firefox.ts');
     try {
-      return to.every((locale) => firefoxPair(from, locale) !== undefined);
+      // `--locale` can name the source language too. It needs no model.
+      return to.every((locale) => locale === from || firefoxPair(from, locale) !== undefined);
     } catch {
       // Not a locale. `init` says which one right after this.
       return false;

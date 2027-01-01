@@ -118,6 +118,10 @@ describe.skipIf(process.platform === 'win32')('the model that init chooses', () 
     expect(said).not.toContain('_API_KEY');
   });
 
+  test('this computer, also when the source language is named as a target', async () => {
+    expect((await init(undefined, ['en', 'pl'])).setup).toContain('model: localModel(),');
+  });
+
   test('the AI Gateway with its key, or when no small model knows a language', async () => {
     await writeFile(join(root, '.env.local'), 'AI_GATEWAY_API_KEY=test\n');
     const withKey = await init();
