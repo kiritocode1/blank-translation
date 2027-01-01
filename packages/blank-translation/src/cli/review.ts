@@ -13,6 +13,7 @@ import {
   runWithLog,
   targetLocales,
 } from './commands.ts';
+import { decide } from './entries.ts';
 import { LocaleFiles, Lock, Output, SourceScanner } from './services.ts';
 
 export type ReviewInput = CommandInput & {
@@ -84,7 +85,7 @@ export const review = Effect.fn('review')(function* (input: ReviewInput) {
     }
     for (const [locale, { accepted, rejected }] of plan) {
       // Only what was checked above. An entry that someone edited since stays as it is.
-      const changed = yield* files.decide(localePath(input, locale), accepted, rejected);
+      const changed = yield* files.edit(localePath(input, locale), decide(accepted, rejected));
       const lines = changed.map(
         (id) => `  changed  ${locale} "${id}" was edited while review ran, so it was left as it is`,
       );

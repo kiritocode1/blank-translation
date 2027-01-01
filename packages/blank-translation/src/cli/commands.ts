@@ -6,6 +6,7 @@ import { type BlankTranslation, termsOf } from '../config.ts';
 import type { LocaleEntry } from '../locales.ts';
 import type { FoundMessage } from '../transform/transform.ts';
 import { type Model, type TranslateResult, translateMessages } from '../translate.ts';
+import { add, remove } from './entries.ts';
 import { fromThrown, isCliError, SetupProblem } from './errors.ts';
 import { type ModelClientOptions, makeModelClient } from './model-client.ts';
 import type { Scan } from './scan.ts';
@@ -211,7 +212,7 @@ const translateLocale = Effect.fn('translateLocale')(function* (
   // A build runs only the local models. What they leave out must stay missing, or the next
   // `translate` would not send it to the hosted model.
   const laterModel = input.localOnly === true && ![config.model].flat().at(-1)?.local;
-  if (prune && unused.length) yield* files.remove(path, unused);
+  if (prune && unused.length) yield* files.edit(path, remove(unused));
 
   // The loop in translate.ts is plain code, so it saves each batch through a plain function.
   const run = Effect.runPromiseWith(yield* Effect.context<LocaleFiles | Output>());
@@ -244,7 +245,7 @@ const translateLocale = Effect.fn('translateLocale')(function* (
           return run(
             Effect.gen(function* () {
               if (count) {
-                yield* files.add(path, added);
+                yield* files.edit(path, add(added));
                 yield* Ref.update(saved, (now) =>
                   new Map(now).set(locale, (now.get(locale) ?? 0) + count),
                 );
@@ -365,7 +366,8 @@ export const prepareLocales = Effect.fn('prepareLocales')(function* (root: strin
   yield* files.makeDirectory(directory);
   // The index imports the file of every language, so each one must exist, also with --locale.
   for (const locale of config.locales) {
-    if (locale !== config.sourceLocale) yield* files.add(join(directory, `${locale}.json`), {});
+    if (locale !== config.sourceLocale)
+      yield* files.edit(join(directory, `${locale}.json`), add({}));
   }
   yield* files.write(join(directory, 'index.ts'), indexSource(config));
 });

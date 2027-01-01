@@ -10,6 +10,7 @@ import { isLoopback, TOKEN_ENV } from '../dev.ts';
 import { type ChoiceKind, type MessageNode, parseMessage, printMessage } from '../message.ts';
 import type { FoundMessage } from '../transform/transform.ts';
 import { type CommandInput, localePath, modelContext, targetLocales } from './commands.ts';
+import { set } from './entries.ts';
 import { FileFailed, isCliError } from './errors.ts';
 import { LocaleFiles, Lock, Output, SourceScanner } from './services.ts';
 
@@ -266,7 +267,10 @@ export const startEditor = Effect.fn('startEditor')(function* (input: EditorOpti
     const directory = join(root, config.directory);
     await run(
       Effect.scoped(
-        Effect.andThen(lock.hold(directory), files.set(localePath(input, locale), { [id]: entry })),
+        Effect.andThen(
+          lock.hold(directory),
+          files.edit(localePath(input, locale), set({ [id]: entry })),
+        ),
       ),
     );
     return { status: 200, body: { target, ...result, state: entry.state } };

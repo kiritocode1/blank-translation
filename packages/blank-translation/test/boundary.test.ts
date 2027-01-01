@@ -1,7 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { parseLocaleFileStrict } from '../src/cli/services.ts';
 import { parseLocaleFile } from '../src/locale-files.ts';
 
 const dist = join(import.meta.dirname, '../dist');
@@ -56,7 +55,7 @@ describe.skipIf(!existsSync(join(dist, 'cli.js')))('the Effect boundary in dist'
   });
 });
 
-describe('the two locale file readers agree', () => {
+describe('a locale file', () => {
   const entry = (state: string) => ({ source: 'Save', target: 'Speichern', state });
   test.each([
     ['an empty file', {}, true],
@@ -77,12 +76,10 @@ describe('the two locale file readers agree', () => {
         return false;
       }
     };
-    expect(accepts(parseLocaleFileStrict)).toBe(valid);
     expect(accepts(parseLocaleFile)).toBe(valid);
   });
 
-  test('broken JSON is invalid for both, with the same message', () => {
-    expect(() => parseLocaleFileStrict('{ broken', 'de.json')).toThrow('de.json is not valid JSON');
+  test('broken JSON names the file', () => {
     expect(() => parseLocaleFile('{ broken', 'de.json')).toThrow('de.json is not valid JSON');
   });
 });

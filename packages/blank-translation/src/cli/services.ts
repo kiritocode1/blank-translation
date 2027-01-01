@@ -1,12 +1,13 @@
 import { mkdir } from 'node:fs/promises';
-import { Context, Effect, Layer, Ref, Schema, type Scope, Semaphore } from 'effect';
+import { Context, Effect, Layer, Ref, type Scope } from 'effect';
 import type { BlankTranslation } from '../config.ts';
-import type { LocaleEntry } from '../locales.ts';
+import { parseLocaleFile } from '../locale-files.ts';
+import { type Edit, type Entries, printEntries } from './entries.ts';
 import {
   FileFailed,
   fromLocaleFile,
   fromThrown,
-  LocaleFileInvalid,
+  type LocaleFileInvalid,
   LockHeld,
   SetupProblem,
   type Untranslatable,
@@ -51,37 +52,6 @@ export class Output extends Context.Service<
 
 // ---- LocaleFiles ----
 
-const LocaleEntrySchema = Schema.StructWithRest(
-  Schema.Struct({
-    source: Schema.String,
-    target: Schema.String,
-    state: Schema.Literals(['accepted', 'review']),
-  }),
-  // A team can add fields, such as a note. They stay in the file.
-  [Schema.Record(Schema.String, Schema.Unknown)],
-);
-const decodeLocaleFile = Schema.decodeUnknownSync(Schema.Record(Schema.String, LocaleEntrySchema));
-
-/**
- * Reads a locale file for the command. Stricter in what it reports than the bundler's `parseLocaleFile`:
- * the message names the key and the field. A test feeds both the same files, so they agree on what is valid.
- */
-export function parseLocaleFileStrict(content: string, path: string): Record<string, LocaleEntry> {
-  let value: unknown;
-  try {
-    value = JSON.parse(content);
-  } catch (error) {
-    throw new LocaleFileInvalid({
-      message: `${path} is not valid JSON: ${(error as Error).message}`,
-    });
-  }
-  try {
-    return decodeLocaleFile(value) as Record<string, LocaleEntry>;
-  } catch (issue) {
-    throw new LocaleFileInvalid({ message: `${path}: ${String(issue)}` });
-  }
-}
-
 type LocaleFileError = LocaleFileInvalid | FileFailed;
 
 /** The locale files and the generated index. Saves to one file run one at a time. */
@@ -89,28 +59,12 @@ export class LocaleFiles extends Context.Service<
   LocaleFiles,
   {
     /** The entries of a locale file, or none when it does not exist yet. */
-    readonly read: (path: string) => Effect.Effect<Record<string, LocaleEntry>, LocaleFileError>;
-    /** Adds entries. An entry that is already in the file always wins. */
-    readonly add: (
+    readonly read: (path: string) => Effect.Effect<Entries, LocaleFileError>;
+    /** Saves one change from `entries.ts`, such as `add(...)`, and succeeds with its answer. */
+    readonly edit: <Answer>(
       path: string,
-      entries: Readonly<Record<string, LocaleEntry>>,
-    ) => Effect.Effect<void, LocaleFileError>;
-    /** Replaces entries. A person's edit in the editor wins over the file. Extra fields stay. */
-    readonly set: (
-      path: string,
-      entries: Readonly<Record<string, LocaleEntry>>,
-    ) => Effect.Effect<void, LocaleFileError>;
-    readonly accept: (path: string, ids: readonly string[]) => Effect.Effect<void, LocaleFileError>;
-    /**
-     * Approves and deletes entries that still have the source, target and state the caller checked.
-     * Succeeds with the keys it left alone, because a person changed them in between.
-     */
-    readonly decide: (
-      path: string,
-      accepted: Readonly<Record<string, LocaleEntry>>,
-      rejected: Readonly<Record<string, LocaleEntry>>,
-    ) => Effect.Effect<string[], LocaleFileError>;
-    readonly remove: (path: string, ids: readonly string[]) => Effect.Effect<void, LocaleFileError>;
+      change: Edit<Answer>,
+    ) => Effect.Effect<Answer, LocaleFileError>;
     /** Writes a file in one step, and only when its content changes. */
     readonly write: (path: string, content: string) => Effect.Effect<void, FileFailed>;
     readonly makeDirectory: (path: string) => Effect.Effect<void, FileFailed>;
@@ -122,7 +76,7 @@ export class LocaleFiles extends Context.Service<
     const storeOf = (path: string) => {
       let store = stores.get(path);
       if (!store) {
-        store = new LocaleStore(path, parseLocaleFileStrict);
+        store = new LocaleStore(path);
         stores.set(path, store);
       }
       return store;
@@ -136,11 +90,7 @@ export class LocaleFiles extends Context.Service<
       }).pipe(Effect.asVoid);
     return {
       read: (path) => use(path, (store) => store.read()),
-      add: (path, entries) => use(path, (store) => store.add(entries)),
-      set: (path, entries) => use(path, (store) => store.set(entries)),
-      accept: (path, ids) => use(path, (store) => store.accept(ids)),
-      decide: (path, accepted, rejected) => use(path, (store) => store.decide(accepted, rejected)),
-      remove: (path, ids) => use(path, (store) => store.remove(ids)),
+      edit: (path, change) => use(path, (store) => store.edit(change)),
       write: (path, content) => io(() => writeIfChanged(path, content)),
       makeDirectory: (path) => io(() => mkdir(path, { recursive: true })),
     };
@@ -148,83 +98,26 @@ export class LocaleFiles extends Context.Service<
 
   /** Files as text in a map, keyed by path. For tests of what a command saves. */
   static readonly memory = (files: Map<string, string>) =>
-    Layer.effect(
-      LocaleFiles,
-      Effect.gen(function* () {
-        const saving = yield* Semaphore.make(1);
-        const read = (path: string) =>
+    Layer.sync(LocaleFiles, () => {
+      const read = (path: string) => {
+        const content = files.get(path);
+        return content === undefined ? {} : parseLocaleFile(content, path);
+      };
+      return {
+        read: (path) => Effect.try({ try: () => read(path), catch: fromLocaleFile }),
+        edit: (path, change) =>
           Effect.try({
             try: () => {
-              const content = files.get(path);
-              return content === undefined ? {} : parseLocaleFileStrict(content, path);
+              const [answer, entries] = change(read(path));
+              files.set(path, printEntries(entries));
+              return answer;
             },
             catch: fromLocaleFile,
-          });
-        const change = (
-          path: string,
-          next: (entries: Record<string, LocaleEntry>) => Record<string, LocaleEntry>,
-        ) =>
-          Effect.gen(function* () {
-            const entries = next(yield* read(path));
-            const sorted = Object.fromEntries(
-              Object.entries(entries).sort(([a], [b]) => (a < b ? -1 : 1)),
-            );
-            files.set(path, `${JSON.stringify(sorted, null, 2)}\n`);
-          }).pipe(Semaphore.withPermit(saving));
-        return {
-          read,
-          add: (path, added) => change(path, (entries) => ({ ...added, ...entries })),
-          set: (path, changed) =>
-            change(path, (entries) => {
-              const next = { ...entries };
-              for (const [id, entry] of Object.entries(changed))
-                next[id] = { ...entries[id], ...entry };
-              return next;
-            }),
-          accept: (path, ids) =>
-            change(path, (entries) =>
-              Object.fromEntries(
-                Object.entries(entries).map(([id, e]) => [
-                  id,
-                  ids.includes(id) ? { ...e, state: 'accepted' as const } : e,
-                ]),
-              ),
-            ),
-          decide: (path, accepted, rejected) =>
-            Effect.gen(function* () {
-              const changed: string[] = [];
-              yield* change(path, (entries) => {
-                const same = (id: string, checked: LocaleEntry) => {
-                  const now = Object.hasOwn(entries, id) ? entries[id] : undefined;
-                  return (
-                    now?.source === checked.source &&
-                    now.target === checked.target &&
-                    now.state === checked.state
-                  );
-                };
-                const next = { ...entries };
-                for (const [id, checked] of Object.entries(accepted)) {
-                  if (same(id, checked))
-                    next[id] = { ...entries[id], ...checked, state: 'accepted' };
-                  else changed.push(id);
-                }
-                for (const [id, checked] of Object.entries(rejected)) {
-                  if (same(id, checked)) delete next[id];
-                  else changed.push(id);
-                }
-                return next;
-              });
-              return changed;
-            }),
-          remove: (path, ids) =>
-            change(path, (entries) =>
-              Object.fromEntries(Object.entries(entries).filter(([id]) => !ids.includes(id))),
-            ),
-          write: (path, content) => Effect.sync(() => void files.set(path, content)),
-          makeDirectory: () => Effect.void,
-        };
-      }),
-    );
+          }),
+        write: (path, content) => Effect.sync(() => void files.set(path, content)),
+        makeDirectory: () => Effect.void,
+      };
+    });
 }
 
 // ---- Lock ----
