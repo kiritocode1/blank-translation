@@ -50,7 +50,12 @@ test('a save in the editor keeps the page and shows the new words', async ({ pag
   const original = await readFile(file, 'utf8');
   await page.goto('/');
   await page.getByRole('button', { name: 'Polski' }).click();
+  const other = await page.context().newPage();
+  await other.goto('/');
+  await other.getByRole('button', { name: 'Polski' }).click();
+  await expect(other.getByRole('button', { name: 'Odbierz' }).first()).toBeVisible();
   const loads: string[] = [];
+  other.on('load', () => loads.push('load of the other tab'));
   page.on('load', () => loads.push('load'));
   try {
     const editor = page.locator('[data-blank-translation-editor]');
@@ -66,9 +71,12 @@ test('a save in the editor keeps the page and shows the new words', async ({ pag
     await page.waitForTimeout(1000);
     await expect(page.getByRole('button', { name: 'Pobierz' }).first()).toBeVisible();
     await expect(page.locator('h1')).toHaveText('Dzień dobry, Ada');
+    await expect(other.getByRole('button', { name: 'Pobierz' }).first()).toBeVisible();
+    await expect(other.locator('h1')).toHaveText('Dzień dobry, Ada');
     expect(loads).toEqual([]);
     expect(problems).toEqual([]);
   } finally {
+    await other.close();
     await replaceFile(file, original);
   }
   // That was an edit by hand, which reloads the page into its first language.

@@ -1,11 +1,11 @@
 // A text page, in the place and the look of the machine page of glimse (MIT, github.com/Smintfy/glimse,
 // packages/glimse/src/components/machine-page.tsx): tabs over a body, notes in the body, and a footer.
 
-import { showDraft, showSaved } from 'blank-translation/react/marker';
+import { showDraft } from 'blank-translation/react/marker';
 import type { ReactNode } from 'react';
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { Case, Issue, State, TextEntry } from '../data';
-import { ISSUES, keepsLoadedWords, request } from '../data';
+import { ISSUES, request, shareSaved } from '../data';
 import type { Tab } from '../utils/model';
 import { isApple } from '../utils/shortcut';
 import { InfoIcon, WarnIcon } from './icons';
@@ -136,9 +136,11 @@ export function TextPage({
     }
 
     // A text that waits for review shows its source, as it will after a reload.
-    if (keepsLoadedWords()) {
-      showSaved({ locale, text: text.id }, approve ? answer.data.target : text.source);
-    }
+    shareSaved({
+      locale,
+      text: text.id,
+      message: approve ? answer.data.target : text.source,
+    });
 
     setStatus(approve ? 'Approved.' : 'Saved for later.');
     onSaved(approve);

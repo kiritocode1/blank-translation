@@ -4,7 +4,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { TextEntry } from '../data';
-import { needsPerson, useEditorState, usePageTexts } from '../data';
+import { needsPerson, useEditorState, usePageTexts, useSavesElsewhere } from '../data';
 import { useInputKind } from '../hooks/use-input-kind';
 import { useIsomorphicLayoutEffect } from '../hooks/use-isomorphic-layout-effect';
 import { useLatest } from '../hooks/use-latest';
@@ -57,6 +57,7 @@ export function Overlay(props: OverlayProps): ReactNode {
   const panelId = useId();
 
   const { loaded, reload } = useEditorState(locale, isSource);
+  useSavesElsewhere(reload);
   const state = loaded.kind === 'ready' ? loaded.state : undefined;
   const entries = usePageTexts(state, reload);
   const toCheck = entries.filter(needsPerson).length;
