@@ -1,0 +1,5 @@
+{
+  "engine": "opus-mt",
+  "language": "pl",
+  "unavailable": "Opus-MT has no model from en to pl, or it could not be downloaded: Unauthorized access to file: \"https://huggingface.co/Xenova/opus-mt-en-pl/resolve/main/config.json\"."
+}

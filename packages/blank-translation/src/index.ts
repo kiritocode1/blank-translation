@@ -18,6 +18,7 @@ export {
 } from './locales.ts';
 export { type ChoiceKind, type MessageNode, parseMessage } from './message.ts';
 export type {
+  MeaningCheck,
   Model,
   ModelMessage,
   ModelRequest,

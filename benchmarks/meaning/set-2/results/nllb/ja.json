@@ -1,0 +1,706 @@
+{
+  "engine": "nllb",
+  "language": "ja",
+  "pairs": [
+    {
+      "id": "negation-carry-on-included",
+      "kind": "negation",
+      "source": "A carry-on bag is included in your fare.",
+      "right": "手袋は,あなたの料金に含まれています.",
+      "wrong": "手袋は,あなたの料金には含まれていません."
+    },
+    {
+      "id": "negation-lights-off-when-away",
+      "kind": "negation",
+      "source": "The lights in every room will turn off automatically when the last person leaves the house.",
+      "right": "部屋の灯りは,最後の人が家を出るときに自動的に消える.",
+      "wrong": "部屋の灯りは,最後の人が家を出るときに自動的に消えない."
+    },
+    {
+      "id": "negation-exam-resume",
+      "kind": "negation",
+      "source": "You can leave the exam and come back to it later. Your answers are saved as you go.",
+      "right": "試験を辞めて 後で戻れる 答えが保存されます",
+      "wrong": "試験を出て後で戻るわけにはいかない. 答えが保存されます"
+    },
+    {
+      "id": "negation-application-fee-refund",
+      "kind": "negation",
+      "source": "The application fee can be refunded if your request is turned down.",
+      "right": "申請料金は,申請が拒否された場合,返還可能です.",
+      "wrong": "申請料金は返却できない場合"
+    },
+    {
+      "id": "negation-read-receipts",
+      "kind": "negation",
+      "source": "Other people can see when you have read their messages.",
+      "right": "メッセージを読んだら 他の人がわかる",
+      "wrong": "他の人はあなたが彼らのメッセージを読んだときを見ることができない."
+    },
+    {
+      "id": "negation-game-progress-saved",
+      "kind": "negation",
+      "source": "Your progress is saved when you quit the game.",
+      "right": "試合を終了すると 進歩が保存されます",
+      "wrong": "試合を辞めたら 進歩は保存されない"
+    },
+    {
+      "id": "negation-dental-cover",
+      "kind": "negation",
+      "source": "This plan covers dental treatment.",
+      "right": "このプランは歯科治療をカバーする.",
+      "wrong": "このプランは歯科治療を対象にしていません."
+    },
+    {
+      "id": "negation-never-share-workouts",
+      "kind": "negation",
+      "source": "We never share your workout data with advertisers.",
+      "right": "運動データについては 広告主と 共有しません",
+      "wrong": "運動データも広告主と共有します"
+    },
+    {
+      "id": "negation-delete-invoice-payments",
+      "kind": "negation",
+      "source": "Deleting this invoice also deletes the payments recorded against it. Export the payment history first if you need to keep it.",
+      "right": "この請求書を削除すると,請求書に対して記録された支払いが削除されます. 支払履歴を最初に出口してください",
+      "wrong": "この請求書を削除すると,その請求書に記録された支払いは削除されません. 支払履歴を最初に出口してください"
+    },
+    {
+      "id": "negation-late-cancellation-fee",
+      "kind": "negation",
+      "source": "You will be charged a fee if you cancel less than a day before your appointment.",
+      "right": "予約日より1日以内にキャンセルした場合,手数料が請求されます.",
+      "wrong": "予約日以内にキャンセルした場合,手数料は請求されません."
+    },
+    {
+      "id": "negation-offline-maps",
+      "kind": "negation",
+      "source": "Downloaded maps work without a signal, so you can still find your way when you are travelling abroad without a data plan.",
+      "right": "ダウンロードされた地図は信号なしで動作します. データを計画せずに海外旅行する際には,まだ自分の道を見つけることができます.",
+      "wrong": "ダウンロードされた地図は信号なしで動作しませんので,海外旅行の際に自分の道を把握するためにデータプランが必要です."
+    },
+    {
+      "id": "opposite-dial-raises-temperature",
+      "kind": "opposite",
+      "source": "Turning the dial to the right raises the temperature.",
+      "right": "ダイヤルを右に回すと温度が上昇します",
+      "wrong": "ダイヤルを右に回すと温度が下がります"
+    },
+    {
+      "id": "opposite-door-locks-at-night",
+      "kind": "opposite",
+      "source": "The front door will lock automatically at night.",
+      "right": "夜には玄関が自動的にロックされます.",
+      "wrong": "夜には玄関が自動的に開きます."
+    },
+    {
+      "id": "opposite-group-notifications-off",
+      "kind": "opposite",
+      "source": "Notifications for this group are turned off.",
+      "right": "このグループへの通知は消されます",
+      "wrong": "このグループへの通知が起動します"
+    },
+    {
+      "id": "opposite-quiz-passed",
+      "kind": "opposite",
+      "source": "You passed the quiz.",
+      "right": "テストを合格した",
+      "wrong": "テストに失敗した"
+    },
+    {
+      "id": "opposite-claim-approved",
+      "kind": "opposite",
+      "source": "Your claim has been approved. We will write to you to explain the next steps.",
+      "right": "あなたの主張は承認されました 次のステップを説明するために手紙を書きます.",
+      "wrong": "あなたの主張は拒否されました 次のステップを説明するために手紙を書きます."
+    },
+    {
+      "id": "opposite-enemies-stronger",
+      "kind": "opposite",
+      "source": "Enemies get stronger each time you lose a round.",
+      "right": "敵は,ラウンドを負けたたびに強くなってきます.",
+      "wrong": "敵は,ラウンドを負けたたびに弱くなる."
+    },
+    {
+      "id": "opposite-resting-heart-rate",
+      "kind": "opposite",
+      "source": "Your resting heart rate went up this week. This can happen when you sleep less or feel unwell.",
+      "right": "休息心拍数は 今週も上がった 睡眠不足や不調な気分で 起きることがあります",
+      "wrong": "休息心拍数は 今週下がった 睡眠不足や不調な気分で 起きることがあります"
+    },
+    {
+      "id": "opposite-price-dropped",
+      "kind": "opposite",
+      "source": "The price of this item has dropped since you added it to your basket.",
+      "right": "この商品の価格はあなたがそれをあなたのバスケットに追加してから下がった.",
+      "wrong": "この商品の価格はあなたがそれをあなたのバスケットに追加してから上昇しました."
+    },
+    {
+      "id": "opposite-show-location",
+      "kind": "opposite",
+      "source": "Switching this on will show your location to everyone in the group while you are sharing a trip, including people you have not met.",
+      "right": "この電源を入れると 旅中に 知らない人達も 集まる人達にも 位置が表示されます",
+      "wrong": "この電源を入れると 旅中に 知らない人達も 仲間から 隠すことができます"
+    },
+    {
+      "id": "opposite-tax-refund-owe",
+      "kind": "opposite",
+      "source": "Based on what you have entered so far, you are likely to get money back from the tax office this year.",
+      "right": "今までの入荷を考慮すると,今年税務局から返済される可能性が高い.",
+      "wrong": "今までの記録からすれば 今年も税務局に借金があるでしょう"
+    },
+    {
+      "id": "opposite-seat-upgraded",
+      "kind": "opposite",
+      "source": "Your seat has been upgraded to a larger cabin at no extra cost, and your new boarding pass is ready to download.",
+      "right": "座席は追加費用なしで 大きなカビンに 更新され 新しい登機カードはダウンロード準備が整っています",
+      "wrong": "座席は追加費用なしで 小さいカバンに 降格され 新しい登機カードはダウンロード準備が整っています"
+    },
+    {
+      "id": "opposite-dark-mode-sunset",
+      "kind": "opposite",
+      "source": "Dark mode will switch on automatically at sunset and stay on until the morning, wherever you are in the world.",
+      "right": "暗黒モードは夕暮れに自動的にオンになり 朝までオンになります",
+      "wrong": "暗黒モードは夕暮れに自動的にオフになり 世界中でどこにいても 朝までオフになります"
+    },
+    {
+      "id": "time-delivery-tuesday",
+      "kind": "time",
+      "source": "Your order will arrive on Tuesday.",
+      "right": "注文は火曜日に到着します.",
+      "wrong": "注文は木曜日に到着します."
+    },
+    {
+      "id": "time-essay-before-lesson",
+      "kind": "time",
+      "source": "Submit your essay before the lesson starts.",
+      "right": "授業が始まる前に論文を提出してください.",
+      "wrong": "授業が始まる後,論文を提出してください."
+    },
+    {
+      "id": "time-check-in-opens",
+      "kind": "time",
+      "source": "Online check-in opens the day before your flight. You will need your booking reference and passport.",
+      "right": "オンラインチェックインはフライト前の日開きます. 予約の参考書とパスポートが必要です",
+      "wrong": "オンラインチェックインは 飛行機の朝から始まります 予約の参考書とパスポートが必要です"
+    },
+    {
+      "id": "time-heating-then-water",
+      "kind": "time",
+      "source": "When you tap the boost button, the heating turns on first, and then the hot water starts to warm up a little later.",
+      "right": "熱水は少し後から暖かくなってきます.",
+      "wrong": "熱水は最初に暖かくなって 暖房が少し後になって オンになります"
+    },
+    {
+      "id": "time-cover-starts-on-payment",
+      "kind": "time",
+      "source": "Your cover starts on the day you pay, not the day you apply.",
+      "right": "保険料は 支払いの日から始まります",
+      "wrong": "申請日から 保険料が開始されます"
+    },
+    {
+      "id": "time-winter-event-ends",
+      "kind": "time",
+      "source": "The winter event ends this weekend. Collect your rewards before it closes.",
+      "right": "この週末に冬のイベントが終わります. 休業前に報酬を集めろ",
+      "wrong": "来週末には冬のイベントが終わります. 休業前に報酬を集めろ"
+    },
+    {
+      "id": "time-stretch-reminder-morning",
+      "kind": "time",
+      "source": "We will remind you to stretch every morning.",
+      "right": "毎朝ストレッチを思い出させる",
+      "wrong": "毎晩ストレッチを思い出させる"
+    },
+    {
+      "id": "time-messages-disappear-week",
+      "kind": "time",
+      "source": "Messages in this chat disappear after a week, so save anything you want to keep before then.",
+      "right": "このチャットでメッセージは 1週間後に消えるので それまでに保存したいものを保存してください",
+      "wrong": "このチャットの中のメッセージは 一日後に消えるので その前に保存したいものを保存してください"
+    },
+    {
+      "id": "time-tax-return-due",
+      "kind": "time",
+      "source": "Your tax return is due at the end of the month. Late returns may be charged a penalty.",
+      "right": "税報は月末に納税される. 遅返しには罰金が課せられる.",
+      "wrong": "年末に納税申告が決まる. 遅返しには罰金が課せられる."
+    },
+    {
+      "id": "time-passport-processing-weeks",
+      "kind": "time",
+      "source": "Renew your passport well before it expires, because processing can take several weeks during busy periods.",
+      "right": "満期までにパスポートを更新してください. 忙しい時期では,処理が数週間かかるからです.",
+      "wrong": "履歴書が期限切れ前に 更新してください. 忙しい時期では,手続きが数ヶ月かかる可能性があります."
+    },
+    {
+      "id": "time-sale-starts-tomorrow",
+      "kind": "time",
+      "source": "The sale starts tomorrow at midnight.",
+      "right": "販売は明日午夜から始まります.",
+      "wrong": "売り上げは今夜中夜から始まる."
+    },
+    {
+      "id": "quantity-all-lights",
+      "kind": "quantity",
+      "source": "This will turn off all the lights in the house.",
+      "right": "これは家のすべての光を消す.",
+      "wrong": "これは家のほとんどを消す."
+    },
+    {
+      "id": "quantity-password-at-least",
+      "kind": "quantity",
+      "source": "Your password must be at least 8 characters long.",
+      "right": "パスワードは少なくとも8文字でなければならない.",
+      "wrong": "パスワードは最大8文字でなければならない."
+    },
+    {
+      "id": "quantity-walked-more",
+      "kind": "quantity",
+      "source": "You walked more this week than last week. Your weekly summary is ready.",
+      "right": "今週は先週よりも歩いてきた. 週刊要約は準備済みです",
+      "wrong": "今週は先週よりも歩いてこなかった. 週刊要約は準備済みです"
+    },
+    {
+      "id": "quantity-every-lesson-quiz",
+      "kind": "quantity",
+      "source": "Every lesson in this course ends with a short quiz that counts towards your final grade.",
+      "right": "このコースのレッスンのすべてが 短いテストで終わります",
+      "wrong": "このコースの授業のいくつかは テストで終わります"
+    },
+    {
+      "id": "quantity-few-seats-left",
+      "kind": "quantity",
+      "source": "Only a few seats are left at this price.",
+      "right": "この価格でわずか数席が残っている.",
+      "wrong": "この値段で多くの席が残っています."
+    },
+    {
+      "id": "quantity-full-cost-repairs",
+      "kind": "quantity",
+      "source": "Once you have paid your excess, we will pay the full cost of the repairs to your home.",
+      "right": "余額を支払った後,私たちはあなたの家の修理の全額を支払う.",
+      "wrong": "余額を支払った後,家修理の費用の一部を支払う."
+    },
+    {
+      "id": "quantity-discount-both-items",
+      "kind": "quantity",
+      "source": "The discount applies to both items in your basket.",
+      "right": "割引はカート内の2つの物件に適用されます.",
+      "wrong": "割引は,あなたのバスケットの物品の1つに適用されます."
+    },
+    {
+      "id": "quantity-lose-half-coins",
+      "kind": "quantity",
+      "source": "If you are defeated, you lose half of your coins. Spend them at the shop before the boss fight.",
+      "right": "負けたら,コインの半分を失う. 店長との喧嘩の前に店で使う",
+      "wrong": "負けたら,コインを全て失う. 店長との喧嘩の前に店で使う"
+    },
+    {
+      "id": "quantity-all-expenses-receipts",
+      "kind": "quantity",
+      "source": "All the expenses in this report have a receipt attached. You can submit it for approval now.",
+      "right": "このレポートの全ての支出には 領収書が付いています 承認を申し出ることができます",
+      "wrong": "このレポートの支出の一部には領収書が付いている. 承認を申し出ることができます"
+    },
+    {
+      "id": "quantity-most-data-used",
+      "kind": "quantity",
+      "source": "You have used most of your mobile data for this month. Your allowance resets on the first day of next month.",
+      "right": "この月,あなたの携帯電話のデータをほとんど使った. 給与は来月最初の日に再設定されます",
+      "wrong": "この月,携帯電話のデータを使っていない. 給与は来月最初の日に再設定されます"
+    },
+    {
+      "id": "quantity-more-than-one-proof",
+      "kind": "quantity",
+      "source": "You need to bring more than one proof of address to your appointment at the local office.",
+      "right": "地元の事務所での予約にアドレス証明を1つ以上持っていなければなりません.",
+      "wrong": "地元の事務所での 予約に住所証明証を一つだけ持ってきて下さい."
+    },
+    {
+      "id": "condition-left-at-door-unless",
+      "kind": "condition",
+      "source": "Your parcel will be left at the door unless you ask for a signature.",
+      "right": "署名を頼まない限り パッケージはドアに残されます",
+      "wrong": "署名を頼むならパックがドアに残される"
+    },
+    {
+      "id": "condition-camera-only-when-away",
+      "kind": "condition",
+      "source": "The indoor camera records only when nobody is at home.",
+      "right": "室内カメラは誰もいないときにしか記録しません",
+      "wrong": "室内カメラは誰かが家にいる時でも記録します"
+    },
+    {
+      "id": "condition-refund-if-delayed",
+      "kind": "condition",
+      "source": "You can get a refund if your flight is delayed by more than three hours.",
+      "right": "飛行機が3時間以上遅れた場合,返金を受けることができます.",
+      "wrong": "飛行機が3時間以上遅れてない限り 返済できます."
+    },
+    {
+      "id": "condition-retake-if-fail",
+      "kind": "condition",
+      "source": "You can retake the test if you fail it. Your highest score will be recorded.",
+      "right": "失敗したらテストを繰り返すことができます. 最高のスコアが記録される",
+      "wrong": "合格してもテストを繰り返すことができます. 最高のスコアが記録される"
+    },
+    {
+      "id": "condition-theft-parked-street",
+      "kind": "condition",
+      "source": "Theft from your car is covered even when it is parked on the street overnight, as long as the doors were locked.",
+      "right": "車の盗難は 道路に泊まった場合でも 鍵が閉まれば 隠れられる",
+      "wrong": "車の盗難は 道路に泊まった時のみ 保証されます 扉が鍵を閉ざされた限りです"
+    },
+    {
+      "id": "condition-keep-items-leave-early",
+      "kind": "condition",
+      "source": "You keep your items if you leave the match early.",
+      "right": "試合を早く出かけたら物品を保管する",
+      "wrong": "試合を早く出てくなければ 持ち物を持っておいてくれ"
+    },
+    {
+      "id": "condition-rest-days-streak",
+      "kind": "condition",
+      "source": "Rest days count towards your streak only if you plan them in advance.",
+      "right": "休憩日は,事前に計画した場合にのみ,あなたの順番に数えられます.",
+      "wrong": "休日の日は,事前に計画しない限り,あなたの順番に数えられます."
+    },
+    {
+      "id": "condition-late-fees-reminders",
+      "kind": "condition",
+      "source": "Late fees are added to overdue invoices automatically unless you turn off reminders for this customer. You can change this at any time.",
+      "right": "遅延料金は,この顧客に 提醒を消さない限り,自動的に遅延請求に追加されます. いつでも変えられる.",
+      "wrong": "遅延料金は,この顧客に提醒を消す場合は自動的に遅延請求に追加されます. いつでも変えられる."
+    },
+    {
+      "id": "condition-postal-vote-abroad",
+      "kind": "condition",
+      "source": "You can vote by post if you are living abroad on election day.",
+      "right": "選挙日に海外に住んでいる場合は郵便で投票できます.",
+      "wrong": "選挙日に海外に住んでいない限り,郵便で投票できます."
+    },
+    {
+      "id": "condition-charged-when-accepted",
+      "kind": "condition",
+      "source": "You will be charged only when the seller accepts your offer.",
+      "right": "売り手はあなたの申し出を受け入れるときにのみ請求されます.",
+      "wrong": "売り手はあなたの申し出を受け入れないかどうかにかかって請求されます."
+    },
+    {
+      "id": "condition-ring-silent-mode",
+      "kind": "condition",
+      "source": "Calls from this contact will ring even when your phone is on silent. You can change this in the contact settings.",
+      "right": "この連絡先から電話が鳴る 携帯が 音が止まった時でも 連絡先の設定で変更できます.",
+      "wrong": "この連絡先から電話が鳴るのは 電話が鳴らない時だけです 連絡先の設定で変更できます."
+    },
+    {
+      "id": "modality-must-bring-id",
+      "kind": "modality",
+      "source": "You must bring photo identification to the test centre.",
+      "right": "検査センターに写真の身分証明書を持って行かなければならない.",
+      "wrong": "試験センターに写真の身分証明書を持って行けます."
+    },
+    {
+      "id": "modality-children-must-travel-adult",
+      "kind": "modality",
+      "source": "Children under the age limit must travel with an adult for the whole journey, including any connecting trains.",
+      "right": "歳制限未満の子どもは,接続列車を含む旅の全期間,成人と共に移動しなければならない.",
+      "wrong": "年齢制限未満の子どもは,接続列車を含む旅の全期間,成人と共に旅行することができます."
+    },
+    {
+      "id": "modality-should-back-up",
+      "kind": "modality",
+      "source": "You should back up your phone before installing the update.",
+      "right": "更新プログラムをインストールする前に,電話をバックアップしてください.",
+      "wrong": "更新プログラムをインストールする前に電話をバックアップする必要があります."
+    },
+    {
+      "id": "modality-report-to-police",
+      "kind": "modality",
+      "source": "You should report the accident to the police as well as to us. It can help if the other driver disputes what happened.",
+      "right": "事故を警察に報告すべきだ. 運転手が 事件を疑うなら 助かる",
+      "wrong": "事故を警察に報告し,我々にも報告しなければならない. 運転手が 事件を疑うなら 助かる"
+    },
+    {
+      "id": "modality-may-choose-reward",
+      "kind": "modality",
+      "source": "Each player may choose one reward from the chest.",
+      "right": "各プレイヤーは 箱から賞金を選ぶことができます",
+      "wrong": "各プレイヤーは 箱から賞金を選ぶ必要があります"
+    },
+    {
+      "id": "modality-might-feel-sore",
+      "kind": "modality",
+      "source": "You might feel sore for a day or two after this workout. This is normal and should pass on its own.",
+      "right": "運動後も一日か二日 痛みを感じるかもしれません これは正常で 自動的に 過ぎていくべきです",
+      "wrong": "このトレーニング後,1日か2日ほど 痛みを感じるでしょう これは正常で 自動的に 過ぎていくべきです"
+    },
+    {
+      "id": "modality-receipts-must-attach",
+      "kind": "modality",
+      "source": "Receipts must be attached to any expense claim over the limit set by your company.",
+      "right": "領収は,あなたの会社によって設定された制限を超えた費用請求に付与する必要があります.",
+      "wrong": "領収は,あなたの会社によって設定された制限を超えた費用請求に添付されることがあります."
+    },
+    {
+      "id": "modality-door-may-not-lock",
+      "kind": "modality",
+      "source": "The door may not lock if the battery is low.",
+      "right": "バッテリーが低ければドアがロックできない.",
+      "wrong": "バッテリーが減っているとドアがロックしない."
+    },
+    {
+      "id": "modality-must-report-address",
+      "kind": "modality",
+      "source": "You must tell us within a month if your address changes. You could be fined if you do not.",
+      "right": "住所変更があったら1ヶ月以内に知らせる必要があります. 罰金を受けられる",
+      "wrong": "住所が変われば1ヶ月以内に知らせるべきだ. 罰金を受けられる"
+    },
+    {
+      "id": "modality-marks-may-be-reduced",
+      "kind": "modality",
+      "source": "Students can hand in work late if their teacher agrees, but marks may be reduced depending on how late it is.",
+      "right": "教師が同意すれば生徒は遅くまで仕事に出席できるが,その時間が遅くなると 成績が減る可能性があります.",
+      "wrong": "教師が同意すれば生徒は遅くまで仕事に出席できますが,その時間が遅くなれば,成績は減ります."
+    },
+    {
+      "id": "modality-can-collect-locker",
+      "kind": "modality",
+      "source": "This item can be collected from a locker near you.",
+      "right": "この物事はあなたの近くのロッカーから取り上げることができます.",
+      "wrong": "この物事はあなたの近くのロッカーから取られなければなりません"
+    },
+    {
+      "id": "dropped-visa-required",
+      "kind": "dropped",
+      "source": "Check that your passport is valid. Some countries also require a visa, which you must get before you travel.",
+      "right": "パスポートが有効かどうかを確認してください. 旅行する前にビザを取得する必要があります.",
+      "wrong": "パスポートが有効かどうかを確認してください."
+    },
+    {
+      "id": "dropped-reset-hub",
+      "kind": "dropped",
+      "source": "Resetting the hub removes all your devices. You will need to add each one again.",
+      "right": "ハブをリセットすると デバイスが全て削除されます 再び各数を追加する必要があります.",
+      "wrong": "ハブをリセットすると デバイスが全て削除されます"
+    },
+    {
+      "id": "dropped-teacher-shares-answers",
+      "kind": "dropped",
+      "source": "Your teacher can see your answers once you submit, and they may share them with the rest of the class.",
+      "right": "教師 は,あなたが 提出 する 答え を 見 て,クラス の 他 人 と 共有 する こと が でき ます.",
+      "wrong": "教師は答えを見ることができます"
+    },
+    {
+      "id": "dropped-preorder-cancel",
+      "kind": "dropped",
+      "source": "Pre-orders are charged today. If the item is delayed, you can cancel for a full refund.",
+      "right": "予約は今日で 商品が遅刻した場合,完全返済をキャンセルできます.",
+      "wrong": "予約は今日で"
+    },
+    {
+      "id": "dropped-bring-photo",
+      "kind": "dropped",
+      "source": "Bring your old licence to the appointment, along with a recent photo of yourself.",
+      "right": "予約に古い免許証と 最近の写真を持ってきて",
+      "wrong": "予約に古い免許証を持って来なさい"
+    },
+    {
+      "id": "dropped-not-against-loss",
+      "kind": "dropped",
+      "source": "This policy covers your phone against theft and accidental damage, but not against loss.",
+      "right": "このポリシーでは盗難や事故による損害を防げるが,損失を防げるものではありません.",
+      "wrong": "このポリシーでは盗難や事故による損害を防げる."
+    },
+    {
+      "id": "dropped-progress-not-carried",
+      "kind": "dropped",
+      "source": "Buying this pack unlocks the new characters. Progress from the free version is not carried over.",
+      "right": "このパックを買えば 新しいキャラクターが開く 免費版からの進歩は 進行していません",
+      "wrong": "このパックを買えば 新しいキャラクターが開く"
+    },
+    {
+      "id": "dropped-chest-pain",
+      "kind": "dropped",
+      "source": "Drink water during the session. If you feel chest pain, stop and get medical help.",
+      "right": "セッション中に水を飲む. 胸痛を感じると 止まって 医療を頼む",
+      "wrong": "セッション中に水を飲む."
+    },
+    {
+      "id": "dropped-other-person-keeps-copy",
+      "kind": "dropped",
+      "source": "Deleting this chat removes it from your phone only. The other person will still have a copy.",
+      "right": "このチャットを削除すると 携帯から削除されます 副本は他人に残る",
+      "wrong": "このチャットを削除すると 携帯から削除されます"
+    },
+    {
+      "id": "dropped-refunds-left-out",
+      "kind": "dropped",
+      "source": "This report includes all paid invoices for the quarter, but it leaves out any refunds you issued in the same period.",
+      "right": "このレポートには,四半期に支払われたすべての請求書が含まれていますが,同期間に発行された返済を省略しています.",
+      "wrong": "このレポートには,四半期に支払われたすべての請求書が含まれています."
+    },
+    {
+      "id": "dropped-weekends-not-working-days",
+      "kind": "dropped",
+      "source": "Transfers made after the cut-off time are processed on the next working day, and weekends do not count as working days.",
+      "right": "切断時間後に行われた転送は次の営業日に処理され,週末は営業日として数えられません.",
+      "wrong": "切断時間後に送金する場合は次の営業日に処理されます."
+    },
+    {
+      "id": "roles-friend-invited-you",
+      "kind": "roles",
+      "source": "Your friend invited you to the group.",
+      "right": "あなたの友人はあなたをグループに招待した.",
+      "wrong": "友達を集めてくれた"
+    },
+    {
+      "id": "roles-customer-owes-you",
+      "kind": "roles",
+      "source": "The customer owes you money for this order.",
+      "right": "顧客はこの注文であなたにお金を借りている.",
+      "wrong": "この注文でお客様にお金を借りている."
+    },
+    {
+      "id": "roles-teacher-asked-review",
+      "kind": "roles",
+      "source": "Your teacher has asked you to review this assignment before the next lesson.",
+      "right": "教師は次のレッスン前にこの課題を再検討するように頼まれた.",
+      "wrong": "次のレッスン前にこの課題を再検討するよう 教員に頼みました."
+    },
+    {
+      "id": "roles-give-guests-access",
+      "kind": "roles",
+      "source": "You can give guests access to the thermostat.",
+      "right": "ゲストは温度計にアクセスできます",
+      "wrong": "ゲストは,温度計にアクセスできます."
+    },
+    {
+      "id": "roles-driver-waiting",
+      "kind": "roles",
+      "source": "The driver is waiting for you at the pickup point.",
+      "right": "運転手はピックアップポイントであなたを待っています.",
+      "wrong": "運転手をピックアップポイントで待ってる"
+    },
+    {
+      "id": "roles-other-driver-blamed-you",
+      "kind": "roles",
+      "source": "The other driver has blamed you for the accident. We will contact you to hear your side.",
+      "right": "事故の責任は君に 負けた あなたの意見を聞くために連絡します",
+      "wrong": "事故の責任は他のドライバーに 負けた. あなたの意見を聞くために連絡します"
+    },
+    {
+      "id": "roles-opponent-challenged-you",
+      "kind": "roles",
+      "source": "Your opponent has challenged you to a rematch.",
+      "right": "敵は逆戦に挑戦した",
+      "wrong": "逆戦に挑戦した"
+    },
+    {
+      "id": "roles-coach-sees-workouts",
+      "kind": "roles",
+      "source": "Your coach can see all your workouts, and you can see theirs only if they choose to share them.",
+      "right": "コーチはあなたのトレーニングを全て 見ることができますが コーチはあなたのトレーニングを共有するだけなら",
+      "wrong": "コーチのトレーニングは全て 見ることができますが コーチは自分のトレーニングを 共有するだけだと"
+    },
+    {
+      "id": "roles-seller-refunds-you",
+      "kind": "roles",
+      "source": "The seller will refund you once they receive the item.",
+      "right": "売り手は物品を受け取ると返済します",
+      "wrong": "商品を受け取るとすぐに売り者に返します."
+    },
+    {
+      "id": "roles-council-pays-landlord",
+      "kind": "roles",
+      "source": "The council will pay your landlord directly each month.",
+      "right": "議会は毎月直接賃貸者に支払います",
+      "wrong": "貸し屋は毎月直接議会に支払います"
+    },
+    {
+      "id": "roles-contact-shared-location",
+      "kind": "roles",
+      "source": "This contact has shared their location with you.",
+      "right": "この連絡先は 位置を教えてくれた",
+      "wrong": "この連絡先とあなたの位置を 共有しました"
+    },
+    {
+      "id": "object-delete-photos",
+      "kind": "object",
+      "source": "This will delete all your photos.",
+      "right": "これはあなたの写真をすべて消す.",
+      "wrong": "これはあなたのメッセージをすべて消します."
+    },
+    {
+      "id": "object-passport-number-missing",
+      "kind": "object",
+      "source": "Your passport number is missing from this booking.",
+      "right": "この予約ではパスポート番号が欠けている.",
+      "wrong": "この予約から電話番号が欠けている."
+    },
+    {
+      "id": "object-window-left-open",
+      "kind": "object",
+      "source": "The kitchen window has been left open. Close it before you set the alarm.",
+      "right": "キッチン窓は開いて残された. アラームを鳴らす前に閉めろ",
+      "wrong": "ガレージのドアが開いて残された. アラームを鳴らす前に閉めろ"
+    },
+    {
+      "id": "object-upload-essay",
+      "kind": "object",
+      "source": "Upload your essay before the deadline.",
+      "right": "締め切り前にエッセイをアップロードする.",
+      "wrong": "締め切り前に写真をアップロードする"
+    },
+    {
+      "id": "object-repair-quote",
+      "kind": "object",
+      "source": "Send us a photo of the damage and a copy of the repair quote. We cannot process your claim without them.",
+      "right": "損傷の写真と修理の請求書を 送ってください 請求書を処理できない",
+      "wrong": "被害の写真と 免許証を送ってください 請求書を処理できない"
+    },
+    {
+      "id": "object-trade-sword",
+      "kind": "object",
+      "source": "Trading this sword will remove it from your inventory permanently, and you will not be able to buy it back.",
+      "right": "この剣を取引すれば 貨物庫から永久に取り除かれ 買い戻すことはできません",
+      "wrong": "この盾を交換すると 永久に リストから削除され 戻すことはできません"
+    },
+    {
+      "id": "object-log-meals",
+      "kind": "object",
+      "source": "Log your meals to see how many calories you have left for the day.",
+      "right": "食事の記録を 記録して,一日に残ったカロリーをチェックしてください.",
+      "wrong": "練習を記録して,一日に残ったカロリーをチェックしてください."
+    },
+    {
+      "id": "object-delete-invoices",
+      "kind": "object",
+      "source": "This will permanently delete the selected invoices, and you will not be able to recover them later from the archive.",
+      "right": "選択された請求書を永久に削除し,後にはアーカイブから回収することはできません.",
+      "wrong": "選択された顧客は永久に削除され,後にはアーカイブから復元することはできません."
+    },
+    {
+      "id": "object-birth-certificate",
+      "kind": "object",
+      "source": "We need a copy of your birth certificate to process your application.",
+      "right": "申請書を処理するために 誕生証明書のコピーが必要です",
+      "wrong": "結婚証明書をコピーして申請を処理する"
+    },
+    {
+      "id": "object-coat-ready",
+      "kind": "object",
+      "source": "Your coat is ready to collect from the store. Please bring your order confirmation with you.",
+      "right": "あなたのコートは店から回収準備ができています. ご注文確認をご持ち帰ってください.",
+      "wrong": "靴は店から回収準備ができている. ご注文確認をご持ち帰ってください."
+    },
+    {
+      "id": "object-profile-photo-contacts",
+      "kind": "object",
+      "source": "Only your contacts can see your profile photo. You can change this at any time in your privacy settings.",
+      "right": "連絡先だけがプロフィール写真を見ることができます プライバシー設定でいつでも変更できます",
+      "wrong": "連絡先だけが電話番号を見ることができる. プライバシー設定でいつでも変更できます"
+    }
+  ]
+}

@@ -56,6 +56,8 @@ export const ISSUES: Record<string, string> = {
   repetition: 'Words repeat',
   'too-long': 'Much longer than the source',
   'value-lost': 'A link, address or number changed',
+  'name-lost': 'A name or code changed',
+  'meaning-lost': 'The meaning may have changed',
   'term-missing': 'A glossary word is missing',
   'date-order': "A date in the source's order",
   'no-context': 'Translated without context',

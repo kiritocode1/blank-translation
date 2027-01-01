@@ -1,7 +1,13 @@
-import { existsSync } from 'node:fs';
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import type { Embed } from '../../packages/blank-translation/src/meaning.ts';
 import type { ReferenceSet } from './references.ts';
+
+// The library's LaBSE loader, so the benchmark scores meaning the way the meaning check does.
+export {
+  denseLayer,
+  EMBEDDER,
+  type Embed,
+  labse,
+} from '../../packages/blank-translation/src/meaning.ts';
 
 /**
  * One reference sentence with the model's last answer. Written only to the data cache, never to the
@@ -12,15 +18,6 @@ export type Sentence = {
   readonly reference: string;
   readonly hypothesis: string;
 };
-
-/** Turns texts into vectors of length 1, so a dot product is the cosine similarity. */
-export type Embed = (texts: readonly string[]) => Promise<number[][]>;
-
-/**
- * The sentence embedding model, 8-bit (472 MB), from sentence-transformers/LaBSE (Apache-2.0). LaBSE
- * maps a sentence and its translation close together.
- */
-export const EMBEDDER = 'Xenova/LaBSE';
 
 /**
  * A sentence counts as lost when the model's translation scores this much below the human one. In the
@@ -81,78 +78,6 @@ export async function scoreMeaning(
     human: human / count,
     lost,
     seconds: (performance.now() - start) / 1000,
-  };
-}
-
-/**
- * LaBSE through transformers.js, downloaded into `cacheDir` on first use. The ONNX conversion holds
- * only the encoder, so its last layer comes from the original model and runs here.
- */
-export async function labse(cacheDir: string): Promise<Embed> {
-  const { env, pipeline } = await import('@huggingface/transformers');
-  env.cacheDir = cacheDir;
-  const extract = await pipeline('feature-extraction', EMBEDDER, { dtype: 'q8' });
-  const last = await loadDense(
-    join(cacheDir, 'sentence-transformers', 'LaBSE', '2_Dense.safetensors'),
-  );
-  // One text per call: in a batch, padding and 8-bit weights moved a pair's score by 0.03.
-  return async (texts) => {
-    const vectors: number[][] = [];
-    for (const text of texts) {
-      const output = await extract(text, { pooling: 'cls', normalize: false });
-      vectors.push(last((output.tolist() as number[][])[0] ?? []));
-    }
-    return vectors;
-  };
-}
-
-/** LaBSE's last layer (2.4 MB): 768 to 768 with tanh. Without it, meaning changes score closer to right. */
-const DENSE_URL =
-  'https://huggingface.co/sentence-transformers/LaBSE/resolve/main/2_Dense/model.safetensors';
-const SIZE = 768;
-
-async function loadDense(file: string): Promise<(x: readonly number[]) => number[]> {
-  if (!existsSync(file)) {
-    const response = await fetch(DENSE_URL);
-    if (!response.ok) throw new Error(`${DENSE_URL} answered ${response.status}`);
-    await mkdir(dirname(file), { recursive: true });
-    await writeFile(`${file}.part`, Buffer.from(await response.arrayBuffer()));
-    await rename(`${file}.part`, file);
-  }
-  // safetensors: an 8-byte header length, a JSON header, then the raw tensors.
-  const raw = await readFile(file);
-  const length = Number(raw.readBigUInt64LE(0));
-  const header: Record<string, { dtype: string; data_offsets: [number, number] }> = JSON.parse(
-    raw.toString('utf8', 8, 8 + length),
-  );
-  const tensor = (name: string, values: number) => {
-    const entry = header[name];
-    const [start, end] = entry?.data_offsets ?? [0, 0];
-    if (entry?.dtype !== 'F32' || end - start !== values * 4) {
-      throw new Error(
-        `${file} has no ${values} F32 values for ${name}. Delete it to download it again.`,
-      );
-    }
-    const at = raw.byteOffset + 8 + length;
-    return new Float32Array(raw.buffer.slice(at + start, at + end));
-  };
-  return denseLayer(tensor('linear.weight', SIZE * SIZE), tensor('linear.bias', SIZE), SIZE);
-}
-
-/** tanh(weight · x + bias), scaled to length 1. `weight` is row-major, one row per output. */
-export function denseLayer(
-  weight: ArrayLike<number>,
-  bias: ArrayLike<number>,
-  size: number,
-): (x: readonly number[]) => number[] {
-  return (x) => {
-    const y = Array.from({ length: size }, (_, row) => {
-      let sum = bias[row] ?? 0;
-      for (let i = 0; i < size; i++) sum += (weight[row * size + i] ?? 0) * (x[i] ?? 0);
-      return Math.tanh(sum);
-    });
-    const norm = Math.hypot(...y) || 1;
-    return y.map((v) => v / norm);
   };
 }
 

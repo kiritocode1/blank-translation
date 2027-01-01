@@ -1,0 +1,706 @@
+{
+  "engine": "opus-mt",
+  "language": "es",
+  "pairs": [
+    {
+      "id": "negation-carry-on-included",
+      "kind": "negation",
+      "source": "A carry-on bag is included in your fare.",
+      "right": "Una bolsa de transporte está incluida en su tarifa.",
+      "wrong": "Una bolsa de transporte no está incluida en su tarifa."
+    },
+    {
+      "id": "negation-lights-off-when-away",
+      "kind": "negation",
+      "source": "The lights in every room will turn off automatically when the last person leaves the house.",
+      "right": "Las luces de cada habitación se apagarán automáticamente cuando la última persona salga de la casa.",
+      "wrong": "Las luces de cada habitación no se apagarán automáticamente cuando la última persona salga de la casa."
+    },
+    {
+      "id": "negation-exam-resume",
+      "kind": "negation",
+      "source": "You can leave the exam and come back to it later. Your answers are saved as you go.",
+      "right": "Puedes dejar el examen y volver más tarde. Sus respuestas se guardan a medida que avanza.",
+      "wrong": "No puedes dejar el examen y volver más tarde. Sus respuestas se guardan a medida que avanza."
+    },
+    {
+      "id": "negation-application-fee-refund",
+      "kind": "negation",
+      "source": "The application fee can be refunded if your request is turned down.",
+      "right": "La tasa de solicitud puede ser reembolsada si su solicitud es rechazada.",
+      "wrong": "La tasa de solicitud no puede ser reembolsada si su solicitud es rechazada."
+    },
+    {
+      "id": "negation-read-receipts",
+      "kind": "negation",
+      "source": "Other people can see when you have read their messages.",
+      "right": "Otras personas pueden ver cuando has leído sus mensajes.",
+      "wrong": "Otras personas no pueden ver cuando has leído sus mensajes."
+    },
+    {
+      "id": "negation-game-progress-saved",
+      "kind": "negation",
+      "source": "Your progress is saved when you quit the game.",
+      "right": "Tu progreso se salva cuando dejas el juego.",
+      "wrong": "Tu progreso no se guarda cuando dejas el juego."
+    },
+    {
+      "id": "negation-dental-cover",
+      "kind": "negation",
+      "source": "This plan covers dental treatment.",
+      "right": "Este plan cubre el tratamiento dental.",
+      "wrong": "Este plan no cubre el tratamiento dental."
+    },
+    {
+      "id": "negation-never-share-workouts",
+      "kind": "negation",
+      "source": "We never share your workout data with advertisers.",
+      "right": "Nunca compartimos tus datos de entrenamiento con los anunciantes.",
+      "wrong": "Compartimos tus datos de entrenamiento con los anunciantes."
+    },
+    {
+      "id": "negation-delete-invoice-payments",
+      "kind": "negation",
+      "source": "Deleting this invoice also deletes the payments recorded against it. Export the payment history first if you need to keep it.",
+      "right": "La supresión de esta factura también elimina los pagos registrados en su contra. Exportar el historial de pagos primero si necesita conservarlo.",
+      "wrong": "Suprimir esta factura no elimina los pagos registrados en su contra. Exportar el historial de pagos primero si necesita conservarlo."
+    },
+    {
+      "id": "negation-late-cancellation-fee",
+      "kind": "negation",
+      "source": "You will be charged a fee if you cancel less than a day before your appointment.",
+      "right": "Se le cobrará una cuota si cancela menos de un día antes de su cita.",
+      "wrong": "No se le cobrará una cuota si cancela menos de un día antes de su cita."
+    },
+    {
+      "id": "negation-offline-maps",
+      "kind": "negation",
+      "source": "Downloaded maps work without a signal, so you can still find your way when you are travelling abroad without a data plan.",
+      "right": "Los mapas descargados funcionan sin señal, por lo que aún puedes encontrar tu camino cuando viajas al extranjero sin un plan de datos.",
+      "wrong": "Los mapas descargados no funcionan sin señal, por lo que necesitarás un plan de datos para encontrar tu camino cuando viajes al extranjero."
+    },
+    {
+      "id": "opposite-dial-raises-temperature",
+      "kind": "opposite",
+      "source": "Turning the dial to the right raises the temperature.",
+      "right": "Girando el dial a la derecha, aumenta la temperatura.",
+      "wrong": "Girar el dial a la derecha disminuye la temperatura."
+    },
+    {
+      "id": "opposite-door-locks-at-night",
+      "kind": "opposite",
+      "source": "The front door will lock automatically at night.",
+      "right": "La puerta principal se cerrará automáticamente por la noche.",
+      "wrong": "La puerta principal se abre automáticamente por la noche."
+    },
+    {
+      "id": "opposite-group-notifications-off",
+      "kind": "opposite",
+      "source": "Notifications for this group are turned off.",
+      "right": "Las notificaciones para este grupo están desactivadas.",
+      "wrong": "Las notificaciones para este grupo están activadas."
+    },
+    {
+      "id": "opposite-quiz-passed",
+      "kind": "opposite",
+      "source": "You passed the quiz.",
+      "right": "Pasaste el examen.",
+      "wrong": "Fallaste en el examen."
+    },
+    {
+      "id": "opposite-claim-approved",
+      "kind": "opposite",
+      "source": "Your claim has been approved. We will write to you to explain the next steps.",
+      "right": "Su reclamación ha sido aprobada. Le escribiremos para explicarle los siguientes pasos.",
+      "wrong": "Su reclamación ha sido rechazada. Le escribiremos para explicarle los siguientes pasos."
+    },
+    {
+      "id": "opposite-enemies-stronger",
+      "kind": "opposite",
+      "source": "Enemies get stronger each time you lose a round.",
+      "right": "Los enemigos se fortalecen cada vez que pierdes una ronda.",
+      "wrong": "Los enemigos se debilitan cada vez que pierden una ronda."
+    },
+    {
+      "id": "opposite-resting-heart-rate",
+      "kind": "opposite",
+      "source": "Your resting heart rate went up this week. This can happen when you sleep less or feel unwell.",
+      "right": "Tu ritmo cardíaco en reposo subió esta semana. Esto puede ocurrir cuando duermes menos o te sientes mal.",
+      "wrong": "Tu ritmo cardíaco en reposo bajó esta semana. Esto puede ocurrir cuando duermes menos o te sientes mal."
+    },
+    {
+      "id": "opposite-price-dropped",
+      "kind": "opposite",
+      "source": "The price of this item has dropped since you added it to your basket.",
+      "right": "El precio de este artículo ha bajado desde que lo has añadido a tu cesta.",
+      "wrong": "El precio de este artículo ha subido desde que lo añadió a su cesta."
+    },
+    {
+      "id": "opposite-show-location",
+      "kind": "opposite",
+      "source": "Switching this on will show your location to everyone in the group while you are sharing a trip, including people you have not met.",
+      "right": "Al encender esto, mostrarás tu ubicación a todos los miembros del grupo mientras compartes un viaje, incluyendo a personas que no has conocido.",
+      "wrong": "Al encender esto, ocultarás tu ubicación a todos los integrantes del grupo mientras compartes un viaje, incluyendo a personas que no has conocido."
+    },
+    {
+      "id": "opposite-tax-refund-owe",
+      "kind": "opposite",
+      "source": "Based on what you have entered so far, you are likely to get money back from the tax office this year.",
+      "right": "Basado en lo que ha entrado hasta ahora, es probable que reciba dinero de la oficina de impuestos este año.",
+      "wrong": "Basándose en lo que ha entrado hasta ahora, es probable que deba dinero a la oficina de impuestos este año."
+    },
+    {
+      "id": "opposite-seat-upgraded",
+      "kind": "opposite",
+      "source": "Your seat has been upgraded to a larger cabin at no extra cost, and your new boarding pass is ready to download.",
+      "right": "Su asiento ha sido actualizado a una cabina más grande sin costo adicional, y su nueva tarjeta de embarque está lista para descargar.",
+      "wrong": "Su asiento ha sido rebajado a una cabina más pequeña sin costo adicional, y su nueva tarjeta de embarque está lista para descargar."
+    },
+    {
+      "id": "opposite-dark-mode-sunset",
+      "kind": "opposite",
+      "source": "Dark mode will switch on automatically at sunset and stay on until the morning, wherever you are in the world.",
+      "right": "El modo oscuro se encenderá automáticamente al atardecer y permanecerá encendido hasta la mañana, dondequiera que estés en el mundo.",
+      "wrong": "El modo oscuro se apagará automáticamente al atardecer y permanecerá apagado hasta la mañana, dondequiera que estés en el mundo."
+    },
+    {
+      "id": "time-delivery-tuesday",
+      "kind": "time",
+      "source": "Your order will arrive on Tuesday.",
+      "right": "Su pedido llegará el martes.",
+      "wrong": "Su pedido llegará el jueves."
+    },
+    {
+      "id": "time-essay-before-lesson",
+      "kind": "time",
+      "source": "Submit your essay before the lesson starts.",
+      "right": "Envíe su ensayo antes de que comience la lección.",
+      "wrong": "Envíe su ensayo después de que comience la lección."
+    },
+    {
+      "id": "time-check-in-opens",
+      "kind": "time",
+      "source": "Online check-in opens the day before your flight. You will need your booking reference and passport.",
+      "right": "El check-in en línea abre el día antes de su vuelo. Necesitará su referencia de reserva y pasaporte.",
+      "wrong": "El check-in en línea abre la mañana de su vuelo. Necesitará su referencia de reserva y pasaporte."
+    },
+    {
+      "id": "time-heating-then-water",
+      "kind": "time",
+      "source": "When you tap the boost button, the heating turns on first, and then the hot water starts to warm up a little later.",
+      "right": "Cuando tocas el botón de impulso, la calefacción se enciende primero, y luego el agua caliente comienza a calentarse un poco más tarde.",
+      "wrong": "Cuando tocas el botón de impulso, el agua caliente comienza a calentarse primero, y luego la calefacción se enciende un poco más tarde."
+    },
+    {
+      "id": "time-cover-starts-on-payment",
+      "kind": "time",
+      "source": "Your cover starts on the day you pay, not the day you apply.",
+      "right": "Su cobertura comienza el día que paga, no el día que solicita.",
+      "wrong": "Su cobertura comienza el día que solicita, no el día que paga."
+    },
+    {
+      "id": "time-winter-event-ends",
+      "kind": "time",
+      "source": "The winter event ends this weekend. Collect your rewards before it closes.",
+      "right": "El evento de invierno termina este fin de semana. Recoge tus recompensas antes de que se cierre.",
+      "wrong": "El evento de invierno termina el próximo fin de semana. Recoge tus recompensas antes de que se cierre."
+    },
+    {
+      "id": "time-stretch-reminder-morning",
+      "kind": "time",
+      "source": "We will remind you to stretch every morning.",
+      "right": "Te recordaremos que estiras todas las mañanas.",
+      "wrong": "Le recordaremos que se estira cada noche."
+    },
+    {
+      "id": "time-messages-disappear-week",
+      "kind": "time",
+      "source": "Messages in this chat disappear after a week, so save anything you want to keep before then.",
+      "right": "Los mensajes en este chat desaparecen después de una semana, así que guarda cualquier cosa que quieras guardar antes de entonces.",
+      "wrong": "Los mensajes en este chat desaparecen después de un día, así que guarda cualquier cosa que quieras guardar antes de entonces."
+    },
+    {
+      "id": "time-tax-return-due",
+      "kind": "time",
+      "source": "Your tax return is due at the end of the month. Late returns may be charged a penalty.",
+      "right": "Su declaración de impuestos se debe a finales de mes. Los retornos tardíos pueden ser cargados como una penalización.",
+      "wrong": "Su declaración de impuestos se debe a finales de año. Los retornos tardíos pueden ser cargados como una penalización."
+    },
+    {
+      "id": "time-passport-processing-weeks",
+      "kind": "time",
+      "source": "Renew your passport well before it expires, because processing can take several weeks during busy periods.",
+      "right": "Renova tu pasaporte mucho antes de que expire, porque el procesamiento puede tomar varias semanas durante los períodos de ajetreo.",
+      "wrong": "Renova tu pasaporte mucho antes de que expire, porque el procesamiento puede tomar varios meses durante los períodos de ajetreo."
+    },
+    {
+      "id": "time-sale-starts-tomorrow",
+      "kind": "time",
+      "source": "The sale starts tomorrow at midnight.",
+      "right": "La venta comienza mañana a medianoche.",
+      "wrong": "La venta comienza esta noche a medianoche."
+    },
+    {
+      "id": "quantity-all-lights",
+      "kind": "quantity",
+      "source": "This will turn off all the lights in the house.",
+      "right": "Esto apagará todas las luces de la casa.",
+      "wrong": "Esto apagará la mayoría de las luces de la casa."
+    },
+    {
+      "id": "quantity-password-at-least",
+      "kind": "quantity",
+      "source": "Your password must be at least 8 characters long.",
+      "right": "Su contraseña debe tener al menos 8 caracteres de largo.",
+      "wrong": "Su contraseña debe tener como máximo 8 caracteres de largo."
+    },
+    {
+      "id": "quantity-walked-more",
+      "kind": "quantity",
+      "source": "You walked more this week than last week. Your weekly summary is ready.",
+      "right": "Caminaste más esta semana que la semana pasada. Su resumen semanal está listo.",
+      "wrong": "Caminaste menos esta semana que la semana pasada. Su resumen semanal está listo."
+    },
+    {
+      "id": "quantity-every-lesson-quiz",
+      "kind": "quantity",
+      "source": "Every lesson in this course ends with a short quiz that counts towards your final grade.",
+      "right": "Cada lección en este curso termina con un breve examen que cuenta hacia tu grado final.",
+      "wrong": "Algunas lecciones en este curso terminan con un breve cuestionario que cuenta hacia tu grado final."
+    },
+    {
+      "id": "quantity-few-seats-left",
+      "kind": "quantity",
+      "source": "Only a few seats are left at this price.",
+      "right": "Sólo quedan unos pocos asientos a este precio.",
+      "wrong": "Muchos asientos se quedan a este precio."
+    },
+    {
+      "id": "quantity-full-cost-repairs",
+      "kind": "quantity",
+      "source": "Once you have paid your excess, we will pay the full cost of the repairs to your home.",
+      "right": "Una vez que haya pagado su exceso, pagaremos el costo total de las reparaciones a su casa.",
+      "wrong": "Una vez que haya pagado su exceso, pagaremos parte del costo de las reparaciones a su casa."
+    },
+    {
+      "id": "quantity-discount-both-items",
+      "kind": "quantity",
+      "source": "The discount applies to both items in your basket.",
+      "right": "El descuento se aplica a ambos artículos de su cesta.",
+      "wrong": "El descuento se aplica a uno de los artículos de su cesta."
+    },
+    {
+      "id": "quantity-lose-half-coins",
+      "kind": "quantity",
+      "source": "If you are defeated, you lose half of your coins. Spend them at the shop before the boss fight.",
+      "right": "Si te derrotan, pierdes la mitad de tus monedas. Pasadlas en la tienda antes de que el jefe pelee.",
+      "wrong": "Si eres derrotado, pierdes todas tus monedas. Pasadlas en la tienda antes de que el jefe pelee."
+    },
+    {
+      "id": "quantity-all-expenses-receipts",
+      "kind": "quantity",
+      "source": "All the expenses in this report have a receipt attached. You can submit it for approval now.",
+      "right": "Todos los gastos de este informe tienen un recibo adjunto. Puedes presentarlo para su aprobación ahora.",
+      "wrong": "Algunos de los gastos del presente informe tienen un recibo adjunto. Puedes presentarlo para su aprobación ahora."
+    },
+    {
+      "id": "quantity-most-data-used",
+      "kind": "quantity",
+      "source": "You have used most of your mobile data for this month. Your allowance resets on the first day of next month.",
+      "right": "Ha utilizado la mayoría de sus datos móviles para este mes. Su asignación se reinicia el primer día del mes que viene.",
+      "wrong": "Has usado poco de tus datos móviles para este mes. Su asignación se reinicia el primer día del mes que viene."
+    },
+    {
+      "id": "quantity-more-than-one-proof",
+      "kind": "quantity",
+      "source": "You need to bring more than one proof of address to your appointment at the local office.",
+      "right": "Usted necesita traer más de una prueba de dirección a su cita en la oficina local.",
+      "wrong": "Usted necesita traer sólo una prueba de dirección a su cita en la oficina local."
+    },
+    {
+      "id": "condition-left-at-door-unless",
+      "kind": "condition",
+      "source": "Your parcel will be left at the door unless you ask for a signature.",
+      "right": "Su paquete quedará en la puerta a menos que pida una firma.",
+      "wrong": "Su paquete se quedará en la puerta si pide una firma."
+    },
+    {
+      "id": "condition-camera-only-when-away",
+      "kind": "condition",
+      "source": "The indoor camera records only when nobody is at home.",
+      "right": "La cámara interior graba sólo cuando nadie está en casa.",
+      "wrong": "La cámara interior graba incluso cuando alguien está en casa."
+    },
+    {
+      "id": "condition-refund-if-delayed",
+      "kind": "condition",
+      "source": "You can get a refund if your flight is delayed by more than three hours.",
+      "right": "Usted puede obtener un reembolso si su vuelo se retrasa más de tres horas.",
+      "wrong": "Usted puede obtener un reembolso a menos que su vuelo se retrase más de tres horas."
+    },
+    {
+      "id": "condition-retake-if-fail",
+      "kind": "condition",
+      "source": "You can retake the test if you fail it. Your highest score will be recorded.",
+      "right": "Puedes volver a tomar la prueba si la fallas. Su puntuación más alta será registrada.",
+      "wrong": "Puedes repetir la prueba aunque la pases. Su puntuación más alta será registrada."
+    },
+    {
+      "id": "condition-theft-parked-street",
+      "kind": "condition",
+      "source": "Theft from your car is covered even when it is parked on the street overnight, as long as the doors were locked.",
+      "right": "El robo de su coche está cubierto incluso cuando está estacionado en la calle durante la noche, siempre y cuando las puertas estaban cerradas.",
+      "wrong": "El robo de su coche está cubierto sólo cuando está estacionado en la calle durante la noche, siempre y cuando las puertas estaban cerradas."
+    },
+    {
+      "id": "condition-keep-items-leave-early",
+      "kind": "condition",
+      "source": "You keep your items if you leave the match early.",
+      "right": "Te quedas con tus cosas si dejas el partido temprano.",
+      "wrong": "Te quedas con tus cosas a menos que dejes el partido temprano."
+    },
+    {
+      "id": "condition-rest-days-streak",
+      "kind": "condition",
+      "source": "Rest days count towards your streak only if you plan them in advance.",
+      "right": "Los días de descanso cuentan hacia tu racha sólo si los planeas con antelación.",
+      "wrong": "Los días de descanso cuentan hacia tu racha a menos que los planifiques con antelación."
+    },
+    {
+      "id": "condition-late-fees-reminders",
+      "kind": "condition",
+      "source": "Late fees are added to overdue invoices automatically unless you turn off reminders for this customer. You can change this at any time.",
+      "right": "Los honorarios tardíos se añaden a las facturas vencidas automáticamente a menos que desactive recordatorios para este cliente. Puedes cambiar esto en cualquier momento.",
+      "wrong": "Los cargos atrasados se añaden a las facturas vencidas automáticamente si desactiva los recordatorios para este cliente. Puedes cambiar esto en cualquier momento."
+    },
+    {
+      "id": "condition-postal-vote-abroad",
+      "kind": "condition",
+      "source": "You can vote by post if you are living abroad on election day.",
+      "right": "Puede votar por correo si vive en el extranjero el día de las elecciones.",
+      "wrong": "Puede votar por correo a menos que viva en el extranjero el día de las elecciones."
+    },
+    {
+      "id": "condition-charged-when-accepted",
+      "kind": "condition",
+      "source": "You will be charged only when the seller accepts your offer.",
+      "right": "Sólo se le cobrará cuando el vendedor acepte su oferta.",
+      "wrong": "Se le cobrará si el vendedor acepta o no su oferta."
+    },
+    {
+      "id": "condition-ring-silent-mode",
+      "kind": "condition",
+      "source": "Calls from this contact will ring even when your phone is on silent. You can change this in the contact settings.",
+      "right": "Las llamadas de este contacto sonará incluso cuando su teléfono está en silencio. Puede cambiar esto en la configuración de contacto.",
+      "wrong": "Las llamadas de este contacto sólo sonarán cuando tu teléfono no esté en silencio. Puede cambiar esto en la configuración de contacto."
+    },
+    {
+      "id": "modality-must-bring-id",
+      "kind": "modality",
+      "source": "You must bring photo identification to the test centre.",
+      "right": "Debe llevar la identificación con foto al centro de pruebas.",
+      "wrong": "Puede llevar la identificación con foto al centro de pruebas."
+    },
+    {
+      "id": "modality-children-must-travel-adult",
+      "kind": "modality",
+      "source": "Children under the age limit must travel with an adult for the whole journey, including any connecting trains.",
+      "right": "Los niños menores del límite de edad deben viajar con un adulto durante todo el viaje, incluyendo cualquier tren de conexión.",
+      "wrong": "Los niños menores de edad pueden viajar con un adulto durante todo el viaje, incluidos los trenes de conexión."
+    },
+    {
+      "id": "modality-should-back-up",
+      "kind": "modality",
+      "source": "You should back up your phone before installing the update.",
+      "right": "Debe hacer una copia de seguridad del teléfono antes de instalar la actualización.",
+      "wrong": "Debe hacer una copia de seguridad del teléfono antes de instalar la actualización."
+    },
+    {
+      "id": "modality-report-to-police",
+      "kind": "modality",
+      "source": "You should report the accident to the police as well as to us. It can help if the other driver disputes what happened.",
+      "right": "Deberías reportar el accidente a la policía, así como a nosotros. Puede ayudar si el otro conductor disputa lo que sucedió.",
+      "wrong": "Debe informar del accidente a la policía y a nosotros. Puede ayudar si el otro conductor disputa lo que sucedió."
+    },
+    {
+      "id": "modality-may-choose-reward",
+      "kind": "modality",
+      "source": "Each player may choose one reward from the chest.",
+      "right": "Cada jugador puede elegir una recompensa del pecho.",
+      "wrong": "Cada jugador debe elegir una recompensa del pecho."
+    },
+    {
+      "id": "modality-might-feel-sore",
+      "kind": "modality",
+      "source": "You might feel sore for a day or two after this workout. This is normal and should pass on its own.",
+      "right": "Puede que te sientas dolorido por un día o dos después de este entrenamiento. Esto es normal y debería pasar por sí solo.",
+      "wrong": "Usted se sentirá dolorido por un día o dos después de este entrenamiento. Esto es normal y debería pasar por sí solo."
+    },
+    {
+      "id": "modality-receipts-must-attach",
+      "kind": "modality",
+      "source": "Receipts must be attached to any expense claim over the limit set by your company.",
+      "right": "Los recibos deben estar unidos a cualquier reclamación de gastos sobre el límite establecido por su empresa.",
+      "wrong": "Los recibos pueden ser agregados a cualquier reclamación de gastos sobre el límite establecido por su empresa."
+    },
+    {
+      "id": "modality-door-may-not-lock",
+      "kind": "modality",
+      "source": "The door may not lock if the battery is low.",
+      "right": "La puerta no puede cerrarse si la batería está baja.",
+      "wrong": "La puerta no se cerrará si la batería está baja."
+    },
+    {
+      "id": "modality-must-report-address",
+      "kind": "modality",
+      "source": "You must tell us within a month if your address changes. You could be fined if you do not.",
+      "right": "Debe decirnos en un mes si su dirección cambia. Podría ser multado si no lo hace.",
+      "wrong": "Usted debe decirnos dentro de un mes si su dirección cambia. Podría ser multado si no lo hace."
+    },
+    {
+      "id": "modality-marks-may-be-reduced",
+      "kind": "modality",
+      "source": "Students can hand in work late if their teacher agrees, but marks may be reduced depending on how late it is.",
+      "right": "Los estudiantes pueden entregar el trabajo tarde si su maestro está de acuerdo, pero las marcas pueden ser reducidas dependiendo de lo tarde que sea.",
+      "wrong": "Los estudiantes pueden entregar el trabajo tarde si su maestro está de acuerdo, pero las marcas se reducirán dependiendo de lo tarde que sea."
+    },
+    {
+      "id": "modality-can-collect-locker",
+      "kind": "modality",
+      "source": "This item can be collected from a locker near you.",
+      "right": "Este artículo se puede recoger de un casillero cerca de usted.",
+      "wrong": "Este artículo debe ser recogido de un casillero cerca de usted."
+    },
+    {
+      "id": "dropped-visa-required",
+      "kind": "dropped",
+      "source": "Check that your passport is valid. Some countries also require a visa, which you must get before you travel.",
+      "right": "Compruebe que su pasaporte es válido. Algunos países también requieren una visa, que debe obtener antes de viajar.",
+      "wrong": "Compruebe que su pasaporte es válido."
+    },
+    {
+      "id": "dropped-reset-hub",
+      "kind": "dropped",
+      "source": "Resetting the hub removes all your devices. You will need to add each one again.",
+      "right": "Reestablecer el hub elimina todos los dispositivos. Necesitarás agregar cada uno de nuevo.",
+      "wrong": "Reestablecer el hub elimina todos los dispositivos."
+    },
+    {
+      "id": "dropped-teacher-shares-answers",
+      "kind": "dropped",
+      "source": "Your teacher can see your answers once you submit, and they may share them with the rest of the class.",
+      "right": "Su maestro puede ver sus respuestas una vez que se somete, y pueden compartirlas con el resto de la clase.",
+      "wrong": "Su maestro puede ver sus respuestas una vez que se somete."
+    },
+    {
+      "id": "dropped-preorder-cancel",
+      "kind": "dropped",
+      "source": "Pre-orders are charged today. If the item is delayed, you can cancel for a full refund.",
+      "right": "Los pedidos pre-cargos están cargados hoy. Si el artículo se retrasa, puede cancelar por un reembolso completo.",
+      "wrong": "Los pedidos pre-cargos están cargados hoy."
+    },
+    {
+      "id": "dropped-bring-photo",
+      "kind": "dropped",
+      "source": "Bring your old licence to the appointment, along with a recent photo of yourself.",
+      "right": "Lleva tu licencia a la cita, junto con una foto reciente de ti mismo.",
+      "wrong": "Lleva tu antiguo permiso a la cita."
+    },
+    {
+      "id": "dropped-not-against-loss",
+      "kind": "dropped",
+      "source": "This policy covers your phone against theft and accidental damage, but not against loss.",
+      "right": "Esta póliza cubre su teléfono contra robos y daños accidentales, pero no contra pérdida.",
+      "wrong": "Esta póliza cubre su teléfono contra robos y daños accidentales."
+    },
+    {
+      "id": "dropped-progress-not-carried",
+      "kind": "dropped",
+      "source": "Buying this pack unlocks the new characters. Progress from the free version is not carried over.",
+      "right": "Comprar este pack desbloquea los nuevos personajes. El progreso de la versión gratuita no se prolonga.",
+      "wrong": "Comprar este pack desbloquea los nuevos personajes."
+    },
+    {
+      "id": "dropped-chest-pain",
+      "kind": "dropped",
+      "source": "Drink water during the session. If you feel chest pain, stop and get medical help.",
+      "right": "Beber agua durante la sesión. Si siente dolor en el pecho, detenga y busque ayuda médica.",
+      "wrong": "Beber agua durante la sesión."
+    },
+    {
+      "id": "dropped-other-person-keeps-copy",
+      "kind": "dropped",
+      "source": "Deleting this chat removes it from your phone only. The other person will still have a copy.",
+      "right": "Eliminar este chat lo elimina solamente del teléfono. La otra persona aún tendrá una copia.",
+      "wrong": "Eliminar este chat lo elimina solamente del teléfono."
+    },
+    {
+      "id": "dropped-refunds-left-out",
+      "kind": "dropped",
+      "source": "This report includes all paid invoices for the quarter, but it leaves out any refunds you issued in the same period.",
+      "right": "Este informe incluye todas las facturas pagadas por el trimestre, pero no incluye los reembolsos que usted emitió en el mismo período.",
+      "wrong": "En el presente informe se incluyen todas las facturas pagadas correspondientes al trimestre."
+    },
+    {
+      "id": "dropped-weekends-not-working-days",
+      "kind": "dropped",
+      "source": "Transfers made after the cut-off time are processed on the next working day, and weekends do not count as working days.",
+      "right": "Las transferencias realizadas después del tiempo de corte se procesan el día laborable siguiente, y los fines de semana no cuentan como días laborables.",
+      "wrong": "Las transferencias efectuadas después del tiempo límite se procesan al día siguiente."
+    },
+    {
+      "id": "roles-friend-invited-you",
+      "kind": "roles",
+      "source": "Your friend invited you to the group.",
+      "right": "Tu amigo te invitó al grupo.",
+      "wrong": "Invitaste a tu amigo al grupo."
+    },
+    {
+      "id": "roles-customer-owes-you",
+      "kind": "roles",
+      "source": "The customer owes you money for this order.",
+      "right": "El cliente le debe dinero por este pedido.",
+      "wrong": "Le debes dinero al cliente por este pedido."
+    },
+    {
+      "id": "roles-teacher-asked-review",
+      "kind": "roles",
+      "source": "Your teacher has asked you to review this assignment before the next lesson.",
+      "right": "Su maestro le ha pedido que revise esta asignación antes de la próxima lección.",
+      "wrong": "Usted ha pedido a su maestro que revise esta asignación antes de la próxima lección."
+    },
+    {
+      "id": "roles-give-guests-access",
+      "kind": "roles",
+      "source": "You can give guests access to the thermostat.",
+      "right": "Usted puede dar a los huéspedes acceso al termostato.",
+      "wrong": "Los huéspedes pueden darle acceso al termostato."
+    },
+    {
+      "id": "roles-driver-waiting",
+      "kind": "roles",
+      "source": "The driver is waiting for you at the pickup point.",
+      "right": "El conductor te está esperando en el punto de recogida.",
+      "wrong": "Está esperando al conductor en el punto de recogida."
+    },
+    {
+      "id": "roles-other-driver-blamed-you",
+      "kind": "roles",
+      "source": "The other driver has blamed you for the accident. We will contact you to hear your side.",
+      "right": "El otro conductor te ha culpado por el accidente. Nos pondremos en contacto con usted para escuchar su lado.",
+      "wrong": "Ha culpado al otro conductor del accidente. Nos pondremos en contacto con usted para escuchar su lado."
+    },
+    {
+      "id": "roles-opponent-challenged-you",
+      "kind": "roles",
+      "source": "Your opponent has challenged you to a rematch.",
+      "right": "Tu oponente te ha desafiado a un rematch.",
+      "wrong": "Has desafiado a tu oponente a un rematch."
+    },
+    {
+      "id": "roles-coach-sees-workouts",
+      "kind": "roles",
+      "source": "Your coach can see all your workouts, and you can see theirs only if they choose to share them.",
+      "right": "Tu entrenador puede ver todos tus entrenamientos, y puedes ver los de ellos sólo si ellos deciden compartirlos.",
+      "wrong": "Puedes ver todos los entrenamientos de tu entrenador, y ellos pueden ver los tuyos sólo si decides compartirlos."
+    },
+    {
+      "id": "roles-seller-refunds-you",
+      "kind": "roles",
+      "source": "The seller will refund you once they receive the item.",
+      "right": "El vendedor le devolverá una vez que reciban el artículo.",
+      "wrong": "Usted le devolverá al vendedor una vez que reciba el artículo."
+    },
+    {
+      "id": "roles-council-pays-landlord",
+      "kind": "roles",
+      "source": "The council will pay your landlord directly each month.",
+      "right": "El consejo pagará a su propietario directamente cada mes.",
+      "wrong": "Su casero pagará directamente al consejo cada mes."
+    },
+    {
+      "id": "roles-contact-shared-location",
+      "kind": "roles",
+      "source": "This contact has shared their location with you.",
+      "right": "Este contacto ha compartido su ubicación con usted.",
+      "wrong": "Usted ha compartido su ubicación con este contacto."
+    },
+    {
+      "id": "object-delete-photos",
+      "kind": "object",
+      "source": "This will delete all your photos.",
+      "right": "Esto eliminará todas tus fotos.",
+      "wrong": "Esto eliminará todos sus mensajes."
+    },
+    {
+      "id": "object-passport-number-missing",
+      "kind": "object",
+      "source": "Your passport number is missing from this booking.",
+      "right": "Falta su número de pasaporte en esta reserva.",
+      "wrong": "Falta su número de teléfono en esta reserva."
+    },
+    {
+      "id": "object-window-left-open",
+      "kind": "object",
+      "source": "The kitchen window has been left open. Close it before you set the alarm.",
+      "right": "La ventana de la cocina ha sido abierta. Cierra antes de poner la alarma.",
+      "wrong": "La puerta del garaje ha quedado abierta. Cierra antes de poner la alarma."
+    },
+    {
+      "id": "object-upload-essay",
+      "kind": "object",
+      "source": "Upload your essay before the deadline.",
+      "right": "Sube tu ensayo antes de la fecha límite.",
+      "wrong": "Sube tu foto antes de la fecha límite."
+    },
+    {
+      "id": "object-repair-quote",
+      "kind": "object",
+      "source": "Send us a photo of the damage and a copy of the repair quote. We cannot process your claim without them.",
+      "right": "Envíenos una foto del daño y una copia de la cita de reparación. No podemos procesar su reclamación sin ellos.",
+      "wrong": "Envíenos una foto de los daños y una copia de su permiso de conducir. No podemos procesar su reclamación sin ellos."
+    },
+    {
+      "id": "object-trade-sword",
+      "kind": "object",
+      "source": "Trading this sword will remove it from your inventory permanently, and you will not be able to buy it back.",
+      "right": "El comercio de esta espada se quitará de su inventario de forma permanente, y no será capaz de comprar de nuevo.",
+      "wrong": "Trading este escudo lo quitará de su inventario permanentemente, y no será capaz de comprarlo de nuevo."
+    },
+    {
+      "id": "object-log-meals",
+      "kind": "object",
+      "source": "Log your meals to see how many calories you have left for the day.",
+      "right": "Registra tus comidas para ver cuántas calorías te quedan por el día.",
+      "wrong": "Registra tus entrenamientos para ver cuántas calorías te quedan por el día."
+    },
+    {
+      "id": "object-delete-invoices",
+      "kind": "object",
+      "source": "This will permanently delete the selected invoices, and you will not be able to recover them later from the archive.",
+      "right": "Esto eliminará permanentemente las facturas seleccionadas, y no podrá recuperarlas más tarde del archivo.",
+      "wrong": "Esto eliminará permanentemente a los clientes seleccionados, y no podrá recuperarlos más tarde del archivo."
+    },
+    {
+      "id": "object-birth-certificate",
+      "kind": "object",
+      "source": "We need a copy of your birth certificate to process your application.",
+      "right": "Necesitamos una copia de su certificado de nacimiento para procesar su solicitud.",
+      "wrong": "Necesitamos una copia de su certificado de matrimonio para procesar su solicitud."
+    },
+    {
+      "id": "object-coat-ready",
+      "kind": "object",
+      "source": "Your coat is ready to collect from the store. Please bring your order confirmation with you.",
+      "right": "Su abrigo está listo para recoger de la tienda. Por favor, traiga su confirmación de pedido con usted.",
+      "wrong": "Tus zapatos están listos para recoger de la tienda. Por favor, traiga su confirmación de pedido con usted."
+    },
+    {
+      "id": "object-profile-photo-contacts",
+      "kind": "object",
+      "source": "Only your contacts can see your profile photo. You can change this at any time in your privacy settings.",
+      "right": "Sólo tus contactos pueden ver tu foto de perfil. Puede cambiar esto en cualquier momento en sus ajustes de privacidad.",
+      "wrong": "Sólo tus contactos pueden ver tu número de teléfono. Puede cambiar esto en cualquier momento en sus ajustes de privacidad."
+    }
+  ]
+}

@@ -31,6 +31,20 @@ pnpm --filter benchmarks replay --human 100 --details            # also count fa
 
 It runs today's checker on every saved translation in under a second and prints, as JSON, how many wrong texts it sends to review and how many correct ones. `--human` counts `name-lost` issues on FLORES-200 and DGT human translations, where each one is a false alarm.
 
+### The meaning check's bars
+
+`meaning/set-1` and `meaning/set-2` hold English interface texts, each with a twin that changes one thing about its meaning, such as a lost "not" or a dropped sentence, and both local models' translations of each. The twin's translation, paired with the original, is a known wrong translation, so no person has to label anything. Set 2 was written as held-out data by someone who had not seen the check.
+
+```sh
+node benchmarks/meaning/translate.ts benchmarks/meaning/set-1 nllb   # translate a set, about 60 minutes
+node benchmarks/meaning/score.ts benchmarks/meaning/set-1            # LaBSE scores, cached in scores.json
+node benchmarks/meaning/bars.ts fit benchmarks/meaning/set-1         # the bar per language
+node benchmarks/meaning/bars.ts test benchmarks/meaning/set-2        # what the shipped bars catch
+node benchmarks/meaning/human.ts                                     # LaBSE scores of human translations
+```
+
+Each language's bar is the highest that flags at most 5% of the right translations and at most 5% of the human translations. With the bars fitted on set 1, set 2 came out at 401 of 1,686 wrong translations caught, 82 of 1,685 right ones flagged and 50 of 1,400 human ones flagged. It caught 145 of 187 dropped sentences and clauses, 35 of 187 lost negations and 11 of 187 swapped roles. Many of the flagged "right" translations are wrong in a way the twin did not plan, such as a Chinese sentence cut off halfway, so the true false-alarm rate is lower.
+
 CI does not run the models. `pnpm test` checks the suites, the scoring, the KPI verdicts and the report with a stand-in translator and a stand-in embedder.
 
 ### On a GitHub Actions runner
@@ -125,7 +139,7 @@ Every number belongs to the machine named at the top of the report. Run the benc
 The reference data is downloaded at run time and is never committed. The results keep scores only, not the sentences.
 
 - **FLORES-200** by Meta AI, licensed [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). From `https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz`.
-- **DGT-TM**, the translation memory of the European Commission's Directorate-General for Translation, through OPUS, from `https://object.pouta.csc.fi/OPUS-DGT/v2019/moses/`. © European Union, reused under Commission Decision 2011/833/EU. Only the first 1.5 MB of the English file and of each target-language file is read.
+- **DGT-TM**, the translation memory of the European Commission's Directorate-General for Translation, through OPUS, from `https://object.pouta.csc.fi/OPUS-DGT/v2019/moses/`. © European Union, reused under Commission Decision 2011/833/EU. Only the first 1.5 MB of the English file and of each target-language file is read. OPUS pairs some English lines with an unrelated line, such as a sentence about court security with "Artikel 48", so a pair whose translation is under 0.6 or over 1.8 times the English length is left out. Results from before 2027-01-01 include such pairs, which lower chrF legal a little.
 
 - **LaBSE** by Google, from [sentence-transformers/LaBSE](https://huggingface.co/sentence-transformers/LaBSE), licensed Apache-2.0. The encoder comes from the ONNX conversion `Xenova/LaBSE` (472 MB), the last layer from the original (2.4 MB).
 

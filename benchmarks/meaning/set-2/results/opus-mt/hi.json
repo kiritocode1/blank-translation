@@ -1,0 +1,706 @@
+{
+  "engine": "opus-mt",
+  "language": "hi",
+  "pairs": [
+    {
+      "id": "negation-carry-on-included",
+      "kind": "negation",
+      "source": "A carry-on bag is included in your fare.",
+      "right": "एक ले-इन बैग आपके काम में शामिल है.",
+      "wrong": "एक ले-इन बैग आपके काम में शामिल नहीं है."
+    },
+    {
+      "id": "negation-lights-off-when-away",
+      "kind": "negation",
+      "source": "The lights in every room will turn off automatically when the last person leaves the house.",
+      "right": "हर कमरे में रोशनी तब जाती है जब आखिरी व्यक्‍ति घर छोड़ जाता है ।",
+      "wrong": "हर कमरे में रोशनी जब आखिरी व्यक्‍ति घर छोड़ जाता है, तब वह स्वचालित रूप से नहीं भटकता ।"
+    },
+    {
+      "id": "negation-exam-resume",
+      "kind": "negation",
+      "source": "You can leave the exam and come back to it later. Your answers are saved as you go.",
+      "right": "आप परीक्षा छोड़ सकते हैं और बाद में इसके लिए वापस आ सकते हैं. आप जाने के रूप में आपके उत्तर सहेजा जाता है.",
+      "wrong": "आप परीक्षा को छोड़ नहीं सकते और बाद में इसके पास वापस आ सकते हैं. आप जाने के रूप में आपके उत्तर सहेजा जाता है."
+    },
+    {
+      "id": "negation-application-fee-refund",
+      "kind": "negation",
+      "source": "The application fee can be refunded if your request is turned down.",
+      "right": "अनुप्रयोग लोडेड्ड...",
+      "wrong": "अनुप्रयोग लोडेड नहीं किया जा सकता यदि आपका निवेदन रद्द हो गया हो."
+    },
+    {
+      "id": "negation-read-receipts",
+      "kind": "negation",
+      "source": "Other people can see when you have read their messages.",
+      "right": "दूसरे लोग देख सकते हैं कि आप उनके संदेश पढ़ते हैं ।",
+      "wrong": "दूसरे लोग नहीं देख सकते कि आपने उनके संदेश पढ़े हैं ।"
+    },
+    {
+      "id": "negation-game-progress-saved",
+      "kind": "negation",
+      "source": "Your progress is saved when you quit the game.",
+      "right": "आप खेल छोड़ जब आपकी प्रगति सहेजी गई.",
+      "wrong": "जब आप खेल छोड़ रहे हों तो आपकी प्रगति सहेजी नहीं गई."
+    },
+    {
+      "id": "negation-dental-cover",
+      "kind": "negation",
+      "source": "This plan covers dental treatment.",
+      "right": "इस योजना में दाँतों के इलाज को कवर करना ।",
+      "wrong": "यह योजना दाँतों के इलाज को कतई नहीं ढकती ।"
+    },
+    {
+      "id": "negation-never-share-workouts",
+      "kind": "negation",
+      "source": "We never share your workout data with advertisers.",
+      "right": "हम विज्ञापन के साथ अपने व्यायाम डाटा साझा कभी नहीं.",
+      "wrong": "हम विज्ञापन के साथ अपने व्यायाम डाटा साझा करते हैं."
+    },
+    {
+      "id": "negation-delete-invoice-payments",
+      "kind": "negation",
+      "source": "Deleting this invoice also deletes the payments recorded against it. Export the payment history first if you need to keep it.",
+      "right": "इस बात को अनदेखा करना इसके खिलाफ रिकार्ड किए गए भुगतान को भी मिटा देता है. भुगतान इतिहास निर्यात करें यदि आपको इसे रखना है.",
+      "wrong": "इस में इन भुगतान को मिटाने से इसके विरुद्ध रिकार्ड किए गए भुगतान को नहीं मिटा सकता. भुगतान इतिहास निर्यात करें यदि आपको इसे रखना है."
+    },
+    {
+      "id": "negation-late-cancellation-fee",
+      "kind": "negation",
+      "source": "You will be charged a fee if you cancel less than a day before your appointment.",
+      "right": "यदि तुम अपने नियत समय से पहले ही से ख़र्च करो तो निश्चय ही तुमसे कोई बदला पा लिया जाएगा",
+      "wrong": "अगर आप एक दिन से पहले ही कर देते हैं तो आपको कोई बदला नहीं मिलेगा ।"
+    },
+    {
+      "id": "negation-offline-maps",
+      "kind": "negation",
+      "source": "Downloaded maps work without a signal, so you can still find your way when you are travelling abroad without a data plan.",
+      "right": "अगर आप इंटरनेट पर ऐसे नक्शे देख सकते हैं, तो आप अपने रास्ते से बाहर निकलने के लिए तैयार हो सकते हैं ।",
+      "wrong": "जब आप विदेश जाते हैं, तो आपको एक डेटा योजना बनानी होगी ।"
+    },
+    {
+      "id": "opposite-dial-raises-temperature",
+      "kind": "opposite",
+      "source": "Turning the dial to the right raises the temperature.",
+      "right": "दाएँ की ओर डायल की ओर तापमान उठता है.",
+      "wrong": "दाएँ तापमान को डायल मोड़."
+    },
+    {
+      "id": "opposite-door-locks-at-night",
+      "kind": "opposite",
+      "source": "The front door will lock automatically at night.",
+      "right": "सामने का दरवाज़ा रात में स्वतः ताला लगेगा.",
+      "wrong": "सामने का दरवाज़ा रात में स्वतः खुला रहेगा."
+    },
+    {
+      "id": "opposite-group-notifications-off",
+      "kind": "opposite",
+      "source": "Notifications for this group are turned off.",
+      "right": "इस समूह के लिए सूचनाएँ बन्द की जाएँगी.",
+      "wrong": "इस समूह के लिए सूचनाएँ चालू की जाएँगी."
+    },
+    {
+      "id": "opposite-quiz-passed",
+      "kind": "opposite",
+      "source": "You passed the quiz.",
+      "right": "आप प्रश्नोत्तरी पारित कर दिया.",
+      "wrong": "आप क्विज असफल."
+    },
+    {
+      "id": "opposite-claim-approved",
+      "kind": "opposite",
+      "source": "Your claim has been approved. We will write to you to explain the next steps.",
+      "right": "आपका दावा स्वीकृत रहा है. हम आपको अगले कदमों को समझाने के लिए लिख देंगे.",
+      "wrong": "आपका दावा अस्वीकृत किया गया है. हम आपको अगले कदमों को समझाने के लिए लिख देंगे."
+    },
+    {
+      "id": "opposite-enemies-stronger",
+      "kind": "opposite",
+      "source": "Enemies get stronger each time you lose a round.",
+      "right": "हर बार जब आप एक दौर खो देते हैं, शत्रु मजबूत हो जाओ.",
+      "wrong": "शत्रु कमज़ोर हो हर बार जब आप एक दौर खो देते हैं।"
+    },
+    {
+      "id": "opposite-resting-heart-rate",
+      "kind": "opposite",
+      "source": "Your resting heart rate went up this week. This can happen when you sleep less or feel unwell.",
+      "right": "अपने विश्राम दिल की दर इस सप्ताह चला गया. यह तब हो सकता है जब आप कम नींद में सो जाते हैं या बिलकुल ठीक महसूस नहीं करते ।",
+      "wrong": "अपने विश्राम दिल की दर इस सप्ताह नीचे चला गया. यह तब हो सकता है जब आप कम नींद में सो जाते हैं या बिलकुल ठीक महसूस नहीं करते ।"
+    },
+    {
+      "id": "opposite-price-dropped",
+      "kind": "opposite",
+      "source": "The price of this item has dropped since you added it to your basket.",
+      "right": "इस वस्तु की कीमत गिर गयी है जब से आपने उसे अपनी टोकरी में जोड़ा है.",
+      "wrong": "इस वस्तु की कीमत तब से बढ़ गयी है जब से आपने इसे अपनी टोकरी में जोड़ा है."
+    },
+    {
+      "id": "opposite-show-location",
+      "kind": "opposite",
+      "source": "Switching this on will show your location to everyone in the group while you are sharing a trip, including people you have not met.",
+      "right": "यह सब कुछ बताने पर समूह के सभी लोगों को अपना स्थान दिखा देंगे जबकि आप एक यात्रा कर रहे हैं, जिनमें से लोग नहीं मिले हैं.",
+      "wrong": "यह सब उस समूह के सभी लोगों से छिपा रहेगा जब आप एक यात्रा कर रहे हैं, जिनमें से लोग नहीं मिले हैं."
+    },
+    {
+      "id": "opposite-tax-refund-owe",
+      "kind": "opposite",
+      "source": "Based on what you have entered so far, you are likely to get money back from the tax office this year.",
+      "right": "आप जो अब तक प्रवेश कर चुके हैं उसके आधार पर, आप इस साल कर दफ्तर से पैसा वापस ले सकते हैं ।",
+      "wrong": "आप जो अब तक प्रवेश कर चुके हैं उसके आधार पर, आप इस साल कर दफ्तर को पैसे देने की संभावना है ।"
+    },
+    {
+      "id": "opposite-seat-upgraded",
+      "kind": "opposite",
+      "source": "Your seat has been upgraded to a larger cabin at no extra cost, and your new boarding pass is ready to download.",
+      "right": "और आपके नए बोर्डिंग पास जाने के लिए तैयार है ।",
+      "wrong": "आपके सीट पर एक छोटे से कैबिन की ओर ध्यान दिया गया है और आपका नया बोर्डिंग पास डाउनलोड करने के लिए तैयार है ।"
+    },
+    {
+      "id": "opposite-dark-mode-sunset",
+      "kind": "opposite",
+      "source": "Dark mode will switch on automatically at sunset and stay on until the morning, wherever you are in the world.",
+      "right": "सूरज ढलने पर तथा सुबह तक, जहाँ आप दुनिया में होते हैं वहाँ तक गहरा मोड स्विच होगा.",
+      "wrong": "गहरे मोड को सूर्यास्त के समय स्वचालित बन्द करके भोर तक रहने से पहले, जहाँ आप दुनिया में हैं वहाँ आप जहाँ भी रहते हैं वहाँ से बाहर रहेंगे."
+    },
+    {
+      "id": "time-delivery-tuesday",
+      "kind": "time",
+      "source": "Your order will arrive on Tuesday.",
+      "right": "आपका आदेश मंगलवार पर आएगा.",
+      "wrong": "तुम्हारा आदेश गुरुवार को आएगा."
+    },
+    {
+      "id": "time-essay-before-lesson",
+      "kind": "time",
+      "source": "Submit your essay before the lesson starts.",
+      "right": "पाठ प्रारंभ होने से पहले अपने निबंध जमा करें.",
+      "wrong": "पाठ प्रारंभ होने के बाद अपने निबंध जमा करें."
+    },
+    {
+      "id": "time-check-in-opens",
+      "kind": "time",
+      "source": "Online check-in opens the day before your flight. You will need your booking reference and passport.",
+      "right": "ऑनलाइन जांच दिन आपकी उड़ान के पहले शुरू होता है. आप अपनी पुस्तक संदर्भ और पासपोर्ट की आवश्यकता होगी.",
+      "wrong": "ऑनलाइन जांच आपके उड़ान की सुबह खोलता है. आप अपनी पुस्तक संदर्भ और पासपोर्ट की आवश्यकता होगी."
+    },
+    {
+      "id": "time-heating-then-water",
+      "kind": "time",
+      "source": "When you tap the boost button, the heating turns on first, and then the hot water starts to warm up a little later.",
+      "right": "जब आप इन्हें अपने अंदर बढ़ा देते हैं, तो शुरू - शुरू में वह फिर से ऊपर उठता है और फिर गर्म पानी थोड़ा - सा गर्म होने लगता है ।",
+      "wrong": "जब आप इन्हें पानी में डुबोते हैं, तो गर्म पानी पहले गर्म होने लगता है और फिर धीरे - धीरे गरम हो जाता है ।"
+    },
+    {
+      "id": "time-cover-starts-on-payment",
+      "kind": "time",
+      "source": "Your cover starts on the day you pay, not the day you apply.",
+      "right": "आपका कवर आप दिन में शुरू होता है, न कि दिन में आप जो भी अदा करते हैं ।",
+      "wrong": "आपका कवर जिस दिन शुरू होता है, उस दिन नहीं जो आप भुगतान करते हैं ।"
+    },
+    {
+      "id": "time-winter-event-ends",
+      "kind": "time",
+      "source": "The winter event ends this weekend. Collect your rewards before it closes.",
+      "right": "सर्दियों की घटना इस सप्ताहांत समाप्त होती है. इसके बंद होने से पहले अपना प्रतिफल ले लो.",
+      "wrong": "सर्दियों की घटना अगले सप्ताहांत समाप्त होती है. इसके बंद होने से पहले अपना प्रतिफल ले लो."
+    },
+    {
+      "id": "time-stretch-reminder-morning",
+      "kind": "time",
+      "source": "We will remind you to stretch every morning.",
+      "right": "हम तुम्हें प्रत्येक सुबह याद करके याद करेंगे",
+      "wrong": "हम तुम्हें प्रत्येक शाम के लिए याद करेंगे"
+    },
+    {
+      "id": "time-messages-disappear-week",
+      "kind": "time",
+      "source": "Messages in this chat disappear after a week, so save anything you want to keep before then.",
+      "right": "इस गपशप में संदेश एक सप्ताह के बाद गायब हो जाता है, इसलिए जो कुछ भी आप पहले रखना चाहते हैं उसे सहेजें.",
+      "wrong": "इस गपशप में संदेश एक दिन के बाद गायब हो जाता है, इसलिए जो कुछ आप पहले रखना चाहते हैं उसे सहेजें"
+    },
+    {
+      "id": "time-tax-return-due",
+      "kind": "time",
+      "source": "Your tax return is due at the end of the month. Late returns may be charged a penalty.",
+      "right": "आपका कर वापसी महीने के अंत में है. DATE (\"N), जिसे सजा दिया जाना है.",
+      "wrong": "आपके कर वापस साल के अंत में। DATE (\"N), जिसे सजा दिया जाना है."
+    },
+    {
+      "id": "time-passport-processing-weeks",
+      "kind": "time",
+      "source": "Renew your passport well before it expires, because processing can take several weeks during busy periods.",
+      "right": "अपने पासपोर्ट को फिर से नया बनाने के पहले इसे खत्म हो गया, क्योंकि प्रक्रिया कई सप्ताह व्यस्त अवधि के दौरान ले जा सकते हैं।",
+      "wrong": "अपने पासपोर्ट को फिर से नया बनाने के पहले इसे खत्म हो गया, क्योंकि प्रक्रिया कई महीनों तक व्यस्त अवधि के दौरान ले सकती है।"
+    },
+    {
+      "id": "time-sale-starts-tomorrow",
+      "kind": "time",
+      "source": "The sale starts tomorrow at midnight.",
+      "right": "यह बिक्री कल आधी रात में शुरू होती है.",
+      "wrong": "बिक्री आधी रात शुरू हो जाती है."
+    },
+    {
+      "id": "quantity-all-lights",
+      "kind": "quantity",
+      "source": "This will turn off all the lights in the house.",
+      "right": "यह घर में सभी ज्योतियों को दूर करेगा।",
+      "wrong": "यह घर में सबसे ज्यादा रोशनी बंद कर देगा."
+    },
+    {
+      "id": "quantity-password-at-least",
+      "kind": "quantity",
+      "source": "Your password must be at least 8 characters long.",
+      "right": "आपका कूटशब्द कम से कम 8 अक्षर लंबा होना चाहिए.",
+      "wrong": "आपका कूटशब्द सबसे बड़ा 8 अक्षर लंबे होने पर होना चाहिए."
+    },
+    {
+      "id": "quantity-walked-more",
+      "kind": "quantity",
+      "source": "You walked more this week than last week. Your weekly summary is ready.",
+      "right": "आप पिछले सप्ताह से इस सप्ताह अधिक यात्रा की. अपने साप्ताहिक सारांश तैयार है.",
+      "wrong": "आप पिछले सप्ताह से कम इस सप्ताह चला गया. अपने साप्ताहिक सारांश तैयार है."
+    },
+    {
+      "id": "quantity-every-lesson-quiz",
+      "kind": "quantity",
+      "source": "Every lesson in this course ends with a short quiz that counts towards your final grade.",
+      "right": "इस कोर्स में हर सबक एक छोटी - सी प्रश्न - रेखा से खत्म होता है जो आपकी अंतिम कक्षा की चिंता करती है ।",
+      "wrong": "इस कोर्स में कुछ सबक़ जो आपकी अंतिम कक्षा की चिंता करता है ।"
+    },
+    {
+      "id": "quantity-few-seats-left",
+      "kind": "quantity",
+      "source": "Only a few seats are left at this price.",
+      "right": "इस कीमत पर केवल कुछ सीटें ही बची हैं.",
+      "wrong": "इस कीमत पर अनेक सीटें बची हैं ।"
+    },
+    {
+      "id": "quantity-full-cost-repairs",
+      "kind": "quantity",
+      "source": "Once you have paid your excess, we will pay the full cost of the repairs to your home.",
+      "right": "जब आप अपनी अधिक से अधिक भुगतान किया है, हम आपके घर की मरम्मत की पूरी लागत देंगे.",
+      "wrong": "जब आप अपनी अधिक मात्रा में भुगतान किया है, हम आपके घर की मरम्मत की कीमत का हिस्सा देंगे."
+    },
+    {
+      "id": "quantity-discount-both-items",
+      "kind": "quantity",
+      "source": "The discount applies to both items in your basket.",
+      "right": "अष्टि आपके टोकरी में दोनों वस्तुओं पर लागू होती है.",
+      "wrong": "अष्टि आपके टोकरी में से किसी एक पर लागू होती है."
+    },
+    {
+      "id": "quantity-lose-half-coins",
+      "kind": "quantity",
+      "source": "If you are defeated, you lose half of your coins. Spend them at the shop before the boss fight.",
+      "right": "आप हार गए हैं, आप अपने आधा सिक्के खो देते हैं. बॉस लड़ाई से पहले उन्हें दुकान पर खर्च करें.",
+      "wrong": "आप हार गए हैं, आप अपने सभी सिक्के खो देते हैं. बॉस लड़ाई से पहले उन्हें दुकान पर खर्च करें."
+    },
+    {
+      "id": "quantity-all-expenses-receipts",
+      "kind": "quantity",
+      "source": "All the expenses in this report have a receipt attached. You can submit it for approval now.",
+      "right": "इस रिपोर्ट में दिए गए सभी खर्चों में एक रसीद संलग्न है । आप इसे अब स्वीकृति के लिए अधीन कर सकते हैं ।",
+      "wrong": "इस रिपोर्ट में दिए गए खर्चों में से कुछ का एक रसीद - पत्र जुड़ा हुआ है । आप इसे अब स्वीकृति के लिए अधीन कर सकते हैं ।"
+    },
+    {
+      "id": "quantity-most-data-used",
+      "kind": "quantity",
+      "source": "You have used most of your mobile data for this month. Your allowance resets on the first day of next month.",
+      "right": "आपने इस महीने के लिए अपने मोबाइल डाटा का अधिकांश उपयोग किया है. आपका क्षमा - प्राप्त ऑपरेशन अगले महीने के पहले दिन को रीसेट करता है ।",
+      "wrong": "आपने इस महीने के लिए अपने मोबाइल डाटा का बहुत कम इस्तेमाल किया है. आपका क्षमा - प्राप्त ऑपरेशन अगले महीने के पहले दिन को रीसेट करता है ।"
+    },
+    {
+      "id": "quantity-more-than-one-proof",
+      "kind": "quantity",
+      "source": "You need to bring more than one proof of address to your appointment at the local office.",
+      "right": "आपको स्थानीय कार्यालय में अपनी मुलाकात के लिए पता का एक से अधिक सबूत लाने की जरूरत है.",
+      "wrong": "आपको स्थानीय कार्यालय में अपनी मुलाकात के लिए सिर्फ एक ही संकेत लाना होगा."
+    },
+    {
+      "id": "condition-left-at-door-unless",
+      "kind": "condition",
+      "source": "Your parcel will be left at the door unless you ask for a signature.",
+      "right": "अपने पार्सल दरवाजे पर छोड़ दिया जाएगा जब तक आप हस्ताक्षर के लिए पूछना.",
+      "wrong": "अपने पार्सल दरवाजे पर छोड़ दिया जाएगा अगर आप हस्ताक्षर के लिए पूछना."
+    },
+    {
+      "id": "condition-camera-only-when-away",
+      "kind": "condition",
+      "source": "The indoor camera records only when nobody is at home.",
+      "right": "घर पर कोई नहीं है जब स्वचालित कैमरा रिकॉर्ड में.",
+      "wrong": "घर पर कोई है तो भी घर पर है ।"
+    },
+    {
+      "id": "condition-refund-if-delayed",
+      "kind": "condition",
+      "source": "You can get a refund if your flight is delayed by more than three hours.",
+      "right": "अगर आप तीन घंटे से ज़्यादा देर से उड़ान भरते हैं तो आपको एक रफ मिलेगा ।",
+      "wrong": "अगर आप एक बार फिर से उड़ान भरते हैं, तो आप एक रफुर पा सकते हैं ।"
+    },
+    {
+      "id": "condition-retake-if-fail",
+      "kind": "condition",
+      "source": "You can retake the test if you fail it. Your highest score will be recorded.",
+      "right": "आप इसे असफल कर सकते हैं जाँच फिर से ले सकते हैं. आपका सबसे बड़ा अंक रिकॉर्ड किया जाएगा.",
+      "wrong": "आप इसे पार कर भी जाँच फिर से लेने सकते हैं. आपका सबसे बड़ा अंक रिकॉर्ड किया जाएगा."
+    },
+    {
+      "id": "condition-theft-parked-street",
+      "kind": "condition",
+      "source": "Theft from your car is covered even when it is parked on the street overnight, as long as the doors were locked.",
+      "right": "कार से चोरी - छिपे गाड़ी तक लगी रहती है, तब भी जब रात में सड़क पर खड़ी हो जाती है, जब तक दरवाज़े बंद हो जाते हैं ।",
+      "wrong": "कार से चोरी केवल तब निकलती है जब यह सड़क पर खड़ा होता है, जब तक कि दरवाज़े बंद हो जाते थे ।"
+    },
+    {
+      "id": "condition-keep-items-leave-early",
+      "kind": "condition",
+      "source": "You keep your items if you leave the match early.",
+      "right": "आप अपनी वस्तुएँ रख अगर आप मैच जल्दी छोड़ दें.",
+      "wrong": "आप अपनी वस्तुएँ तब तक रख सकते हैं जब तक कि आप मैच जल्दी छोड़ नहीं देते."
+    },
+    {
+      "id": "condition-rest-days-streak",
+      "kind": "condition",
+      "source": "Rest days count towards your streak only if you plan them in advance.",
+      "right": "आराम से दिन गिनिए ।",
+      "wrong": "दिन को अपनी बारी से गिनिए, जब तक कि आप उन्हें पहले से न देख लें ।"
+    },
+    {
+      "id": "condition-late-fees-reminders",
+      "kind": "condition",
+      "source": "Late fees are added to overdue invoices automatically unless you turn off reminders for this customer. You can change this at any time.",
+      "right": "इस ग्राहक के लिए अनुस्मारक बन्द करने के लिए लेटेक्स फीस को स्वतः विस्तार में जोड़ा जाता है. आप किसी भी समय इस बदल सकते हैं.",
+      "wrong": "इस ग्राहक के लिए स्मरण बंद करने के लिए लेटेक्स फीस को स्वतः विस्तार में जोड़ा जाता है। आप किसी भी समय इस बदल सकते हैं."
+    },
+    {
+      "id": "condition-postal-vote-abroad",
+      "kind": "condition",
+      "source": "You can vote by post if you are living abroad on election day.",
+      "right": "चुनाव के दिन आप चुनाव के दिन विदेश में जा रहे हैं तो आप पोस्ट द्वारा वोट कर सकते हैं.",
+      "wrong": "चुनाव के दिन आप जब तक विदेश में नहीं जा रहे हैं तब तक आप पोस्ट द्वारा वोट कर सकते हैं."
+    },
+    {
+      "id": "condition-charged-when-accepted",
+      "kind": "condition",
+      "source": "You will be charged only when the seller accepts your offer.",
+      "right": "तुम्हें केवल जब विक्रेता आपके प्रस्ताव को स्वीकार करते हैं तो आरोप लगाया जाएगा.",
+      "wrong": "तुम्हें आदेश दिया जाएगा कि हो या नहीं बेचनेवाला आपके प्रस्ताव को स्वीकार करता है."
+    },
+    {
+      "id": "condition-ring-silent-mode",
+      "kind": "condition",
+      "source": "Calls from this contact will ring even when your phone is on silent. You can change this in the contact settings.",
+      "right": "इस संपर्क से संपर्क अंगूठी तब भी जब आपका फोन चुप है। आप संपर्क सेटिंग में इस परिवर्तन कर सकते हैं.",
+      "wrong": "इस संपर्क से संपर्क केवल जब आपका फोन चुप नहीं है केवल अंगूठी होगा. आप संपर्क सेटिंग में इस परिवर्तन कर सकते हैं."
+    },
+    {
+      "id": "modality-must-bring-id",
+      "kind": "modality",
+      "source": "You must bring photo identification to the test centre.",
+      "right": "आप जांच केंद्र में फोटो पहचान लाना होगा.",
+      "wrong": "आप जांच केंद्र में फोटो पहचान ला सकते हैं."
+    },
+    {
+      "id": "modality-children-must-travel-adult",
+      "kind": "modality",
+      "source": "Children under the age limit must travel with an adult for the whole journey, including any connecting trains.",
+      "right": "बच्चों को उम्र में बड़े होने पर सफर करना पड़ता है, जिसमें कोई भी गर्म ट्रेनें भी शामिल हैं ।",
+      "wrong": "बच्चे उम्र में बड़े होकर सफर करते हैं, जिसमें कोई भी किस्म की ट्रेन भी शामिल है ।"
+    },
+    {
+      "id": "modality-should-back-up",
+      "kind": "modality",
+      "source": "You should back up your phone before installing the update.",
+      "right": "अद्यतन संस्थापित करने से पहले आपको अपने फोन को वापस लेना चाहिए.",
+      "wrong": "अद्यतन संस्थापित करने से पहले आपको अपने फोन को वापस लेना होगा."
+    },
+    {
+      "id": "modality-report-to-police",
+      "kind": "modality",
+      "source": "You should report the accident to the police as well as to us. It can help if the other driver disputes what happened.",
+      "right": "आप पुलिस के साथ दुर्घटना रिपोर्ट करना चाहिए. यह मदद कर सकता है यदि अन्य ड्राइवर बहस कर सकता है जो हुआ ।",
+      "wrong": "आप पुलिस और हमारे साथ साथ दुर्घटना रिपोर्ट करना चाहिए. यह मदद कर सकता है यदि अन्य ड्राइवर बहस कर सकता है जो हुआ ।"
+    },
+    {
+      "id": "modality-may-choose-reward",
+      "kind": "modality",
+      "source": "Each player may choose one reward from the chest.",
+      "right": "प्रत्येक खिलाड़ी को छाती से एक प्रतिफल शायद चुन ले ।",
+      "wrong": "प्रत्येक खिलाड़ी को छाती से एक पुरस्कार चुनना चाहिए."
+    },
+    {
+      "id": "modality-might-feel-sore",
+      "kind": "modality",
+      "source": "You might feel sore for a day or two after this workout. This is normal and should pass on its own.",
+      "right": "इस कार्य के बाद आप शायद एक या दो दिन के लिए तीव्र महसूस करें । यह सामान्य है और अपने पर पास होना चाहिए.",
+      "wrong": "इस कार्य के बाद आप एक या दो दिन के लिए तीव्र महसूस करेंगे. यह सामान्य है और अपने पर पास होना चाहिए."
+    },
+    {
+      "id": "modality-receipts-must-attach",
+      "kind": "modality",
+      "source": "Receipts must be attached to any expense claim over the limit set by your company.",
+      "right": "अगर आप अपने साथी की सीमा पर कोई खर्चा उठाते हैं तो उसे कोई भी देने से कतराना चाहिए ।",
+      "wrong": "अगर आप ऐसा करेंगे, तो आप शायद अपने साथी की हद को लेकर किसी भी खर्च पर सहमत न हों ।"
+    },
+    {
+      "id": "modality-door-may-not-lock",
+      "kind": "modality",
+      "source": "The door may not lock if the battery is low.",
+      "right": "बैटरी कम हो गया है तो दरवाजा ताला नहीं लगा सकता.",
+      "wrong": "जब बैटरी कम हो तो दरवाजा ताला नहीं लगा सकेगा."
+    },
+    {
+      "id": "modality-must-report-address",
+      "kind": "modality",
+      "source": "You must tell us within a month if your address changes. You could be fined if you do not.",
+      "right": "आपको एक महीने के भीतर हमें बताना होगा यदि आपका पता परिवर्तन हुआ. आप ठीक हो सकता है अगर नहीं.",
+      "wrong": "आपको हमें एक महीने के भीतर बताना चाहिए यदि आपका पता परिवर्तन हो. आप ठीक हो सकता है अगर नहीं."
+    },
+    {
+      "id": "modality-marks-may-be-reduced",
+      "kind": "modality",
+      "source": "Students can hand in work late if their teacher agrees, but marks may be reduced depending on how late it is.",
+      "right": "अगर उनकी टीचर भी इस बात पर सहमत हो, तो विद्यार्थी देर से काम करने में हाथ बँटा सकते हैं ।",
+      "wrong": "अगर उनकी टीचर भी इस बात पर सहमत हो, तो विद्यार्थी देर से काम करने के लिए काम में हाथ बँटा सकते हैं ।"
+    },
+    {
+      "id": "modality-can-collect-locker",
+      "kind": "modality",
+      "source": "This item can be collected from a locker near you.",
+      "right": "यह वस्तु आपके पास एक लॉकर से एकत्र की जा सकती है.",
+      "wrong": "यह वस्तु आप के पास एक लॉकर से एकत्र किया जाना चाहिए."
+    },
+    {
+      "id": "dropped-visa-required",
+      "kind": "dropped",
+      "source": "Check that your passport is valid. Some countries also require a visa, which you must get before you travel.",
+      "right": "अपने पासपोर्ट वैध है कि चेक करें. कुछ देशों में वीज़ा की भी ज़रूरत है, जो आपको यात्रा से पहले मिलना चाहिए ।",
+      "wrong": "अपने पासपोर्ट वैध है कि चेक करें."
+    },
+    {
+      "id": "dropped-reset-hub",
+      "kind": "dropped",
+      "source": "Resetting the hub removes all your devices. You will need to add each one again.",
+      "right": "लघुछवियाँ अपने सभी उपकरणों को रीसेट करना. आपको एक बार फिर जोड़ने की जरूरत होगी.",
+      "wrong": "लघुछवियाँ अपने सभी उपकरणों को रीसेट करना."
+    },
+    {
+      "id": "dropped-teacher-shares-answers",
+      "kind": "dropped",
+      "source": "Your teacher can see your answers once you submit, and they may share them with the rest of the class.",
+      "right": "आप अपने टीचर को एक बार अधीनता दिखाते हुए देख सकते हैं और वे बाकी क्लास के साथ भी बात कर सकते हैं ।",
+      "wrong": "आप जो जवाब देते हैं, उससे आप समझ सकते हैं कि आप क्या जवाब देते हैं ।"
+    },
+    {
+      "id": "dropped-preorder-cancel",
+      "kind": "dropped",
+      "source": "Pre-orders are charged today. If the item is delayed, you can cancel for a full refund.",
+      "right": "पूर्वक्रम आज चार्ज किया जाता है. अगर वह चीज़ देर हो जाती है, तो आप एक पूर्ण रफंड के लिए रद्द कर सकते हैं.",
+      "wrong": "पूर्वक्रम आज चार्ज किया जाता है."
+    },
+    {
+      "id": "dropped-bring-photo",
+      "kind": "dropped",
+      "source": "Bring your old licence to the appointment, along with a recent photo of yourself.",
+      "right": "अपने पुराने लाइसेंस को इस मुलाकात में ले आओ, अपने आप को के साथ एक हाल की तस्वीर.",
+      "wrong": "मुलाकात के लिए अपने पुराने लाइसेंस लाओ."
+    },
+    {
+      "id": "dropped-not-against-loss",
+      "kind": "dropped",
+      "source": "This policy covers your phone against theft and accidental damage, but not against loss.",
+      "right": "यह नीति चोरी और दुर्घटनात्मक नुकसान के विरुद्ध आपके फोन को कवर करती है, लेकिन नुकसान के विरुद्ध नहीं ।",
+      "wrong": "यह नीति चोरी और दुर्घटनात्मक नुकसान के खिलाफ आपके फोन को कवर करती है."
+    },
+    {
+      "id": "dropped-progress-not-carried",
+      "kind": "dropped",
+      "source": "Buying this pack unlocks the new characters. Progress from the free version is not carried over.",
+      "right": "इस पैकिंग नए अक्षरों को खरीदने. फ्री संस्करण से प्रगति ऊपर नहीं ले लिया गया है.",
+      "wrong": "इस पैकिंग नए अक्षरों को खरीदने."
+    },
+    {
+      "id": "dropped-chest-pain",
+      "kind": "dropped",
+      "source": "Drink water during the session. If you feel chest pain, stop and get medical help.",
+      "right": "सत्र के दौरान पानी पीना. अगर आप छाती दर्द महसूस करते हैं, बंद करो और चिकित्सा सहायता प्राप्त करें.",
+      "wrong": "सत्र के दौरान पानी पीना."
+    },
+    {
+      "id": "dropped-other-person-keeps-copy",
+      "kind": "dropped",
+      "source": "Deleting this chat removes it from your phone only. The other person will still have a copy.",
+      "right": "इस चैट को मिटाने से इसे सिर्फ आपके फोन से हटा दिया जाता है. दूसरे व्यक्‍ति की एक नक़ल तब भी होगी ।",
+      "wrong": "इस चैट को मिटाने से इसे सिर्फ आपके फोन से हटा दिया जाता है."
+    },
+    {
+      "id": "dropped-refunds-left-out",
+      "kind": "dropped",
+      "source": "This report includes all paid invoices for the quarter, but it leaves out any refunds you issued in the same period.",
+      "right": "इस रिपोर्ट में चौथाई के लिए सभी भुगतान शामिल हैं, लेकिन यह किसी भी रीफ्रेक्टर को छोड़ देता है जो आप उसी अवधि में जारी रखते हैं ।",
+      "wrong": "इस रिपोर्ट में हर महीने चार लाख से भी ज़्यादा लोगों को दान दिया जाता है ।"
+    },
+    {
+      "id": "dropped-weekends-not-working-days",
+      "kind": "dropped",
+      "source": "Transfers made after the cut-off time are processed on the next working day, and weekends do not count as working days.",
+      "right": "अब तक के लिए काम करने का समय आ गया है, और सप्ताहांतों को काम के दिन के रूप में नहीं गिने जाते हैं.",
+      "wrong": "कटऑफ समय के बाद किए गए हस्तांतरण अगले कार्य के दिन कार्य पर संसाधित किए जाते हैं."
+    },
+    {
+      "id": "roles-friend-invited-you",
+      "kind": "roles",
+      "source": "Your friend invited you to the group.",
+      "right": "आपके दोस्त ने आपको समूह में आमंत्रित किया.",
+      "wrong": "आपने अपने दोस्त को उस समूह में आने का न्यौता दिया ।"
+    },
+    {
+      "id": "roles-customer-owes-you",
+      "kind": "roles",
+      "source": "The customer owes you money for this order.",
+      "right": "ग्राहक इस क्रम के लिए पैसे आप पर निर्भर है.",
+      "wrong": "आप इस क्रम के लिए ग्राहक पैसा देना है."
+    },
+    {
+      "id": "roles-teacher-asked-review",
+      "kind": "roles",
+      "source": "Your teacher has asked you to review this assignment before the next lesson.",
+      "right": "आपके शिक्षक ने आपको अगले सबक से पहले इस कार्य पर पुनर्विचार करने के लिए कहा है ।",
+      "wrong": "आपने अपने शिक्षक से अगले सबक से पहले इस काम पर पुनर्विचार करने के लिए कहा है ।"
+    },
+    {
+      "id": "roles-give-guests-access",
+      "kind": "roles",
+      "source": "You can give guests access to the thermostat.",
+      "right": "आप मेहमान सबसे बदतर के लिए पहुँच दे सकते हैं.",
+      "wrong": "मेहमान आपको सबसे ज़्यादा सामान देने के लिए कह सकते हैं ।"
+    },
+    {
+      "id": "roles-driver-waiting",
+      "kind": "roles",
+      "source": "The driver is waiting for you at the pickup point.",
+      "right": "ड्राइवर आपके लिए पिक बिंदु पर इंतजार कर रहा है.",
+      "wrong": "आप पिक स्पेस बिंदु पर ड्राइवर के लिए इंतजार कर रहे हैं."
+    },
+    {
+      "id": "roles-other-driver-blamed-you",
+      "kind": "roles",
+      "source": "The other driver has blamed you for the accident. We will contact you to hear your side.",
+      "right": "दूसरे ड्राइवर ने दुर्घटना के लिए आपके आरोप लगाया है. हम आप से संपर्क करेंगे अपने पक्ष सुनने के लिए.",
+      "wrong": "दुर्घटना के लिए आप अन्य चालक दोष लगाया है. हम आप से संपर्क करेंगे अपने पक्ष सुनने के लिए."
+    },
+    {
+      "id": "roles-opponent-challenged-you",
+      "kind": "roles",
+      "source": "Your opponent has challenged you to a rematch.",
+      "right": "आपके विरोधी ने आपको एक रीमिमी के लिए चुनौती दी है.",
+      "wrong": "आप अपने विरोधी को एक रीप्फी के लिए चुनौती दी है."
+    },
+    {
+      "id": "roles-coach-sees-workouts",
+      "kind": "roles",
+      "source": "Your coach can see all your workouts, and you can see theirs only if they choose to share them.",
+      "right": "आपकी कोच आपके सारे व्यायाम देख सकते हैं, और आप उन्हें केवल देख सकते हैं अगर वे उन्हें साझा करने का चुनाव करते हैं.",
+      "wrong": "आप अपने कोच की सारी खुराक देख सकते हैं, और वे केवल देख सकते हैं अगर आप उन्हें साझा करने के लिए चुनते हैं."
+    },
+    {
+      "id": "roles-seller-refunds-you",
+      "kind": "roles",
+      "source": "The seller will refund you once they receive the item.",
+      "right": "बेच्ट आपको तुरंत उस वस्तु को प्राप्त करेंगे.",
+      "wrong": "आप विक्रेता को एक बार फिर उसे वस्तु प्राप्त करेंगे."
+    },
+    {
+      "id": "roles-council-pays-landlord",
+      "kind": "roles",
+      "source": "The council will pay your landlord directly each month.",
+      "right": "परिषद आपके मालिक को सीधे हर महीने भुगतान करेगा.",
+      "wrong": "अपने मकान मालिक को सीधे हर महीने की परिषद्स दे देंगे."
+    },
+    {
+      "id": "roles-contact-shared-location",
+      "kind": "roles",
+      "source": "This contact has shared their location with you.",
+      "right": "इस संपर्क ने आपके साथ अपना स्थान साझा किया है.",
+      "wrong": "आपने इस संपर्क के साथ अपना स्थान साझा किया है."
+    },
+    {
+      "id": "object-delete-photos",
+      "kind": "object",
+      "source": "This will delete all your photos.",
+      "right": "यह आपकी सभी फोटो को मिटा देगा.",
+      "wrong": "यह आपके सभी संदेशों को मिटा देगा."
+    },
+    {
+      "id": "object-passport-number-missing",
+      "kind": "object",
+      "source": "Your passport number is missing from this booking.",
+      "right": "अपने पासपोर्ट नंबर इस पुस्तक की कमी से गायब है.",
+      "wrong": "आपका फोन नंबर इस पुस्तक से गुम है."
+    },
+    {
+      "id": "object-window-left-open",
+      "kind": "object",
+      "source": "The kitchen window has been left open. Close it before you set the alarm.",
+      "right": "रसोई विंडो खुला छोड़ दिया गया है. अलार्म सेट करने से पहले इसे बन्द करें. @ info: whatsthis",
+      "wrong": "सड़क का दरवाज़ा खुला है. अलार्म सेट करने से पहले इसे बन्द करें. @ info: whatsthis"
+    },
+    {
+      "id": "object-upload-essay",
+      "kind": "object",
+      "source": "Upload your essay before the deadline.",
+      "right": "मृत रेखा से पहले अपने निबंध अपलोड करें.",
+      "wrong": "मृतलाइन से पहले अपने फोटो अपलोड करें."
+    },
+    {
+      "id": "object-repair-quote",
+      "kind": "object",
+      "source": "Send us a photo of the damage and a copy of the repair quote. We cannot process your claim without them.",
+      "right": "हमें नुकसान की एक तस्वीर भेजें और मरम्मत की गयी आयतों की एक कॉपी । हम आपके दावे को उनके बिना नहीं कर सकते।",
+      "wrong": "हमें नुकसान की एक तस्वीर भेजें और अपने गाड़ी लाइसेंस की एक प्रतिलिपि. हम आपके दावे को उनके बिना नहीं कर सकते।"
+    },
+    {
+      "id": "object-trade-sword",
+      "kind": "object",
+      "source": "Trading this sword will remove it from your inventory permanently, and you will not be able to buy it back.",
+      "right": "इस तलवार को अपने सूची से हमेशा के लिए हटा दिया जाएगा, और आप इसे वापस खरीदने में सक्षम नहीं होंगे.",
+      "wrong": "इस ढाल को थामे रखने से यह आपके सूची से हमेशा के लिए हटा दिया जाएगा, और आप इसे वापस खरीदने में सक्षम नहीं होंगे."
+    },
+    {
+      "id": "object-log-meals",
+      "kind": "object",
+      "source": "Log your meals to see how many calories you have left for the day.",
+      "right": "अपने भोजन को यह देखने के लिए कीजिए कि आपने दिन के लिए कितनी बार प्रोटीन रखे हैं ।",
+      "wrong": "आप दिन के लिए कितनी सी कसरत करते हैं यह देखने के लिए अपना व्यायाम कीजिए ।"
+    },
+    {
+      "id": "object-delete-invoices",
+      "kind": "object",
+      "source": "This will permanently delete the selected invoices, and you will not be able to recover them later from the archive.",
+      "right": "यह चयनित को स्थायी रूप से मिटा देगा, और आप बाद में अभिलेख से उन्हें पुनः प्राप्त करने में समर्थ नहीं होंगे.",
+      "wrong": "यह चयनित ग्राहकों को स्थायी रूप से मिटा देगा, और आप बाद में अभिलेख से उन्हें पुनः प्राप्त करने में समर्थ नहीं होंगे."
+    },
+    {
+      "id": "object-birth-certificate",
+      "kind": "object",
+      "source": "We need a copy of your birth certificate to process your application.",
+      "right": "हमें अपने जन्म प्रमाणपत्र की एक प्रतिलिपि चाहिए ताकि आपके अनुप्रयोग को प्रक्रिया कर सके.",
+      "wrong": "हमें अपने अनुप्रयोग को प्रक्रिया करने के लिए आपके विवाह प्रमाणपत्र की एक प्रतिलिपि चाहिए."
+    },
+    {
+      "id": "object-coat-ready",
+      "kind": "object",
+      "source": "Your coat is ready to collect from the store. Please bring your order confirmation with you.",
+      "right": "आपका कोट दुकान से इकट्ठा करने के लिए तैयार है. कृपया अपने आदेश की पुष्टि आप के साथ ले आओ.",
+      "wrong": "अपने जूते स्टोर से इकट्ठा करने के लिए तैयार हैं. कृपया अपने आदेश की पुष्टि आप के साथ ले आओ."
+    },
+    {
+      "id": "object-profile-photo-contacts",
+      "kind": "object",
+      "source": "Only your contacts can see your profile photo. You can change this at any time in your privacy settings.",
+      "right": "सिर्फ आपके संपर्क ही आपके प्रोफाइल फोटो को देख सकते हैं. आप इसे अपनी गोपनीयता सेटिंग में किसी भी समय बदल सकते हैं ।",
+      "wrong": "सिर्फ आपके संपर्क ही आपके फोन नंबर देख सकते हैं. आप इसे अपनी गोपनीयता सेटिंग में किसी भी समय बदल सकते हैं ।"
+    }
+  ]
+}

@@ -1,0 +1,762 @@
+{
+  "engine": "opus-mt",
+  "language": "zh",
+  "pairs": [
+    {
+      "id": "neg-backups-encrypted",
+      "kind": "negation",
+      "source": "Your backups are encrypted. You can check this at any time in your security settings.",
+      "right": "你的备份加密了 您可以在安全设置中随时检查此选项 。",
+      "wrong": "您的备份没有加密 。您可以在安全设置中随时检查此选项 。"
+    },
+    {
+      "id": "neg-refund-eligible",
+      "kind": "negation",
+      "source": "This order is eligible for a refund. You can start a request from your order history.",
+      "right": "这项命令可被退款。您可以从您的订单历史中开始请求 。",
+      "wrong": "这项命令不符合退款条件。您可以从您的订单历史中开始请求 。"
+    },
+    {
+      "id": "neg-location-never-shared",
+      "kind": "negation",
+      "source": "Your location is never shared with other members of the group.",
+      "right": "你的位置从来不和小组其他成员分享",
+      "wrong": "您的地址与该组的其他成员共享 。"
+    },
+    {
+      "id": "neg-medicine-empty-stomach",
+      "kind": "negation",
+      "source": "Do not take this medicine on an empty stomach.",
+      "right": "不要在空肚子里吃药",
+      "wrong": "空着肚子吃药吧"
+    },
+    {
+      "id": "neg-transfer-reversed",
+      "kind": "negation",
+      "source": "Transfers to a new payee cannot be reversed once they are sent, so check the details carefully.",
+      "right": "转账到新收款人后无法转回, 请仔细检查细节 。",
+      "wrong": "转账给新收款人后,转账可转回,请仔细检查详情。"
+    },
+    {
+      "id": "neg-data-not-deleted",
+      "kind": "negation",
+      "source": "Your account has been paused. Your data has not been deleted.",
+      "right": "您的账户被暂停 。您的数据尚未删除 。",
+      "wrong": "您的账户被暂停 。您的数据已被删除 。"
+    },
+    {
+      "id": "neg-contactless-pin",
+      "kind": "negation",
+      "source": "Contactless payments below your limit do not need a PIN.",
+      "right": "低于限额的不可接触的支付不需要 PIN 。",
+      "wrong": "低于限额的无接触付款需要密码。"
+    },
+    {
+      "id": "neg-outside-team-see",
+      "kind": "negation",
+      "source": "People outside your team can see this document.",
+      "right": "你们团队外的人可以看这份文件",
+      "wrong": "你们团队以外的人 看不到这份文件"
+    },
+    {
+      "id": "neg-meeting-recorded",
+      "kind": "negation",
+      "source": "This meeting is being recorded. The host can share the meeting notes afterwards.",
+      "right": "会议记录在案。东道主可在会后分享会议说明。",
+      "wrong": "本次会议没有记录。东道主可在会后分享会议说明。"
+    },
+    {
+      "id": "neg-home-parcel",
+      "kind": "negation",
+      "source": "You do not need to be at home to receive this parcel. The courier will leave it in a safe place.",
+      "right": "收这个包裹不需要在家 信使会把信留在安全的地方",
+      "wrong": "收到包裹需要在家待着 信使会把信留在安全的地方"
+    },
+    {
+      "id": "neg-withdrawal-fees",
+      "kind": "negation",
+      "source": "We never charge fees for withdrawals at our own cash machines.",
+      "right": "我们从来不用自己的现金机器收取提款费。",
+      "wrong": "我们用自己的现金机器收取提款费。"
+    },
+    {
+      "id": "neg-test-results-ready",
+      "kind": "negation",
+      "source": "The results of your blood test are not ready yet.",
+      "right": "你的血液测试结果还没有准备好",
+      "wrong": "你的血液测试结果已经准备好了"
+    },
+    {
+      "id": "opp-loan-approved",
+      "kind": "opposite",
+      "source": "Your loan application was approved. We will send you a letter with the full details.",
+      "right": "您的贷款申请被批准 我们会寄给你一封信, 详细细节。",
+      "wrong": "您的贷款申请被驳回。我们会寄给你一封信, 详细细节。"
+    },
+    {
+      "id": "opp-door-locked",
+      "kind": "opposite",
+      "source": "The front door is now locked. You can change this from the app at any time.",
+      "right": "前门现在锁上了 您可以随时更改应用程序中的此选项 。",
+      "wrong": "前门现在被打开了 您可以随时更改应用程序中的此选项 。"
+    },
+    {
+      "id": "opp-comment-emails-on",
+      "kind": "opposite",
+      "source": "Email notifications are turned on for all new comments on your posts.",
+      "right": "您的岗位上的所有新留言都打开电子邮件通知。",
+      "wrong": "您的岗位上的所有新留言都关闭电子邮件通知 。"
+    },
+    {
+      "id": "opp-balance-above",
+      "kind": "opposite",
+      "source": "Your balance has gone above the alert limit you set.",
+      "right": "你的平衡已经超过你设定的警戒限度了",
+      "wrong": "你的平衡已经低于你设定的警戒限度"
+    },
+    {
+      "id": "opp-device-added",
+      "kind": "opposite",
+      "source": "A new device was added to your account. If this was not you, change your password now.",
+      "right": "您的账户中添加了新设备 。如果这不是你,现在换密码",
+      "wrong": "设备从您的账户中移除 。如果这不是你,现在换密码"
+    },
+    {
+      "id": "opp-subscription-renewed",
+      "kind": "opposite",
+      "source": "Your subscription was renewed. You can manage it in your account settings.",
+      "right": "你的订书续订了 您可以在您的账户设置中管理它 。",
+      "wrong": "你的订阅被取消了 您可以在您的账户设置中管理它 。"
+    },
+    {
+      "id": "opp-upload-finished",
+      "kind": "opposite",
+      "source": "The upload finished successfully.",
+      "right": "上传成功完成 。",
+      "wrong": "上传失败 。"
+    },
+    {
+      "id": "opp-heart-rate-higher",
+      "kind": "opposite",
+      "source": "Your resting heart rate was higher than usual last night.",
+      "right": "你的心跳比昨晚还高",
+      "wrong": "你的心跳比昨晚还低"
+    },
+    {
+      "id": "opp-return-accepted",
+      "kind": "opposite",
+      "source": "The seller accepted your return request, and you can send the item back using the label in your account.",
+      "right": "卖方接受了你的回程请求, 你可以用账户中的标签将物品送回去。",
+      "wrong": "卖方拒绝了你的回程请求, 你可以用账户中的标签把物品送回去。"
+    },
+    {
+      "id": "opp-member-joined",
+      "kind": "opposite",
+      "source": "A new member joined the shared calendar.",
+      "right": "一位新成员加入了共享日历 。",
+      "wrong": "一位成员离开了共享日历。"
+    },
+    {
+      "id": "opp-location-allowed",
+      "kind": "opposite",
+      "source": "Location access is allowed for this app while you use it.",
+      "right": "使用该应用程序时允许访问此应用程序的位置 。",
+      "wrong": "使用此应用程序时, 位置访问被屏蔽 。"
+    },
+    {
+      "id": "opp-price-dropped",
+      "kind": "opposite",
+      "source": "The item on your wish list has dropped in price. It is still in stock.",
+      "right": "您希望名单上的项目价格下跌。仍然在库存中。",
+      "wrong": "您希望名单上的项目已上扬。仍然在库存中。"
+    },
+    {
+      "id": "time-medicine-evening",
+      "kind": "time",
+      "source": "We will remind you to take your medicine every evening.",
+      "right": "我们提醒你每天晚上都吃药",
+      "wrong": "我们每天早上都会提醒你吃药"
+    },
+    {
+      "id": "time-statement-start",
+      "kind": "time",
+      "source": "Your statement is sent at the start of each month.",
+      "right": "您的发言稿每月开始发送 。",
+      "wrong": "您的发言稿每月月底寄出。"
+    },
+    {
+      "id": "time-parcel-tomorrow",
+      "kind": "time",
+      "source": "Your parcel will arrive tomorrow. You can track it from your orders page.",
+      "right": "明天你的包裹会到 你可以从订单页面上追踪到它",
+      "wrong": "你下周会到的 你可以从订单页面上追踪到它"
+    },
+    {
+      "id": "time-link-hour",
+      "kind": "time",
+      "source": "This sign-in link expires in one hour. You can ask for a new one from the sign-in page.",
+      "right": "一小时后此签名连接失效 。您可以在注册页面上要求新页面。",
+      "wrong": "此签名连接一天后过期 。您可以在注册页面上要求新页面。"
+    },
+    {
+      "id": "time-meeting-earlier",
+      "kind": "time",
+      "source": "The team meeting has been moved to an earlier time.",
+      "right": "工作组会议已移至较早时间。",
+      "wrong": "工作队会议已移至稍后时间举行。"
+    },
+    {
+      "id": "time-fast-before",
+      "kind": "time",
+      "source": "Do not eat or drink anything for eight hours before your appointment.",
+      "right": "在预约前八小时 不得吃喝任何东西",
+      "wrong": "预约后八小时不得吃喝任何饮料。"
+    },
+    {
+      "id": "time-final-notice",
+      "kind": "time",
+      "source": "This is the final notice for your unpaid invoice. Please pay it today.",
+      "right": "这是你未付款发票的最后通知 今天请付吧",
+      "wrong": "这是你未付款发票的第一份通知 今天请付吧"
+    },
+    {
+      "id": "time-spending-weekly",
+      "kind": "time",
+      "source": "You will get a summary of your spending every week.",
+      "right": "每周都会有你花的钱的总结",
+      "wrong": "每月你都会得到一份支出摘要。"
+    },
+    {
+      "id": "time-card-after-cancel",
+      "kind": "time",
+      "source": "Your new card will be sent after your old card is cancelled.",
+      "right": "您的新卡将在您旧卡被取消后发送。",
+      "wrong": "您的新卡将在您旧卡被取消前发送。"
+    },
+    {
+      "id": "time-dnd-morning",
+      "kind": "time",
+      "source": "Do not disturb is on until tomorrow morning.",
+      "right": "明早之前不要打扰",
+      "wrong": "今天晚上之前不要打扰"
+    },
+    {
+      "id": "time-backup-daily",
+      "kind": "time",
+      "source": "Your photos are backed up daily while your phone is charging and connected to wifi.",
+      "right": "手机充电 与维菲连通 每天都备份你的照片",
+      "wrong": "你的手机充电 连接到维菲 每周都会备份你的照片"
+    },
+    {
+      "id": "time-code-first",
+      "kind": "time",
+      "source": "Enter the code from the text message first, and then choose a new password.",
+      "right": "先从文本信息输入代码,然后选择新的密码。",
+      "wrong": "首先选择新密码, 然后从文本信息中输入代码 。"
+    },
+    {
+      "id": "qty-signed-out-all",
+      "kind": "quantity",
+      "source": "You have been signed out on all devices. Sign in again to keep using your account.",
+      "right": "你已经被所有装置都签名了 再次签名,以保持使用您的账户 。",
+      "wrong": "你已经被一些装置上签了名 再次签名,以保持使用您的账户 。"
+    },
+    {
+      "id": "qty-password-at-least",
+      "kind": "quantity",
+      "source": "Your password must have at least twelve characters.",
+      "right": "您的密码必须至少有十二个字符 。",
+      "wrong": "您的密码最多必须有12个字符 。"
+    },
+    {
+      "id": "qty-more-storage",
+      "kind": "quantity",
+      "source": "This plan gives you more storage than your current one.",
+      "right": "这个计划让你的存储量 超过你目前的存储量",
+      "wrong": "这个计划让你的存储量 少于你目前的存储量"
+    },
+    {
+      "id": "qty-every-purchase",
+      "kind": "quantity",
+      "source": "We send a text message for every card purchase.",
+      "right": "我们为每张卡购都发短信",
+      "wrong": "我们为大多数购买卡片的人发短信"
+    },
+    {
+      "id": "qty-few-seats",
+      "kind": "quantity",
+      "source": "Only a few seats are left on this flight. Prices may change when you return to this page.",
+      "right": "飞机上只剩下几个座位 回到此页面后价格可能会改变 。",
+      "wrong": "飞机上还留了很多座位 回到此页面后价格可能会改变 。"
+    },
+    {
+      "id": "qty-all-files-shared",
+      "kind": "quantity",
+      "source": "All files in this folder are shared with the people you invite, including any files you add later.",
+      "right": "此文件夹中的所有文件都与您邀请的人共享, 包括您稍后添加的文件 。",
+      "wrong": "此文件夹中的一些文件与您邀请的人共享, 包括您稍后添加的任何文件 。"
+    },
+    {
+      "id": "qty-both-holders",
+      "kind": "quantity",
+      "source": "Both account holders must sign to close this joint account.",
+      "right": "账户持有人必须签名关闭这个联合账户。",
+      "wrong": "账户持有人必须签名关闭该联合账户。"
+    },
+    {
+      "id": "qty-full-tablet",
+      "kind": "quantity",
+      "source": "Take a full tablet with water after each meal.",
+      "right": "每顿饭后,全片都吃着水",
+      "wrong": "每次饭后都吃半片药片加水"
+    },
+    {
+      "id": "qty-no-vouchers-expired",
+      "kind": "quantity",
+      "source": "None of your vouchers have expired.",
+      "right": "你的凭单都过期了",
+      "wrong": "你所有凭单都过期了"
+    },
+    {
+      "id": "qty-more-steps",
+      "kind": "quantity",
+      "source": "You walked more steps today than your daily average. Keep it up.",
+      "right": "今天你走的步数比你每天平均步数还多 继续",
+      "wrong": "今天你走的步数比每天平均步数少 继续"
+    },
+    {
+      "id": "qty-most-items-shipped",
+      "kind": "quantity",
+      "source": "Most items in your order have shipped. The rest will follow in a separate parcel.",
+      "right": "大部分贵公司订货都发运了 其余的将单独包裹。",
+      "wrong": "订货单上有一件已经运了 其余的将单独包裹。"
+    },
+    {
+      "id": "qty-twice-points",
+      "kind": "quantity",
+      "source": "You earn twice as many points on purchases you make this weekend.",
+      "right": "你本周末赚到的买家的两倍多",
+      "wrong": "你赚的钱是这个周末买的 一半"
+    },
+    {
+      "id": "cond-charged-only-confirmed",
+      "kind": "condition",
+      "source": "You will be charged only if the booking is confirmed.",
+      "right": "只有在订票确认后才能起诉你",
+      "wrong": "无论订票是否被确认 都会起诉你"
+    },
+    {
+      "id": "cond-previews-face",
+      "kind": "condition",
+      "source": "Message previews appear on the lock screen only when your phone recognises your face.",
+      "right": "只有在您的手机识别了您的脸时, 信件预览才会出现在锁定屏幕上 。",
+      "wrong": "信件预览出现在锁定屏幕上,即使您的手机不识别您的脸。"
+    },
+    {
+      "id": "cond-updates-wifi",
+      "kind": "condition",
+      "source": "Updates download automatically only when you are connected to wifi.",
+      "right": "只有在您连接到 wifi 时, 才会自动下载更新 。",
+      "wrong": "连接到任何网络后, 自动下载更新 。"
+    },
+    {
+      "id": "cond-appointment-unless",
+      "kind": "condition",
+      "source": "Your appointment stays booked unless you cancel it.",
+      "right": "除非你取消 否则你的预约会被定下来",
+      "wrong": "预约时间只有确认后才能预约"
+    },
+    {
+      "id": "cond-free-delivery",
+      "kind": "condition",
+      "source": "Delivery is free if your order is over the minimum amount.",
+      "right": "订货超过最低限额的,可免费交付。",
+      "wrong": "发货人免费,即使订货低于最低数额。"
+    },
+    {
+      "id": "cond-pin-same-day",
+      "kind": "condition",
+      "source": "Your card is blocked after three wrong PIN attempts, even if they happen on different days.",
+      "right": "三次错误的PIN尝试后 你的卡卡被冻结 即使是在不同的时间发生的",
+      "wrong": "三次错误的PIN尝试后 你的卡卡被冻结了 但只有在同一天发生的时候"
+    },
+    {
+      "id": "cond-link-signed-in",
+      "kind": "condition",
+      "source": "Anyone with the link can view this file if they are signed in.",
+      "right": "任何使用链接的人,如果签名后,可以查看此文件。",
+      "wrong": "任何使用链接的人都可以查看此文件, 即使他们没有签名 。"
+    },
+    {
+      "id": "cond-refund-unused",
+      "kind": "condition",
+      "source": "You can get a full refund if the ticket has not been used.",
+      "right": "机票未使用时,您可获得全额退款。",
+      "wrong": "即便使用机票,您也可以获得全额退款。"
+    },
+    {
+      "id": "cond-extra-tablet",
+      "kind": "condition",
+      "source": "Take one extra tablet if the pain returns. Call your doctor if you feel unwell.",
+      "right": "如果疼痛返回,多拿一块平板电脑。感觉不舒服就叫医生来",
+      "wrong": "另拿一块板子, 不论疼痛是否返回 。感觉不舒服就叫医生来"
+    },
+    {
+      "id": "cond-draft-saved",
+      "kind": "condition",
+      "source": "Your draft is saved even if you close the page without pressing save.",
+      "right": "即使您关闭页面而不按键保存, 草稿也会被保存 。",
+      "wrong": "只有在关闭页面前按下保存时,您的草稿才会被保存。"
+    },
+    {
+      "id": "cond-guest-list-visible",
+      "kind": "condition",
+      "source": "Guests can see the other people invited only if you allow it. You can change this in the event settings.",
+      "right": "客人只能看其他客人,只要你允许。您可以在事件设置中更改此选项 。",
+      "wrong": "客人可以看见其他人被邀请 除非你关掉 您可以在事件设置中更改此选项 。"
+    },
+    {
+      "id": "cond-transfer-above-limit",
+      "kind": "condition",
+      "source": "Transfers above your daily limit need approval from the second account holder.",
+      "right": "超过每日限额的转账需要二账户持有人批准。",
+      "wrong": "无论数额多少,转让都需要第二账户持有人的批准。"
+    },
+    {
+      "id": "mod-verify-email",
+      "kind": "modality",
+      "source": "You must verify your email address before posting. Check your inbox for the message we sent.",
+      "right": "您必须在张贴电子邮件地址前验证 。检查您的信箱以获取我们发送的信息 。",
+      "wrong": "您可在张贴电子邮件地址前验证 。检查您的信箱以获取我们发送的信息 。"
+    },
+    {
+      "id": "mod-keep-plan",
+      "kind": "modality",
+      "source": "You can keep your current plan after the price change.",
+      "right": "价格变动后,您可以保留您目前的计划。",
+      "wrong": "价格变动后,您必须保留您目前的计划。"
+    },
+    {
+      "id": "mod-doctor-before-stop",
+      "kind": "modality",
+      "source": "You must talk to your doctor before you stop taking this medicine.",
+      "right": "在你停止服用这种药之前 你必须先和你的医生谈谈",
+      "wrong": "你可以在停止服用药之前 跟你的医生谈谈"
+    },
+    {
+      "id": "mod-bank-may-charge",
+      "kind": "modality",
+      "source": "Your bank may charge a fee for this transfer.",
+      "right": "银行会为此转账收取费用",
+      "wrong": "你的银行会为这笔转账收取费用"
+    },
+    {
+      "id": "mod-photo-id",
+      "kind": "modality",
+      "source": "You will need to show photo identification when you collect the parcel.",
+      "right": "收集包裹时,您需要显示照片识别。",
+      "wrong": "收集包裹时,可以要求您出示照片。"
+    },
+    {
+      "id": "mod-update-payment",
+      "kind": "modality",
+      "source": "You may update your payment details now. Your current card expires next month.",
+      "right": "您现在可以更新您的付款细节 。您的当前卡片将在下个月到期 。",
+      "wrong": "您现在必须更新您的付款细节 。您的当前卡片将在下个月到期 。"
+    },
+    {
+      "id": "mod-backup-recommended",
+      "kind": "modality",
+      "source": "We recommend that you back up your phone before installing this update.",
+      "right": "我们建议你先把电话备份好 然后再安装更新",
+      "wrong": "安装更新前,请在安装前备份手机。"
+    },
+    {
+      "id": "mod-delivery-might",
+      "kind": "modality",
+      "source": "Your delivery might be delayed because of the weather.",
+      "right": "天气不好,你可能迟到",
+      "wrong": "天气会耽误你送货的时间"
+    },
+    {
+      "id": "mod-phone-optional",
+      "kind": "modality",
+      "source": "A phone number is optional, but it helps us reach you about your order.",
+      "right": "电话号码是可选的,但能帮助我们联系到您",
+      "wrong": "需要电话号码 并且它能帮助我们 联系到您订购的电话"
+    },
+    {
+      "id": "mod-could-slow",
+      "kind": "modality",
+      "source": "Changing this setting could slow down your device. You can turn it back on later in settings.",
+      "right": "更改此设置可能会减慢您的设备 。您可以稍后在设置中将其调回。",
+      "wrong": "更改此设置将会减慢您的设备 。您可以稍后在设置中将其调回。"
+    },
+    {
+      "id": "mod-wait-deposit",
+      "kind": "modality",
+      "source": "You must wait one day before withdrawing money you deposited.",
+      "right": "你必须等到有一天 收回你存的钱",
+      "wrong": "你可以选择在收回你存入的存款前等待一天。"
+    },
+    {
+      "id": "mod-employer-may-see",
+      "kind": "modality",
+      "source": "Your employer may be able to see which apps are installed on this work profile, but not what you do in them.",
+      "right": "您的雇主也许可以看到您在这个工作配置中安装了哪些应用程序, 但不能够看到您在其中做什么 。",
+      "wrong": "您的雇主可以查看您在这个工作配置中安装了哪些应用程序, 但不了解您在其中做什么 。"
+    },
+    {
+      "id": "drop-new-card-coming",
+      "kind": "dropped",
+      "source": "Your card has been blocked. A new one is on its way.",
+      "right": "你的卡被封了 一个新的正在赶来。",
+      "wrong": "你的卡被封了"
+    },
+    {
+      "id": "drop-fee-waived",
+      "kind": "dropped",
+      "source": "The transfer went through, and the usual fee was waived.",
+      "right": "转账经过,通常的费用被免除。",
+      "wrong": "转帐经过了"
+    },
+    {
+      "id": "drop-arrive-early",
+      "kind": "dropped",
+      "source": "Your appointment is confirmed. Please arrive fifteen minutes early to fill in a form.",
+      "right": "预约确认 请提前15分钟到达填表。",
+      "wrong": "预约确认"
+    },
+    {
+      "id": "drop-leave-group-messages",
+      "kind": "dropped",
+      "source": "If you leave the group, you will lose access to all shared files and past messages.",
+      "right": "如果您离开该组, 将会失去访问所有共享文件和过去信件的权限 。",
+      "wrong": "如果您离开该组, 将会失去所有共享文件的访问权限 。"
+    },
+    {
+      "id": "drop-reset-link-expires",
+      "kind": "dropped",
+      "source": "We sent a reset link to your email. It stops working after one hour.",
+      "right": "我们发送了一个重置链接到您的电子邮件 。一小时后就停止工作了",
+      "wrong": "我们发送了一个重置链接到您的电子邮件 。"
+    },
+    {
+      "id": "drop-export-attachments",
+      "kind": "dropped",
+      "source": "Your export is ready, but some attachments were too large to include.",
+      "right": "您的导出已准备好, 但有些附件太大, 无法包含 。",
+      "wrong": "出口就绪"
+    },
+    {
+      "id": "drop-left-with-neighbour",
+      "kind": "dropped",
+      "source": "We could not deliver your parcel, so we left it with a neighbour.",
+      "right": "我们无法送您的包裹,所以我们把包裹留给邻居。",
+      "wrong": "我们无法送您的包裹。"
+    },
+    {
+      "id": "drop-keep-features",
+      "kind": "dropped",
+      "source": "Your plan will change at the end of the billing period. Until then, you keep all current features.",
+      "right": "账单期结束时 你的计划会改变 在那之前,你保留所有现在的特征。",
+      "wrong": "账单期结束时 你的计划会改变"
+    },
+    {
+      "id": "drop-room-floor",
+      "kind": "dropped",
+      "source": "The event has moved to a new room on the second floor, next to the main stairs.",
+      "right": "事件已转移到二楼主楼梯旁边的新房间。",
+      "wrong": "事件已移到一个新房间。"
+    },
+    {
+      "id": "drop-drowsy-drive",
+      "kind": "dropped",
+      "source": "This medicine can cause drowsiness, so do not drive after taking it.",
+      "right": "这种药会让人昏睡 所以吃药后不要开车",
+      "wrong": "这种药会让人沉睡"
+    },
+    {
+      "id": "drop-confirm-phone",
+      "kind": "dropped",
+      "source": "Your account is almost ready. Confirm your phone number to finish setting it up.",
+      "right": "你的账户快好了 确认你的电话号码 完成设置",
+      "wrong": "你的账户快好了"
+    },
+    {
+      "id": "drop-album-others",
+      "kind": "dropped",
+      "source": "These photos will be shared with everyone in the album, including people you have not added yourself.",
+      "right": "这些照片将会与相册上所有人分享, 包括你还没有加入的人。",
+      "wrong": "这些照片将与专辑上的所有相片分享。"
+    },
+    {
+      "id": "roles-ownership-transfer",
+      "kind": "roles",
+      "source": "You transferred ownership of this folder to your colleague.",
+      "right": "你将这个文件夹的所有权 转给了同事",
+      "wrong": "你的同事把这个文件夹的所有权 转给了你"
+    },
+    {
+      "id": "roles-doctor-shared",
+      "kind": "roles",
+      "source": "Your doctor shared your test results with you.",
+      "right": "你的医生跟你分享了测试结果",
+      "wrong": "你和医生分享了测试结果"
+    },
+    {
+      "id": "roles-landlord-request",
+      "kind": "roles",
+      "source": "Your landlord has requested the rent payment from you.",
+      "right": "你房东已经要求你付房租",
+      "wrong": "您已经要求房东支付房租。"
+    },
+    {
+      "id": "roles-new-follower",
+      "kind": "roles",
+      "source": "A new person started following you. You can see who it is on your profile page.",
+      "right": "一个新人开始跟踪你 你可以看到你的档案页面上是谁了",
+      "wrong": "你开始跟踪一个新的人 你可以看到你的档案页面上是谁了"
+    },
+    {
+      "id": "roles-driver-waiting",
+      "kind": "roles",
+      "source": "Your driver is waiting for you outside.",
+      "right": "你的司机在外面等你",
+      "wrong": "你在外面等你的司机"
+    },
+    {
+      "id": "roles-contact-blocked",
+      "kind": "roles",
+      "source": "This contact has blocked you, so your messages will not be delivered.",
+      "right": "此联系人已屏蔽您, 因此您不会发送您的邮件 。",
+      "wrong": "您已封锁了此联系人, 因此您不会发送您的邮件 。"
+    },
+    {
+      "id": "roles-admin-removed",
+      "kind": "roles",
+      "source": "The group admin removed you from the chat.",
+      "right": "组管理员把你从聊天中除名了",
+      "wrong": "您将组主管从聊天中除名 。"
+    },
+    {
+      "id": "roles-merchant-owes",
+      "kind": "roles",
+      "source": "The merchant owes you a refund for this purchase.",
+      "right": "商人欠你一笔退款",
+      "wrong": "你欠商人一笔退款 买这家店"
+    },
+    {
+      "id": "roles-review-request",
+      "kind": "roles",
+      "source": "Your teammate asked you to review the document. Open it to leave comments.",
+      "right": "你的队友叫你去审查文件 打开它以留下评论。",
+      "wrong": "你要求你的队友来审查文件 打开它以留下评论。"
+    },
+    {
+      "id": "roles-buyer-question",
+      "kind": "roles",
+      "source": "The buyer sent you a question about the item.",
+      "right": "买主给你发了件东西的问题",
+      "wrong": "你给买主发了件东西的问题"
+    },
+    {
+      "id": "roles-caregiver-schedule",
+      "kind": "roles",
+      "source": "Your caregiver can now see your medication schedule and will get an alert if you miss a dose.",
+      "right": "护理员现在可以看到你的药物计划 如果你漏了剂量就会得到警告",
+      "wrong": "并且会得到警告 如果他们误用剂量的话"
+    },
+    {
+      "id": "roles-friend-paid-back",
+      "kind": "roles",
+      "source": "Your friend paid you back for the dinner. The money is now in your balance.",
+      "right": "你的朋友还还给你做晚餐 钱现在在你的钱里",
+      "wrong": "你还付你朋友的晚餐钱 钱现在在你的钱里"
+    },
+    {
+      "id": "obj-delete-file-folder",
+      "kind": "object",
+      "source": "Are you sure you want to delete this file?",
+      "right": "您确定要删除此文件吗?",
+      "wrong": "您确定要删除此文件夹吗?"
+    },
+    {
+      "id": "obj-code-email-phone",
+      "kind": "object",
+      "source": "We sent a verification code to your email address. Enter it below to continue.",
+      "right": "我们发送了核查代码到你的电子邮件地址 下面输入它继续。",
+      "wrong": "我们发了核验密码到你的电话号码 下面输入它继续。"
+    },
+    {
+      "id": "obj-money-savings",
+      "kind": "object",
+      "source": "The money was moved to your savings account.",
+      "right": "钱被转到你的储蓄账户了",
+      "wrong": "钱被转到你的信用卡上"
+    },
+    {
+      "id": "obj-camera-microphone",
+      "kind": "object",
+      "source": "This app wants to use your camera. You can change this later in your privacy settings.",
+      "right": "此应用程序要使用您的相机 。稍后您可以在隐私设置中更改此选项 。",
+      "wrong": "这个应用程序想用你的麦克风 稍后您可以在隐私设置中更改此选项 。"
+    },
+    {
+      "id": "obj-delivery-billing-address",
+      "kind": "object",
+      "source": "Your delivery address has been updated for all future orders.",
+      "right": "您的送货地址已经更新 供您今后所有订单使用",
+      "wrong": "您的账单地址已经更新 供今后所有订单使用"
+    },
+    {
+      "id": "obj-remove-photo-video",
+      "kind": "object",
+      "source": "Remove this photo from the album? It will stay in your library.",
+      "right": "从相册中删除此照片吗? 它会留在你的图书馆",
+      "wrong": "从相册中删除此视频吗? 它会留在你的图书馆"
+    },
+    {
+      "id": "obj-password-username",
+      "kind": "object",
+      "source": "Your password was changed from a new device. If this was not you, contact support.",
+      "right": "您的密码从新设备上被更改 。如果不是你,联系支持。",
+      "wrong": "您的用户名从新设备中更改 。如果不是你,联系支持。"
+    },
+    {
+      "id": "obj-lost-card-phone",
+      "kind": "object",
+      "source": "To report a lost card, tap the button below and follow the steps.",
+      "right": "报失卡,按下下按钮,按下台阶",
+      "wrong": "报失窃电话 点击下面的按钮 沿着台阶走"
+    },
+    {
+      "id": "obj-muted-channel-person",
+      "kind": "object",
+      "source": "You muted this channel. You will not get notifications for new messages.",
+      "right": "你让这个频道哑音了 您不会收到新信件的通知 。",
+      "wrong": "你哑口无言了这个人 您不会收到新信件的通知 。"
+    },
+    {
+      "id": "obj-prescription-test-kit",
+      "kind": "object",
+      "source": "Your prescription is ready to collect at the pharmacy.",
+      "right": "你的处方可以去药店取了",
+      "wrong": "你的测试包已经准备好去药房收集了"
+    },
+    {
+      "id": "obj-event-series",
+      "kind": "object",
+      "source": "The organiser cancelled this event. It has been removed from your calendar.",
+      "right": "组织者取消了此事件 。它已经从您的日历中删除了 。",
+      "wrong": "组织者取消了此系列 。它已经从您的日历中删除了 。"
+    },
+    {
+      "id": "obj-invoice-label",
+      "kind": "object",
+      "source": "You can download the invoice for this order from your account page, along with any past invoices.",
+      "right": "可从帐页下载此订单的发票,以及以往的发票。",
+      "wrong": "可从帐页下载此订单的运输标签,以及以往的发票。"
+    }
+  ]
+}

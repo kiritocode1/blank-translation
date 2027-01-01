@@ -139,6 +139,7 @@ const translateLocale = Effect.fn('translateLocale')(function* (
         to: locale,
         ...(config.instructions ? { instructions: config.instructions } : {}),
         ...termsOf(config, locale),
+        ...(config.meaning ? { meaning: config.meaning } : {}),
         messages: missing.map((m) => ({ id: m.id, source: m.source, context: modelContext(m) })),
         // Saved after each batch, so an interrupted run does not pay twice.
         onBatch: (batch) => {
