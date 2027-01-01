@@ -1,18 +1,6 @@
-import { readFile } from 'node:fs/promises';
 import { sep } from 'node:path';
 import { BlankTranslationError } from './errors.ts';
 import { type LocaleEntry, readLocaleFile } from './locales.ts';
-
-export async function loadLocaleFile(path: string): Promise<Record<string, LocaleEntry>> {
-  let content: string;
-  try {
-    content = await readFile(path, 'utf8');
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return {};
-    throw error;
-  }
-  return parseLocaleFile(content, path);
-}
 
 export function parseLocaleFile(content: string, path: string): Record<string, LocaleEntry> {
   let value: unknown;

@@ -3,7 +3,7 @@ import { link, mkdir, readFile, realpath, rename, rm, writeFile } from 'node:fs/
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { parseLocaleFile } from '../locale-files.ts';
-import type { LocaleEntry } from '../locales.ts';
+import { type Edit, type Entries, printEntries } from './entries.ts';
 
 /** Replaces the file in one step, so that a crash cannot leave half a file. */
 export async function writeIfChanged(path: string, content: string): Promise<void> {
@@ -17,48 +17,42 @@ async function replaceFile(path: string, content: string): Promise<void> {
   await rename(temporary, path);
 }
 
-type Entries = Record<string, LocaleEntry>;
-type Parse = (content: string, path: string) => Entries;
-
-/** Each entry as it is printed in the file. A change keeps the other entries, so only new ones are printed. */
-const printed = new WeakMap<LocaleEntry, string>();
-
-function printEntry(entry: LocaleEntry): string {
-  let text = printed.get(entry);
-  if (text === undefined) {
-    // A line break inside a string is written as \\n, so these are only the ones between fields.
-    text = JSON.stringify(entry, null, 2).replaceAll('\n', '\n  ');
-    printed.set(entry, text);
-  }
-  return text;
-}
-
-/** The same text as `JSON.stringify(entries, null, 2)`. */
-function printEntries(entries: Entries): string {
-  const lines = Object.entries(entries).map(
-    ([id, entry]) => `  ${JSON.stringify(id)}: ${printEntry(entry)}`,
-  );
-  return lines.length ? `{\n${lines.join(',\n')}\n}` : '{}';
-}
-
 /** One locale file. A person can edit it while the command runs, so every save starts from the file on disk. */
 export class LocaleStore {
   readonly path: string;
-  readonly #parse: Parse;
-  #saving: Promise<void> = Promise.resolve();
+  #saving: Promise<unknown> = Promise.resolve();
   /** What the last save wrote. While the file still has this content, it is not parsed again. */
   #last: { readonly content: string; readonly entries: Entries } | undefined;
 
-  /** `parse` checks the file. The command passes its own, stricter one. */
-  constructor(path: string, parse: Parse = parseLocaleFile) {
+  constructor(path: string) {
     this.path = path;
-    this.#parse = parse;
   }
 
   /** The entries, or none when the file does not exist yet. */
   async read(): Promise<Entries> {
-    const content = await this.#content();
-    return content === null ? {} : this.#parse(content, this.path);
+    return this.#parse(await this.#content());
+  }
+
+  /** Saves one change, after the ones that were asked for before it. */
+  edit<Answer>(change: Edit<Answer>): Promise<Answer> {
+    const save = async () => {
+      const current = await this.#content();
+      const [answer, entries] = change(this.#parse(current));
+      const content = printEntries(entries);
+      if (content !== current) await replaceFile(this.path, content);
+      this.#last = { content, entries };
+      return answer;
+    };
+    const saved = this.#saving.then(save);
+    // A failed save rejects for its caller only. The next one still runs.
+    this.#saving = saved.catch(() => undefined);
+    return saved;
+  }
+
+  #parse(content: string | null): Entries {
+    if (content === null) return {};
+    if (content === this.#last?.content) return this.#last.entries;
+    return parseLocaleFile(content, this.path);
   }
 
   async #content(): Promise<string | null> {
@@ -68,98 +62,6 @@ export class LocaleStore {
       if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
       throw error;
     }
-  }
-
-  /** Adds entries. An entry that is already in the file always wins. */
-  add(added: Readonly<Record<string, LocaleEntry>>): Promise<void> {
-    return this.#change((entries) => ({ ...added, ...entries }));
-  }
-
-  /**
-   * Approves and deletes entries, but only those that still have the source, target and state that the
-   * caller checked. A person can edit the file while a command runs. Returns the keys that were left alone.
-   */
-  async decide(
-    accepted: Readonly<Record<string, LocaleEntry>>,
-    rejected: Readonly<Record<string, LocaleEntry>>,
-  ): Promise<string[]> {
-    const changed: string[] = [];
-    await this.#change((entries) => {
-      changed.length = 0;
-      const same = (id: string, checked: LocaleEntry) => {
-        const now = Object.hasOwn(entries, id) ? entries[id] : undefined;
-        return (
-          now?.source === checked.source &&
-          now.target === checked.target &&
-          now.state === checked.state
-        );
-      };
-      const next = { ...entries };
-      for (const [id, checked] of Object.entries(accepted)) {
-        if (same(id, checked)) next[id] = { ...entries[id], ...checked, state: 'accepted' };
-        else changed.push(id);
-      }
-      for (const [id, checked] of Object.entries(rejected)) {
-        if (same(id, checked)) delete next[id];
-        else changed.push(id);
-      }
-      return next;
-    });
-    return changed;
-  }
-
-  /**
-   * Replaces entries, for a person's edit, which wins over what is in the file. Fields that a team added
-   * to an entry, such as a note, stay.
-   */
-  set(entries: Readonly<Record<string, LocaleEntry>>): Promise<void> {
-    return this.#change((current) => {
-      const next = { ...current };
-      for (const [id, entry] of Object.entries(entries)) next[id] = { ...current[id], ...entry };
-      return next;
-    });
-  }
-
-  /** Marks entries as approved, so that the app shows them. */
-  accept(ids: readonly string[]): Promise<void> {
-    const accepted = new Set(ids);
-    return this.#change((entries) =>
-      Object.fromEntries(
-        Object.entries(entries).map(([id, entry]) => [
-          id,
-          accepted.has(id) ? { ...entry, state: 'accepted' as const } : entry,
-        ]),
-      ),
-    );
-  }
-
-  remove(ids: readonly string[]): Promise<void> {
-    const removed = new Set(ids);
-    return this.#change((entries) =>
-      Object.fromEntries(Object.entries(entries).filter(([id]) => !removed.has(id))),
-    );
-  }
-
-  #change(change: (entries: Entries) => Entries): Promise<void> {
-    const save = async () => {
-      const current = await this.#content();
-      const before =
-        current === null
-          ? {}
-          : current === this.#last?.content
-            ? this.#last.entries
-            : this.#parse(current, this.path);
-      const entries = Object.entries(change(before));
-      // Sorted by key, so that two branches rarely touch the same line.
-      const sorted = Object.fromEntries(entries.sort(([a], [b]) => (a < b ? -1 : 1)));
-      const content = `${printEntries(sorted)}\n`;
-      if (content !== current) await replaceFile(this.path, content);
-      this.#last = { content, entries: sorted };
-    };
-    const saved = this.#saving.then(save);
-    // A failed save rejects for its caller only. The next one still runs.
-    this.#saving = saved.catch(() => undefined);
-    return saved;
   }
 }
 

@@ -2,6 +2,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { add, decide } from '../src/cli/entries.ts';
 import { acquireLock, LocaleStore, lockPath, releaseLock } from '../src/cli/store.ts';
 
 /** Holds the lock of `directory` while `run` runs, as the commands do. */
@@ -31,25 +32,27 @@ describe('LocaleStore', () => {
     const path = join(folder, 'de.json');
     const store = new LocaleStore(path);
     await writeFile(path, '{ not json');
-    await expect(store.add({ a: entry('Speichern') })).rejects.toThrow();
+    await expect(store.edit(add({ a: entry('Speichern') }))).rejects.toThrow();
     await writeFile(path, '{}');
-    await store.add({ a: entry('Speichern') });
+    await store.edit(add({ a: entry('Speichern') }));
     expect(JSON.parse(await readFile(path, 'utf8'))).toEqual({ a: entry('Speichern') });
   });
 
   test('decide approves and deletes only what still matches the checked entry', async () => {
     const path = join(folder, 'de.json');
     const store = new LocaleStore(path);
-    await store.add({ a: entry('Speichern'), b: entry('Sichern'), c: entry('Ablegen') });
+    await store.edit(add({ a: entry('Speichern'), b: entry('Sichern'), c: entry('Ablegen') }));
     const checked = await store.read();
     // A person edits b while review runs.
     await writeFile(
       path,
       JSON.stringify({ ...checked, b: { ...entry('Sichern!'), note: 'mine' } }, null, 2),
     );
-    const changed = await store.decide(
-      { a: checked.a ?? entry(''), b: checked.b ?? entry('') },
-      { c: checked.c ?? entry('') },
+    const changed = await store.edit(
+      decide(
+        { a: checked.a ?? entry(''), b: checked.b ?? entry('') },
+        { c: checked.c ?? entry('') },
+      ),
     );
     expect(changed).toEqual(['b']);
     expect(await store.read()).toEqual({
