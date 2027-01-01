@@ -72,11 +72,15 @@ export type ModelChoice = {
  */
 export const chooseModel = Effect.fn('chooseModel')(function* (root: string, named?: SetupModel) {
   const wanted = (model: SetupModel) => named === undefined || named === model;
-  const [claude, codex, keys] = yield* Effect.all(
+  const keys = yield* keysOf(root);
+  const codexKey = keys.includes('CODEX_API_KEY');
+  const [claude, codex] = yield* Effect.all(
     [
-      wanted('claude-code') ? signedIn('claude', ['auth', 'status']) : Effect.succeed(false),
-      wanted('codex') ? signedIn('codex', ['login', 'status']) : Effect.succeed(false),
-      keysOf(root),
+      wanted('claude-code') ? succeeds('claude', ['auth', 'status']) : Effect.succeed(false),
+      // With its key, Codex needs no sign-in, and its status does not count the key.
+      wanted('codex')
+        ? succeeds('codex', codexKey ? ['--version'] : ['login', 'status'])
+        : Effect.succeed(false),
     ],
     { concurrency: 'unbounded' },
   );
@@ -96,7 +100,9 @@ export const chooseModel = Effect.fn('chooseModel')(function* (root: string, nam
   if (ready.codex) {
     return choice(
       'codex',
-      'Found Codex, signed in. translation.ts uses it, so you need no API key.',
+      codexKey
+        ? 'Found Codex and CODEX_API_KEY, so translation.ts uses Codex.'
+        : 'Found Codex, signed in. translation.ts uses it, so you need no API key.',
     );
   }
   if (ready['claude-api']) {
@@ -108,7 +114,7 @@ export const chooseModel = Effect.fn('chooseModel')(function* (root: string, nam
 const choice = (model: SetupModel, reason: string): ModelChoice => ({ model, ready: true, reason });
 
 /** Both programs end their status command with 0 when a person is signed in. Not installed counts as not. */
-const signedIn = (command: string, args: readonly string[]) =>
+const succeeds = (command: string, args: readonly string[]) =>
   Effect.callback<boolean>((resume) => {
     const child = execFile(command, args, { windowsHide: true }, (error) =>
       resume(Effect.succeed(error === null)),
@@ -122,7 +128,7 @@ const keysOf = (root: string) =>
     const files = await Promise.all(
       ['.env.local', '.env'].map((name) => readFile(join(root, name), 'utf8').catch(() => '')),
     );
-    return ['ANTHROPIC_API_KEY', 'AI_GATEWAY_API_KEY'].filter(
+    return ['CODEX_API_KEY', 'ANTHROPIC_API_KEY', 'AI_GATEWAY_API_KEY'].filter(
       (name) =>
         process.env[name] ||
         files.some((text) =>

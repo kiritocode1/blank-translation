@@ -17,6 +17,7 @@ beforeEach(async () => {
   await mkdir(join(root, 'bin'));
   // Only the stand-in below, never the Claude Code or the keys of this computer.
   vi.stubEnv('PATH', join(root, 'bin'));
+  vi.stubEnv('CODEX_API_KEY', undefined);
   vi.stubEnv('ANTHROPIC_API_KEY', undefined);
   vi.stubEnv('AI_GATEWAY_API_KEY', undefined);
 });
@@ -65,6 +66,18 @@ describe.skipIf(process.platform === 'win32')('the model that init chooses', () 
     expect(said).toContain('Found Codex, signed in');
     expect(said).not.toContain('_API_KEY');
     expect(said).not.toContain('Install');
+  });
+
+  test('Codex with its own key needs no sign-in, but it must be installed', async () => {
+    await writeFile(join(root, '.env.local'), 'CODEX_API_KEY=sk-test\n');
+    expect((await init()).setup).toContain('aiSdk(');
+    await rm(join(root, 'translation.ts'));
+    log = [];
+    await program('codex', '--version ')(0);
+    const { setup, said } = await init();
+    expect(setup).toContain('model: codex(),');
+    expect(said).toContain('Found Codex and CODEX_API_KEY');
+    expect(said).not.toContain('sk-test');
   });
 
   test('Claude Code when both are signed in, and it says how to take Codex', async () => {
