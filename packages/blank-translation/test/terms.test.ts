@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { blankTranslation, checkTranslation, type Model, type ModelRequest } from '../src/index.ts';
-import { sentenceModel } from '../src/local.ts';
+import { sentenceModel } from './sentences.ts';
 
 const terms = {
   withdraw: { de: 'widerruf' },
@@ -62,7 +62,7 @@ test('after three answers without the word, the last one waits for review', asyn
 });
 
 test('a local model alone keeps its answer for review', async () => {
-  const local = sentenceModel(async (sentences) => sentences.map(() => wrong), { local: true });
+  const local = sentenceModel(async (sentences) => sentences.map(() => wrong), 'computer');
   const [result] = await setup(local).translateMessages({ to: 'de', messages });
   expect(result).toMatchObject({
     status: 'review',
@@ -72,7 +72,7 @@ test('a local model alone keeps its answer for review', async () => {
 });
 
 test('a local model hands a text without the word to the next model', async () => {
-  const local = sentenceModel(async (sentences) => sentences.map(() => wrong), { local: true });
+  const local = sentenceModel(async (sentences) => sentences.map(() => wrong), 'computer');
   const hosted: Model = async ({ messages: batch }) =>
     Object.fromEntries(batch.map((m) => [m.id, right]));
   const [result] = await setup([local, hosted]).translateMessages({ to: 'de', messages });

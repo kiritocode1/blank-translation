@@ -1,45 +1,7 @@
 import { checkTranslation, type Issue } from './check/check.ts';
 import { type Terms, termsIn } from './check/terms.ts';
+import type { Answers, ModelMessage, ReadyModel, SourceMessage } from './model.ts';
 import { isShortLabel } from './split.ts';
-
-export type SourceMessage = {
-  readonly id: string;
-  /** The text in message format, such as `Hi <x0>{name}</x0>`. */
-  readonly source: string;
-  /** Where the text appears or what it means. Helps with short words such as "Open". */
-  readonly context?: string;
-};
-
-export type ModelMessage = SourceMessage & {
-  /** Set when the model's last answer was rejected. */
-  readonly rejected?: { readonly target: string; readonly issues: readonly Issue[] };
-};
-
-export type ModelRequest = {
-  readonly from: string;
-  readonly to: string;
-  readonly messages: readonly ModelMessage[];
-  /** Your own style rules, from the setup file. */
-  readonly instructions?: string;
-  /** Glossary words for these texts: each source word with the words allowed in the target language. */
-  readonly terms?: Readonly<Record<string, readonly string[]>>;
-  /** Aborted when the command stops or gives up on this call. Pass it to your HTTP client. */
-  readonly signal?: AbortSignal;
-  /**
-   * True when a later model takes what this one leaves out. A small model can then leave out the
-   * texts it would likely get wrong, such as a two-word label that needs its context.
-   */
-  readonly hasFallback?: boolean;
-};
-
-/** Translates a batch and returns the text for each `id`. Leave out an id that could not be translated. */
-export type Model = {
-  (request: ModelRequest): Promise<Readonly<Record<string, string>>>;
-  /** Runs on this computer. The command sends it one batch at a time, without a time limit. */
-  readonly local?: boolean;
-  /** False for a model that cannot read `context`. A label of one or two words it translates waits for review. */
-  readonly usesContext?: boolean;
-};
 
 export type TranslateResult =
   | {
@@ -58,8 +20,8 @@ export type TranslateResult =
     };
 
 export type TranslateOptions = {
-  /** One model, or several tried in order: a text that one leaves out or gets wrong goes to the next. */
-  readonly model: Model | readonly Model[];
+  /** Tried in order: a text that one leaves out or gets wrong goes to the next. */
+  readonly models: readonly ReadyModel[];
   /** True when a model that this run does not call takes what these leave out, as after a build. */
   readonly laterModel?: boolean;
   readonly from: string;
@@ -117,7 +79,7 @@ export async function translateMessages(options: TranslateOptions): Promise<Tran
   const batches: SourceMessage[][] = [];
   // A sentence translator on this computer works one sentence at a time, so a batch gains nothing, and a
   // stop would lose every finished text in it.
-  const alone = [options.model].flat().every((m) => m.local && m.usesContext === false);
+  const alone = options.models.every((m) => m.runsOn === 'computer' && m.reads === 'sentences');
   const size = alone ? 1 : BATCH_SIZE;
   for (let i = 0; i < messages.length; i += size) batches.push(messages.slice(i, i + size));
 
@@ -163,7 +125,7 @@ async function translateBatch(
   batch: readonly SourceMessage[],
   options: TranslateOptions,
 ): Promise<TranslateResult[]> {
-  const models: readonly Model[] = Array.isArray(options.model) ? options.model : [options.model];
+  const { models } = options;
   const results: TranslateResult[] = [];
   const attempts = new Map<string, number>();
   let open: ModelMessage[] = [...batch];
@@ -225,7 +187,7 @@ async function checkMeaning(
  */
 async function askModel(
   start: readonly ModelMessage[],
-  model: Model,
+  model: ReadyModel,
   hasNext: boolean,
   { from, to, instructions, terms, laterModel = false }: TranslateOptions,
   results: TranslateResult[],
@@ -246,7 +208,7 @@ async function askModel(
   for (let round = 1; open.length > 0; round++) {
     const last = round === MAX_ATTEMPTS;
     for (const { id } of open) attempts.set(id, (attempts.get(id) ?? 0) + 1);
-    let answers: Readonly<Record<string, string>>;
+    let answers: Answers;
     try {
       const request = {
         from,
@@ -254,10 +216,9 @@ async function askModel(
         messages: open,
         ...(instructions ? { instructions } : {}),
         ...glossary(open, terms),
-        ...(hasFallback ? { hasFallback } : {}),
       };
       // A model function can return anything, so the type is only a promise.
-      answers = (await model(request)) ?? {};
+      answers = (await model.ask(request, hasFallback)) ?? {};
     } catch (error) {
       // The model helper has its own retries. One failed batch must not lose the others.
       // With no next model in this run, the error is the reason to show.
@@ -289,7 +250,7 @@ async function askModel(
       const retry = issues.some((issue) => issue.code === 'term-missing') && (!last || hasFallback);
       if (verdict !== 'reject' && !retry) {
         // "Search messages" became "search shipments" in Polish: a correct sentence with the wrong sense.
-        const guessed = model.usesContext === false && isShortLabel(source);
+        const guessed = model.reads === 'sentences' && isShortLabel(source);
         const all: Issue[] = guessed
           ? [
               ...issues,

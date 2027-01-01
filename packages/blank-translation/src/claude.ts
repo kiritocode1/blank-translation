@@ -1,5 +1,6 @@
 import { tmpdir } from 'node:os';
 import { BlankTranslationError } from './errors.ts';
+import type { MessageTranslator } from './model.ts';
 import {
   ANSWER_SCHEMA,
   batchPrompt,
@@ -9,7 +10,6 @@ import {
   systemPrompt,
 } from './prompt.ts';
 import { runProgram } from './run-program.ts';
-import type { Model } from './translate.ts';
 
 /**
  * A short name, which means the newest model of that size, or the full name of any Claude model. Haiku is the
@@ -38,7 +38,10 @@ const MAX_TOKENS = 32_000;
  * Uses the Claude API with your key: `claudeApi()`, or `claudeApi('sonnet')`. Needs `@anthropic-ai/sdk`, and
  * ANTHROPIC_API_KEY in `.env.local`.
  */
-export function claudeApi(model: ClaudeModel = 'haiku', { effort }: ClaudeApiOptions = {}): Model {
+export function claudeApi(
+  model: ClaudeModel = 'haiku',
+  { effort }: ClaudeApiOptions = {},
+): MessageTranslator {
   let client: ReturnType<typeof connect> | undefined;
   return async (request) => {
     client ??= connect();
@@ -130,7 +133,7 @@ const SESSION = [
 export function claudeCode(
   model: ClaudeModel = 'haiku',
   { effort = 'low', command = 'claude' }: ClaudeCodeOptions = {},
-): Model {
+): MessageTranslator {
   return async (request) => {
     const { prompt, read } = batchPrompt(request);
     const args = [

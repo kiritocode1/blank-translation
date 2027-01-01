@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { checkTranslation } from '../../packages/blank-translation/src/check/check.ts';
-import { sentenceModel } from '../../packages/blank-translation/src/local.ts';
+import { sentenceModel } from '../../packages/blank-translation/test/sentences.ts';
 import { plain } from '../src/checks.ts';
 import { chrF } from '../src/chrf.ts';
 import { type ResultFile, renderReport } from '../src/report.ts';
@@ -37,7 +37,7 @@ describe('suites', () => {
 
 describe('a run', () => {
   // Stands in for a model: "translates" each sentence by wrapping it, so the checker sees a changed text.
-  const model = sentenceModel(async (sentences) => sentences.map((s) => `«${s}»`), { local: true });
+  const model = sentenceModel(async (sentences) => sentences.map((s) => `«${s}»`), 'computer');
 
   it('gives every case a result and renders a report', async () => {
     const answers: Record<string, string[]> = {};

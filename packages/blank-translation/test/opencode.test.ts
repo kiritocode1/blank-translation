@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { classify } from '../src/cli/model-client.ts';
+import { readModels } from '../src/model.ts';
 import { opencode } from '../src/opencode.ts';
 import { translateMessages } from '../src/translate.ts';
 
@@ -60,7 +61,11 @@ describe.skipIf(process.platform === 'win32')('opencode', () => {
   test('asks for one answer, as an agent without tools, in an empty folder', async () => {
     await program(good);
     const model = opencode('anthropic/claude-haiku-5-5', { command });
-    const [result] = await translateMessages({ ...request, model, instructions: 'Say "du".' });
+    const [result] = await translateMessages({
+      ...request,
+      models: readModels(model),
+      instructions: 'Say "du".',
+    });
     expect(result).toMatchObject({ status: 'accepted', target: 'Zapisz plik' });
 
     const { args, input, folder, inFolder, cwd, config } = await call();

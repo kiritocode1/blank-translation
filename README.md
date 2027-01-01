@@ -410,15 +410,20 @@ const model: Model = async ({ from, to, messages, signal }) => {
 
 Pass `signal` to your HTTP client. The command aborts it on Ctrl+C and when a call takes too long, so a stopped run does not keep paying for answers. Throw an error with `statusCode: 401` to stop the whole run, or with `statusCode: 429` to have the call tried again.
 
-For a translation API that takes only plain sentences, `sentenceModel` from `blank-translation/local` splits the messages and puts the answers back together:
+A function is taken for a hosted model that follows instructions. For anything else, say what it reads and where it runs.
 
 ```ts
-import { sentenceModel } from 'blank-translation/local';
+import type { SentenceModel } from 'blank-translation';
 
-const model = sentenceModel((sentences, { from, to, signal }) =>
-  myApi.translate(sentences, { from, to, signal }),
-);
+const model: SentenceModel = {
+  reads: 'sentences', // or 'messages', for a model that understands the message format
+  runsOn: 'service', // or 'computer'
+  translate: (sentences, { from, to, signal }) => myApi.translate(sentences, { from, to, signal }),
+};
 ```
+
+- **`reads: 'sentences'`** is for a translation API or a translation model. The messages are split into plain sentences and put back together, so it never sees the message format. It does not get a text it would do wrong, such as one with a link inside.
+- **`runsOn: 'computer'`** means one call at a time and no time limit, and a [build](#in-the-build) uses the model too. For example, a model that Ollama runs on your computer reads `'messages'` and runs on `'computer'`.
 
 ## Check a translation yourself
 

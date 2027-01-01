@@ -3,9 +3,9 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { BlankTranslationError } from './errors.ts';
+import type { MessageTranslator } from './model.ts';
 import { batchPrompt, parseAnswer, parseJson, systemPrompt } from './prompt.ts';
 import { type Ended, runProgram } from './run-program.ts';
-import type { Model } from './translate.ts';
 
 export type OpenCodeOptions = {
   /** The program to run. Default: `opencode`. */
@@ -25,7 +25,7 @@ const AGENT = 'blank-translation';
 export function opencode(
   model?: `${string}/${string}`,
   { command = 'opencode' }: OpenCodeOptions = {},
-): Model {
+): MessageTranslator {
   return async (request) => {
     const { prompt, read } = batchPrompt(request);
     const config = configFile();

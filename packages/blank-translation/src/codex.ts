@@ -2,9 +2,9 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { BlankTranslationError } from './errors.ts';
+import type { MessageTranslator } from './model.ts';
 import { ANSWER_SCHEMA, batchPrompt, parseAnswer, parseJson, systemPrompt } from './prompt.ts';
 import { type Ended, runProgram } from './run-program.ts';
-import type { Model } from './translate.ts';
 
 /**
  * A short name, or the full name of any model that your Codex offers. Luna is the default: it is the smallest
@@ -60,7 +60,7 @@ const IGNORE_AGENTS =
 export function codex(
   model: CodexModel = 'luna',
   { effort = 'low', command = 'codex' }: CodexOptions = {},
-): Model {
+): MessageTranslator {
   const missing = `codex() could not find "${command}". Install Codex: https://developers.openai.com/codex/cli`;
   // Only a good answer is kept, so a person can sign in while a long process, such as a server, runs.
   let signedIn = false;

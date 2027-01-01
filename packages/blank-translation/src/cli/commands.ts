@@ -4,8 +4,9 @@ import { NO_LOCAL_MODEL } from '../build.ts';
 import { checkTranslation } from '../check/check.ts';
 import { type BlankTranslation, termsOf } from '../config.ts';
 import type { LocaleEntry } from '../locales.ts';
+import { readModels } from '../model.ts';
 import type { FoundMessage } from '../transform/transform.ts';
-import { type Model, type TranslateResult, translateMessages } from '../translate.ts';
+import { type TranslateResult, translateMessages } from '../translate.ts';
 import { add, remove } from './entries.ts';
 import { fromThrown, isCliError, SetupProblem } from './errors.ts';
 import { type ModelClientOptions, makeModelClient } from './model-client.ts';
@@ -56,7 +57,9 @@ export const translate = Effect.fn('translate')(function* (input: CommandInput) 
   const out = yield* Output;
   // Checked first, so that a wrong --locale changes nothing.
   const waiting = yield* targetLocales(input);
-  const models = [config.model].flat().filter((model) => !input.localOnly || model.local);
+  const models = readModels(config.model).filter(
+    (model) => !input.localOnly || model.runsOn === 'computer',
+  );
   // Before the scan: every build of an app with only a hosted model ends here.
   if (!models.length && !input.dryRun) {
     yield* out.line(NO_LOCAL_MODEL);
@@ -211,7 +214,8 @@ const translateLocale = Effect.fn('translateLocale')(function* (
   const path = localePath(input, locale);
   // A build runs only the local models. What they leave out must stay missing, or the next
   // `translate` would not send it to the hosted model.
-  const laterModel = input.localOnly === true && ![config.model].flat().at(-1)?.local;
+  const laterModel =
+    input.localOnly === true && readModels(config.model).at(-1)?.runsOn === 'service';
   if (prune && unused.length) yield* files.edit(path, remove(unused));
 
   // The loop in translate.ts is plain code, so it saves each batch through a plain function.
@@ -220,7 +224,7 @@ const translateLocale = Effect.fn('translateLocale')(function* (
   const results: TranslateResult[] = yield* Effect.tryPromise({
     try: (signal) =>
       translateMessages({
-        model: client.asModel(signal),
+        models: client.models(signal),
         laterModel,
         from: config.sourceLocale,
         to: locale,
@@ -439,5 +443,3 @@ export const translateCommand = (options: CommandOptions): Promise<boolean> =>
 /** Resolves to false when a translation is missing or broken. */
 export const checkCommand = (options: CommandOptions): Promise<boolean> =>
   runWithLog(check(options), options.log);
-
-export type { Model };

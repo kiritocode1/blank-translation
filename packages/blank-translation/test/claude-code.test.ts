@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { claudeCode } from '../src/claude.ts';
 import { classify } from '../src/cli/model-client.ts';
+import { readModels } from '../src/model.ts';
 import { translateMessages } from '../src/translate.ts';
 
 // A stand-in for `claude`: it writes down how it was called and answers with what the test gives it.
@@ -62,7 +63,11 @@ describe.skipIf(process.platform === 'win32')('claudeCode', () => {
     vi.stubEnv('CLAUDE_CODE_SESSION_ID', 'outer');
     await claude("print(answer('Zapisz plik'));");
     const model = claudeCode('sonnet', { command, effort: 'high' });
-    const [result] = await translateMessages({ ...request, model, instructions: 'Be brief.' });
+    const [result] = await translateMessages({
+      ...request,
+      models: readModels(model),
+      instructions: 'Be brief.',
+    });
     expect(result).toMatchObject({ status: 'accepted', target: 'Zapisz plik' });
 
     const { args, input, env, cwd } = await call();

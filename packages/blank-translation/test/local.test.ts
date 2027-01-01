@@ -3,15 +3,16 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { translateCommand } from '../src/cli/commands.ts';
-import { blankTranslation, type Model, type ModelRequest } from '../src/index.ts';
 import {
-  bySentence,
-  localModel,
-  nllbCode,
+  blankTranslation,
+  type Model,
+  type ModelRequest,
   type SentenceTranslator,
-  sentenceModel,
-} from '../src/local.ts';
+} from '../src/index.ts';
+import { bySentence, localModel, nllbCode } from '../src/local.ts';
+import { readModels } from '../src/model.ts';
 import { translateMessages } from '../src/translate.ts';
+import { ask, sentenceModel } from './sentences.ts';
 
 // A stand-in for NLLB: German for a few sentences, and it keeps numbers, as NLLB does.
 const GERMAN: Record<string, string> = {
@@ -25,17 +26,17 @@ const german: SentenceTranslator = async (sentences) => {
   calls.push(sentences);
   return sentences.map((s) => GERMAN[s] ?? `[de] ${s}`);
 };
-const request = (messages: ModelRequest['messages'], hasFallback?: boolean): ModelRequest => ({
+const request = (messages: ModelRequest['messages']): ModelRequest => ({
   from: 'en',
   to: 'de',
   messages,
-  ...(hasFallback ? { hasFallback } : {}),
 });
 
 describe('sentenceModel', () => {
   test('translates plain sentences and puts plurals and variables back', async () => {
     const model = sentenceModel(german);
-    const answers = await model(
+    const answers = await ask(
+      model,
       request([
         { id: 'a', source: 'Turn off email notifications' },
         { id: 'b', source: 'Good morning, <x0>{name}</x0>' },
@@ -51,7 +52,8 @@ describe('sentenceModel', () => {
 
   test('sends each sentence once, in one call', async () => {
     calls.length = 0;
-    await sentenceModel(german)(
+    await ask(
+      sentenceModel(german),
       request([
         { id: 'a', source: 'Turn off email notifications' },
         { id: 'b', source: 'Turn off email notifications', context: 'in settings' },
@@ -61,32 +63,31 @@ describe('sentenceModel', () => {
   });
 
   test('leaves out what a sentence translator would get wrong', async () => {
-    const answers = await sentenceModel(german)(
-      request(
-        [
-          { id: 'tag', source: 'Read <x0>the guide</x0> first' },
-          { id: 'label', source: 'Receive' },
-          {
-            id: 'again',
-            source: 'Turn off email notifications',
-            rejected: { target: 'x', issues: [] },
-          },
-          { id: 'kept', source: 'Turn off email notifications' },
-        ],
-        true,
-      ),
+    const answers = await ask(
+      sentenceModel(german),
+      request([
+        { id: 'tag', source: 'Read <x0>the guide</x0> first' },
+        { id: 'label', source: 'Receive' },
+        {
+          id: 'again',
+          source: 'Turn off email notifications',
+          rejected: { target: 'x', issues: [] },
+        },
+        { id: 'kept', source: 'Turn off email notifications' },
+      ]),
+      true,
     );
     expect(Object.keys(answers)).toEqual(['kept']);
   });
 
   test('translates a short label when no model comes after it', async () => {
-    const answers = await sentenceModel(german)(request([{ id: 'label', source: 'Receive' }]));
+    const answers = await ask(sentenceModel(german), request([{ id: 'label', source: 'Receive' }]));
     expect(answers).toEqual({ label: '[de] Receive' });
   });
 
   test('alone, a short label it translates waits for review', async () => {
     const results = await translateMessages({
-      model: sentenceModel(async () => ['Suchmeldungen']),
+      models: readModels(sentenceModel(async () => ['Suchmeldungen'])),
       from: 'en',
       to: 'de',
       messages: [{ id: 'label', source: 'Search messages' }],
@@ -102,7 +103,7 @@ describe('sentenceModel', () => {
     const short: SentenceTranslator = async (sentences) => sentences.slice(1);
     const model = sentenceModel(short);
     await expect(
-      model(request([{ id: 'c', source: '{n, plural, one {# file} other {# files}}' }])),
+      ask(model, request([{ id: 'c', source: '{n, plural, one {# file} other {# files}}' }])),
     ).rejects.toThrow('the translator gave 1 sentences for 2');
   });
 });
@@ -129,7 +130,7 @@ describe('the model list', () => {
       );
     };
     const results = await translateMessages({
-      model: [sentenceModel(lossy, { local: true }), hosted],
+      models: readModels([sentenceModel(lossy, 'computer'), hosted]),
       from: 'en',
       to: 'de',
       messages,
@@ -142,7 +143,6 @@ describe('the model list', () => {
     // The first model's rejected answer goes along, so the hosted model sees what went wrong.
     expect(seen).toHaveLength(1);
     expect(seen[0]?.messages.find((m) => m.id === 'bad')?.rejected?.target).toBe('Hallo');
-    expect(seen[0]?.hasFallback).toBeUndefined();
   });
 
   test('alone, a rejected local answer fails with its reason after one call', async () => {
@@ -152,7 +152,7 @@ describe('the model list', () => {
       return lossy(sentences, { from: 'en', to: 'de' });
     };
     const results = await translateMessages({
-      model: sentenceModel(counted),
+      models: readModels(sentenceModel(counted)),
       from: 'en',
       to: 'de',
       messages: [{ id: 'bad', source: 'Hi {name}' }],
@@ -172,7 +172,7 @@ describe('the model list', () => {
     const hosted: Model = async (req) =>
       Object.fromEntries(req.messages.map((m) => [m.id, 'E-Mail-Benachrichtigungen ausschalten']));
     const [result] = await translateMessages({
-      model: [broken, hosted],
+      models: readModels([broken, hosted]),
       from: 'en',
       to: 'de',
       messages: [messages[0] ?? { id: '', source: '' }],
@@ -200,7 +200,7 @@ describe('the command with a model list', () => {
         config: blankTranslation({
           sourceLocale: 'en',
           locales: ['en', 'de'],
-          model: [sentenceModel(german, { local: true }), hosted],
+          model: [sentenceModel(german, 'computer'), hosted],
         }),
         client: { retries: 0, timeout: '5 seconds' },
       });
@@ -231,7 +231,7 @@ test('the command also keeps a short label for review when only a local model tr
       config: blankTranslation({
         sourceLocale: 'en',
         locales: ['en', 'de'],
-        model: sentenceModel(async () => ['Suchmeldungen'], { local: true }),
+        model: sentenceModel(async () => ['Suchmeldungen'], 'computer'),
       }),
     });
     const file = JSON.parse(await readFile(join(root, 'locales/de.json'), 'utf8'));
@@ -252,7 +252,7 @@ test('a hosted model without a key does not stop the local one before it', async
     );
     const local = sentenceModel(
       async (s) => s.map((x) => `Sichern Sie Datei ${x.match(/\d+/)?.[0]} zuerst`),
-      { local: true },
+      'computer',
     );
     const hosted: Model = async () => {
       throw Object.assign(new Error('Unauthenticated'), { name: 'GatewayAuthenticationError' });
@@ -342,9 +342,9 @@ describe('localModel', () => {
   test('prints the NLLB licence, and names a language it cannot do', async () => {
     const notices: string[] = [];
     const model = localModel({ engine: 'nllb', onNotice: (m) => notices.push(m) });
-    expect(model.local).toBe(true);
+    expect(model).toMatchObject({ reads: 'sentences', runsOn: 'computer' });
     await expect(
-      model({ from: 'en', to: 'sr-Latn', messages: [{ id: 'a', source: 'Turn off' }] }),
+      ask(model, { from: 'en', to: 'sr-Latn', messages: [{ id: 'a', source: 'Turn off' }] }),
     ).rejects.toThrow('NLLB has no code for "sr-Latn"');
     expect(notices[0]).toContain('CC-BY-NC 4.0');
   });
@@ -352,7 +352,7 @@ describe('localModel', () => {
   test('refuses Opus-MT for Japanese, before any download', async () => {
     const model = localModel({ engine: 'opus-mt', cacheDir: '/nonexistent' });
     await expect(
-      model({ from: 'en', to: 'ja-JP', messages: [{ id: 'a', source: 'Turn off' }] }),
+      ask(model, { from: 'en', to: 'ja-JP', messages: [{ id: 'a', source: 'Turn off' }] }),
     ).rejects.toThrow('Opus-MT has no usable Japanese model');
   });
 });

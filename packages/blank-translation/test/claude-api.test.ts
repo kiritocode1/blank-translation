@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { claudeApi } from '../src/claude.ts';
 import { classify } from '../src/cli/model-client.ts';
+import { readModels } from '../src/model.ts';
 import { translateMessages } from '../src/translate.ts';
 
 // The real SDK, against a server on this computer that answers in the format of the Claude API.
@@ -74,7 +75,11 @@ const errorOf = (model = claudeApi()) =>
 
 test('sends one batch and reads the answer after the thinking', async () => {
   const model = claudeApi('sonnet', { effort: 'low' });
-  const [result] = await translateMessages({ ...request, model, instructions: 'Be brief.' });
+  const [result] = await translateMessages({
+    ...request,
+    models: readModels(model),
+    instructions: 'Be brief.',
+  });
   expect(result).toMatchObject({ status: 'accepted', target: 'Zapisz plik' });
   const [body] = bodies;
   expect(body).toMatchObject({
@@ -114,14 +119,14 @@ test.each([
   ['max_tokens', 'cut off'],
 ])('does not ask again after %s', async (stop, words) => {
   reply = { stop };
-  const [result] = await translateMessages({ ...request, model: claudeApi() });
+  const [result] = await translateMessages({ ...request, models: readModels(claudeApi()) });
   expect(result).toMatchObject({ status: 'failed', attempts: 1 });
   expect(result?.status === 'failed' && result.reason).toContain(words);
 });
 
 test('asks again after an answer that is not JSON', async () => {
   reply = { text: () => (bodies.length === 1 ? 'Here you go' : good(['aaaaaa'])) };
-  const [result] = await translateMessages({ ...request, model: claudeApi() });
+  const [result] = await translateMessages({ ...request, models: readModels(claudeApi()) });
   expect(result).toMatchObject({ status: 'accepted', attempts: 2 });
 });
 

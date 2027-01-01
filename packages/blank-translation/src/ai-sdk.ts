@@ -1,6 +1,6 @@
 import { generateText, jsonSchema, type LanguageModel, NoObjectGeneratedError, Output } from 'ai';
+import type { MessageTranslator } from './model.ts';
 import { ANSWER_SCHEMA, type Answer, batchPrompt, isAnswer, systemPrompt } from './prompt.ts';
-import type { Model } from './translate.ts';
 
 const schema = jsonSchema<Answer>(ANSWER_SCHEMA, {
   // Not every provider makes its model follow the schema, and the AI SDK does not check it by itself.
@@ -11,7 +11,7 @@ const schema = jsonSchema<Answer>(ANSWER_SCHEMA, {
 });
 
 /** Uses any AI SDK model: `aiSdk('anthropic/claude-haiku-5-5')`, or a model from a provider package. */
-export function aiSdk(model: LanguageModel): Model {
+export function aiSdk(model: LanguageModel): MessageTranslator {
   return async (request) => {
     const { prompt, read } = batchPrompt(request);
     const answer = await generateText({

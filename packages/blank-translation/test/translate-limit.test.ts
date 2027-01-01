@@ -10,7 +10,7 @@ import { type CommandInput, translate } from '../src/cli/commands.ts';
 import { LocaleFiles, Lock, Output, SourceScanner } from '../src/cli/services.ts';
 import { lockPath } from '../src/cli/store.ts';
 import { blankTranslation } from '../src/index.ts';
-import { sentenceModel } from '../src/local.ts';
+import { sentenceModel } from './sentences.ts';
 
 const SOURCES = ['one', 'two', 'three', 'four'].map((word) => `Save the ${word} file now`);
 
@@ -20,7 +20,7 @@ const slow = (answers: number) => {
   return sentenceModel(
     async (sentences) =>
       ++calls > answers ? new Promise(() => {}) : sentences.map(() => 'Datei jetzt sichern'),
-    { local: true },
+    'computer',
   );
 };
 
@@ -113,7 +113,7 @@ describe('the command as the build runs it', () => {
 const model = () => { writeFileSync('called', ''); return new Promise(() => {}); };
 export const bt = {
   sourceLocale: 'en', locales: ['en', 'de'], directory: 'locales', include: [], translateMessages: () => [],
-  model: Object.assign(model, { local: true, usesContext: false }),
+  model: { reads: 'sentences', runsOn: 'computer', translate: model },
 };`,
     );
   });
