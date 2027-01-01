@@ -1,3 +1,4 @@
+import { readFile, writeFile } from 'node:fs/promises';
 import { countUp, expect, test, whileEdited } from './shared.ts';
 
 test('starts in the source language and changes without a reload', async ({ page }) => {
@@ -39,4 +40,42 @@ test('shows edited source text at once', async ({ page }, { project }) => {
     },
   );
   await expect(page.getByRole('button', { name: 'Switch role' })).toBeVisible();
+});
+
+test('a save in the editor keeps the page and shows the new words', async ({ page, problems }, {
+  project,
+}) => {
+  test.skip(project.name !== 'vite-dev', 'development only');
+  const file = '../examples/vite/locales/pl.json';
+  const original = await readFile(file, 'utf8');
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Polski' }).click();
+  const loads: string[] = [];
+  page.on('load', () => loads.push('load'));
+  try {
+    const editor = page.locator('[data-blank-translation-editor]');
+    await editor.getByRole('button', { name: 'Translations' }).click();
+    await editor.getByRole('button', { name: 'Odbierz' }).click();
+    await editor.getByRole('textbox', { name: 'Translation' }).fill('Pobierz');
+    const saved = page.waitForResponse((response) => response.url().includes('/api/save'));
+    await editor.getByRole('textbox', { name: 'Translation' }).press('ControlOrMeta+Enter');
+    expect((await saved).ok()).toBe(true);
+    expect(await readFile(file, 'utf8')).toContain('"Pobierz"');
+    // The text closes, and its draft with it. Vite sees the changed file within this time.
+    await expect(editor.getByRole('heading', { name: 'Texts' })).toBeVisible();
+    await page.waitForTimeout(1000);
+    await expect(page.getByRole('button', { name: 'Pobierz' }).first()).toBeVisible();
+    await expect(page.locator('h1')).toHaveText('Dzień dobry, Ada');
+    expect(loads).toEqual([]);
+    expect(problems).toEqual([]);
+  } finally {
+    await writeFile(file, original);
+  }
+  // That was an edit by hand, which reloads the page into its first language.
+  await expect(page.locator('h1')).toHaveText('Good morning, Ada');
+  expect(loads).toEqual(['load']);
+  await page.getByRole('button', { name: 'Polski' }).click();
+  await expect(page.getByRole('button', { name: 'Odbierz' }).first()).toBeVisible();
+  // Before that reload, Vite runs the example's entry again, and React warns about the second root.
+  problems.length = 0;
 });

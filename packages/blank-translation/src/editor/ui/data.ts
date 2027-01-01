@@ -108,6 +108,9 @@ function editorBase(): string {
   }
 }
 
+/** In Next.js the page gets a changed translation by itself. In Vite it keeps the words it loaded. */
+export const keepsLoadedWords = (): boolean => editorBase() === EDITOR_PATH;
+
 export interface Answer<T> {
   ok: boolean;
   status: number;

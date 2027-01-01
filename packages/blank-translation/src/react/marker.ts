@@ -19,6 +19,11 @@ import { renderNodes } from './nodes.ts';
  * source without a key. A page can show two languages, and a draft belongs to one of them.
  */
 const drafts = new Map<string, { owner: string; nodes: readonly MessageNode[] }>();
+/**
+ * What the editor saved since the page loaded, by the same key. In Vite the page does not load the locale
+ * file again after a save, so these words stand in for it until the next reload.
+ */
+const saved = new Map<string, readonly MessageNode[]>();
 const slot = (locale: string, text: string) => `${locale}\n${text}`;
 const listeners = new Set<() => void>();
 
@@ -46,9 +51,15 @@ export function showDraft({ locale, text, owner }: DraftOf, message: string | un
   for (const listener of listeners) listener();
 }
 
-/** The draft that the page shows for a text, if any. */
+/** Shows a saved message in every place of the text. It stays when the editor closes the text. */
+export function showSaved({ locale, text }: Omit<DraftOf, 'owner'>, message: string): void {
+  saved.set(slot(locale, text), parseMessage(message));
+  for (const listener of listeners) listener();
+}
+
+/** What the page shows in place of the translation it loaded: an open draft, else a saved message. */
 export const draftOf = (locale: string, text: string): readonly MessageNode[] | undefined =>
-  drafts.get(slot(locale, text))?.nodes;
+  drafts.get(slot(locale, text))?.nodes ?? saved.get(slot(locale, text));
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener);

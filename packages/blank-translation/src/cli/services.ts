@@ -12,7 +12,7 @@ import {
   type Untranslatable,
 } from './errors.ts';
 import { loadConfig } from './load-config.ts';
-import { type Scan, scan } from './scan.ts';
+import { type KnownFiles, type Scan, scan } from './scan.ts';
 import { acquireLock, LocaleStore, LockIsHeld, releaseLock, writeIfChanged } from './store.ts';
 
 // The command's view of the outside world. Each service has a layer for the real disk and terminal, and
@@ -293,19 +293,27 @@ export class SourceScanner extends Context.Service<
     ) => Effect.Effect<Scan, Untranslatable | FileFailed | SetupProblem>;
   }
 >()('blank-translation/SourceScanner') {
-  static readonly disk = Layer.succeed(SourceScanner, {
-    scan: (root, include) =>
-      Effect.tryPromise({
-        try: () => scan(root, include),
-        catch: (error) => {
-          const failure = fromThrown(error);
-          return failure._tag === 'Untranslatable' ||
-            failure._tag === 'FileFailed' ||
-            failure._tag === 'SetupProblem'
-            ? failure
-            : new FileFailed({ message: failure.message });
-        },
-      }),
+  /** Keeps what it found per root. The editor scans for every check while a person types. */
+  static readonly disk = Layer.sync(SourceScanner, () => {
+    const roots = new Map<string, KnownFiles>();
+    return {
+      scan: (root, include) =>
+        Effect.tryPromise({
+          try: () => {
+            const known: KnownFiles = roots.get(root) ?? new Map();
+            roots.set(root, known);
+            return scan(root, include, known);
+          },
+          catch: (error) => {
+            const failure = fromThrown(error);
+            return failure._tag === 'Untranslatable' ||
+              failure._tag === 'FileFailed' ||
+              failure._tag === 'SetupProblem'
+              ? failure
+              : new FileFailed({ message: failure.message });
+          },
+        }),
+    };
   });
 }
 

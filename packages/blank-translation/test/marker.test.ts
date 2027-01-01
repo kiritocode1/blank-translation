@@ -2,7 +2,7 @@ import { createElement, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, test } from 'vitest';
 import { parseMessage } from '../src/message.ts';
-import { draftOf, showDraft } from '../src/react/marker.ts';
+import { draftOf, showDraft, showSaved } from '../src/react/marker.ts';
 import { crossing, crossingElements, renderNodes } from '../src/react/nodes.ts';
 
 // The marker shows the editor's draft in place of a translation. A server render never shows one, so
@@ -55,6 +55,16 @@ describe('drafts from the editor', () => {
     expect(draftOf('ja', 'k')).toEqual(parseMessage('こんにちは'));
     showDraft({ ...page, owner: 'p2' }, undefined);
     expect(draftOf('ja', 'k')).toBeUndefined();
+  });
+
+  test('a saved message stays when its page closes, and an open draft goes before it', () => {
+    const text = { locale: 'ja', text: 'saved' };
+    showDraft({ ...text, owner: 'p1' }, '下書き');
+    showSaved(text, '保存');
+    expect(draftOf('ja', 'saved')).toEqual(parseMessage('下書き'));
+    showDraft({ ...text, owner: 'p1' }, undefined);
+    expect(draftOf('ja', 'saved')).toEqual(parseMessage('保存'));
+    expect(draftOf('pl', 'saved')).toBeUndefined();
   });
 
   test('no draft puts the translation back', () => {
