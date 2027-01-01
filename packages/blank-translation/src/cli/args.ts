@@ -26,6 +26,8 @@ next.config or vite.config. A file that exists is never replaced.
 Options
   --locale <locale>   A language to translate into, such as pl or pt-BR. Repeat it for more.
   --source <locale>   The language your code is written in. Default: en
+  --model <name>      What translates: claude-code, claude-api or gateway. Default: claude-code when Claude
+                      Code is signed in, else claude-api with an ANTHROPIC_API_KEY, else gateway.
   --dry-run           Show what would change, and change nothing
 `,
   translate: `Usage: blank-translation translate [options]
@@ -80,6 +82,7 @@ const isCommand = (name: string): name is Command => Object.hasOwn(COMMANDS, nam
 const OPTIONS = {
   locale: { type: 'string', multiple: true },
   source: { type: 'string' },
+  model: { type: 'string' },
   accept: { type: 'string', multiple: true },
   reject: { type: 'string', multiple: true },
   prune: { type: 'boolean' },
@@ -94,7 +97,7 @@ const OPTIONS = {
 } as const;
 
 const ALLOWED: Record<Command, readonly string[]> = {
-  init: ['locale', 'source', 'dry-run'],
+  init: ['locale', 'source', 'model', 'dry-run'],
   translate: ['locale', 'prune', 'dry-run', 'local-only', 'time-limit', 'attached', 'config'],
   check: ['locale', 'config'],
   review: ['locale', 'accept', 'reject', 'dry-run', 'config'],

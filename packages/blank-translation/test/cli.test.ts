@@ -286,6 +286,7 @@ describe('init', () => {
       log: (line) => log.push(line),
       sourceLocale: 'en',
       locales: ['pl', 'pt-BR'],
+      model: 'gateway',
       ...extra,
     });
   const read = (path: string) => readFile(join(root, path), 'utf8');
@@ -350,10 +351,16 @@ describe('init', () => {
     await expect(init()).rejects.toThrow('Next.js and Vite');
     await app({ next: '16.5.3' });
     await expect(
-      initCommand({ root, log: () => {}, sourceLocale: 'en', locales: [] }),
+      initCommand({ root, log: () => {}, sourceLocale: 'en', model: 'gateway', locales: [] }),
     ).rejects.toThrow('--locale pl');
     await expect(
-      initCommand({ root, log: () => {}, sourceLocale: 'en', locales: ['xx-nope-123'] }),
+      initCommand({
+        root,
+        log: () => {},
+        sourceLocale: 'en',
+        model: 'gateway',
+        locales: ['xx-nope-123'],
+      }),
     ).rejects.toThrow('not a locale');
     expect(wrapNextConfig('module.exports = {};', 'next.config.js')).toBeNull();
     expect(addVitePlugin('export default {};', 'vite.config.ts')).toBeNull();

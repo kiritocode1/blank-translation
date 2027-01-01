@@ -20,7 +20,13 @@ const app = async (dependencies: Record<string, string>, files: Record<string, s
   }
 };
 const init = (locales = ['pl']) =>
-  initCommand({ root, log: (line) => log.push(line), sourceLocale: 'en', locales });
+  initCommand({
+    root,
+    log: (line) => log.push(line),
+    sourceLocale: 'en',
+    locales,
+    model: 'gateway',
+  });
 const read = (path: string) => readFile(join(root, path), 'utf8');
 const NEXT = { 'blank-translation': '0.4.0', ai: '7.1.20' };
 
