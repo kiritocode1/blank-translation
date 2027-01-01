@@ -35,7 +35,14 @@ for (const language of LANGUAGES) {
   if (existsSync(file)) continue;
   const start = Date.now();
   try {
-    const answers = await model({ from: 'en', to: language, messages: texts });
+    // Batches of 20, as translateMessages sends them: NLLB stalled for hours on all 216 at once.
+    const answers: Record<string, string> = {};
+    for (let i = 0; i < texts.length; i += 20) {
+      Object.assign(
+        answers,
+        await model({ from: 'en', to: language, messages: texts.slice(i, i + 20) }),
+      );
+    }
     const pairs = PAIRS.map((p) => ({
       id: p.id,
       kind: p.kind,
