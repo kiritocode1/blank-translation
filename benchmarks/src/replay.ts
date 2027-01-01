@@ -6,6 +6,7 @@ import { parseArgs } from 'node:util';
 import { checkTranslation, type Issue } from '../../packages/blank-translation/src/check/check.ts';
 import { isShortLabel } from '../../packages/blank-translation/src/split.ts';
 import { LANGUAGES, type Language, type Suite } from './case.ts';
+import { runChecks } from './checks.ts';
 import { loadReferences } from './references.ts';
 import { asMessage, type CaseResult } from './runner.ts';
 
@@ -80,8 +81,8 @@ const describe = (issues: readonly Issue[]) =>
 
 /** Scores every engine's saved answers in `resultsDir`, and all of them together. */
 export async function replayResults(resultsDir: string, suites: readonly Suite[]) {
-  const contexts = new Map(
-    suites.flatMap((suite) => suite.cases.map((c) => [`${suite.name}/${c.id}`, c.context])),
+  const cases = new Map(
+    suites.flatMap((suite) => suite.cases.map((c) => [`${suite.name}/${c.id}`, c])),
   );
   const engines: Record<string, Score> = {};
   const total = empty();
@@ -99,12 +100,17 @@ export async function replayResults(resultsDir: string, suites: readonly Suite[]
       const language: Language = saved.language;
       for (const c of saved.run.cases as CaseResult[]) {
         if (c.target === undefined) continue;
+        const definition = cases.get(`${c.suite}/${c.id}`);
         const { status, issues } = replayStatus(
           { source: c.source, target: c.target },
           language,
-          contexts.get(`${c.suite}/${c.id}`),
+          definition?.context,
         );
-        const failed = c.checks.filter((check) => !check.pass);
+        // Today's checks, not the saved results, so a fix to a check counts without a new run.
+        const checks = definition
+          ? runChecks(definition.checks ?? [], c.source, c.target, language)
+          : c.checks;
+        const failed = checks.filter((check) => !check.pass);
         const detail = { engine, language, id: `${c.suite}/${c.id}`, target: c.target };
         if (failed.length) {
           score.wrong++;
