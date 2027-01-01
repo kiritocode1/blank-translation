@@ -8,19 +8,46 @@ import type { LocaleEntry } from '../locales.ts';
 /** Replaces the file in one step, so that a crash cannot leave half a file. */
 export async function writeIfChanged(path: string, content: string): Promise<void> {
   const current = await readFile(path, 'utf8').catch(() => null);
-  if (current === content) return;
+  if (current !== content) await replaceFile(path, content);
+}
+
+async function replaceFile(path: string, content: string): Promise<void> {
   const temporary = `${path}.${randomUUID()}.tmp`;
   await writeFile(temporary, content);
   await rename(temporary, path);
 }
 
-type Parse = (content: string, path: string) => Record<string, LocaleEntry>;
+type Entries = Record<string, LocaleEntry>;
+type Parse = (content: string, path: string) => Entries;
+
+/** Each entry as it is printed in the file. A change keeps the other entries, so only new ones are printed. */
+const printed = new WeakMap<LocaleEntry, string>();
+
+function printEntry(entry: LocaleEntry): string {
+  let text = printed.get(entry);
+  if (text === undefined) {
+    // A line break inside a string is written as \\n, so these are only the ones between fields.
+    text = JSON.stringify(entry, null, 2).replaceAll('\n', '\n  ');
+    printed.set(entry, text);
+  }
+  return text;
+}
+
+/** The same text as `JSON.stringify(entries, null, 2)`. */
+function printEntries(entries: Entries): string {
+  const lines = Object.entries(entries).map(
+    ([id, entry]) => `  ${JSON.stringify(id)}: ${printEntry(entry)}`,
+  );
+  return lines.length ? `{\n${lines.join(',\n')}\n}` : '{}';
+}
 
 /** One locale file. A person can edit it while the command runs, so every save starts from the file on disk. */
 export class LocaleStore {
   readonly path: string;
   readonly #parse: Parse;
   #saving: Promise<void> = Promise.resolve();
+  /** What the last save wrote. While the file still has this content, it is not parsed again. */
+  #last: { readonly content: string; readonly entries: Entries } | undefined;
 
   /** `parse` checks the file. The command passes its own, stricter one. */
   constructor(path: string, parse: Parse = parseLocaleFile) {
@@ -29,15 +56,18 @@ export class LocaleStore {
   }
 
   /** The entries, or none when the file does not exist yet. */
-  async read(): Promise<Record<string, LocaleEntry>> {
-    let content: string;
+  async read(): Promise<Entries> {
+    const content = await this.#content();
+    return content === null ? {} : this.#parse(content, this.path);
+  }
+
+  async #content(): Promise<string | null> {
     try {
-      content = await readFile(this.path, 'utf8');
+      return await readFile(this.path, 'utf8');
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return {};
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
       throw error;
     }
-    return this.#parse(content, this.path);
   }
 
   /** Adds entries. An entry that is already in the file always wins. */
@@ -110,14 +140,21 @@ export class LocaleStore {
     );
   }
 
-  #change(
-    change: (entries: Record<string, LocaleEntry>) => Record<string, LocaleEntry>,
-  ): Promise<void> {
+  #change(change: (entries: Entries) => Entries): Promise<void> {
     const save = async () => {
-      const entries = Object.entries(change(await this.read()));
+      const current = await this.#content();
+      const before =
+        current === null
+          ? {}
+          : current === this.#last?.content
+            ? this.#last.entries
+            : this.#parse(current, this.path);
+      const entries = Object.entries(change(before));
       // Sorted by key, so that two branches rarely touch the same line.
       const sorted = Object.fromEntries(entries.sort(([a], [b]) => (a < b ? -1 : 1)));
-      await writeIfChanged(this.path, `${JSON.stringify(sorted, null, 2)}\n`);
+      const content = `${printEntries(sorted)}\n`;
+      if (content !== current) await replaceFile(this.path, content);
+      this.#last = { content, entries: sorted };
     };
     const saved = this.#saving.then(save);
     // A failed save rejects for its caller only. The next one still runs.
