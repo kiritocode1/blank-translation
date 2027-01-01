@@ -19,7 +19,7 @@ if ((mode !== 'fit' && mode !== 'test') || !folder) {
 const pairs: PairScore[] = JSON.parse(await readFile(resolve(folder, 'scores.json'), 'utf8'));
 const humans: HumanScore[] = JSON.parse(
   await readFile(new URL('./human-scores.json', import.meta.url), 'utf8'),
-).filter((h: HumanScore) => h.set !== 'dgt' || (h.ratio >= 0.6 && h.ratio <= 1.8));
+);
 
 /** The score under which `share` of the values fall. */
 const quantile = (values: readonly number[], share: number) => {

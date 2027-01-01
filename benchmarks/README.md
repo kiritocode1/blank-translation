@@ -43,7 +43,7 @@ node benchmarks/meaning/bars.ts test benchmarks/meaning/set-2        # what the 
 node benchmarks/meaning/human.ts                                     # LaBSE scores of human translations
 ```
 
-Each language's bar is the highest that flags at most 5% of the right translations and at most 5% of the human translations. With the bars fitted on set 1, set 2 came out at 371 of 1,686 wrong translations caught, 76 of 1,685 right ones flagged and 45 of 1,387 human ones flagged. It caught 140 of 187 dropped sentences and clauses, and 11 of 187 swapped roles. Many of the flagged "right" translations are wrong in a way the twin did not plan, such as a Chinese sentence cut off halfway, so the true false-alarm rate is lower. DGT through OPUS pairs some English lines with the wrong sentence; `bars.ts` leaves out DGT pairs whose lengths differ by more than 0.6 to 1.8 times.
+Each language's bar is the highest that flags at most 5% of the right translations and at most 5% of the human translations. With the bars fitted on set 1, set 2 came out at 401 of 1,686 wrong translations caught, 82 of 1,685 right ones flagged and 50 of 1,400 human ones flagged. It caught 145 of 187 dropped sentences and clauses, 35 of 187 lost negations and 11 of 187 swapped roles. Many of the flagged "right" translations are wrong in a way the twin did not plan, such as a Chinese sentence cut off halfway, so the true false-alarm rate is lower.
 
 CI does not run the models. `pnpm test` checks the suites, the scoring, the KPI verdicts and the report with a stand-in translator and a stand-in embedder.
 
@@ -139,7 +139,7 @@ Every number belongs to the machine named at the top of the report. Run the benc
 The reference data is downloaded at run time and is never committed. The results keep scores only, not the sentences.
 
 - **FLORES-200** by Meta AI, licensed [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). From `https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz`.
-- **DGT-TM**, the translation memory of the European Commission's Directorate-General for Translation, through OPUS, from `https://object.pouta.csc.fi/OPUS-DGT/v2019/moses/`. © European Union, reused under Commission Decision 2011/833/EU. Only the first 1.5 MB of the English file and of each target-language file is read.
+- **DGT-TM**, the translation memory of the European Commission's Directorate-General for Translation, through OPUS, from `https://object.pouta.csc.fi/OPUS-DGT/v2019/moses/`. © European Union, reused under Commission Decision 2011/833/EU. Only the first 1.5 MB of the English file and of each target-language file is read. OPUS pairs some English lines with an unrelated line, such as a sentence about court security with "Artikel 48", so a pair whose translation is under 0.6 or over 1.8 times the English length is left out. Results from before 2027-01-01 include such pairs, which lower chrF legal a little.
 
 - **LaBSE** by Google, from [sentence-transformers/LaBSE](https://huggingface.co/sentence-transformers/LaBSE), licensed Apache-2.0. The encoder comes from the ONNX conversion `Xenova/LaBSE` (472 MB), the last layer from the original (2.4 MB).
 

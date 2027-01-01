@@ -23,7 +23,7 @@ export const EMBEDDER = 'Xenova/LaBSE';
  */
 // biome-ignore format: a table reads better in rows
 const BARS: Readonly<Record<string, number>> = {
-  ar: 0.68, de: 0.72, es: 0.73, fr: 0.78, hi: 0.72, ja: 0.63, ko: 0.7, pl: 0.69, ru: 0.77, zh: 0.67,
+  ar: 0.68, de: 0.74, es: 0.75, fr: 0.79, hi: 0.72, ja: 0.63, ko: 0.7, pl: 0.73, ru: 0.77, zh: 0.67,
 };
 /** A language without its own bar gets the lowest one, so an unmeasured language is flagged less. */
 const DEFAULT_BAR = 0.63;
