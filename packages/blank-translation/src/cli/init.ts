@@ -14,6 +14,7 @@ import {
   MODEL_SETUPS,
   type ModelChoice,
   type ModelSetup,
+  packagesOf,
   type SetupModel,
 } from './setup-model.ts';
 
@@ -204,9 +205,11 @@ async function planInit(
   }
 
   const installer = packageManager(root);
-  const missing = ['blank-translation', ...(model?.packages ?? [])].filter(
-    (name) => !dependsOn(manifest, name),
-  );
+  // A setup file that was kept can need a package that is not installed, for example after a copy.
+  const packages = model
+    ? model.packages
+    : packagesOf(await readFile(join(root, setupFile ?? 'translation.ts'), 'utf8'));
+  const missing = ['blank-translation', ...packages].filter((name) => !dependsOn(manifest, name));
   if (missing.length)
     steps.unshift(`Install ${missing.join(' and ')}: ${installer} ${missing.join(' ')}`);
   steps.push(

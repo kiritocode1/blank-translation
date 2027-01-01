@@ -87,4 +87,19 @@ describe.skipIf(process.platform === 'win32')('the model that init chooses', () 
     expect(said).not.toContain('Claude');
     expect(said).not.toContain('_API_KEY');
   });
+
+  test.each([
+    ["import { aiSdk } from 'blank-translation/ai-sdk';", 'npm install ai'],
+    ["import { claudeApi } from 'blank-translation/claude';", 'npm install @anthropic-ai/sdk'],
+    [
+      "import { localModel } from 'blank-translation/local';",
+      'npm install @huggingface/transformers',
+    ],
+    ["import { claudeCode } from 'blank-translation/claude';", undefined],
+  ])('names the package that an existing setup file needs: %s', async (code, command) => {
+    await writeFile(join(root, 'translation.ts'), code);
+    const { said } = await init();
+    if (command) expect(said).toContain(command);
+    else expect(said).not.toContain('npm install');
+  });
 });

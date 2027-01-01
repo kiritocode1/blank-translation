@@ -43,6 +43,13 @@ export const MODEL_SETUPS: Readonly<Record<SetupModel, ModelSetup>> = {
   },
 };
 
+/** The packages that the models in an existing setup file need. */
+export const packagesOf = (setup: string): string[] => [
+  ...(setup.includes('blank-translation/ai-sdk') ? MODEL_SETUPS.gateway.packages : []),
+  ...(/\bclaudeApi\b/.test(setup) ? MODEL_SETUPS['claude-api'].packages : []),
+  ...(/\blocalModel\b/.test(setup) ? ['@huggingface/transformers'] : []),
+];
+
 /** The model for a new setup file, whether it can work right away, and the sentence that says why. */
 export type ModelChoice = {
   readonly model: SetupModel;
