@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs';
+import { totalmem } from 'node:os';
 import { join } from 'node:path';
 import { BlankTranslationError } from './errors.ts';
 import { isShortLabel, type Split, splitMessage } from './split.ts';
@@ -94,6 +95,29 @@ const NLLB_LICENCE =
   "For a commercial app, use localModel({ engine: 'opus-mt' }) or a hosted model.";
 
 /**
+ * ONNX Runtime turns the 8-bit vocabulary table of these models into 32-bit numbers again for every word it
+ * writes, which takes most of the time. With `disable_quant_qdq` it does so once, when the model loads.
+ * The answers stay the same. NLLB then needs about 2 GB more memory at its peak.
+ * `allow_spinning` stops idle threads from using the CPU while they wait.
+ *
+ * ONNX Runtime does this only for tables up to 1 GiB. NLLB's is 2% smaller, so a larger model gains nothing.
+ */
+const UNPACK_ONCE = {
+  extra: { session: { disable_quant_qdq: '1', intra_op: { allow_spinning: '0' } } },
+};
+
+/**
+ * True on a computer with 16 GB of memory or more, where NLLB's peak of about 6.4 GB fits. Linux reports a
+ * little less than what is built in, so the bar is 15. In a container, its own limit counts.
+ */
+export function hasRoomToUnpack(
+  total = totalmem(),
+  limit = process.constrainedMemory?.() ?? 0,
+): boolean {
+  return Math.min(total, limit || total) >= 15e9;
+}
+
+/**
  * Translates on this computer, with no API key and no cost. Needs `@huggingface/transformers`.
  * Put a hosted model after it to take what it cannot do: `model: [localModel(), aiSdk('...')]`.
  */
@@ -122,6 +146,7 @@ export function localModel(options: LocalModelOptions = {}): Model {
         const loaded = await pipeline('translation', name, {
           dtype: 'q8',
           device: 'cpu',
+          ...(hasRoomToUnpack() ? { session_options: UNPACK_ONCE } : {}),
           progress_callback: (event: { status?: string }) => {
             if (event.status === 'download' && !cached) {
               tell(`Downloading ${name} to ${cacheDir}. This happens once.`);
@@ -176,8 +201,9 @@ export function localModel(options: LocalModelOptions = {}): Model {
       });
       // Plural forms of one text share most of their sentences.
       const done = new Map<string, string>();
-      // One sentence per call. In a batch, transformers.js pads the shorter sentences, and NLLB then
-      // answers every sentence after the first with a loop of words from other languages.
+      // One sentence per call. transformers.js ends a batch only when all its sentences end at the same
+      // word, so the others go on with words from other languages. Batches that end correctly still
+      // changed about a fifth of NLLB's answers in tests.
       const translateOne = async (sentence: string): Promise<string> => {
         const known = done.get(sentence);
         if (known !== undefined) return known;
