@@ -30,7 +30,7 @@ import { Plural, T } from 'blank-translation/react';
 In Polish the link moves to the front of the sentence and the word changes with the number. It stays the same link, with the same click behaviour. You do not wrap variables or number your tags. The bundler plugin reads them from your code.
 
 - **Works in server and client components**, with Next.js (Turbopack and webpack) and Vite.
-- **Any model.** Use [Claude Code](#translate-with-claude) without a key, the [AI SDK](https://ai-sdk.dev) or [your own function](#use-any-model).
+- **Any model.** Use [Claude Code](#translate-with-claude) or [Codex](#translate-with-codex) without a key, the [AI SDK](https://ai-sdk.dev) or [your own function](#use-any-model).
 - **Every answer is checked** for lost links, variables and plural forms [before it is saved](#what-happens-to-a-translation).
 - **Small pages.** In Next.js, a page contains [only its own messages](#page-size-in-nextjs).
 - **No request at run time.** The translations are part of your build, so showing a page calls no model and no database.
@@ -68,6 +68,7 @@ Any other model works too:
 | Model                                                      | What it needs                                                                                |
 | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `claudeCode()`, `claudeCode('sonnet')`                     | [Claude Code](#translate-with-claude), signed in                                             |
+| `codex()`, `codex('sol')`                                  | [Codex](#translate-with-codex), signed in                                                    |
 | `claudeApi()`, `claudeApi('sonnet')`                       | `ANTHROPIC_API_KEY` and `npm install -D @anthropic-ai/sdk`                                   |
 | `aiSdk('provider/model')`, from `blank-translation/ai-sdk` | `AI_GATEWAY_API_KEY` and `npm install ai`, or a provider of the [AI SDK](https://ai-sdk.dev) |
 | `localModel()`, from `blank-translation/local`             | Nothing but [your computer](#translate-on-your-own-computer)                                 |
@@ -351,6 +352,20 @@ model: claudeApi(), // takes the same names and options
 Install its SDK with `npm install -D @anthropic-ai/sdk`, and put `ANTHROPIC_API_KEY` in `.env.local`. Here a short name means the newest model of that size that this version of the package knows, so an update of the package can change it. A full name never changes.
 
 A build calls neither of them, because it uses only [models on your computer](#in-the-build).
+
+## Translate with Codex
+
+With [Codex](https://developers.openai.com/codex/cli) installed and signed in, you need no API key either:
+
+```ts
+import { codex } from 'blank-translation/codex';
+
+model: codex(), // GPT-6 Luna, small and fast
+model: codex('sol'), // or 'astra', or a full name such as 'gpt-6-luna'
+model: codex('sol', { effort: 'high' }), // thinks longer before it answers
+```
+
+It runs `codex` on your computer, and the use counts toward your own ChatGPT plan, which also decides which models you can use. For this, Codex cannot run commands, read your files or use the network, and your `config.toml`, MCP servers and plugins are left out. Codex always loads your personal `AGENTS.md`. It is told not to apply it, but a long file still uses more of your plan.
 
 ## Use any model
 
