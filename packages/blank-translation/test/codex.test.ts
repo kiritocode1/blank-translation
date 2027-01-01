@@ -63,7 +63,7 @@ const good =
   "print(0, { type: 'turn.started' }, answer('Zapisz plik'), { type: 'turn.completed' });";
 
 describe.skipIf(process.platform === 'win32')('codex', () => {
-  test('asks for one answer, without tools, settings for code or a saved session', async () => {
+  test('asks for one answer, without commands, settings for code or a saved session', async () => {
     await program(good);
     const model = codex('sol', { command, effort: 'high' });
     const [result] = await translateMessages({ ...request, model, instructions: 'Say "du".' });
@@ -78,6 +78,7 @@ describe.skipIf(process.platform === 'win32')('codex', () => {
       model_reasoning_effort: '"high"',
       project_doc_max_bytes: '0',
       'features.shell_tool': 'false',
+      'agents.enabled': 'false',
     });
     expect(config.developer_instructions).toContain('AGENTS.md');
     expect(schema.required).toEqual(['translations']);
