@@ -23,6 +23,8 @@ type ErrorFields = {
   readonly name?: unknown;
   readonly message?: unknown;
   readonly statusCode?: unknown;
+  /** The same in the SDKs of Anthropic and OpenAI. */
+  readonly status?: unknown;
   readonly isRetryable?: unknown;
   readonly type?: unknown;
   readonly lastError?: unknown;
@@ -34,7 +36,8 @@ function unwrap(error: unknown): ErrorFields {
   let current = (error ?? {}) as ErrorFields;
   for (let depth = 0; depth < 4; depth++) {
     const inner = current.cause as ErrorFields | undefined;
-    if (!inner || typeof inner !== 'object' || current.statusCode !== undefined) break;
+    const known = current.statusCode ?? current.status;
+    if (!inner || typeof inner !== 'object' || known !== undefined) break;
     current = inner;
   }
   return current;
@@ -78,11 +81,13 @@ export function classify(error: unknown): ModelFatal | ModelRetryable | ModelFai
   // The gateway colors its message for a terminal. A log file or CI shows the codes as text.
   const message = text.replace(COLOR, '').trim();
   const name = typeof e.name === 'string' ? e.name : '';
-  const status = typeof e.statusCode === 'number' ? e.statusCode : undefined;
+  const code = e.statusCode ?? e.status;
+  const status = typeof code === 'number' ? code : undefined;
   if (
     FATAL_NAMES.has(name) ||
     status === 401 ||
     status === 403 ||
+    status === 404 ||
     e.type === 'authentication_error'
   ) {
     return new ModelFatal({ message });

@@ -5,6 +5,7 @@ export type ErrorCode =
   | 'missing-locales'
   | 'missing-plugin'
   | 'missing-request-file'
+  | 'model-unavailable'
   | 'unsupported-locale'
   | 'untranslatable';
 

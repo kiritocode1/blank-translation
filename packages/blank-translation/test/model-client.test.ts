@@ -16,6 +16,10 @@ describe('classify', () => {
     ['a missing key', named('AI_LoadAPIKeyError'), 'ModelFatal'],
     ['status 401', Object.assign(new Error('no'), { statusCode: 401 }), 'ModelFatal'],
     ['a rate limit', Object.assign(new Error('slow down'), { statusCode: 429 }), 'ModelRetryable'],
+    // The SDKs of Anthropic and OpenAI call it `status`.
+    ['status 401 of an SDK', Object.assign(new Error('no'), { status: 401 }), 'ModelFatal'],
+    ['status 404, a wrong model', Object.assign(new Error('no'), { status: 404 }), 'ModelFatal'],
+    ['status 529 of an SDK', Object.assign(new Error('busy'), { status: 529 }), 'ModelRetryable'],
     ['isRetryable', Object.assign(new Error('try again'), { isRetryable: true }), 'ModelRetryable'],
     ['a gateway server error', named('GatewayInternalServerError'), 'ModelRetryable'],
     ['anything else', new Error('socket hang up'), 'ModelFailed'],

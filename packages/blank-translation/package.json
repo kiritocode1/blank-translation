@@ -28,6 +28,7 @@
   "exports": {
     ".": "./dist/index.js",
     "./ai-sdk": "./dist/ai-sdk.js",
+    "./claude": "./dist/claude.js",
     "./local": "./dist/local.js",
     "./editor": "./dist/editor.js",
     "./react": {
@@ -57,6 +58,7 @@
     "access": "public"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
     "@arethetypeswrong/core": "0.18.5",
     "@effect/vitest": "4.2.2",
     "@huggingface/transformers": "4.3.2",
@@ -80,6 +82,7 @@
     "blank-translation": "./dist/cli.js"
   },
   "peerDependencies": {
+    "@anthropic-ai/sdk": ">=1",
     "@huggingface/transformers": ">=4",
     "ai": ">=7",
     "next": ">=16",
@@ -88,6 +91,9 @@
     "vite": ">=7"
   },
   "peerDependenciesMeta": {
+    "@anthropic-ai/sdk": {
+      "optional": true
+    },
     "@huggingface/transformers": {
       "optional": true
     },

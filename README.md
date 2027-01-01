@@ -314,6 +314,20 @@ The plugins start the editor's server with the dev server, so it needs no setup.
 
 The toolbar, the panel and the pick tool are copied from [glimse](https://github.com/Smintfy/glimse) by Smintfy, under the MIT licence. Its notice ships in `THIRD_PARTY_NOTICES`.
 
+## Translate with Claude
+
+`claudeApi()` uses the Claude API with your own key, without a gateway in between:
+
+```ts
+import { claudeApi } from 'blank-translation/claude';
+
+model: claudeApi(), // Claude Haiku, fast and cheap
+model: claudeApi('sonnet'), // or 'opus', or a full name such as 'claude-haiku-4-5'
+model: claudeApi('opus', { effort: 'high' }), // thinks longer before it answers
+```
+
+Install the SDK with `npm install -D @anthropic-ai/sdk`, and put `ANTHROPIC_API_KEY` in `.env.local`. A short name means the newest model of that size that this version of the package knows, so an update of the package can change it. A full name never changes.
+
 ## Use any model
 
 A model is a function. It gets a batch of messages and returns the text for each `id`.
