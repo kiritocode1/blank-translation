@@ -58,17 +58,18 @@ export function codex(
   { effort = 'low', command = 'codex' }: CodexOptions = {},
 ): Model {
   const missing = `codex() could not find "${command}". Install Codex: https://developers.openai.com/codex/cli`;
-  let signedIn: Promise<void> | undefined;
+  // Only a good answer is kept, so a person can sign in while a long process, such as a server, runs.
+  let signedIn = false;
   // Without a sign-in, Codex tries for 20 seconds before it says so. This takes a tenth of a second.
-  const checkSignIn = async (): Promise<void> => {
-    if (process.env.CODEX_API_KEY) return;
+  const checkSignIn = async (signal: AbortSignal | undefined): Promise<void> => {
+    if (signedIn || process.env.CODEX_API_KEY) return;
     const args = ['login', 'status'];
-    const { code } = await runProgram({ command, args, cwd: tmpdir(), missing, signal: undefined });
+    const { code } = await runProgram({ command, args, cwd: tmpdir(), missing, signal });
     if (code !== 0) throw notSignedIn();
+    signedIn = true;
   };
   return async (request) => {
-    signedIn ??= checkSignIn();
-    await signedIn;
+    await checkSignIn(request.signal);
     const { prompt, read } = batchPrompt(request);
     // Codex takes the schema and the instructions only as files. It also works in this empty folder.
     const folder = await mkdtemp(join(tmpdir(), 'blank-translation-codex-'));

@@ -93,7 +93,8 @@ describe.skipIf(process.platform === 'win32')('codex', () => {
     await program(good);
     vi.stubEnv('PATH', `${root}:${process.env.PATH}`);
     const model = codex();
-    await Promise.all([model(request), model(request)]);
+    await model(request);
+    await model(request);
     expect((await call()).model).toBe('gpt-6-luna');
     expect(await logins()).toBe(1);
   });
@@ -111,6 +112,21 @@ describe.skipIf(process.platform === 'win32')('codex', () => {
     expect(error?.message).toContain('codex login');
     expect(classify(error)._tag).toBe('ModelFatal');
     expect(existsSync(join(root, 'call.json'))).toBe(false);
+  });
+
+  test('after a person signs in, the same model works', async () => {
+    await program(good, { signedIn: false });
+    const model = codex('luna', { command });
+    await expect(model(request)).rejects.toThrow('codex login');
+    await program(good);
+    expect(await model(request)).toEqual({ aaaaaaaa1: 'Zapisz plik' });
+  });
+
+  test('a stop also ends a sign-in check that hangs', async () => {
+    await writeFile(command, '#!/bin/sh\nexec sleep 20\n');
+    await chmod(command, 0o755);
+    const error = await errorOf(AbortSignal.timeout(200));
+    expect(error?.name).toBe('AbortError');
   });
 
   test('a warning before the answer does not count, and another shape is no answer', async () => {
