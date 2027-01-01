@@ -1,5 +1,6 @@
 import { expect, expectTypeOf, test } from 'vitest';
 import { blankTranslation, type Model, type ModelRequest } from '../src/index.ts';
+import { translateMessages } from '../src/translate.ts';
 
 const setup = (model: Model) =>
   blankTranslation({ sourceLocale: 'en', locales: ['en', 'de'], model, instructions: 'Be brief.' });
@@ -178,5 +179,24 @@ test('keeps the translations when the meaning check cannot run', async () => {
         detail: 'the meaning check failed: download failed',
       },
     ],
+  });
+});
+
+test('with a later model, an answer without its glossary word is not kept when the next call fails', async () => {
+  let calls = 0;
+  const [result] = await translateMessages({
+    model: async () => {
+      if (++calls > 1) throw new Error('out of memory');
+      return { a: 'Sie können den Vertrag heute kündigen' };
+    },
+    laterModel: true,
+    from: 'en',
+    to: 'de',
+    terms: { withdraw: ['widerruf'] },
+    messages: [{ id: 'a', source: 'You can withdraw from the contract today' }],
+  });
+  expect(result).toMatchObject({
+    status: 'failed',
+    reason: 'the model call failed: out of memory',
   });
 });

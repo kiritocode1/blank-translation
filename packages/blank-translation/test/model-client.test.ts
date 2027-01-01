@@ -114,6 +114,22 @@ describe('the model client', () => {
     }),
   );
 
+  it.live('after the command is stopped, no model is called', () =>
+    Effect.gen(function* () {
+      let calls = 0;
+      const model: Model = async () => {
+        calls++;
+        return {};
+      };
+      const plain = (yield* makeModelClient(model, options)).asModel(AbortSignal.abort());
+      const exit = yield* Effect.exit(
+        Effect.tryPromise(() => [plain].flat()[0]?.(request) ?? Promise.resolve({})),
+      );
+      expect(Exit.isFailure(exit)).toBe(true);
+      expect(calls).toBe(0);
+    }),
+  );
+
   // Live: the fake model waits with a real timer.
   it.live('never runs more calls at once than its permits, over every language', () =>
     Effect.gen(function* () {

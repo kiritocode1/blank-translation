@@ -60,6 +60,8 @@ export type TranslateResult =
 export type TranslateOptions = {
   /** One model, or several tried in order: a text that one leaves out or gets wrong goes to the next. */
   readonly model: Model | readonly Model[];
+  /** True when a model that this run does not call takes what these leave out, as after a build. */
+  readonly laterModel?: boolean;
   readonly from: string;
   readonly to: string;
   readonly messages: readonly SourceMessage[];
@@ -135,6 +137,16 @@ async function translateBatch(
     if (!open.length) break;
     open = await askModel(open, model, index < models.length - 1, options, results, attempts);
   }
+  // Left for the later model, which this run does not call.
+  for (const { id, rejected } of open) {
+    results.push({
+      id,
+      status: 'failed',
+      reason: rejected ? 'every answer was rejected' : 'the model gave no answer',
+      issues: rejected?.issues ?? [],
+      attempts: attempts.get(id) ?? 1,
+    });
+  }
   if (options.meaning) await checkMeaning(results, batch, options.meaning, options.to);
   return results;
 }
@@ -180,16 +192,17 @@ async function checkMeaning(
 async function askModel(
   start: readonly ModelMessage[],
   model: Model,
-  hasFallback: boolean,
-  { from, to, instructions, terms }: TranslateOptions,
+  hasNext: boolean,
+  { from, to, instructions, terms, laterModel = false }: TranslateOptions,
   results: TranslateResult[],
   attempts: Map<string, number>,
 ): Promise<ModelMessage[]> {
+  const hasFallback = hasNext || laterModel;
   const left: ModelMessage[] = [];
   const fail = (message: ModelMessage, reason: string, issues: readonly Issue[]) => {
     const { id, rejected } = message;
     // Only an answer held back for a missing glossary word has no rejecting issue.
-    if (rejected?.issues.every((issue) => issue.severity === 'review')) {
+    if (!laterModel && rejected?.issues.every((issue) => issue.severity === 'review')) {
       const { target, issues: held } = rejected;
       results.push({ id, status: 'review', target, issues: held, attempts: tries(id) });
     } else results.push({ id, status: 'failed', reason, issues, attempts: tries(id) });
@@ -213,7 +226,8 @@ async function askModel(
       answers = (await model(request)) ?? {};
     } catch (error) {
       // The model helper has its own retries. One failed batch must not lose the others.
-      if (hasFallback) return [...left, ...open];
+      // With no next model in this run, the error is the reason to show.
+      if (hasNext) return [...left, ...open];
       const reason = `the model call failed: ${describeError(error)}`;
       for (const message of open) fail(message, reason, message.rejected?.issues ?? []);
       break;

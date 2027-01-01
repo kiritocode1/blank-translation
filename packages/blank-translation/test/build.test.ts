@@ -144,6 +144,59 @@ describe('translate --local-only', () => {
     expect(await readFile(join(root, 'locales/de.json'), 'utf8')).toContain('ausschalten');
   });
 
+  test('leaves for the hosted model what the local one should not do', async () => {
+    await writeFile(
+      join(root, 'src/page.tsx'),
+      "import { T } from 'blank-translation/react';\nexport const P = () => <><T>Open</T><T>Turn off email notifications</T><T>You can withdraw from the contract today</T></>;",
+    );
+    const inferred: string[] = [];
+    const asked: string[] = [];
+    const local = sentenceModel(
+      async (s) => {
+        inferred.push(...s);
+        return s.map((_, i) => `Das ist die Antwort ${'abc'[i]} ohne das Wort`);
+      },
+      { local: true },
+    );
+    const hosted: Model = async (r) => {
+      asked.push(...r.messages.map((m) => m.source));
+      return Object.fromEntries(r.messages.map((m) => [m.id, 'Jetzt widerrufen']));
+    };
+    const config = blankTranslation({
+      sourceLocale: 'en',
+      locales: ['en', 'de'],
+      model: [local, hosted],
+      terms: { withdraw: { de: 'widerruf' } },
+    });
+    const log: string[] = [];
+    await translateCommand({ root, log: (l) => log.push(l), localOnly: true, config });
+    expect(inferred).not.toContain('Open');
+    expect(log.join('\n')).toContain('the local model leaves this text out');
+    await translateCommand({ root, log: () => {}, config });
+    expect(asked.sort()).toEqual(['Open', 'You can withdraw from the contract today']);
+  });
+
+  test('a local model that cannot run in a build still says why', async () => {
+    const local: Model = Object.assign(
+      async () => {
+        throw new Error('NLLB has no code for "sr-Latn"');
+      },
+      { local: true },
+    );
+    const log: string[] = [];
+    await translateCommand({
+      root,
+      log: (l) => log.push(l),
+      localOnly: true,
+      config: blankTranslation({
+        sourceLocale: 'en',
+        locales: ['en', 'de'],
+        model: [local, async () => ({})],
+      }),
+    });
+    expect(log.join('\n')).toContain('NLLB has no code');
+  });
+
   test('without a local model, says so and changes nothing', async () => {
     const log: string[] = [];
     const hosted: Model = async () => ({});

@@ -118,7 +118,10 @@ const LOCAL: ModelClientOptions = { permits: 1, timeout: null, retries: 0 };
 /**
  * Wraps the user's plain async `Model`, or each model of a list. Returns the same plain shape, so the
  * translation loop in translate.ts stays plain code that also runs in Workers, and `fatal`, which
- * completes on the first error that makes every other call pointless.
+ * completes on the first error that no retry can fix.
+ *
+ * A fatal error stops its model and the ones after it. The models before it go on, so a local model still
+ * does its part when the hosted one has no key.
  */
 export const makeModelClient = Effect.fn('makeModelClient')(function* (
   model: Model | readonly Model[],
@@ -126,10 +129,11 @@ export const makeModelClient = Effect.fn('makeModelClient')(function* (
 ) {
   const models: readonly Model[] = Array.isArray(model) ? model : [model];
   const fatal = yield* Deferred.make<never, ModelFatal>();
-  // Stops the calls that are still running when one of them finds a fatal error.
-  const stopAll = new AbortController();
+  // One per model. Completing it interrupts the calls of that model that are still running.
+  const stops = yield* Effect.forEach(models, () => Deferred.make<never, ModelFatal>());
 
-  const lane = Effect.fnUntraced(function* (one: Model) {
+  const lane = Effect.fnUntraced(function* (one: Model, index: number) {
+    const stopped = stops[index] ?? fatal;
     const settings = one.local ? LOCAL : options;
     const permits = yield* Semaphore.make(settings.permits);
     const limit = settings.timeout;
@@ -161,16 +165,15 @@ export const makeModelClient = Effect.fn('makeModelClient')(function* (
     return (request: ModelRequest) =>
       Effect.gen(function* () {
         // After a fatal error, a waiting batch does not call the model at all.
-        if (yield* Deferred.isDone(fatal)) return yield* Deferred.await(fatal);
-        return yield* call(request);
+        if (yield* Deferred.isDone(stopped)) return yield* Deferred.await(stopped);
+        return yield* Effect.raceFirst(call(request), Deferred.await(stopped));
       }).pipe(
         Semaphore.withPermit(permits),
         Effect.tapError((error) =>
           error._tag === 'ModelFatal'
-            ? Effect.andThen(
-                Deferred.fail(fatal, error),
-                Effect.sync(() => stopAll.abort()),
-              )
+            ? Effect.forEach([...stops.slice(index), fatal], (one) => Deferred.fail(one, error), {
+                discard: true,
+              })
             : Effect.void,
         ),
       );
@@ -183,12 +186,20 @@ export const makeModelClient = Effect.fn('makeModelClient')(function* (
   /** The plain models for translate.ts. `signal` ends every call when the command is interrupted. */
   const asModel = (signal: AbortSignal): Model | Model[] => {
     const plain = lanes.map(
-      (run): Model =>
-        (request) =>
-          Effect.runPromise(run(request), { signal: AbortSignal.any([signal, stopAll.signal]) }),
+      // The copy keeps what the user's model says about itself: translate.ts reads `usesContext`.
+      (run, index): Model =>
+        Object.assign(async (request: ModelRequest) => {
+          // runPromise starts a call before it looks at the signal. After Ctrl+C, each batch that is left
+          // would still reach a model that costs money.
+          signal.throwIfAborted();
+          return Effect.runPromise(run(request), { signal });
+        }, models[index]),
     );
     return plain.length === 1 && plain[0] ? plain[0] : plain;
   };
 
-  return { asModel, fatal, translate };
+  /** True while the first model can work, also after a later one had a fatal error. */
+  const goesOn = Effect.map(Deferred.isDone(stops[0] ?? fatal), (stopped) => !stopped);
+
+  return { asModel, fatal, goesOn, translate };
 });
