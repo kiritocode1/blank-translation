@@ -40,23 +40,14 @@ describe('translateInBuild', () => {
     expect(await readFile(join(root, 'runs'), 'utf8')).toBe('x');
   });
 
-  test('stops the command at the time limit and lets the build go on', async () => {
+  test('ends a command that does not stop by itself, and lets the build go on', async () => {
     const command = await script(
-      "process.on('SIGINT', () => { console.log('Stopped. The translations saved so far are kept.'); process.exit(130); }); console.log('started'); setInterval(() => {}, 1000);",
+      "process.on('SIGINT', () => {}); console.log('started'); setInterval(() => {}, 1000);",
     );
     const lines: string[] = [];
-    const started = Date.now();
-    await translateInBuild({
-      root: join(root, '.'),
-      log: (l) => lines.push(l),
-      command,
-      timeLimit: 0.5,
-    });
-    expect(Date.now() - started).toBeLessThan(5000);
-    expect(lines.at(-2)).toBe(
-      'blank-translation  Stopped. The translations saved so far are kept.',
-    );
-    expect(lines.at(-1)).toContain('Stopped after 0.5 seconds');
+    const log = (l: string) => lines.push(l);
+    await translateInBuild({ root, log, command, timeLimit: 0.3, grace: 0.2 });
+    expect(lines.at(-1)).toContain('did not stop in time');
   });
 
   test('a broken setup does not fail the build', async () => {

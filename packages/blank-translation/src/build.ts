@@ -11,6 +11,8 @@ type Options = BuildTranslation & {
   readonly log: (line: string) => void;
   /** The program to run. Tests replace the command. */
   readonly command?: readonly string[];
+  /** Seconds after the limit until a command that did not stop by itself is killed. */
+  readonly grace?: number;
 };
 
 /** What `translate --local-only` says without a local model. A build without one stays quiet. */
@@ -27,8 +29,8 @@ const running = new Map<string, Promise<void>>();
 /**
  * Translates new text with the local models of the setup file, before the bundler reads the locale
  * files. Runs `blank-translation translate --local-only` as its own process: the model stays out of
- * the bundler's memory, and the command saves each batch, so a stop at the time limit keeps what is
- * done. The build never fails because of it. `blank-translation check` is the step that fails in CI.
+ * the bundler's memory. The command saves each text and stops itself at the time limit, and it also stops
+ * when this process ends, because its input closes. The build never fails because of it. `blank-translation check` is the step that fails in CI.
  */
 export function translateInBuild(options: Options): Promise<void> {
   const { root } = options;
@@ -42,18 +44,21 @@ export function translateInBuild(options: Options): Promise<void> {
   return run;
 }
 
-function start({ root, log, timeLimit = 120, command }: Options): Promise<void> {
+function start({ root, log, timeLimit = 120, command, grace = 10 }: Options): Promise<void> {
   const [program = process.execPath, ...args] = command ?? [
     process.execPath,
     fileURLToPath(new URL('./cli.js', import.meta.url)),
     'translate',
     '--local-only',
+    '--attached',
+    '--time-limit',
+    String(timeLimit),
   ];
   return new Promise((resolve) => {
     const child = spawn(program, args, {
       cwd: root,
       env: { ...process.env, [STARTED]: root },
-      stdio: ['ignore', 'pipe', 'pipe'],
+      stdio: ['pipe', 'pipe', 'pipe'],
     });
     own.add(root);
     process.env[STARTED] = root;
@@ -65,13 +70,15 @@ function start({ root, log, timeLimit = 120, command }: Options): Promise<void> 
     child.stdout.setEncoding('utf8').on('data', say);
     child.stderr.setEncoding('utf8').on('data', say);
 
-    let stopped = false;
-    // Ctrl+C for the command: it saves what is done and exits with 130.
-    const limit = setTimeout(() => {
-      stopped = true;
-      child.kill('SIGINT');
-      setTimeout(() => child.kill('SIGKILL'), 10_000).unref();
-    }, timeLimit * 1000);
+    let killed = false;
+    // The command stops itself. This is for one that cannot, such as in the middle of a download.
+    const limit = setTimeout(
+      () => {
+        killed = true;
+        child.kill('SIGKILL');
+      },
+      (timeLimit + grace) * 1000,
+    );
     limit.unref();
 
     let finished = false;
@@ -80,9 +87,9 @@ function start({ root, log, timeLimit = 120, command }: Options): Promise<void> 
       finished = true;
       clearTimeout(limit);
       if (error) say(`could not start: ${error.message}`);
-      else if (stopped) {
+      else if (killed) {
         say(
-          `Stopped after ${timeLimit} seconds. Texts without a translation show the source text. The next build continues, or run: npx blank-translation translate`,
+          'The translation did not stop in time, so the build ended it. To download a model or to translate many texts, run this once before you build: npx blank-translation translate',
         );
       } else if (code === 2) say('The build goes on without new translations.');
       resolve();

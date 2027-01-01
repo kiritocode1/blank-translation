@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { existsSync } from 'node:fs';
+import type { Socket } from 'node:net';
 import { Effect } from 'effect';
 import { type Command, parseCommand, type Values } from './args.ts';
 import { check, translate } from './commands.ts';
@@ -33,8 +34,22 @@ function program(command: Command, values: Values) {
       ...(values.prune ? { prune: true } : {}),
       ...(values['local-only'] ? { localOnly: true } : {}),
     };
+    if (values.attached) {
+      // The process that started it keeps its input open, and closes it on exit, also on a crash.
+      process.stdin.on('end', () => process.kill(process.pid, 'SIGTERM'));
+      process.stdin.resume();
+      // Waiting for that does not keep a finished command running.
+      (process.stdin as Partial<Socket>).unref?.();
+    }
     if (command === 'translate') {
-      return yield* translate(input).pipe(
+      const given = values['time-limit'];
+      const timeLimit = given === undefined ? undefined : Number(given);
+      if (timeLimit !== undefined && !(Number.isFinite(timeLimit) && timeLimit > 0)) {
+        return yield* new SetupProblem({
+          message: `--time-limit must be a number of seconds above 0, not "${given}"`,
+        });
+      }
+      return yield* translate({ ...input, ...(timeLimit === undefined ? {} : { timeLimit }) }).pipe(
         Effect.onInterrupt(() =>
           Effect.sync(() =>
             console.log(
@@ -53,11 +68,6 @@ function program(command: Command, values: Values) {
         return yield* new SetupProblem({
           message: `--port must be a number from 0 to 65535, not "${given}"`,
         });
-      }
-      if (values.attached) {
-        // The dev server that started it keeps its input open, and closes it on exit, also on a crash.
-        process.stdin.on('end', () => process.kill(process.pid, 'SIGTERM'));
-        process.stdin.resume();
       }
       return yield* edit({ ...input, ...(port === undefined ? {} : { port }) });
     }

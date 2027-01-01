@@ -110,8 +110,11 @@ export async function translateMessages(options: TranslateOptions): Promise<Tran
   });
 
   const batches: SourceMessage[][] = [];
-  for (let i = 0; i < messages.length; i += BATCH_SIZE)
-    batches.push(messages.slice(i, i + BATCH_SIZE));
+  // A sentence translator on this computer works one sentence at a time, so a batch gains nothing, and a
+  // stop would lose every finished text in it.
+  const alone = [options.model].flat().every((m) => m.local && m.usesContext === false);
+  const size = alone ? 1 : BATCH_SIZE;
+  for (let i = 0; i < messages.length; i += size) batches.push(messages.slice(i, i + size));
 
   const worker = async () => {
     for (let batch = batches.shift(); batch; batch = batches.shift()) {
