@@ -1,4 +1,3 @@
-import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { BlankTranslationError } from './errors.ts';
 import {
@@ -9,6 +8,7 @@ import {
   parseJson,
   systemPrompt,
 } from './prompt.ts';
+import { runProgram } from './run-program.ts';
 import type { Model } from './translate.ts';
 
 /**
@@ -142,7 +142,16 @@ export function claudeCode(
       ...['--safe-mode', '--tools', '', '--strict-mcp-config', '--disable-slash-commands'],
       ...['--no-session-persistence', '--permission-mode', 'dontAsk'],
     ];
-    const { stdout, stderr, code } = await run(command, args, prompt, request.signal);
+    const { stdout, stderr, code } = await runProgram({
+      command,
+      args,
+      input: prompt,
+      // Away from the app, whose own Claude Code settings are for writing code.
+      cwd: tmpdir(),
+      without: SESSION,
+      missing: `claudeCode() could not find "${command}". Install Claude Code: https://code.claude.com/docs/en/setup`,
+      signal: request.signal,
+    });
     const result = resultOf(stdout);
     if (code !== 0 || !result || result.is_error === true) {
       throw failure(result, stderr.trim() || `"${command}" ended with code ${code}`);
@@ -181,42 +190,4 @@ function failure(result: Result | undefined, otherwise: string): Error {
   return signedOut || old || STOPS_EVERY_BATCH.has(result?.api_error_status)
     ? new BlankTranslationError('model-unavailable', message)
     : new Error(message);
-}
-
-const notInstalled = (command: string): BlankTranslationError =>
-  new BlankTranslationError(
-    'missing-dependency',
-    `claudeCode() could not find "${command}". Install Claude Code: https://code.claude.com/docs/en/setup` +
-      // Node cannot start the claude.cmd that npm installs there.
-      (process.platform === 'win32' ? '. On Windows, use its own installer, not npm.' : ''),
-  );
-
-function run(command: string, args: string[], input: string, signal: AbortSignal | undefined) {
-  const env = { ...process.env };
-  for (const name of SESSION) delete env[name];
-  return new Promise<{ stdout: string; stderr: string; code: number | null }>((resolve, reject) => {
-    const child = spawn(command, args, {
-      // Away from the app, whose own Claude Code settings are for writing code.
-      cwd: tmpdir(),
-      env,
-      stdio: ['pipe', 'pipe', 'pipe'],
-      windowsHide: true,
-      ...(signal ? { signal } : {}),
-    });
-    let stdout = '';
-    let stderr = '';
-    child.stdout.setEncoding('utf8').on('data', (text: string) => {
-      stdout += text;
-    });
-    child.stderr.setEncoding('utf8').on('data', (text: string) => {
-      stderr += text;
-    });
-    child.on('error', (error: NodeJS.ErrnoException) =>
-      reject(error.code === 'ENOENT' ? notInstalled(command) : error),
-    );
-    child.on('close', (code) => resolve({ stdout, stderr, code }));
-    // A program that ends early closes its input. Its exit code says why.
-    child.stdin.on('error', () => {});
-    child.stdin.end(input);
-  });
 }
