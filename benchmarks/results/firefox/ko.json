@@ -1,0 +1,997 @@
+{
+  "engine": "firefox",
+  "model": "firefox/en-ko",
+  "language": "ko",
+  "date": "2027-01-01",
+  "machine": "Apple M2, 8 cores, 16 GB, Darwin 27.0.0, Node 24.19.0",
+  "sample": 50,
+  "modelMB": 64,
+  "peakMemoryMB": 613,
+  "run": {
+    "language": "ko",
+    "load": {
+      "wallSeconds": 6.89489,
+      "cpuSeconds": 1.583393,
+      "characters": 13,
+      "messages": 1
+    },
+    "suites": {
+      "wallSeconds": 2.5114802499999995,
+      "cpuSeconds": 2.234308,
+      "characters": 2926,
+      "messages": 62
+    },
+    "cases": [
+      {
+        "suite": "legal",
+        "id": "accept-terms",
+        "source": "By creating an account, you agree to our Terms of Service and acknowledge our Privacy Policy.",
+        "status": "accepted",
+        "target": "계정을 만들면 귀하는 당사의 서비스 약관에 동의하고 당사의 개인 정보 보호 정책을 인정합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term terms",
+            "pass": true
+          },
+          {
+            "check": "term privacy",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "withdraw-consent",
+        "source": "You may withdraw your consent at any time. Withdrawal does not affect the lawfulness of processing carried out before the withdrawal.",
+        "status": "accepted",
+        "target": "귀하는 언제든지 동의를 철회할 수 있습니다. 인출은 철회 전에 수행되는 처리의 적법성에 영향을 미치지 않습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term consent",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "legal-basis",
+        "source": "We process your personal data under Article 6(1)(b) GDPR to perform our contract with you.",
+        "status": "accepted",
+        "target": "당사는 GDPR 제6조 (1)항(b)에 따라 귀하의 개인 데이터를 처리하여 귀하와의 계약을 수행합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "term GDPR",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "termination",
+        "source": "Either party may terminate this Agreement with 30 days' written notice.",
+        "status": "accepted",
+        "target": "어느 당사자도 30 일 서면 통지로이 계약을 해지 할 수 있습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "term terminate",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "liability-cap",
+        "source": "To the maximum extent permitted by law, our total liability shall not exceed the amount you paid in the twelve months preceding the claim.",
+        "status": "accepted",
+        "target": "법률이 허용하는 최대 한도까지, 당사의 총 책임은 청구 전 12개월 동안 지불한 금액을 초과하지 아니한다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term liability",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "governing-law",
+        "source": "This Agreement is governed by the laws of the Federal Republic of Germany. The courts of Berlin have exclusive jurisdiction.",
+        "status": "accepted",
+        "target": "이 협정은 독일 연방 공화국의 법률에 의해 규율됩니다. 베를린 법원은 독점적 인 관할권을 가지고 있습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term Berlin",
+            "pass": true
+          },
+          {
+            "check": "term Germany",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "severability",
+        "source": "If any provision of these Terms is held to be invalid, the remaining provisions remain in full force and effect.",
+        "status": "accepted",
+        "target": "본 약관의 조항이 무효로 유지되는 경우 나머지 조항은 완전한 효력을 유지합니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "legal",
+        "id": "complaint",
+        "source": "You have the right to lodge a complaint with a supervisory authority.",
+        "status": "accepted",
+        "target": "귀하는 감독 기관에 불만을 제기 할 권리가 있습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term supervisory authority",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "payment-obligation",
+        "source": "The Customer shall pay all invoices within 14 days of receipt.",
+        "status": "accepted",
+        "target": "고객은 수령 후 14 일 이내에 모든 청구서를 지불해야합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "term invoice",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "right-of-withdrawal",
+        "source": "You have the right to withdraw from this contract within fourteen days without giving any reason.",
+        "status": "accepted",
+        "target": "귀하는 어떠한 이유도 제시하지 않고 14일 이내에 이 계약을 철회할 권리가 있습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "legal",
+        "id": "consent-checkbox",
+        "source": "I have read the <x0>Privacy Policy</x0> and consent to the processing of my data.",
+        "status": "left-out",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "legal",
+        "id": "company-register",
+        "source": "Acme GmbH is registered with the Local Court of Berlin-Charlottenburg under HRB 123456 B.",
+        "status": "accepted",
+        "target": "Acme GmbH는 HRB 123456 B에 따라 베를린-샬롯텐부르크 지방 법원에 등록되어 있습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Acme GmbH",
+            "pass": true
+          },
+          {
+            "check": "keep HRB 123456 B",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "iban",
+        "source": "Please transfer the amount to IBAN DE89 3704 0044 0532 0130 00 and use the invoice number as the reference.",
+        "status": "accepted",
+        "target": "IBAN DE89 3704 0044 0532 0130 00으로 금액을 이체하고 청구서 번호를 참조로 사용하십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep DE89 3704 0044 0532 0130 00",
+            "pass": true
+          },
+          {
+            "check": "digits",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "vat-id",
+        "source": "Our VAT identification number is DE123456789.",
+        "status": "accepted",
+        "target": "우리의 VAT 식별 번호는 DE123456789입니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep DE123456789",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "address",
+        "source": "Send returns to Acme Logistics GmbH, Friedrichstraße 123, 10117 Berlin, Germany.",
+        "status": "accepted",
+        "target": "Acme Logistics GmbH, Friedrichstraße 123, 10117 Berlin, Germany로 송부합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Acme Logistics GmbH",
+            "pass": true
+          },
+          {
+            "check": "keep Friedrichstraße 123",
+            "pass": true
+          },
+          {
+            "check": "keep 10117",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "payment-terms",
+        "source": "Payment terms: net 30 days. A late fee of 1.5% per month applies to overdue balances.",
+        "status": "accepted",
+        "target": "지불 기간: 그물 30 일. 연체 잔액에 한 달에 1.5 %의 늦은 수수료가 적용됩니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "us-date",
+        "source": "Order A-48213 shipped on 03/04/2026.",
+        "status": "review",
+        "target": "주문 A-48213 배송 03/04/2026.",
+        "issues": [
+          "review date-order: 03/04/2026 is month/day/year, but ko reads year/month/day"
+        ],
+        "checks": [
+          {
+            "check": "keep A-48213",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "free-shipping",
+        "source": "Free shipping on orders over $50.",
+        "status": "accepted",
+        "target": "$ 50 이상 주문시 무료 배송.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "term dollars",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "vat-included",
+        "source": "All prices include 19% VAT.",
+        "status": "accepted",
+        "target": "모든 가격에는 19 % VAT가 포함됩니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "term VAT",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "contact",
+        "source": "Questions about your bill? Email billing@acme.example or call +49 30 1234567.",
+        "status": "accepted",
+        "target": "청구서에 대한 질문? 이메일 billing@acme.example 또는 전화 +49 30 1234567.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep billing@acme.example",
+            "pass": true
+          },
+          {
+            "check": "digits",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "refund-window",
+        "source": "Refunds are processed within 5 to 7 business days.",
+        "status": "accepted",
+        "target": "환불은 영업일 기준 5~7일 이내에 처리됩니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "term business days",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "renewal-price",
+        "source": "Your plan renews at {price} per month on {date}.",
+        "status": "accepted",
+        "target": "플랜은 {date}에서 월 {price}로 갱신됩니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term month",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "invoice-due",
+        "source": "Invoice {number} is due on {date}.",
+        "status": "accepted",
+        "target": "송장 {number}은 {date}에 마감됩니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "business",
+        "id": "quantity-discount",
+        "source": "Buy 3 or more and save 15%.",
+        "status": "accepted",
+        "target": "3 개 이상을 구입하고 15 %를 절약하십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "avoid save as storing",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "plurals",
+        "id": "files-deleted",
+        "source": "{count, plural, one {# file was deleted} other {# files were deleted}}",
+        "status": "accepted",
+        "target": "{count, plural, other {# 개의 파일이 삭제되었습니다.}}",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term file",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "plurals",
+        "id": "trial-days",
+        "source": "{count, plural, one {# day left in your trial} other {# days left in your trial}}",
+        "status": "accepted",
+        "target": "{count, plural, other {재판에서 # 일 남았습니다.}}",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term day",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "plurals",
+        "id": "zero-case",
+        "source": "{count, plural, =0 {No unread messages} one {# unread message} other {# unread messages}}",
+        "status": "accepted",
+        "target": "{count, plural, =0 {읽지 않은 메시지 없음} other {# 읽지 않은 메시지}}",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "plurals",
+        "id": "photos-added",
+        "source": "{name} added {count, plural, one {# photo} other {# photos}} to {album}.",
+        "status": "accepted",
+        "target": "{count, plural, other {{name}은 {album}에 # 장의 사진을 추가했습니다.}}",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term photo",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "plurals",
+        "id": "gender-reply",
+        "source": "{gender, select, female {She replied to your comment} male {He replied to your comment} other {They replied to your comment}}",
+        "status": "accepted",
+        "target": "{gender, select, female {그녀는 당신의 코멘트에 응답} male {그는 당신의 코멘트에 응답} other {그들은 당신의 코멘트에 응답했습니다}}",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term comment",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "plurals",
+        "id": "seats-left",
+        "source": "You have {count, plural, one {# seat} other {# seats}} left on the {plan} plan.",
+        "status": "accepted",
+        "target": "{count, plural, other {{plan} 플랜에 # 석이 남아 있습니다.}}",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "plurals",
+        "id": "ordinal",
+        "source": "You finished in {place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place.",
+        "status": "accepted",
+        "target": "{place, selectordinal, other {#위로 끝냈군요.}}",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "plurals",
+        "id": "nested",
+        "source": "{hosts, plural, one {# host} other {# hosts}} invited {guests, plural, one {# guest} other {# guests}}.",
+        "status": "accepted",
+        "target": "{hosts, plural, other {{guests, plural, other {{hosts, plural, other {#}} 호스트 초대 # 손님.}}}}",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "markup",
+        "id": "greeting",
+        "source": "Hi <x0>{name}</x0>, welcome back!",
+        "status": "accepted",
+        "target": "안녕하세요 <x0>{name}</x0>, 다시 오신 것을 환영합니다!",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "markup",
+        "id": "stock",
+        "source": "Only <x0>{count}</x0> left in stock.",
+        "status": "accepted",
+        "target": "<x0>{count}</x0>만이 재고가 남아 있습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "markup",
+        "id": "two-links",
+        "source": "By continuing you accept the <x0>terms</x0> and the <x1>privacy policy</x1>.",
+        "status": "left-out",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "markup",
+        "id": "button-name",
+        "source": "Click <x0>Save</x0> to keep your changes.",
+        "status": "left-out",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "markup",
+        "id": "note",
+        "source": "<x0>Note:</x0> this action cannot be undone.",
+        "status": "left-out",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "markup",
+        "id": "read-more",
+        "source": "Read the <x0>full story</x0> on our blog.",
+        "status": "left-out",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "labels",
+        "id": "open-button",
+        "source": "Open",
+        "status": "review",
+        "target": "오픈",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term open (verb)",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "labels",
+        "id": "open-status",
+        "source": "Open",
+        "status": "review",
+        "target": "오픈",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term open (state)",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "labels",
+        "id": "book-action",
+        "source": "Book",
+        "status": "review",
+        "target": "책",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term book (reserve)",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "labels",
+        "id": "book-product",
+        "source": "Book",
+        "status": "review",
+        "target": "책",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term book (noun)",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "labels",
+        "id": "order-sort",
+        "source": "Order",
+        "status": "review",
+        "target": "주문",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term order (sequence)",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "labels",
+        "id": "order-purchase",
+        "source": "Order",
+        "status": "review",
+        "target": "주문",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term order (purchase)",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "labels",
+        "id": "draft",
+        "source": "Draft",
+        "status": "review",
+        "target": "드래프트",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term draft (unsent)",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "labels",
+        "id": "close",
+        "source": "Close",
+        "status": "review",
+        "target": "닫기",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term close (verb)",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "labels",
+        "id": "charge",
+        "source": "Charge",
+        "status": "review",
+        "target": "충전",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term charge (battery)",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "terms",
+        "id": "wallets",
+        "source": "Pay with Apple Pay or Google Pay.",
+        "status": "accepted",
+        "target": "Apple Pay 또는 Google Pay로 결제하십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Apple Pay",
+            "pass": true
+          },
+          {
+            "check": "keep Google Pay",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "terms",
+        "id": "linear",
+        "source": "Notion, Slack and Linear integrations are available on the Business plan.",
+        "status": "accepted",
+        "target": "Notion, Slack 및 Linear 통합은 비즈니스 계획에서 사용할 수 있습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Notion",
+            "pass": true
+          },
+          {
+            "check": "keep Slack",
+            "pass": true
+          },
+          {
+            "check": "keep Linear",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "terms",
+        "id": "stripe",
+        "source": "Stripe processes all payments securely.",
+        "status": "accepted",
+        "target": "스트라이프는 모든 결제를 안전하게 처리합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Stripe",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "terms",
+        "id": "github",
+        "source": "Connect your GitHub account to import repositories.",
+        "status": "accepted",
+        "target": "GitHub 계정을 연결하여 리포지토리를 가져옵니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep GitHub",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "terms",
+        "id": "command",
+        "source": "Run npm install to update the CLI.",
+        "status": "review",
+        "target": "CLI를 업데이트하려면 npm 설치를 실행합니다.",
+        "issues": [
+          "review name-lost: npm install"
+        ],
+        "checks": [
+          {
+            "check": "keep npm install",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "terms",
+        "id": "shortcut",
+        "source": "Press Ctrl+K to open the command menu.",
+        "status": "accepted",
+        "target": "Ctrl+K를 눌러 명령 메뉴를 엽니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term shortcut",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "terms",
+        "id": "plan-name",
+        "source": "Upgrade to Pro to get unlimited projects.",
+        "status": "accepted",
+        "target": "Pro로 업그레이드하여 무제한 프로젝트를 받으십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Pro",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "terms",
+        "id": "domain",
+        "source": "Visit docs.acme.dev for setup instructions.",
+        "status": "accepted",
+        "target": "설정 지침은 docs.acme.dev를 방문하십시오.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep docs.acme.dev",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "tone",
+        "id": "delete-account",
+        "source": "Are you sure you want to delete your account? This cannot be undone.",
+        "status": "accepted",
+        "target": "계정을 삭제하시겠습니까? 이것은 취소 될 수 없습니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "tone",
+        "id": "welcome-back",
+        "source": "Welcome back! Pick up where you left off.",
+        "status": "accepted",
+        "target": "다시 오신 것을 환영합니다! 당신이 떠난 곳을 선택하십시오.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "tone",
+        "id": "password-rule",
+        "source": "Your password must contain at least 12 characters.",
+        "status": "accepted",
+        "target": "비밀번호에는 최소 12개의 문자가 포함되어야 합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "tone",
+        "id": "card-declined",
+        "source": "We couldn't charge your card. Please update your payment method.",
+        "status": "accepted",
+        "target": "우리는 당신의 카드를 청구 할 수 없습니다. 지불 방법을 업데이트하십시오.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "tone",
+        "id": "oops",
+        "source": "Oops! Something went wrong. Try again in a few minutes.",
+        "status": "accepted",
+        "target": "웁스! 뭔가 잘못되었습니다. 몇 분 안에 다시 시도하십시오.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "tone",
+        "id": "order-thanks",
+        "source": "Thanks for your order! We'll email you when it ships.",
+        "status": "accepted",
+        "target": "주문에 감사드립니다! 배송 시 이메일을 보내드립니다.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "embedded",
+        "id": "version",
+        "source": "Version 2.4.1 is now available for iOS and Android.",
+        "status": "accepted",
+        "target": "버전 2.4.1은 이제 iOS 및 Android에서 사용할 수 있습니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "keep 2.4.1",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "embedded",
+        "id": "file-and-email",
+        "source": "Send the file report_2026.pdf to finance@acme.example.",
+        "status": "accepted",
+        "target": "파일 report_2026.pdf를 finance@acme.example으로 보냅니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep report_2026.pdf",
+            "pass": true
+          },
+          {
+            "check": "keep finance@acme.example",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "embedded",
+        "id": "one-time-code",
+        "source": "Your code is 482913. It expires in 10 minutes.",
+        "status": "accepted",
+        "target": "당신의 코드는 482913입니다. 10 분 안에 만료됩니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 482913",
+            "pass": true
+          },
+          {
+            "check": "digits",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "embedded",
+        "id": "api-key",
+        "source": "Use the API key that starts with sk_live_.",
+        "status": "accepted",
+        "target": "sk_live_로 시작하는 API 키를 사용합니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep sk_live_",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "embedded",
+        "id": "temperature",
+        "source": "It is 21°C in Dubai today.",
+        "status": "accepted",
+        "target": "두바이에서는 오늘날 두바이에서 21 ° C입니다.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "term Dubai",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "embedded",
+        "id": "mixed-quote",
+        "source": "Search results for \"wireless headphones\" in Electronics.",
+        "status": "review",
+        "target": "Electronics의 \"무선 헤드폰\"에 대한 결과를 검색하십시오.",
+        "issues": [
+          "review name-lost: wireless headphones"
+        ],
+        "checks": [
+          {
+            "check": "keep wireless headphones",
+            "pass": false
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "name": "flores",
+        "sentences": 50,
+        "chrF": 36.25855251478685,
+        "passed": 0.98,
+        "usage": {
+          "wallSeconds": 5.973995625,
+          "cpuSeconds": 5.26819,
+          "characters": 6906,
+          "messages": 50
+        }
+      }
+    ]
+  },
+  "meaning": [
+    {
+      "name": "flores",
+      "sentences": 50,
+      "model": 0.8573811033788035,
+      "human": 0.8071837363261278,
+      "lost": 0,
+      "seconds": 5.813431208000001
+    }
+  ]
+}

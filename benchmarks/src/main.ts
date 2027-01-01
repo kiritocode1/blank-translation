@@ -15,7 +15,7 @@ import { loadReferences, type ReferenceSet } from './references.ts';
 import { type ResultFile, renderReport } from './report.ts';
 import { runLanguage } from './runner.ts';
 
-const ENGINES = ['nllb', 'opus-mt'] as const;
+const ENGINES = ['nllb', 'opus-mt', 'firefox'] as const;
 type Engine = (typeof ENGINES)[number];
 
 const RESULTS = fileURLToPath(new URL('../results/', import.meta.url));
@@ -34,7 +34,7 @@ results, and runs with different scopes never share a report. --report-only take
 to find a partial report.
 
 Options:
-  --engine <nllb|opus-mt>  Engine to run. Repeat for several. Default: both.
+  --engine <name>          ${ENGINES.join(', ')}. Repeat for several. Default: all.
   --lang <code>            Target language. Repeat for several. Default: ${LANGUAGES.join(', ')}.
   --suite <name>           Suite to run. Repeat for several. Default: all (${SUITES.map((s) => s.name).join(', ')}).
   --sample <n>             Reference sentences per set. Default: ${FULL_SAMPLE}.
@@ -331,6 +331,8 @@ function recheck(file: ResultFile): ResultFile {
 /** The model the library loads for an engine and language. Keep in step with local.ts. */
 function modelName(engine: Engine, language: Language): string {
   if (engine === 'nllb') return 'Xenova/nllb-200-distilled-600M';
+  // A folder of the model cache, like the names of the others.
+  if (engine === 'firefox') return `firefox/en-${language}`;
   return `Xenova/opus-mt-en-${language}`;
 }
 
