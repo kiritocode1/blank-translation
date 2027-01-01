@@ -1,5 +1,32 @@
 # blank-translation
 
+## 0.5.0
+
+### Minor Changes
+
+- ab8a60c: A build with a local model says what it does and keeps all its work.
+  
+  - It prints the number of texts per language and the time limit at the start, and the progress every 15 seconds. At the time limit, it prints what is saved and what is missing for each language.
+  - Each text from a local model is saved when it is done. Before, a stop lost up to 20 texts per language.
+  - The translation stops when the bundler is stopped. Before, it went on alone and blocked the next run.
+  - `translate` has the new option `--time-limit <seconds>`, which the build uses. After Ctrl+C, it prints how many texts each language has.
+- 8cf79d8: The in-app editor is faster, and in Vite a save no longer reloads the page.
+  
+  - In Vite, the page keeps its language and its state after a save, and shows the saved words, also in the other tabs of the same browser. An edit of a locale file by hand still reloads the page. Text from `t()` shows the new words after the next reload.
+  - The editor reads a source file again only when it changed. In an app with 2,000 source files, a check while you type no longer reads all of them.
+- ba51e59: The local models translate about twice as fast, with the same answers, on a computer with 16 GB of memory or more. On an Apple M2, NLLB translated 20 texts into German in 12 to 18 seconds instead of 28, with less than half of the CPU time. Its peak memory goes from about 4.4 to 6.4 GB, so a smaller computer, or a container with a lower limit, keeps the old behavior.
+
+### Patch Changes
+
+- 4c5e99a: `init` prints steps that build in a new app. For a Next.js app that reads the language from a cookie, the provider goes inside `<Suspense>`, which `cacheComponents` needs. For a `[locale]` folder, it also prints `generateStaticParams`. For Vite, it names the entry file and imports `../locales` from `src`.
+- eab3c22: The command treats a local model the way the README says.
+  
+  - A label of one or two words that only a local model translated waits for review. The command saved it as accepted, because it lost what the model says about itself. Labels that 0.4.0 accepted stay accepted: reject or correct them in your locale files if a local model wrote them.
+  - With a hosted model after the local one, a build leaves short labels, and texts without their glossary word, for the hosted model. Before, the build saved them, so `translate` never sent them on.
+  - A hosted model without a key no longer stops the local model before it. The message about the key appears at once, and the command still exits with 2.
+  - After Ctrl+C, the batches that are left no longer reach the model.
+  - `review` says something about every text it lists, also when no check objects to it.
+
 ## 0.4.0
 
 ### Minor Changes
