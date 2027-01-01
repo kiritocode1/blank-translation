@@ -4,6 +4,7 @@ import { createElement, Fragment, type ReactElement, type ReactNode } from 'reac
 import { BlankTranslationError } from '../errors.ts';
 import { findMessage, formatText, type MessageId, type Values } from '../format.ts';
 import type { Translations } from '../locales.ts';
+import type { FixedTextOnly, IsFixed, ValuesArgument } from './message-values.ts';
 import { crossing, crossingElements, renderNodes } from './nodes.ts';
 
 /** What the bundler plugin writes in place of the children of `<T>`. */
@@ -16,10 +17,15 @@ export type CompiledProps = {
   readonly after?: boolean;
 };
 
-export type Translate = (
+/**
+ * Translates fixed text. The values come from the text itself: `t('Hi {name}')` is a type error without
+ * `name`. So is giving `t` to a parameter of another type, where the bundler plugin would lose sight of it
+ * and the text would stay untranslated.
+ */
+export type Translate = <const Source extends string>(
   /** Fixed text in your source language. `{name}` is a variable. */
-  source: string,
-  values?: Readonly<Record<string, string | number>>,
+  source: IsFixed<Source> extends true ? Source : FixedTextOnly,
+  ...values: ValuesArgument<NoInfer<Source>>
 ) => string;
 
 /** `server` is true for a server component, whose marker gets only what can cross to the browser. */
@@ -97,7 +103,7 @@ const warned = new Set<string>();
 
 export const createTranslate = (translations: Translations): Translate => {
   // The plugin adds the third argument.
-  return (source: string, values: Values = {}, id?: MessageId) => {
+  const translate = (source: string, values: Values = {}, id?: MessageId): string => {
     if (id === undefined && !warned.has(source)) {
       warned.add(source);
       const { console } = globalThis as { console?: { warn(message: string): void } };
@@ -107,6 +113,8 @@ export const createTranslate = (translations: Translations): Translate => {
     }
     return formatText(findMessage(translations, id, source), values);
   };
+  // The types of `Translate` read the text. At run time it is any string.
+  return translate as unknown as Translate;
 };
 
 export const missingPlugin = (): BlankTranslationError =>

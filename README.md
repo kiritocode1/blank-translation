@@ -184,7 +184,9 @@ function Row({ t }: { t: Translate }) {
 }
 ```
 
-`props.t` works too, when the type of `props` is declared in the same file. A `t` that the plugin cannot follow stays in your source language, and the browser console says so.
+`props.t` works too, when the type of `props` is declared in the same file. A `t` that the plugin cannot follow stays in your source language. TypeScript reports the usual cause, a parameter of another type such as `(text: string) => string`, and the browser console names the text.
+
+TypeScript also reads the variables from the text. `t('Search in {folder}')` without `folder`, with a wrong name, or with a text as the number of a plural is a type error.
 
 For text that depends on a value, use `<Select>` inside `<T>`. For a short word with several meanings, tell the model which one you mean:
 
