@@ -17,11 +17,16 @@ export const EMBEDDER = 'Xenova/LaBSE';
 
 /**
  * The score under which a translation has lost meaning, by language. LaBSE scores some languages
- * lower than others for right translations, so each language has its own bar.
+ * lower than others for right translations, so each language has its own bar: the highest that
+ * flags at most 5% of NLLB's and Opus-MT's right translations of 108 interface texts, and at most 5%
+ * of FLORES-200 and DGT human translations. `benchmarks/meaning/bars.ts fit` sets them.
  */
-const BARS: Readonly<Record<string, number>> = {};
-/** From a probe of 24 sentences in German, Japanese and Hindi: 5% of right translations fell under it. */
-const DEFAULT_BAR = 0.69;
+// biome-ignore format: a table reads better in rows
+const BARS: Readonly<Record<string, number>> = {
+  ar: 0.68, de: 0.72, es: 0.73, fr: 0.78, hi: 0.72, ja: 0.63, ko: 0.7, pl: 0.69, ru: 0.77, zh: 0.67,
+};
+/** A language without its own bar gets the lowest one, so an unmeasured language is flagged less. */
+const DEFAULT_BAR = 0.63;
 
 export type LabseMeaningOptions = {
   /** Folder for the downloaded model. Default: `blank-translation/models` in your cache folder. */

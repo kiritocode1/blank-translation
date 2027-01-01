@@ -1,0 +1,762 @@
+{
+  "engine": "nllb",
+  "language": "ja",
+  "pairs": [
+    {
+      "id": "neg-backups-encrypted",
+      "kind": "negation",
+      "source": "Your backups are encrypted. You can check this at any time in your security settings.",
+      "right": "バックアップは暗号化されています セキュリティ設定でいつでも確認できます",
+      "wrong": "バックアップは暗号化されていない セキュリティ設定でいつでも確認できます"
+    },
+    {
+      "id": "neg-refund-eligible",
+      "kind": "negation",
+      "source": "This order is eligible for a refund. You can start a request from your order history.",
+      "right": "この命令は返済の対象となります. 注文履歴からリクエストを開始できます",
+      "wrong": "この命令は返済の対象ではありません. 注文履歴からリクエストを開始できます"
+    },
+    {
+      "id": "neg-location-never-shared",
+      "kind": "negation",
+      "source": "Your location is never shared with other members of the group.",
+      "right": "場所が他のメンバーと共有されることはありません",
+      "wrong": "あなたの場所は他のメンバーと共有されています"
+    },
+    {
+      "id": "neg-medicine-empty-stomach",
+      "kind": "negation",
+      "source": "Do not take this medicine on an empty stomach.",
+      "right": "この薬を空腹で服用しないでください.",
+      "wrong": "この薬を空腹で服用してください."
+    },
+    {
+      "id": "neg-transfer-reversed",
+      "kind": "negation",
+      "source": "Transfers to a new payee cannot be reversed once they are sent, so check the details carefully.",
+      "right": "新しい受給者に送金された後,返却することはできません.",
+      "wrong": "送金された後,新しい受給者に送金される場合は,取り戻すことができます."
+    },
+    {
+      "id": "neg-data-not-deleted",
+      "kind": "negation",
+      "source": "Your account has been paused. Your data has not been deleted.",
+      "right": "あなたのアカウントは停止されました. あなたのデータは削除されていません.",
+      "wrong": "あなたのアカウントは停止されました. あなたのデータは削除されました."
+    },
+    {
+      "id": "neg-contactless-pin",
+      "kind": "negation",
+      "source": "Contactless payments below your limit do not need a PIN.",
+      "right": "連絡先のない支払いは PINは必要ありません.",
+      "wrong": "連絡先のない支払いは PINが必要です"
+    },
+    {
+      "id": "neg-outside-team-see",
+      "kind": "negation",
+      "source": "People outside your team can see this document.",
+      "right": "あなたのチーム以外の人も この文書を見ることができます",
+      "wrong": "あなたのチーム以外の人たちは この文書を見ることはできません"
+    },
+    {
+      "id": "neg-meeting-recorded",
+      "kind": "negation",
+      "source": "This meeting is being recorded. The host can share the meeting notes afterwards.",
+      "right": "この会議は録音中です 招待者は後日 会談のメモを共有することができます.",
+      "wrong": "この会議は録音されていません 招待者は後日 会談のメモを共有することができます."
+    },
+    {
+      "id": "neg-home-parcel",
+      "kind": "negation",
+      "source": "You do not need to be at home to receive this parcel. The courier will leave it in a safe place.",
+      "right": "このパケットを受け取るには,家にいなくてもいい. 宅配便は安全な場所に 置いておく",
+      "wrong": "このパケットを受け取るには,家にいておく必要がある. 宅配便は安全な場所に 置いておく"
+    },
+    {
+      "id": "neg-withdrawal-fees",
+      "kind": "negation",
+      "source": "We never charge fees for withdrawals at our own cash machines.",
+      "right": "預金金金には 料金を請求しません",
+      "wrong": "預金金金に手数料を請求する"
+    },
+    {
+      "id": "neg-test-results-ready",
+      "kind": "negation",
+      "source": "The results of your blood test are not ready yet.",
+      "right": "血液検査の結果はまだ準備が出来ていない",
+      "wrong": "血液検査の結果は準備済みです"
+    },
+    {
+      "id": "opp-loan-approved",
+      "kind": "opposite",
+      "source": "Your loan application was approved. We will send you a letter with the full details.",
+      "right": "貸し申請は承認されました 詳細を記して手紙を送ります",
+      "wrong": "貸し申請は拒否されました 詳細を記して手紙を送ります"
+    },
+    {
+      "id": "opp-door-locked",
+      "kind": "opposite",
+      "source": "The front door is now locked. You can change this from the app at any time.",
+      "right": "玄関はロックされている. アプリからいつでも変更できます.",
+      "wrong": "玄関は開封された. アプリからいつでも変更できます."
+    },
+    {
+      "id": "opp-comment-emails-on",
+      "kind": "opposite",
+      "source": "Email notifications are turned on for all new comments on your posts.",
+      "right": "メールの通知は,投稿の新しいコメントに有効です.",
+      "wrong": "メールの通知は,あなたの投稿への新しいコメントのすべてにオフになります."
+    },
+    {
+      "id": "opp-balance-above",
+      "kind": "opposite",
+      "source": "Your balance has gone above the alert limit you set.",
+      "right": "余分は設定した警戒制限を超えました",
+      "wrong": "余分は設定した警戒制限を下回った"
+    },
+    {
+      "id": "opp-device-added",
+      "kind": "opposite",
+      "source": "A new device was added to your account. If this was not you, change your password now.",
+      "right": "新しいデバイスがアカウントに追加されました. もし君がそうでないなら パスワードを変更する",
+      "wrong": "口座からデバイスが削除されました もし君がそうでないなら パスワードを変更する"
+    },
+    {
+      "id": "opp-subscription-renewed",
+      "kind": "opposite",
+      "source": "Your subscription was renewed. You can manage it in your account settings.",
+      "right": "契約は更新されました アカウントの設定で管理できます",
+      "wrong": "契約はキャンセルされました アカウントの設定で管理できます"
+    },
+    {
+      "id": "opp-upload-finished",
+      "kind": "opposite",
+      "source": "The upload finished successfully.",
+      "right": "アップロードは成功しました",
+      "wrong": "アップロード失敗した"
+    },
+    {
+      "id": "opp-heart-rate-higher",
+      "kind": "opposite",
+      "source": "Your resting heart rate was higher than usual last night.",
+      "right": "昨夜,あなたの休息心拍数は通常より高かった.",
+      "wrong": "昨夜,あなたの休息心拍数は通常より低い."
+    },
+    {
+      "id": "opp-return-accepted",
+      "kind": "opposite",
+      "source": "The seller accepted your return request, and you can send the item back using the label in your account.",
+      "right": "売り手は返品の申し出を承認し,口座にあるラベルを使って返品を送信できます.",
+      "wrong": "売り手は返品を拒んだので,口座にあるラベルを使って返品を送信できます."
+    },
+    {
+      "id": "opp-member-joined",
+      "kind": "opposite",
+      "source": "A new member joined the shared calendar.",
+      "right": "新メンバーが共有カレンダーに加わりました",
+      "wrong": "メンバーが共有カレンダーを 置いてきました"
+    },
+    {
+      "id": "opp-location-allowed",
+      "kind": "opposite",
+      "source": "Location access is allowed for this app while you use it.",
+      "right": "このアプリは,あなたが使用している間に位置アクセスが許可されています.",
+      "wrong": "場所アクセスがブロックされています."
+    },
+    {
+      "id": "opp-price-dropped",
+      "kind": "opposite",
+      "source": "The item on your wish list has dropped in price. It is still in stock.",
+      "right": "あなたの願望リストの物品は価格が下がった. まだ備蓄だ",
+      "wrong": "あなたの願望リストの物品は価格上昇した. まだ備蓄だ"
+    },
+    {
+      "id": "time-medicine-evening",
+      "kind": "time",
+      "source": "We will remind you to take your medicine every evening.",
+      "right": "毎晩薬を飲んでください",
+      "wrong": "毎朝薬を飲んでください"
+    },
+    {
+      "id": "time-statement-start",
+      "kind": "time",
+      "source": "Your statement is sent at the start of each month.",
+      "right": "申告は毎月初めに送られます",
+      "wrong": "申告は毎月末に送られます"
+    },
+    {
+      "id": "time-parcel-tomorrow",
+      "kind": "time",
+      "source": "Your parcel will arrive tomorrow. You can track it from your orders page.",
+      "right": "パッケージは明日到着します. 注文ページから追跡できます",
+      "wrong": "パッケージは来週到着する. 注文ページから追跡できます"
+    },
+    {
+      "id": "time-link-hour",
+      "kind": "time",
+      "source": "This sign-in link expires in one hour. You can ask for a new one from the sign-in page.",
+      "right": "このサインインリンクは 1 時間以内に終了します 登録ページから新しいものを頼むことができます",
+      "wrong": "このサインインリンクは1日後に終了します 登録ページから新しいものを頼むことができます"
+    },
+    {
+      "id": "time-meeting-earlier",
+      "kind": "time",
+      "source": "The team meeting has been moved to an earlier time.",
+      "right": "チーム会議はより早く開催されました",
+      "wrong": "チーム会議は後期に延期された."
+    },
+    {
+      "id": "time-fast-before",
+      "kind": "time",
+      "source": "Do not eat or drink anything for eight hours before your appointment.",
+      "right": "予約の8時間前に何も食べたり飲んだりしないでください.",
+      "wrong": "予約後8時間ほど何も食べたり飲んだりしないでください."
+    },
+    {
+      "id": "time-final-notice",
+      "kind": "time",
+      "source": "This is the final notice for your unpaid invoice. Please pay it today.",
+      "right": "これはあなたの支払われない請求書の最終通知です 今日払って下さい.",
+      "wrong": "これはあなたの未支払った請求書の 最初の通知です 今日払って下さい."
+    },
+    {
+      "id": "time-spending-weekly",
+      "kind": "time",
+      "source": "You will get a summary of your spending every week.",
+      "right": "毎週支出の概要を頂きます.",
+      "wrong": "毎月支出の概要を頂きます."
+    },
+    {
+      "id": "time-card-after-cancel",
+      "kind": "time",
+      "source": "Your new card will be sent after your old card is cancelled.",
+      "right": "新しいカードは古いカードがキャンセルされた後に送信されます.",
+      "wrong": "新しいカードは古いカードがキャンセルされる前に送られます."
+    },
+    {
+      "id": "time-dnd-morning",
+      "kind": "time",
+      "source": "Do not disturb is on until tomorrow morning.",
+      "right": "明日の朝まで 邪魔しないで",
+      "wrong": "今夜まで 邪魔しないで"
+    },
+    {
+      "id": "time-backup-daily",
+      "kind": "time",
+      "source": "Your photos are backed up daily while your phone is charging and connected to wifi.",
+      "right": "携帯が充電され,WiFiに接続されている間に 毎日 写真をバックアップします",
+      "wrong": "携帯が充電され wifiに接続されている間 毎週バックアップされます"
+    },
+    {
+      "id": "time-code-first",
+      "kind": "time",
+      "source": "Enter the code from the text message first, and then choose a new password.",
+      "right": "まずテキストメッセージのコードを入力し,新しいパスワードを選択します.",
+      "wrong": "まず新しいパスワードを選択し,テキストメッセージからコードを入力します."
+    },
+    {
+      "id": "qty-signed-out-all",
+      "kind": "quantity",
+      "source": "You have been signed out on all devices. Sign in again to keep using your account.",
+      "right": "デバイスの全てでサインアウトされた またログインして アカウントを継続して利用してください.",
+      "wrong": "デバイスを外して またログインして アカウントを継続して利用してください."
+    },
+    {
+      "id": "qty-password-at-least",
+      "kind": "quantity",
+      "source": "Your password must have at least twelve characters.",
+      "right": "パスワードは少なくとも12文字でなければならない.",
+      "wrong": "パスワードは最大12文字でなければならない."
+    },
+    {
+      "id": "qty-more-storage",
+      "kind": "quantity",
+      "source": "This plan gives you more storage than your current one.",
+      "right": "このプランは現在のプランより貯蔵量を増やす.",
+      "wrong": "このプランでは 現在のプランより 貯蔵量が少ない"
+    },
+    {
+      "id": "qty-every-purchase",
+      "kind": "quantity",
+      "source": "We send a text message for every card purchase.",
+      "right": "メールを送るカードの購入ごとに",
+      "wrong": "メールを送るのが普通です"
+    },
+    {
+      "id": "qty-few-seats",
+      "kind": "quantity",
+      "source": "Only a few seats are left on this flight. Prices may change when you return to this page.",
+      "right": "この飛行機にはわずか数席が残っている. 価格は,このページに戻ると変更される可能性があります.",
+      "wrong": "このフライトには多くの席が残っている. 価格は,このページに戻ると変更される可能性があります."
+    },
+    {
+      "id": "qty-all-files-shared",
+      "kind": "quantity",
+      "source": "All files in this folder are shared with the people you invite, including any files you add later.",
+      "right": "このフォルダのすべてのファイルは,後に追加するファイルを含む,招待された人々と共有されます.",
+      "wrong": "このフォルダ内のファイルの一部は,後に追加するファイルを含む,招待された人々と共有されます."
+    },
+    {
+      "id": "qty-both-holders",
+      "kind": "quantity",
+      "source": "Both account holders must sign to close this joint account.",
+      "right": "共同口座の閉鎖には両者の署名が必要です",
+      "wrong": "共同口座の閉鎖には,一人が署名しなければならない."
+    },
+    {
+      "id": "qty-full-tablet",
+      "kind": "quantity",
+      "source": "Take a full tablet with water after each meal.",
+      "right": "食事ごとに水を満タンに飲みましょう.",
+      "wrong": "食事後,水と半錠を飲んでください."
+    },
+    {
+      "id": "qty-no-vouchers-expired",
+      "kind": "quantity",
+      "source": "None of your vouchers have expired.",
+      "right": "切符が切れてない",
+      "wrong": "切符が切れてる"
+    },
+    {
+      "id": "qty-more-steps",
+      "kind": "quantity",
+      "source": "You walked more steps today than your daily average. Keep it up.",
+      "right": "今日,あなたは毎日平均よりも多くの歩みを歩いた. 続けろ",
+      "wrong": "今日,平均よりも少なめ歩いた. 続けろ"
+    },
+    {
+      "id": "qty-most-items-shipped",
+      "kind": "quantity",
+      "source": "Most items in your order have shipped. The rest will follow in a separate parcel.",
+      "right": "注文のほとんどの物品が送られてきた 残りは別々のパケットで 行く",
+      "wrong": "お前の注文の商品が送られてきた 残りは別々のパケットで 行く"
+    },
+    {
+      "id": "qty-twice-points",
+      "kind": "quantity",
+      "source": "You earn twice as many points on purchases you make this weekend.",
+      "right": "この週末の買い物でポイントが2倍になる.",
+      "wrong": "この週末の買い物で半分ポイントを稼ぐ."
+    },
+    {
+      "id": "cond-charged-only-confirmed",
+      "kind": "condition",
+      "source": "You will be charged only if the booking is confirmed.",
+      "right": "予約が確認された場合にのみ料金を受けます.",
+      "wrong": "予約が確認されたりしないかに関わらず,請求されます."
+    },
+    {
+      "id": "cond-previews-face",
+      "kind": "condition",
+      "source": "Message previews appear on the lock screen only when your phone recognises your face.",
+      "right": "メッセージのプレビューは 鍵盤画面に表示されるのは 携帯が顔認識する時だけです",
+      "wrong": "携帯が顔認識できない場合でも 鍵盤画面にメッセージのプレビューが表示されます."
+    },
+    {
+      "id": "cond-updates-wifi",
+      "kind": "condition",
+      "source": "Updates download automatically only when you are connected to wifi.",
+      "right": "更新は,Wi-Fiに接続された場合にのみ自動的にダウンロードされます.",
+      "wrong": "ネットワークに接続されたときに自動的に更新がダウンロードされます."
+    },
+    {
+      "id": "cond-appointment-unless",
+      "kind": "condition",
+      "source": "Your appointment stays booked unless you cancel it.",
+      "right": "予約はキャンセルしない限り予約されます",
+      "wrong": "予約は確認された場合に限ります"
+    },
+    {
+      "id": "cond-free-delivery",
+      "kind": "condition",
+      "source": "Delivery is free if your order is over the minimum amount.",
+      "right": "注文が最低額を超えると送料無料です",
+      "wrong": "注文額が最低額以下であっても送料無料です"
+    },
+    {
+      "id": "cond-pin-same-day",
+      "kind": "condition",
+      "source": "Your card is blocked after three wrong PIN attempts, even if they happen on different days.",
+      "right": "違う日でも 違う PINを3回間違えた後 カードがブロックされます",
+      "wrong": "誤った3回の PIN 試行でカードがブロックされますが 同じ日に実行された場合のみです"
+    },
+    {
+      "id": "cond-link-signed-in",
+      "kind": "condition",
+      "source": "Anyone with the link can view this file if they are signed in.",
+      "right": "リンクを持つ人は誰でもサインインした場合はこのファイルを閲覧できます.",
+      "wrong": "リンクを持つ人は誰でもこのファイルを見ることができます 登録されていないとしても."
+    },
+    {
+      "id": "cond-refund-unused",
+      "kind": "condition",
+      "source": "You can get a full refund if the ticket has not been used.",
+      "right": "チケットが使用されていない場合は,完全払い戻しを受けることができます.",
+      "wrong": "チケットが利用されたとしても,全額返済できます."
+    },
+    {
+      "id": "cond-extra-tablet",
+      "kind": "condition",
+      "source": "Take one extra tablet if the pain returns. Call your doctor if you feel unwell.",
+      "right": "痛みが戻った場合,追加の錠剤を服用してください. 病気になった場合は医師に連絡してください.",
+      "wrong": "痛みが戻り,戻らないと,追加の錠剤を服用してください. 病気になった場合は医師に連絡してください."
+    },
+    {
+      "id": "cond-draft-saved",
+      "kind": "condition",
+      "source": "Your draft is saved even if you close the page without pressing save.",
+      "right": "保存を押さずにページを閉じるとしても,あなたの草案は保存されます.",
+      "wrong": "ページを閉じる前に保存を押す場合にのみ,あなたの草案が保存されます."
+    },
+    {
+      "id": "cond-guest-list-visible",
+      "kind": "condition",
+      "source": "Guests can see the other people invited only if you allow it. You can change this in the event settings.",
+      "right": "お客様は招待された人を ご許可いただければしか見ないでしょう イベント設定で変更できます.",
+      "wrong": "ゲストは招待された他の人を 見ることができる あなたがそれをオフにしない限り. イベント設定で変更できます."
+    },
+    {
+      "id": "cond-transfer-above-limit",
+      "kind": "condition",
+      "source": "Transfers above your daily limit need approval from the second account holder.",
+      "right": "支払いは,その日額を超えて,第2口座所有者の承認が必要です.",
+      "wrong": "移転は,その金額に関係なく,第2口座保有者の承認が必要です."
+    },
+    {
+      "id": "mod-verify-email",
+      "kind": "modality",
+      "source": "You must verify your email address before posting. Check your inbox for the message we sent.",
+      "right": "投稿する前にメールアドレスを確認する必要があります. メールのチェックを",
+      "wrong": "投稿する前にメールアドレスを確認できます. メールのチェックを"
+    },
+    {
+      "id": "mod-keep-plan",
+      "kind": "modality",
+      "source": "You can keep your current plan after the price change.",
+      "right": "価格変更後,現在のプランを維持できます.",
+      "wrong": "価格変更後,現在のプランを保持する必要があります."
+    },
+    {
+      "id": "mod-doctor-before-stop",
+      "kind": "modality",
+      "source": "You must talk to your doctor before you stop taking this medicine.",
+      "right": "この薬を服用するのを止める前に医師に相談してください.",
+      "wrong": "この薬を服用するのを止める前に医師に相談してください."
+    },
+    {
+      "id": "mod-bank-may-charge",
+      "kind": "modality",
+      "source": "Your bank may charge a fee for this transfer.",
+      "right": "この転送に対して銀行に料金を請求される場合があります.",
+      "wrong": "この転送に銀行が料金を請求します."
+    },
+    {
+      "id": "mod-photo-id",
+      "kind": "modality",
+      "source": "You will need to show photo identification when you collect the parcel.",
+      "right": "荷物を集める際には,写真の身分証明書を提示する必要があります.",
+      "wrong": "パッケージを収集する際に,写真の身分証明書を表示するよう要求される場合があります."
+    },
+    {
+      "id": "mod-update-payment",
+      "kind": "modality",
+      "source": "You may update your payment details now. Your current card expires next month.",
+      "right": "支払いの詳細を更新してください. あなたのカードは来月に期限切れです",
+      "wrong": "支払いの詳細を更新する必要があります. あなたのカードは来月に期限切れです"
+    },
+    {
+      "id": "mod-backup-recommended",
+      "kind": "modality",
+      "source": "We recommend that you back up your phone before installing this update.",
+      "right": "この更新プログラムをインストールする前に,電話をバックアップすることをお勧めします.",
+      "wrong": "この更新プログラムをインストールする前に,電話をバックアップする必要があります."
+    },
+    {
+      "id": "mod-delivery-might",
+      "kind": "modality",
+      "source": "Your delivery might be delayed because of the weather.",
+      "right": "運送が遅れるかも 天気のため",
+      "wrong": "運送は天候のため遅刻する."
+    },
+    {
+      "id": "mod-phone-optional",
+      "kind": "modality",
+      "source": "A phone number is optional, but it helps us reach you about your order.",
+      "right": "電話番号はオプションですが ご注文についてご連絡を頂けるようにします",
+      "wrong": "電話番号が必要で,ご注文についてご連絡を頂ける."
+    },
+    {
+      "id": "mod-could-slow",
+      "kind": "modality",
+      "source": "Changing this setting could slow down your device. You can turn it back on later in settings.",
+      "right": "この設定を変更すると デバイスの速度が遅くなるかもしれません 設定で後日再開できます",
+      "wrong": "この設定を変更するとデバイスが遅くなる. 設定で後日再開できます"
+    },
+    {
+      "id": "mod-wait-deposit",
+      "kind": "modality",
+      "source": "You must wait one day before withdrawing money you deposited.",
+      "right": "預金したお金を取り出す前に1日待機しなければなりません",
+      "wrong": "預金金を取り出す前に 1 日待つことができます"
+    },
+    {
+      "id": "mod-employer-may-see",
+      "kind": "modality",
+      "source": "Your employer may be able to see which apps are installed on this work profile, but not what you do in them.",
+      "right": "雇用主は,この仕事のプロフィールにどのアプリがインストールされているかを見ることができるかもしれませんが,そのアプリで何をしているかを見ることはできません.",
+      "wrong": "雇用主は,この仕事のプロフィールにどのアプリがインストールされているかを確認できますが,そのアプリで何をしているか確認できません."
+    },
+    {
+      "id": "drop-new-card-coming",
+      "kind": "dropped",
+      "source": "Your card has been blocked. A new one is on its way.",
+      "right": "カードがブロックされた 新しいものが来る",
+      "wrong": "カードがブロックされた"
+    },
+    {
+      "id": "drop-fee-waived",
+      "kind": "dropped",
+      "source": "The transfer went through, and the usual fee was waived.",
+      "right": "転職が完了し 通常の料金は免除されました",
+      "wrong": "送金が行われました"
+    },
+    {
+      "id": "drop-arrive-early",
+      "kind": "dropped",
+      "source": "Your appointment is confirmed. Please arrive fifteen minutes early to fill in a form.",
+      "right": "予約が確認されました フォームを記入するために15分早く到着してください.",
+      "wrong": "予約が確認されました"
+    },
+    {
+      "id": "drop-leave-group-messages",
+      "kind": "dropped",
+      "source": "If you leave the group, you will lose access to all shared files and past messages.",
+      "right": "グループを出て行けば 共有されたファイルや過去のメッセージへのアクセスを失うでしょう",
+      "wrong": "グループを出て行けば 共有されたファイルへのアクセスを失う."
+    },
+    {
+      "id": "drop-reset-link-expires",
+      "kind": "dropped",
+      "source": "We sent a reset link to your email. It stops working after one hour.",
+      "right": "メールにリセットリンクを送った 1時間後には動かない",
+      "wrong": "メールにリセットリンクを送った"
+    },
+    {
+      "id": "drop-export-attachments",
+      "kind": "dropped",
+      "source": "Your export is ready, but some attachments were too large to include.",
+      "right": "輸出準備が整ったが 添付品は 入れないほど大きかった",
+      "wrong": "輸出準備は完了"
+    },
+    {
+      "id": "drop-left-with-neighbour",
+      "kind": "dropped",
+      "source": "We could not deliver your parcel, so we left it with a neighbour.",
+      "right": "パッケージを届けられなかったので 近所に残した",
+      "wrong": "パッケージを届けられなかった"
+    },
+    {
+      "id": "drop-keep-features",
+      "kind": "dropped",
+      "source": "Your plan will change at the end of the billing period. Until then, you keep all current features.",
+      "right": "請求期間が終わるとプランが変わる. それまでは,全ての最新機能を保持する.",
+      "wrong": "請求期間が終わるとプランが変わる."
+    },
+    {
+      "id": "drop-room-floor",
+      "kind": "dropped",
+      "source": "The event has moved to a new room on the second floor, next to the main stairs.",
+      "right": "イベントは2階の新しい部屋に 移動しました",
+      "wrong": "イベントは新しい部屋に移った"
+    },
+    {
+      "id": "drop-drowsy-drive",
+      "kind": "dropped",
+      "source": "This medicine can cause drowsiness, so do not drive after taking it.",
+      "right": "この薬は眠気を引き起こすので,服用後運転しないでください.",
+      "wrong": "この薬は眠気を引き起こす可能性があります."
+    },
+    {
+      "id": "drop-confirm-phone",
+      "kind": "dropped",
+      "source": "Your account is almost ready. Confirm your phone number to finish setting it up.",
+      "right": "口座はほぼ完成した 電話番号を確認して 設定を完了してください",
+      "wrong": "口座はほぼ完成した"
+    },
+    {
+      "id": "drop-album-others",
+      "kind": "dropped",
+      "source": "These photos will be shared with everyone in the album, including people you have not added yourself.",
+      "right": "この写真は,あなたが自己追加していない人々を含む,アルバム内のすべての人に共有されます.",
+      "wrong": "この写真はアルバム内のすべての人に共有されます."
+    },
+    {
+      "id": "roles-ownership-transfer",
+      "kind": "roles",
+      "source": "You transferred ownership of this folder to your colleague.",
+      "right": "このフォルダの所有権を同僚に譲渡した",
+      "wrong": "同僚がこのフォルダの所有権をあなたに譲渡した"
+    },
+    {
+      "id": "roles-doctor-shared",
+      "kind": "roles",
+      "source": "Your doctor shared your test results with you.",
+      "right": "医師は検査結果をご紹介しました",
+      "wrong": "検査結果を医師に伝えました."
+    },
+    {
+      "id": "roles-landlord-request",
+      "kind": "roles",
+      "source": "Your landlord has requested the rent payment from you.",
+      "right": "賃貸は貸し請求されました",
+      "wrong": "賃貸料金を貸主から請求した."
+    },
+    {
+      "id": "roles-new-follower",
+      "kind": "roles",
+      "source": "A new person started following you. You can see who it is on your profile page.",
+      "right": "新しい人がついてくる プロフィールページで 誰かを見ることができます",
+      "wrong": "新しい人を追いかけた プロフィールページで 誰かを見ることができます"
+    },
+    {
+      "id": "roles-driver-waiting",
+      "kind": "roles",
+      "source": "Your driver is waiting for you outside.",
+      "right": "運転手は外で待ってる",
+      "wrong": "運転手を待ってる"
+    },
+    {
+      "id": "roles-contact-blocked",
+      "kind": "roles",
+      "source": "This contact has blocked you, so your messages will not be delivered.",
+      "right": "この連絡先はあなたをブロックしたので,あなたのメッセージは届かないでしょう.",
+      "wrong": "連絡をブロックしたので メッセージが届かない"
+    },
+    {
+      "id": "roles-admin-removed",
+      "kind": "roles",
+      "source": "The group admin removed you from the chat.",
+      "right": "グループ管理者はあなたをチャットから削除しました",
+      "wrong": "グループ管理者をチャットから削除した"
+    },
+    {
+      "id": "roles-merchant-owes",
+      "kind": "roles",
+      "source": "The merchant owes you a refund for this purchase.",
+      "right": "商人はこの購入の返済をあなたに借りています.",
+      "wrong": "この購入の代償を商人に借りる."
+    },
+    {
+      "id": "roles-review-request",
+      "kind": "roles",
+      "source": "Your teammate asked you to review the document. Open it to leave comments.",
+      "right": "チームメイトは書類をチェックするように頼んだ コメントを残すように開いてください.",
+      "wrong": "チームメイトに書類を 調べてもらった コメントを残すように開いてください."
+    },
+    {
+      "id": "roles-buyer-question",
+      "kind": "roles",
+      "source": "The buyer sent you a question about the item.",
+      "right": "買い手は物件について質問を送った.",
+      "wrong": "商品について質問を送った"
+    },
+    {
+      "id": "roles-caregiver-schedule",
+      "kind": "roles",
+      "source": "Your caregiver can now see your medication schedule and will get an alert if you miss a dose.",
+      "right": "治療対象者からは,あなたの薬のスケジュールが確認され,投与を逃したら,警告を受けます.",
+      "wrong": "治療の予定をご覧になり, 治療を逃したら 警告を受けます."
+    },
+    {
+      "id": "roles-friend-paid-back",
+      "kind": "roles",
+      "source": "Your friend paid you back for the dinner. The money is now in your balance.",
+      "right": "お友達が夕食を返した お金はあなたのバランスに",
+      "wrong": "夕食の為に友人に返済した お金はあなたのバランスに"
+    },
+    {
+      "id": "obj-delete-file-folder",
+      "kind": "object",
+      "source": "Are you sure you want to delete this file?",
+      "right": "このファイルを削除したいと確信していますか?",
+      "wrong": "このフォルダを削除したいと確信していますか?"
+    },
+    {
+      "id": "obj-code-email-phone",
+      "kind": "object",
+      "source": "We sent a verification code to your email address. Enter it below to continue.",
+      "right": "確認コードをメールアドレスに送った 下に入力して続きます",
+      "wrong": "確認コードを電話番号に送った 下に入力して続きます"
+    },
+    {
+      "id": "obj-money-savings",
+      "kind": "object",
+      "source": "The money was moved to your savings account.",
+      "right": "お金は貯蓄口座に移転した",
+      "wrong": "お金はクレジットカードに移動した"
+    },
+    {
+      "id": "obj-camera-microphone",
+      "kind": "object",
+      "source": "This app wants to use your camera. You can change this later in your privacy settings.",
+      "right": "このアプリはカメラを使いたい プライバシー設定で変更できます",
+      "wrong": "このアプリはマイクを使いたい プライバシー設定で変更できます"
+    },
+    {
+      "id": "obj-delivery-billing-address",
+      "kind": "object",
+      "source": "Your delivery address has been updated for all future orders.",
+      "right": "将来の注文の為に 配達アドレスが更新されました",
+      "wrong": "未来での注文の為に 請求先が更新されました"
+    },
+    {
+      "id": "obj-remove-photo-video",
+      "kind": "object",
+      "source": "Remove this photo from the album? It will stay in your library.",
+      "right": "この写真をアルバムから削除する? それはあなたの図書館に残る.",
+      "wrong": "このビデオをアルバムから削除する? それはあなたの図書館に残る."
+    },
+    {
+      "id": "obj-password-username",
+      "kind": "object",
+      "source": "Your password was changed from a new device. If this was not you, contact support.",
+      "right": "新しいデバイスからパスワードが変更されました もし君じゃないなら サポートに連絡する",
+      "wrong": "新しいデバイスからユーザ名が変更されました もし君じゃないなら サポートに連絡する"
+    },
+    {
+      "id": "obj-lost-card-phone",
+      "kind": "object",
+      "source": "To report a lost card, tap the button below and follow the steps.",
+      "right": "失踪カードを報告するには,下記のボタンを押して手順に従ってください.",
+      "wrong": "失踪した電話を報告するには,下にあるボタンを押して,手順に従ってください."
+    },
+    {
+      "id": "obj-muted-channel-person",
+      "kind": "object",
+      "source": "You muted this channel. You will not get notifications for new messages.",
+      "right": "チャンネルを黙らせた 新しいメッセージの通知は受け取らない.",
+      "wrong": "この人を黙らせた 新しいメッセージの通知は受け取らない."
+    },
+    {
+      "id": "obj-prescription-test-kit",
+      "kind": "object",
+      "source": "Your prescription is ready to collect at the pharmacy.",
+      "right": "薬局で処方箋が用意されています",
+      "wrong": "検査キットが薬局で収集準備ができています"
+    },
+    {
+      "id": "obj-event-series",
+      "kind": "object",
+      "source": "The organiser cancelled this event. It has been removed from your calendar.",
+      "right": "開催者はこのイベントをキャンセルした. カレンダーから削除されました",
+      "wrong": "企画者はこのシリーズをキャンセルした. カレンダーから削除されました"
+    },
+    {
+      "id": "obj-invoice-label",
+      "kind": "object",
+      "source": "You can download the invoice for this order from your account page, along with any past invoices.",
+      "right": "この注文の請求書をアカウントページからダウンロードし,過去の請求書もダウンロードできます.",
+      "wrong": "この注文の運送ラベルをアカウントページからダウンロードし 過去の請求書もダウンロードできます"
+    }
+  ]
+}

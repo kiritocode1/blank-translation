@@ -1,0 +1,762 @@
+{
+  "engine": "opus-mt",
+  "language": "hi",
+  "pairs": [
+    {
+      "id": "neg-backups-encrypted",
+      "kind": "negation",
+      "source": "Your backups are encrypted. You can check this at any time in your security settings.",
+      "right": "अपने बैकअप एनक्रिप्टेड हैं. आप इसे अपनी सुरक्षा सेटिंग में किसी भी समय चेक कर सकते हैं.",
+      "wrong": "आपका बैकअप एनक्रिप्टेड नहीं हैं. आप इसे अपनी सुरक्षा सेटिंग में किसी भी समय चेक कर सकते हैं."
+    },
+    {
+      "id": "neg-refund-eligible",
+      "kind": "negation",
+      "source": "This order is eligible for a refund. You can start a request from your order history.",
+      "right": "यह आदेश एक रीकर्ड के लिए योग्य है. आप अपने क्रम इतिहास से एक निवेदन प्रारंभ कर सकते हैं.",
+      "wrong": "यह क्रम एक रीकर के लिए योग्य नहीं है. आप अपने क्रम इतिहास से एक निवेदन प्रारंभ कर सकते हैं."
+    },
+    {
+      "id": "neg-location-never-shared",
+      "kind": "negation",
+      "source": "Your location is never shared with other members of the group.",
+      "right": "आपका स्थान समूह के अन्य सदस्यों के साथ कभी साझा नहीं है.",
+      "wrong": "आपका स्थान समूह के अन्य सदस्यों के साथ साझा है."
+    },
+    {
+      "id": "neg-medicine-empty-stomach",
+      "kind": "negation",
+      "source": "Do not take this medicine on an empty stomach.",
+      "right": "एक खाली पेट पर इस दवा को मत लीजिए ।",
+      "wrong": "एक खाली पेट पर इस दवा ले लो."
+    },
+    {
+      "id": "neg-transfer-reversed",
+      "kind": "negation",
+      "source": "Transfers to a new payee cannot be reversed once they are sent, so check the details carefully.",
+      "right": "एक बार जब उन्हें भेजा जाता है तो किसी नए वेतन के लिए जाँच करना ठीक नहीं हो सकता ।",
+      "wrong": "एक बार जब उन्हें भेजा जाता है तो किसी नए वेतन के लिए जाँच की जा सकती है, सो विवरण ध्यान से देखिए ।"
+    },
+    {
+      "id": "neg-data-not-deleted",
+      "kind": "negation",
+      "source": "Your account has been paused. Your data has not been deleted.",
+      "right": "आपका खाता मौजूद है. आपका डाटा मिटाया नहीं गया.",
+      "wrong": "आपका खाता मौजूद है. आपका डाटा मिटा दिया गया."
+    },
+    {
+      "id": "neg-contactless-pin",
+      "kind": "negation",
+      "source": "Contactless payments below your limit do not need a PIN.",
+      "right": "आपकी सीमा से नीचे बिना का भुगतान पिन की आवश्यकता नहीं है.",
+      "wrong": "आपकी सीमा से नीचे बिना ब्याज PIN की आवश्यकता है."
+    },
+    {
+      "id": "neg-outside-team-see",
+      "kind": "negation",
+      "source": "People outside your team can see this document.",
+      "right": "अपनी टीम के बाहर लोगों इस दस्तावेज़ देख सकते हैं.",
+      "wrong": "अपनी टीम के बाहर लोग इस दस्तावेज़ को नहीं देख सकते."
+    },
+    {
+      "id": "neg-meeting-recorded",
+      "kind": "negation",
+      "source": "This meeting is being recorded. The host can share the meeting notes afterwards.",
+      "right": "यह बैठक दर्ज किया जा रहा है. मेज़बान बाद में सभा के नोट्स बाँट सकता है ।",
+      "wrong": "यह बैठक दर्ज नहीं किया जा सकता है. मेज़बान बाद में सभा के नोट्स बाँट सकता है ।"
+    },
+    {
+      "id": "neg-home-parcel",
+      "kind": "negation",
+      "source": "You do not need to be at home to receive this parcel. The courier will leave it in a safe place.",
+      "right": "आप घर पर इस पार्सल को पाने के लिए होने की जरूरत नहीं है. ये खेत एक सुरक्षित जगह में छोड़ देंगे.",
+      "wrong": "आप इस पार्सल को पाने के लिए घर पर होने की जरूरत है. ये खेत एक सुरक्षित जगह में छोड़ देंगे."
+    },
+    {
+      "id": "neg-withdrawal-fees",
+      "kind": "negation",
+      "source": "We never charge fees for withdrawals at our own cash machines.",
+      "right": "हम अपने स्वयं के नकद मशीनों पर resounds sctt करने के लिए कभी आरोप नहीं है.",
+      "wrong": "हम अपने ही नकदी मशीनों पर ढीले होने के लिए पैसे का भुगतान करते हैं."
+    },
+    {
+      "id": "neg-test-results-ready",
+      "kind": "negation",
+      "source": "The results of your blood test are not ready yet.",
+      "right": "आपके खून की जाँच के परिणाम अभी तक तैयार नहीं हैं ।",
+      "wrong": "आपके खून की जाँच के परिणाम तैयार हैं."
+    },
+    {
+      "id": "opp-loan-approved",
+      "kind": "opposite",
+      "source": "Your loan application was approved. We will send you a letter with the full details.",
+      "right": "अपने ऋण अनुप्रयोग स्वीकृत था. (ऐ रसूल) हम तुम्हारे पास (भी) एक वाजेए व रौशन दलील लेकर आए हैं",
+      "wrong": "अपने ऋण अनुप्रयोग अस्वीकृत कर दिया गया था. (ऐ रसूल) हम तुम्हारे पास (भी) एक वाजेए व रौशन दलील लेकर आए हैं"
+    },
+    {
+      "id": "opp-door-locked",
+      "kind": "opposite",
+      "source": "The front door is now locked. You can change this from the app at any time.",
+      "right": "सामने का दरवाजा अब ताला बंद है. आप किसी भी समय से इस ए से बदल सकते हैं.",
+      "wrong": "सामने का दरवाजा अब तालाबंद है. आप किसी भी समय से इस ए से बदल सकते हैं."
+    },
+    {
+      "id": "opp-comment-emails-on",
+      "kind": "opposite",
+      "source": "Email notifications are turned on for all new comments on your posts.",
+      "right": "आपके पोस्ट पर सभी नए टिप्पणी के लिए ई- मेल सूचना बदल गई है.",
+      "wrong": "आपके पोस्ट पर सभी नए टिप्पणी के लिए ई- मेल सूचना बंद कर दिया गया है."
+    },
+    {
+      "id": "opp-balance-above",
+      "kind": "opposite",
+      "source": "Your balance has gone above the alert limit you set.",
+      "right": "आपका संतुलन चेतावनी सीमा से ऊपर चला गया है आप सेट.",
+      "wrong": "आपका संतुलन चेतावनी सीमा से नीचे चला गया है आप नियत."
+    },
+    {
+      "id": "opp-device-added",
+      "kind": "opposite",
+      "source": "A new device was added to your account. If this was not you, change your password now.",
+      "right": "आपके खाते में एक नया उपकरण जोड़ा गया है. यदि यह आप नहीं थे, अपना कूटशब्द अब बदलें.",
+      "wrong": "आपके खाते से एक युक्ति हटा दी गई. यदि यह आप नहीं थे, अपना कूटशब्द अब बदलें."
+    },
+    {
+      "id": "opp-subscription-renewed",
+      "kind": "opposite",
+      "source": "Your subscription was renewed. You can manage it in your account settings.",
+      "right": "आपका अभिदान नया था. आप इसे अपने खाते सेटिंग में प्रबंधित कर सकते हैं.",
+      "wrong": "आपका सब्सक्रिप्शन रद्द किया गया. आप इसे अपने खाते सेटिंग में प्रबंधित कर सकते हैं."
+    },
+    {
+      "id": "opp-upload-finished",
+      "kind": "opposite",
+      "source": "The upload finished successfully.",
+      "right": "अपलोड सफलतापूर्वक पूर्ण.",
+      "wrong": "अपलोड असफल."
+    },
+    {
+      "id": "opp-heart-rate-higher",
+      "kind": "opposite",
+      "source": "Your resting heart rate was higher than usual last night.",
+      "right": "अपने विश्राम दिल दर कल रात से ज्यादा था.",
+      "wrong": "अपने विश्राम दिल दर कल रात से कम था."
+    },
+    {
+      "id": "opp-return-accepted",
+      "kind": "opposite",
+      "source": "The seller accepted your return request, and you can send the item back using the label in your account.",
+      "right": "विक्रेता ने आपके वापसी निवेदन स्वीकार कर लिया, और आप अपने खाते में लेबल का उपयोग कर वस्तु भेज सकते हैं.",
+      "wrong": "विक्रेता ने आपके लौटने की गुज़ारिश अस्वीकार की, और आप अपने खाते में लेबल का उपयोग कर वस्तु भेज सकते हैं."
+    },
+    {
+      "id": "opp-member-joined",
+      "kind": "opposite",
+      "source": "A new member joined the shared calendar.",
+      "right": "एक नया सदस्य साझा कैलेंडर में शामिल हो गया.",
+      "wrong": "साझा कैलेंडर एक सदस्य छोड़ दिया."
+    },
+    {
+      "id": "opp-location-allowed",
+      "kind": "opposite",
+      "source": "Location access is allowed for this app while you use it.",
+      "right": "स्थान पहुँच इस से जारी रखने की अनुमति है जब आप इसका उपयोग करते हैं.",
+      "wrong": "स्थान पहुँच इस से बाहर होने पर भी रोक दी गई है जब आप इसका उपयोग करते हैं."
+    },
+    {
+      "id": "opp-price-dropped",
+      "kind": "opposite",
+      "source": "The item on your wish list has dropped in price. It is still in stock.",
+      "right": "आपकी इच्छा सूची में वस्तु कीमत में गिर गई है. यह अभी भी शेयर में है.",
+      "wrong": "आपकी इच्छा सूची पर वस्तु कीमत में चला गया है. यह अभी भी शेयर में है."
+    },
+    {
+      "id": "time-medicine-evening",
+      "kind": "time",
+      "source": "We will remind you to take your medicine every evening.",
+      "right": "हम तुम्हें याद करेंगे हर शाम अपनी दवा लेने के लिए.",
+      "wrong": "हम तुम्हें याद करेंगे हर सुबह अपनी दवा लेने के लिए."
+    },
+    {
+      "id": "time-statement-start",
+      "kind": "time",
+      "source": "Your statement is sent at the start of each month.",
+      "right": "आपका कथन प्रत्येक महीने के शुरुआत में भेजा गया है.",
+      "wrong": "आपका कथन प्रत्येक महीने के अंत में भेजा गया है."
+    },
+    {
+      "id": "time-parcel-tomorrow",
+      "kind": "time",
+      "source": "Your parcel will arrive tomorrow. You can track it from your orders page.",
+      "right": "अपने पार्सल कल आ जाएगा. आप इसे अपने आदेश पृष्ठ से ट्रैक कर सकते हैं.",
+      "wrong": "अपने पार्सल अगले सप्ताह आ जाएगा. आप इसे अपने आदेश पृष्ठ से ट्रैक कर सकते हैं."
+    },
+    {
+      "id": "time-link-hour",
+      "kind": "time",
+      "source": "This sign-in link expires in one hour. You can ask for a new one from the sign-in page.",
+      "right": "इस चिह्न को एक घंटे में खत्म कर दिया गया है. आप चिन्ह- ऑफ पृष्ठ से एक नए के लिए पूछ सकते हैं.",
+      "wrong": "इस चिह्न को एक दिन में ख़त्म कर दिया गया है. आप चिन्ह- ऑफ पृष्ठ से एक नए के लिए पूछ सकते हैं."
+    },
+    {
+      "id": "time-meeting-earlier",
+      "kind": "time",
+      "source": "The team meeting has been moved to an earlier time.",
+      "right": "टीम की बैठक एक पहले के समय में बदल दी गई है.",
+      "wrong": "टीम बैठक को एक बाद में एक बार में ले जाया गया है."
+    },
+    {
+      "id": "time-fast-before",
+      "kind": "time",
+      "source": "Do not eat or drink anything for eight hours before your appointment.",
+      "right": "अपनी नियुक्‍ति से आठ घंटे पहले खाने या खाने के लिए कुछ भी नहीं खा सकते ।",
+      "wrong": "अपनी नियुक्‍ति के आठ घंटे बाद कुछ भी खाने या पीने मत दीजिए ।"
+    },
+    {
+      "id": "time-final-notice",
+      "kind": "time",
+      "source": "This is the final notice for your unpaid invoice. Please pay it today.",
+      "right": "यह आपके स्थायी रहने के लिए अंतिम सूचना है। आज इसे भुगतान करें.",
+      "wrong": "यह पहली सूचना है तुम्हारे विवेषण के लिए है। आज इसे भुगतान करें."
+    },
+    {
+      "id": "time-spending-weekly",
+      "kind": "time",
+      "source": "You will get a summary of your spending every week.",
+      "right": "आप हर सप्ताह अपने खर्च का सारांश मिलेगा.",
+      "wrong": "आप हर महीने अपने खर्च का सारांश मिलेगा."
+    },
+    {
+      "id": "time-card-after-cancel",
+      "kind": "time",
+      "source": "Your new card will be sent after your old card is cancelled.",
+      "right": "आपका नया कार्ड आपके पुराने कार्ड रद्द के बाद भेजा जाएगा.",
+      "wrong": "आपका नया कार्ड इससे पहले कि आपका पुराना कार्ड रद्द किया जाए, आपका नया कार्ड भेज दिया जाएगा."
+    },
+    {
+      "id": "time-dnd-morning",
+      "kind": "time",
+      "source": "Do not disturb is on until tomorrow morning.",
+      "right": "आपको परेशान मत कीजिए ।",
+      "wrong": "इस शाम तक परेशान मत होइए ।"
+    },
+    {
+      "id": "time-backup-daily",
+      "kind": "time",
+      "source": "Your photos are backed up daily while your phone is charging and connected to wifi.",
+      "right": "अपने फोटो हर दिन वापस कर रहे हैं जब अपने फोन चार्ज किया है और hefffio से जुड़े हैं.",
+      "wrong": "अपने फोटो हर हफ्ते वापस कर रहे हैं जब अपने फोन चार्ज किया है और hefffio से जुड़े हैं."
+    },
+    {
+      "id": "time-code-first",
+      "kind": "time",
+      "source": "Enter the code from the text message first, and then choose a new password.",
+      "right": "पाठ संदेश से पहले कोड भरें, फिर नया पासवर्ड चुनें.",
+      "wrong": "पहले नया पासवर्ड चुनें, और तब पाठ संदेश का कोड भरें."
+    },
+    {
+      "id": "qty-signed-out-all",
+      "kind": "quantity",
+      "source": "You have been signed out on all devices. Sign in again to keep using your account.",
+      "right": "आप सभी उपकरणों पर हस्ताक्षरित किया गया है. अपने खाते का प्रयोग करते रहने के लिए फिर से हस्ताक्षर करें.",
+      "wrong": "आप कुछ उपकरणों पर हस्ताक्षरित किया गया है. अपने खाते का प्रयोग करते रहने के लिए फिर से हस्ताक्षर करें."
+    },
+    {
+      "id": "qty-password-at-least",
+      "kind": "quantity",
+      "source": "Your password must have at least twelve characters.",
+      "right": "आपका कूटशब्द कम से कम बारह अक्षर होना चाहिए.",
+      "wrong": "आपका कूटशब्द को ज़्यादातर 12 अक्षरों में होना चाहिए."
+    },
+    {
+      "id": "qty-more-storage",
+      "kind": "quantity",
+      "source": "This plan gives you more storage than your current one.",
+      "right": "यह योजना आपको आपके वर्तमान एक से अधिक भंडारण प्रदान करती है.",
+      "wrong": "यह योजना आपको आपके वर्तमान एक से कम भंडारण देती है."
+    },
+    {
+      "id": "qty-every-purchase",
+      "kind": "quantity",
+      "source": "We send a text message for every card purchase.",
+      "right": "हम हर कार्ड खरीद के लिए एक संदेश भेजें.",
+      "wrong": "हम ज़्यादातर कार्ड खरीदने के लिए एक मैसेज भेजते हैं."
+    },
+    {
+      "id": "qty-few-seats",
+      "kind": "quantity",
+      "source": "Only a few seats are left on this flight. Prices may change when you return to this page.",
+      "right": "केवल इस उड़ान में कुछ सीटें ही बची हैं. इस पेज पर लौटने पर कीमत बदल सकती है ।",
+      "wrong": "इस उड़ान में कई सीटें बची हैं. इस पेज पर लौटने पर कीमत बदल सकती है ।"
+    },
+    {
+      "id": "qty-all-files-shared",
+      "kind": "quantity",
+      "source": "All files in this folder are shared with the people you invite, including any files you add later.",
+      "right": "इस फ़ोल्डर में सभी फ़ाइलें शामिल हैं जिन्हें आप आमंत्रण देते हैं, साथ ही जो भी फ़ाइल आप बाद में जोड़ें.",
+      "wrong": "इस फ़ोल्डर में कुछ फ़ाइलें उन लोगों के साथ साझा हैं जिन्हें आप आमंत्रण देते हैं, जिनमें से कोई भी फ़ाइल जो आप बाद में जोड़ते हैं."
+    },
+    {
+      "id": "qty-both-holders",
+      "kind": "quantity",
+      "source": "Both account holders must sign to close this joint account.",
+      "right": "दोनों खाता के- अधिकारियों को इस संयुक्त खाता को बंद करने के लिए चिन्हित करना होगा.",
+      "wrong": "एक खाता अधिकारी इस संयुक्त खाता को बंद करने के लिए चिह्न होना चाहिए."
+    },
+    {
+      "id": "qty-full-tablet",
+      "kind": "quantity",
+      "source": "Take a full tablet with water after each meal.",
+      "right": "हर भोजन के बाद पानी से पूरी तरह पोंछ लीजिए ।",
+      "wrong": "हर भोजन के बाद पानी से एक पटिया ले लीजिए ।"
+    },
+    {
+      "id": "qty-no-vouchers-expired",
+      "kind": "quantity",
+      "source": "None of your vouchers have expired.",
+      "right": "अपने अभियोजनकों में से कोई भी खत्म हो गया है.",
+      "wrong": "अपने सभी अभिकलनियों की मौत हो चुकी है."
+    },
+    {
+      "id": "qty-more-steps",
+      "kind": "quantity",
+      "source": "You walked more steps today than your daily average. Keep it up.",
+      "right": "आप अपने दैनिक औसत से भी ज़्यादा कदम उठाए । इसे ऊपर रखें.",
+      "wrong": "आप अपने दैनिक औसत से कम क़दम उठाए । इसे ऊपर रखें."
+    },
+    {
+      "id": "qty-most-items-shipped",
+      "kind": "quantity",
+      "source": "Most items in your order have shipped. The rest will follow in a separate parcel.",
+      "right": "आपके क्रम में सबसे अधिक वस्तुएँ भेज दी है. बाकी एक अलग पार्सल में पालन करेंगे.",
+      "wrong": "अपने क्रम में एक वस्तु भेज दिया है. बाकी एक अलग पार्सल में पालन करेंगे."
+    },
+    {
+      "id": "qty-twice-points",
+      "kind": "quantity",
+      "source": "You earn twice as many points on purchases you make this weekend.",
+      "right": "आप खरीदते हैं पर कई मुद्दों के रूप में आप इस सप्ताहांत बना देते हैं.",
+      "wrong": "आप खरीदते हैं पर कई मुद्दों का आधा लाभ आप इस सप्ताहांत बना देते हैं."
+    },
+    {
+      "id": "cond-charged-only-confirmed",
+      "kind": "condition",
+      "source": "You will be charged only if the booking is confirmed.",
+      "right": "तुम्हें तो बस तब ही इल्ज़ाम है जब तुम (अपनी बात) पुष्टि कर रहे हो",
+      "wrong": "तुम्हें आदेश दिया जाएगा कि नहीं। कर रहे हो या नहीं।"
+    },
+    {
+      "id": "cond-previews-face",
+      "kind": "condition",
+      "source": "Message previews appear on the lock screen only when your phone recognises your face.",
+      "right": "संदेश पूर्वावलोकन विंडो पर प्रकट होता है जब आपका फोन आपके चेहरे को पहचानता है.",
+      "wrong": "संदेश पूर्वावलोकन विंडो पर प्रकट होता है तब भी जब आपका फोन आपके चेहरे को पहचान नहीं पाता."
+    },
+    {
+      "id": "cond-updates-wifi",
+      "kind": "condition",
+      "source": "Updates download automatically only when you are connected to wifi.",
+      "right": "जब आप फ़ीफ से जुड़े हों तो स्वचालित डाउनलोड को अद्यतन ही करें.",
+      "wrong": "जब आप किसी नेटवर्क से जुड़े हों तो स्वचालित डाउनलोड किया जाए."
+    },
+    {
+      "id": "cond-appointment-unless",
+      "kind": "condition",
+      "source": "Your appointment stays booked unless you cancel it.",
+      "right": "आपकी मुलाकात बुक की रहती है जब तक आप इसे रद्द नहीं कर देते.",
+      "wrong": "आपकी मुलाकात केवल अगर आप इसे पुष्टि करते हैं ही रहेगी."
+    },
+    {
+      "id": "cond-free-delivery",
+      "kind": "condition",
+      "source": "Delivery is free if your order is over the minimum amount.",
+      "right": "डिलेजर मुक्त है यदि आपका आदेश न्यूनतम मात्रा पर है.",
+      "wrong": "डिस्ट्रिक्ट फ्री है, तब भी जब आपका आदेश न्यूनतम मात्रा में है ।"
+    },
+    {
+      "id": "cond-pin-same-day",
+      "kind": "condition",
+      "source": "Your card is blocked after three wrong PIN attempts, even if they happen on different days.",
+      "right": "आपका कार्ड तीन गलत PIN प्रयास के बाद बंद हो गया है, भले ही वे अलग-अलग दिनों में हों.",
+      "wrong": "आपका कार्ड तीन गलत PIN प्रयास के बाद बंद हो गया है, लेकिन तभी जब वे एक ही दिन में होते हैं."
+    },
+    {
+      "id": "cond-link-signed-in",
+      "kind": "condition",
+      "source": "Anyone with the link can view this file if they are signed in.",
+      "right": "जो लिंक के साथ इस फ़ाइल को देख सकते हैं यदि वे उस में हस्ताक्षरित हैं.",
+      "wrong": "जो लिंक के साथ इस फ़ाइल को देख सकते हैं, भले ही वे हस्ताक्षरित नहीं हैं."
+    },
+    {
+      "id": "cond-refund-unused",
+      "kind": "condition",
+      "source": "You can get a full refund if the ticket has not been used.",
+      "right": "आप एक पूर्ण रीफ्रंड मिल सकता है अगर टिकट इस्तेमाल नहीं किया गया है.",
+      "wrong": "टिकट का इस्तेमाल किया गया है तो भी आप पूरी तरह रफ सकते हैं."
+    },
+    {
+      "id": "cond-extra-tablet",
+      "kind": "condition",
+      "source": "Take one extra tablet if the pain returns. Call your doctor if you feel unwell.",
+      "right": "दर्द लौटा तो एक अतिरिक्त गोली ले लो. अपने डॉक्टर को बुलाओ अगर तुम ठीक हो.",
+      "wrong": "एक अतिरिक्त गोली लो चाहे दर्द लौटाए या नहीं. अपने डॉक्टर को बुलाओ अगर तुम ठीक हो."
+    },
+    {
+      "id": "cond-draft-saved",
+      "kind": "condition",
+      "source": "Your draft is saved even if you close the page without pressing save.",
+      "right": "आपका मसौदा सहेजा गया है, भले ही आप सहेजे बिना सहेजे पृष्ठ को बन्द करें.",
+      "wrong": "आपका मसौदा सिर्फ सहेजा गया है यदि आप पृष्ठ को बंद करने से पहले सहेजें."
+    },
+    {
+      "id": "cond-guest-list-visible",
+      "kind": "condition",
+      "source": "Guests can see the other people invited only if you allow it. You can change this in the event settings.",
+      "right": "मेहमान दूसरे लोगों को तभी न्यौता दे सकते हैं जब आप उसे स्वीकार करते हैं । घटना सेटिंग में आप इस पाठ को बदल सकते हैं.",
+      "wrong": "मेहमान दूसरे लोगों को देखकर शायद आपको पसंद न आए । घटना सेटिंग में आप इस पाठ को बदल सकते हैं."
+    },
+    {
+      "id": "cond-transfer-above-limit",
+      "kind": "condition",
+      "source": "Transfers above your daily limit need approval from the second account holder.",
+      "right": "आपके दैनिक सीमा से ऊपर संक्रमण को दूसरे वृत्तान्त अधिकारी से अनुमोदन की ज़रूरत है ।",
+      "wrong": "ट्रांसफर को दूसरे खाते के अधिकारी से अनुमोदन की ज़रूरत है, जो भी मात्रा हो."
+    },
+    {
+      "id": "mod-verify-email",
+      "kind": "modality",
+      "source": "You must verify your email address before posting. Check your inbox for the message we sent.",
+      "right": "भेजने से पहले आपको अपने ईमेल पता की जांच करनी चाहिए. संदेश जिसे हमने भेजा है उसके लिए अपनी इनबॉक्स जांचें.",
+      "wrong": "प्रेषित करने से पहले आप अपने ईमेल पता को सत्यापित कर सकते हैं. संदेश जिसे हमने भेजा है उसके लिए अपनी इनबॉक्स जांचें."
+    },
+    {
+      "id": "mod-keep-plan",
+      "kind": "modality",
+      "source": "You can keep your current plan after the price change.",
+      "right": "कीमत बदलने के बाद आप मौजूदा योजना को रख सकते हैं.",
+      "wrong": "कीमत परिवर्तन के बाद आपको मौजूदा योजना को बनाए रखना चाहिए."
+    },
+    {
+      "id": "mod-doctor-before-stop",
+      "kind": "modality",
+      "source": "You must talk to your doctor before you stop taking this medicine.",
+      "right": "आप इस दवा लेने से पहले अपने डॉक्टर से बात करनी चाहिए.",
+      "wrong": "आप अपने डॉक्टर से इस दवा को लेने से पहले बात कर सकते हैं ।"
+    },
+    {
+      "id": "mod-bank-may-charge",
+      "kind": "modality",
+      "source": "Your bank may charge a fee for this transfer.",
+      "right": "अपने बैंक इस ट्रांसफर के लिए एक भुगतान कर सकते हैं.",
+      "wrong": "अपने बैंक इस ट्रांसफर के लिए एक भुगतान का आरोप होगा."
+    },
+    {
+      "id": "mod-photo-id",
+      "kind": "modality",
+      "source": "You will need to show photo identification when you collect the parcel.",
+      "right": "आप पार्सल इकट्ठा करने के दौरान आप फोटो पहचान दिखाने की आवश्यकता होगी.",
+      "wrong": "आप पार्सल इकट्ठा करने के दौरान आप फोटो पहचान दिखाने के लिए कहा जा सकता है."
+    },
+    {
+      "id": "mod-update-payment",
+      "kind": "modality",
+      "source": "You may update your payment details now. Your current card expires next month.",
+      "right": "आप अपने भुगतान विवरण अब अद्यतन कर सकते हैं. आपका मौज़ूदा कार्ड अगले महीने की अवधि",
+      "wrong": "अब आपको अपने भुगतान विवरण का अद्यतन करना होगा. आपका मौज़ूदा कार्ड अगले महीने की अवधि"
+    },
+    {
+      "id": "mod-backup-recommended",
+      "kind": "modality",
+      "source": "We recommend that you back up your phone before installing this update.",
+      "right": "हम इस अद्यतन के पहले अपने फोन वापस करने की सलाह देते हैं.",
+      "wrong": "इस अद्यतन के संस्थापित होने से पहले आपको अपने फोन को वापस लेना होगा."
+    },
+    {
+      "id": "mod-delivery-might",
+      "kind": "modality",
+      "source": "Your delivery might be delayed because of the weather.",
+      "right": "मौसम के कारण आपका प्रसव देरी हो सकती है.",
+      "wrong": "मौसम के कारण तुम्हारा भोजन देरी हो जाएगा."
+    },
+    {
+      "id": "mod-phone-optional",
+      "kind": "modality",
+      "source": "A phone number is optional, but it helps us reach you about your order.",
+      "right": "एक फोन नंबर वैकल्पिक है, लेकिन यह हमें अपने क्रम के बारे में आप तक पहुँचने में मदद करता है.",
+      "wrong": "एक फोन नंबर की ज़रूरत होती है, और यह हमें आपके आदेश के बारे में आप तक पहुँचने में मदद करता है."
+    },
+    {
+      "id": "mod-could-slow",
+      "kind": "modality",
+      "source": "Changing this setting could slow down your device. You can turn it back on later in settings.",
+      "right": "इस सेटिंग को बदलने से आपके उपकरण को धीमा कर सकता है. विन्यास में आप इसे बाद में बदल सकते हैं.",
+      "wrong": "इस सेटिंग को बदलने से आपके उपकरण को धीमा कर देगा. विन्यास में आप इसे बाद में बदल सकते हैं."
+    },
+    {
+      "id": "mod-wait-deposit",
+      "kind": "modality",
+      "source": "You must wait one day before withdrawing money you deposited.",
+      "right": "आप अपने धन को साफ रखने से पहले एक दिन रुको.",
+      "wrong": "आप एक दिन तक इंतज़ार कर सकते हैं ।"
+    },
+    {
+      "id": "mod-employer-may-see",
+      "kind": "modality",
+      "source": "Your employer may be able to see which apps are installed on this work profile, but not what you do in them.",
+      "right": "आपका मालिक शायद यह देखने में समर्थ हो कि इस कार्य - पैमाने पर कौनसे एप्रतित होते हैं, लेकिन आप उन में क्या करते हैं ।",
+      "wrong": "आपका मालिक देख सकता है कि कौन सा एस्थाइंडर इस काम के लिए संस्थापित हैं, लेकिन आप उनमें क्या करते हैं."
+    },
+    {
+      "id": "drop-new-card-coming",
+      "kind": "dropped",
+      "source": "Your card has been blocked. A new one is on its way.",
+      "right": "आपका कार्ड छोड़ा गया है. एक नया एक अपने रास्ते पर है.",
+      "wrong": "आपका कार्ड छोड़ा गया है."
+    },
+    {
+      "id": "drop-fee-waived",
+      "kind": "dropped",
+      "source": "The transfer went through, and the usual fee was waived.",
+      "right": "हस्तांतरण के माध्यम से चला गया, और हमेशा का भुगतान बेकार था.",
+      "wrong": "हस्तांतरण के माध्यम से चला गया."
+    },
+    {
+      "id": "drop-arrive-early",
+      "kind": "dropped",
+      "source": "Your appointment is confirmed. Please arrive fifteen minutes early to fill in a form.",
+      "right": "तुम्हारी मुलाकात पक्की है. कृपया 15 मिनट जल्दी आने के लिए एक फार्म में भरने के लिए.",
+      "wrong": "तुम्हारी मुलाकात पक्की है."
+    },
+    {
+      "id": "drop-leave-group-messages",
+      "kind": "dropped",
+      "source": "If you leave the group, you will lose access to all shared files and past messages.",
+      "right": "यदि आप समूह छोड़ देते हैं, आप सभी साझा फ़ाइलों तथा पिछली संदेशों की पहुँच खो देंगे.",
+      "wrong": "यदि आप समूह छोड़ देते हैं, आप सभी साझा फ़ाइलों में पहुँच खो देंगे."
+    },
+    {
+      "id": "drop-reset-link-expires",
+      "kind": "dropped",
+      "source": "We sent a reset link to your email. It stops working after one hour.",
+      "right": "हमने तुम्हारी ई-डाक की कड़ी भेजा है यह एक घंटे के बाद काम बंद हो जाता है.",
+      "wrong": "हमने तुम्हारी ई-डाक की कड़ी भेजा है"
+    },
+    {
+      "id": "drop-export-attachments",
+      "kind": "dropped",
+      "source": "Your export is ready, but some attachments were too large to include.",
+      "right": "आपका निर्यात तैयार है, लेकिन कुछ संलग्नक शामिल करने के लिए बहुत बड़ा था.",
+      "wrong": "आपका निर्यात तैयार है."
+    },
+    {
+      "id": "drop-left-with-neighbour",
+      "kind": "dropped",
+      "source": "We could not deliver your parcel, so we left it with a neighbour.",
+      "right": "हम अपने पार्सल नहीं बचा सकता था, तो हम एक पड़ोसी के साथ यह छोड़ दिया.",
+      "wrong": "हम अपने पार्सल नहीं बचा सकता."
+    },
+    {
+      "id": "drop-keep-features",
+      "kind": "dropped",
+      "source": "Your plan will change at the end of the billing period. Until then, you keep all current features.",
+      "right": "आपकी योजना बिलिंग अवधि के अंत में बदल जाएगी. तो, आप सभी वर्तमान विशेषता रखने के लिए।",
+      "wrong": "आपकी योजना बिलिंग अवधि के अंत में बदल जाएगी."
+    },
+    {
+      "id": "drop-room-floor",
+      "kind": "dropped",
+      "source": "The event has moved to a new room on the second floor, next to the main stairs.",
+      "right": "यह घटना दूसरी मंज़िल पर एक नयी जगह में चली गयी है ।",
+      "wrong": "यह घटना एक नए कमरे में चली गयी है ।"
+    },
+    {
+      "id": "drop-drowsy-drive",
+      "kind": "dropped",
+      "source": "This medicine can cause drowsiness, so do not drive after taking it.",
+      "right": "यह दवा सो सकती है, इसलिए इसे लेने के बाद गाड़ी नहीं चलाती ।",
+      "wrong": "इस दवा के कारण नींद आ सकती है."
+    },
+    {
+      "id": "drop-confirm-phone",
+      "kind": "dropped",
+      "source": "Your account is almost ready. Confirm your phone number to finish setting it up.",
+      "right": "आपका खाता लगभग तैयार है. अपने फोन नंबर यह स्थापित करने के लिए सुनिश्चित करें.",
+      "wrong": "आपका खाता लगभग तैयार है."
+    },
+    {
+      "id": "drop-album-others",
+      "kind": "dropped",
+      "source": "These photos will be shared with everyone in the album, including people you have not added yourself.",
+      "right": "ये फोटो एलबम में हर किसी के साथ साझा होंगे, जिनमें आपने अपने आप को नहीं जोड़ा है.",
+      "wrong": "ये फोटो एलबम में सभी लोगों के साथ साझा हो जाएगा."
+    },
+    {
+      "id": "roles-ownership-transfer",
+      "kind": "roles",
+      "source": "You transferred ownership of this folder to your colleague.",
+      "right": "आपने इस फ़ोल्डर के मालिक को अपने सहकर्मी को स्थानांतरित कर दिया है.",
+      "wrong": "आपके सहकर्मी ने इस फ़ोल्डर के मालिक को आप पर स्थानांतरित कर दिया है."
+    },
+    {
+      "id": "roles-doctor-shared",
+      "kind": "roles",
+      "source": "Your doctor shared your test results with you.",
+      "right": "आपके डॉक्टर ने आपके साथ जो किया, उससे आपको काफी फायदा हुआ ।",
+      "wrong": "आपने अपनी जाँच के परिणाम अपने डॉक्टर के साथ बाँट दिए ।"
+    },
+    {
+      "id": "roles-landlord-request",
+      "kind": "roles",
+      "source": "Your landlord has requested the rent payment from you.",
+      "right": "आपके मालिक ने आप से किराया माँग लिया है.",
+      "wrong": "आपने अपने मालिक से किराया का अनुरोध किया है."
+    },
+    {
+      "id": "roles-new-follower",
+      "kind": "roles",
+      "source": "A new person started following you. You can see who it is on your profile page.",
+      "right": "एक नया व्यक्ति आप का पीछा शुरू कर दिया. आप देख सकते हैं कि कौन आपके प्रोफ़ाइल पृष्ठ पर है.",
+      "wrong": "आप एक नया व्यक्ति का पालन शुरू किया. आप देख सकते हैं कि कौन आपके प्रोफ़ाइल पृष्ठ पर है."
+    },
+    {
+      "id": "roles-driver-waiting",
+      "kind": "roles",
+      "source": "Your driver is waiting for you outside.",
+      "right": "आपका ड्राइवर बाहर आप के लिए इंतजार कर रहा है.",
+      "wrong": "आप बाहर अपने ड्राइवर के लिए इंतजार कर रहे हैं."
+    },
+    {
+      "id": "roles-contact-blocked",
+      "kind": "roles",
+      "source": "This contact has blocked you, so your messages will not be delivered.",
+      "right": "इस संपर्क ने आपको रोका है, इसलिये आपका संदेश नहीं सहेजा जाएगा.",
+      "wrong": "आपने इस संपर्क को रोक दिया है, इसलिए आपका संदेश नहीं सहेजा जाएगा."
+    },
+    {
+      "id": "roles-admin-removed",
+      "kind": "roles",
+      "source": "The group admin removed you from the chat.",
+      "right": "समूह प्रबंधक आपको चैट से हटा दिया गया.",
+      "wrong": "आपने समूह व्यवस्थापक को चैट से हटा दिया."
+    },
+    {
+      "id": "roles-merchant-owes",
+      "kind": "roles",
+      "source": "The merchant owes you a refund for this purchase.",
+      "right": "व्यापारी आप इस खरीद के लिए एक रफ्रित है.",
+      "wrong": "आप इस खरीद के लिए व्यापारी एक रफ है देना है."
+    },
+    {
+      "id": "roles-review-request",
+      "kind": "roles",
+      "source": "Your teammate asked you to review the document. Open it to leave comments.",
+      "right": "आपके टीम ने आपको दस्तावेज़ पर पुनर्विचार करने के लिए कहा. जवाब छोड़ने के लिए इसे खोलें.",
+      "wrong": "आपने दस्तावेज़ पर पुनर्विचार करने के लिए अपने टीम से पूछा. जवाब छोड़ने के लिए इसे खोलें."
+    },
+    {
+      "id": "roles-buyer-question",
+      "kind": "roles",
+      "source": "The buyer sent you a question about the item.",
+      "right": "विक्रेता ने आपको वस्तु के बारे में एक सवाल भेजा.",
+      "wrong": "आपने खरीद के बदले में सामान भेजा था."
+    },
+    {
+      "id": "roles-caregiver-schedule",
+      "kind": "roles",
+      "source": "Your caregiver can now see your medication schedule and will get an alert if you miss a dose.",
+      "right": "अगर आपको कोई दवा मिलती है, तो उसे अच्छी तरह से इस्तेमाल कीजिए ।",
+      "wrong": "अब आप अपने देखभाल के लिए दवा की सारणी देख सकते हैं और वे एक सचेत मिल जाएगा अगर वे scses याद आती है."
+    },
+    {
+      "id": "roles-friend-paid-back",
+      "kind": "roles",
+      "source": "Your friend paid you back for the dinner. The money is now in your balance.",
+      "right": "अपने दोस्त आप के खाने के लिए वापस भुगतान किया. पैसा अब आपके संतुलन में है.",
+      "wrong": "आप रात के खाने के लिए अपने दोस्त को वापस भुगतान किया. पैसा अब आपके संतुलन में है."
+    },
+    {
+      "id": "obj-delete-file-folder",
+      "kind": "object",
+      "source": "Are you sure you want to delete this file?",
+      "right": "क्या आप निश्चित हैं कि आप इस फ़ाइल को मिटाना चाहते हैं?",
+      "wrong": "क्या आप निश्चित हैं कि आप इस फ़ोल्डर को मिटाना चाहते हैं?"
+    },
+    {
+      "id": "obj-code-email-phone",
+      "kind": "object",
+      "source": "We sent a verification code to your email address. Enter it below to continue.",
+      "right": "हमने आपके ईमेल पता के लिए एक सत्यापन कोड भेजा है. आगे बढ़ने के लिए इसे नीचे भरें.",
+      "wrong": "हमने आपके फोन नंबर पर एक सत्यापन कोड भेजा है. आगे बढ़ने के लिए इसे नीचे भरें."
+    },
+    {
+      "id": "obj-money-savings",
+      "kind": "object",
+      "source": "The money was moved to your savings account.",
+      "right": "पैसे आपके जमा किए गए खाते में ले जाया गया ।",
+      "wrong": "पैसे आपके क्रेडिट कार्ड में ले जाया गया था."
+    },
+    {
+      "id": "obj-camera-microphone",
+      "kind": "object",
+      "source": "This app wants to use your camera. You can change this later in your privacy settings.",
+      "right": "यह एप्पल आपके कैमरा का उपयोग करना चाहता है. आप इसे अपनी गोपनीयता विन्यास में बदल सकते हैं.",
+      "wrong": "यह एप्प आपके परेड का उपयोग करना चाहता है. आप इसे अपनी गोपनीयता विन्यास में बदल सकते हैं."
+    },
+    {
+      "id": "obj-delivery-billing-address",
+      "kind": "object",
+      "source": "Your delivery address has been updated for all future orders.",
+      "right": "आपके डेलिवरी पता सभी भविष्य के आदेशों के लिए अद्यतन किया गया है.",
+      "wrong": "आपके बिलिंग पता सभी भविष्य के आदेशों के लिए अद्यतन किया गया है."
+    },
+    {
+      "id": "obj-remove-photo-video",
+      "kind": "object",
+      "source": "Remove this photo from the album? It will stay in your library.",
+      "right": "एलबम से इस फोटो को मिटाएँ? यह अपने पुस्तकालय में रहेगा.",
+      "wrong": "एलबम से यह वीडियो मिटाएँ? यह अपने पुस्तकालय में रहेगा."
+    },
+    {
+      "id": "obj-password-username",
+      "kind": "object",
+      "source": "Your password was changed from a new device. If this was not you, contact support.",
+      "right": "आपका कूटशब्द नए उपकरण से बदला गया. यदि यह आप नहीं था, संपर्क समर्थन.",
+      "wrong": "आपका उपयोक्ता नाम नई युक्ति से बदला गया. यदि यह आप नहीं था, संपर्क समर्थन."
+    },
+    {
+      "id": "obj-lost-card-phone",
+      "kind": "object",
+      "source": "To report a lost card, tap the button below and follow the steps.",
+      "right": "एक खोया कार्ड रिपोर्ट करने के लिए नीचे दिया बटन नल और कदमों को नल ।",
+      "wrong": "फोन की खबर देने के लिए नीचे दिए बटन को नल और कदम उठाइए ।"
+    },
+    {
+      "id": "obj-muted-channel-person",
+      "kind": "object",
+      "source": "You muted this channel. You will not get notifications for new messages.",
+      "right": "आप इस चैनल को मौन कर दिया. नए संदेश के लिए सूचना नहीं पा सकते.",
+      "wrong": "आप इस व्यक्ति को मौन. नए संदेश के लिए सूचना नहीं पा सकते."
+    },
+    {
+      "id": "obj-prescription-test-kit",
+      "kind": "object",
+      "source": "Your prescription is ready to collect at the pharmacy.",
+      "right": "आपके मिडिपेंट में एकत्र करने के लिए तैयार है.",
+      "wrong": "आपका टेस्ट किट किवर को इकट्ठा करने के लिए तैयार है."
+    },
+    {
+      "id": "obj-event-series",
+      "kind": "object",
+      "source": "The organiser cancelled this event. It has been removed from your calendar.",
+      "right": "आयोजक ने इस घटना को रद्द कर दिया. यह आपके पंचांग से हटा दिया गया है.",
+      "wrong": "आयोजक ने इस क्रम में स्वीकारें. यह आपके पंचांग से हटा दिया गया है."
+    },
+    {
+      "id": "obj-invoice-label",
+      "kind": "object",
+      "source": "You can download the invoice for this order from your account page, along with any past invoices.",
+      "right": "आप अपने खाते पृष्ठ से इस क्रम के लिए लिमिट डाउनलोड कर सकते हैं, साथ ही किसी भी अतीत के साथ.",
+      "wrong": "आप अपने खाते पृष्ठ से इस क्रम के लिए परिवहन लेबल डाउनलोड कर सकते हैं, साथ ही किसी भी अतीत के साथ."
+    }
+  ]
+}

@@ -1,0 +1,762 @@
+{
+  "engine": "opus-mt",
+  "language": "es",
+  "pairs": [
+    {
+      "id": "neg-backups-encrypted",
+      "kind": "negation",
+      "source": "Your backups are encrypted. You can check this at any time in your security settings.",
+      "right": "Tus copias de seguridad están encriptadas. Puede comprobarlo en cualquier momento en su configuración de seguridad.",
+      "wrong": "Sus copias de seguridad no están cifradas. Puede comprobarlo en cualquier momento en su configuración de seguridad."
+    },
+    {
+      "id": "neg-refund-eligible",
+      "kind": "negation",
+      "source": "This order is eligible for a refund. You can start a request from your order history.",
+      "right": "Este pedido es elegible para un reembolso. Puede iniciar una solicitud desde su historial de pedidos.",
+      "wrong": "Este pedido no es elegible para un reembolso. Puede iniciar una solicitud desde su historial de pedidos."
+    },
+    {
+      "id": "neg-location-never-shared",
+      "kind": "negation",
+      "source": "Your location is never shared with other members of the group.",
+      "right": "Su ubicación nunca se comparte con otros miembros del grupo.",
+      "wrong": "Su ubicación se comparte con otros miembros del grupo."
+    },
+    {
+      "id": "neg-medicine-empty-stomach",
+      "kind": "negation",
+      "source": "Do not take this medicine on an empty stomach.",
+      "right": "No tome este medicamento con el estómago vacío.",
+      "wrong": "Tome este medicamento con el estómago vacío."
+    },
+    {
+      "id": "neg-transfer-reversed",
+      "kind": "negation",
+      "source": "Transfers to a new payee cannot be reversed once they are sent, so check the details carefully.",
+      "right": "Las transferencias a un nuevo beneficiario no pueden ser revertidas una vez que se envían, así que revise los detalles cuidadosamente.",
+      "wrong": "Las transferencias a un nuevo beneficiario pueden ser revertidas una vez que se envían, así que revise los detalles cuidadosamente."
+    },
+    {
+      "id": "neg-data-not-deleted",
+      "kind": "negation",
+      "source": "Your account has been paused. Your data has not been deleted.",
+      "right": "Su cuenta ha sido pausada. Sus datos no han sido eliminados.",
+      "wrong": "Su cuenta ha sido pausada. Sus datos han sido eliminados."
+    },
+    {
+      "id": "neg-contactless-pin",
+      "kind": "negation",
+      "source": "Contactless payments below your limit do not need a PIN.",
+      "right": "Los pagos sin contacto por debajo de su límite no necesitan un PIN.",
+      "wrong": "Los pagos sin contacto por debajo de su límite necesitan un PIN."
+    },
+    {
+      "id": "neg-outside-team-see",
+      "kind": "negation",
+      "source": "People outside your team can see this document.",
+      "right": "Las personas fuera de su equipo pueden ver este documento.",
+      "wrong": "Las personas fuera de su equipo no pueden ver este documento."
+    },
+    {
+      "id": "neg-meeting-recorded",
+      "kind": "negation",
+      "source": "This meeting is being recorded. The host can share the meeting notes afterwards.",
+      "right": "Esta reunión está siendo grabada. El anfitrión puede compartir las notas de la reunión después.",
+      "wrong": "Esta reunión no se está grabando. El anfitrión puede compartir las notas de la reunión después."
+    },
+    {
+      "id": "neg-home-parcel",
+      "kind": "negation",
+      "source": "You do not need to be at home to receive this parcel. The courier will leave it in a safe place.",
+      "right": "No es necesario estar en casa para recibir este paquete. El mensajero lo dejará en un lugar seguro.",
+      "wrong": "Necesitas estar en casa para recibir este paquete. El mensajero lo dejará en un lugar seguro."
+    },
+    {
+      "id": "neg-withdrawal-fees",
+      "kind": "negation",
+      "source": "We never charge fees for withdrawals at our own cash machines.",
+      "right": "Nunca cobramos honorarios por retiros en nuestras propias máquinas de dinero.",
+      "wrong": "Cobramos cargos por retiros en nuestras propias máquinas de dinero."
+    },
+    {
+      "id": "neg-test-results-ready",
+      "kind": "negation",
+      "source": "The results of your blood test are not ready yet.",
+      "right": "Los resultados de su análisis de sangre no están listos todavía.",
+      "wrong": "Los resultados de su análisis de sangre están listos."
+    },
+    {
+      "id": "opp-loan-approved",
+      "kind": "opposite",
+      "source": "Your loan application was approved. We will send you a letter with the full details.",
+      "right": "Su solicitud de préstamo fue aprobada. Le enviaremos una carta con los detalles completos.",
+      "wrong": "Su solicitud de préstamo fue rechazada. Le enviaremos una carta con los detalles completos."
+    },
+    {
+      "id": "opp-door-locked",
+      "kind": "opposite",
+      "source": "The front door is now locked. You can change this from the app at any time.",
+      "right": "La puerta principal está cerrada. Puedes cambiar esto desde la aplicación en cualquier momento.",
+      "wrong": "La puerta principal está ahora abierta. Puedes cambiar esto desde la aplicación en cualquier momento."
+    },
+    {
+      "id": "opp-comment-emails-on",
+      "kind": "opposite",
+      "source": "Email notifications are turned on for all new comments on your posts.",
+      "right": "Las notificaciones por correo electrónico están activadas para todos los comentarios nuevos en sus publicaciones.",
+      "wrong": "Las notificaciones por correo electrónico están desactivadas para todos los comentarios nuevos en sus mensajes."
+    },
+    {
+      "id": "opp-balance-above",
+      "kind": "opposite",
+      "source": "Your balance has gone above the alert limit you set.",
+      "right": "Su saldo ha superado el límite de alerta que usted estableció.",
+      "wrong": "Su saldo ha ido por debajo del límite de alerta que usted estableció."
+    },
+    {
+      "id": "opp-device-added",
+      "kind": "opposite",
+      "source": "A new device was added to your account. If this was not you, change your password now.",
+      "right": "Se añadió un nuevo dispositivo a tu cuenta. Si no era usted, cambie su contraseña ahora.",
+      "wrong": "Un dispositivo fue retirado de su cuenta. Si no era usted, cambie su contraseña ahora."
+    },
+    {
+      "id": "opp-subscription-renewed",
+      "kind": "opposite",
+      "source": "Your subscription was renewed. You can manage it in your account settings.",
+      "right": "Su suscripción fue renovada. Puedes administrarlo en la configuración de tu cuenta.",
+      "wrong": "Su suscripción fue cancelada. Puedes administrarlo en la configuración de tu cuenta."
+    },
+    {
+      "id": "opp-upload-finished",
+      "kind": "opposite",
+      "source": "The upload finished successfully.",
+      "right": "La carga terminó con éxito.",
+      "wrong": "La carga falló."
+    },
+    {
+      "id": "opp-heart-rate-higher",
+      "kind": "opposite",
+      "source": "Your resting heart rate was higher than usual last night.",
+      "right": "Tu ritmo cardíaco en reposo fue más alto de lo habitual anoche.",
+      "wrong": "El ritmo cardíaco en reposo fue más bajo de lo habitual anoche."
+    },
+    {
+      "id": "opp-return-accepted",
+      "kind": "opposite",
+      "source": "The seller accepted your return request, and you can send the item back using the label in your account.",
+      "right": "El vendedor aceptó su solicitud de devolución, y puede enviar el artículo de vuelta usando la etiqueta en su cuenta.",
+      "wrong": "El vendedor rechazó su solicitud de devolución, y puede enviar el artículo de vuelta usando la etiqueta en su cuenta."
+    },
+    {
+      "id": "opp-member-joined",
+      "kind": "opposite",
+      "source": "A new member joined the shared calendar.",
+      "right": "Un nuevo miembro se unió al calendario compartido.",
+      "wrong": "Un miembro dejó el calendario compartido."
+    },
+    {
+      "id": "opp-location-allowed",
+      "kind": "opposite",
+      "source": "Location access is allowed for this app while you use it.",
+      "right": "El acceso a la ubicación está permitido para esta aplicación mientras la utilizas.",
+      "wrong": "El acceso a la ubicación está bloqueado para esta aplicación mientras la utilizas."
+    },
+    {
+      "id": "opp-price-dropped",
+      "kind": "opposite",
+      "source": "The item on your wish list has dropped in price. It is still in stock.",
+      "right": "El artículo en su lista de deseos ha bajado en precio. Todavía está en stock.",
+      "wrong": "El artículo de su lista de deseos ha subido en precio. Todavía está en stock."
+    },
+    {
+      "id": "time-medicine-evening",
+      "kind": "time",
+      "source": "We will remind you to take your medicine every evening.",
+      "right": "Le recordaremos que tome su medicina todas las noches.",
+      "wrong": "Le recordaremos que tome su medicina todas las mañanas."
+    },
+    {
+      "id": "time-statement-start",
+      "kind": "time",
+      "source": "Your statement is sent at the start of each month.",
+      "right": "Su declaración se envía a principios de cada mes.",
+      "wrong": "Su declaración se envía al final de cada mes."
+    },
+    {
+      "id": "time-parcel-tomorrow",
+      "kind": "time",
+      "source": "Your parcel will arrive tomorrow. You can track it from your orders page.",
+      "right": "Tu paquete llegará mañana. Puedes rastrearlo desde tu página de pedidos.",
+      "wrong": "Su paquete llegará la semana que viene. Puedes rastrearlo desde tu página de pedidos."
+    },
+    {
+      "id": "time-link-hour",
+      "kind": "time",
+      "source": "This sign-in link expires in one hour. You can ask for a new one from the sign-in page.",
+      "right": "Este enlace de inicio de sesión expira en una hora. Puedes pedir uno nuevo en la página de inicio de sesión.",
+      "wrong": "Este enlace de inicio de sesión expira en un día. Puedes pedir uno nuevo en la página de inicio de sesión."
+    },
+    {
+      "id": "time-meeting-earlier",
+      "kind": "time",
+      "source": "The team meeting has been moved to an earlier time.",
+      "right": "La reunión del equipo se ha trasladado a una época anterior.",
+      "wrong": "La reunión del equipo se ha trasladado a un momento posterior."
+    },
+    {
+      "id": "time-fast-before",
+      "kind": "time",
+      "source": "Do not eat or drink anything for eight hours before your appointment.",
+      "right": "No coma ni beba nada durante ocho horas antes de su cita.",
+      "wrong": "No coma ni beba nada durante ocho horas después de su cita."
+    },
+    {
+      "id": "time-final-notice",
+      "kind": "time",
+      "source": "This is the final notice for your unpaid invoice. Please pay it today.",
+      "right": "Este es el aviso final para su factura no pagada. Por favor, págalo hoy.",
+      "wrong": "Este es el primer aviso para su factura no pagada. Por favor, págalo hoy."
+    },
+    {
+      "id": "time-spending-weekly",
+      "kind": "time",
+      "source": "You will get a summary of your spending every week.",
+      "right": "Obtendrá un resumen de sus gastos cada semana.",
+      "wrong": "Obtendrá un resumen de sus gastos cada mes."
+    },
+    {
+      "id": "time-card-after-cancel",
+      "kind": "time",
+      "source": "Your new card will be sent after your old card is cancelled.",
+      "right": "Su nueva tarjeta se enviará después de que su tarjeta vieja se cancela.",
+      "wrong": "Su nueva tarjeta será enviada antes de que su tarjeta vieja sea cancelada."
+    },
+    {
+      "id": "time-dnd-morning",
+      "kind": "time",
+      "source": "Do not disturb is on until tomorrow morning.",
+      "right": "No molestes hasta mañana por la mañana.",
+      "wrong": "No molestes hasta esta noche."
+    },
+    {
+      "id": "time-backup-daily",
+      "kind": "time",
+      "source": "Your photos are backed up daily while your phone is charging and connected to wifi.",
+      "right": "Tus fotos están respaldadas diariamente mientras tu teléfono está cargando y conectado a wifi.",
+      "wrong": "Tus fotos están respaldadas semanalmente mientras tu teléfono está cargando y conectado a wifi."
+    },
+    {
+      "id": "time-code-first",
+      "kind": "time",
+      "source": "Enter the code from the text message first, and then choose a new password.",
+      "right": "Introduzca primero el código del mensaje de texto y luego elija una nueva contraseña.",
+      "wrong": "Elija una nueva contraseña primero, y luego introduzca el código del mensaje de texto."
+    },
+    {
+      "id": "qty-signed-out-all",
+      "kind": "quantity",
+      "source": "You have been signed out on all devices. Sign in again to keep using your account.",
+      "right": "Has sido eliminado en todos los dispositivos. Inicie sesión de nuevo para seguir usando su cuenta.",
+      "wrong": "Has sido eliminado en algunos dispositivos. Inicie sesión de nuevo para seguir usando su cuenta."
+    },
+    {
+      "id": "qty-password-at-least",
+      "kind": "quantity",
+      "source": "Your password must have at least twelve characters.",
+      "right": "Su contraseña debe tener al menos doce caracteres.",
+      "wrong": "Su contraseña debe tener como máximo doce caracteres."
+    },
+    {
+      "id": "qty-more-storage",
+      "kind": "quantity",
+      "source": "This plan gives you more storage than your current one.",
+      "right": "Este plan le da más almacenamiento que el actual.",
+      "wrong": "Este plan le da menos almacenamiento que el actual."
+    },
+    {
+      "id": "qty-every-purchase",
+      "kind": "quantity",
+      "source": "We send a text message for every card purchase.",
+      "right": "Enviamos un mensaje de texto para cada compra de tarjeta.",
+      "wrong": "Enviamos un mensaje de texto para la mayoría de las compras de tarjetas."
+    },
+    {
+      "id": "qty-few-seats",
+      "kind": "quantity",
+      "source": "Only a few seats are left on this flight. Prices may change when you return to this page.",
+      "right": "Sólo quedan unos pocos asientos en este vuelo. Los precios pueden cambiar cuando regreses a esta página.",
+      "wrong": "En este vuelo quedan muchos asientos. Los precios pueden cambiar cuando regreses a esta página."
+    },
+    {
+      "id": "qty-all-files-shared",
+      "kind": "quantity",
+      "source": "All files in this folder are shared with the people you invite, including any files you add later.",
+      "right": "Todos los archivos de esta carpeta se comparten con las personas que invitas, incluyendo cualquier archivo que agregues más tarde.",
+      "wrong": "Algunos archivos de esta carpeta se comparten con las personas que invitas, incluyendo cualquier archivo que agregues más tarde."
+    },
+    {
+      "id": "qty-both-holders",
+      "kind": "quantity",
+      "source": "Both account holders must sign to close this joint account.",
+      "right": "Ambos titulares de cuentas deben firmar para cerrar esta cuenta conjunta.",
+      "wrong": "Un titular de cuenta debe firmar para cerrar esta cuenta conjunta."
+    },
+    {
+      "id": "qty-full-tablet",
+      "kind": "quantity",
+      "source": "Take a full tablet with water after each meal.",
+      "right": "Tome un comprimido lleno con agua después de cada comida.",
+      "wrong": "Tome medio comprimido con agua después de cada comida."
+    },
+    {
+      "id": "qty-no-vouchers-expired",
+      "kind": "quantity",
+      "source": "None of your vouchers have expired.",
+      "right": "Ninguno de sus vales ha expirado.",
+      "wrong": "Todos sus vales han expirado."
+    },
+    {
+      "id": "qty-more-steps",
+      "kind": "quantity",
+      "source": "You walked more steps today than your daily average. Keep it up.",
+      "right": "Hoy caminaste más pasos que tu promedio diario. Sigue así.",
+      "wrong": "Hoy caminaste menos pasos que tu promedio diario. Sigue así."
+    },
+    {
+      "id": "qty-most-items-shipped",
+      "kind": "quantity",
+      "source": "Most items in your order have shipped. The rest will follow in a separate parcel.",
+      "right": "La mayoría de los artículos en su orden han sido enviados. El resto lo seguirá en un paquete separado.",
+      "wrong": "Un artículo en su pedido ha enviado. El resto lo seguirá en un paquete separado."
+    },
+    {
+      "id": "qty-twice-points",
+      "kind": "quantity",
+      "source": "You earn twice as many points on purchases you make this weekend.",
+      "right": "Ganas el doble de puntos en compras que haces este fin de semana.",
+      "wrong": "Ganas la mitad de puntos en compras que haces este fin de semana."
+    },
+    {
+      "id": "cond-charged-only-confirmed",
+      "kind": "condition",
+      "source": "You will be charged only if the booking is confirmed.",
+      "right": "Sólo se le cobrará si la reserva está confirmada.",
+      "wrong": "Se le cobrará si la reserva está confirmada o no."
+    },
+    {
+      "id": "cond-previews-face",
+      "kind": "condition",
+      "source": "Message previews appear on the lock screen only when your phone recognises your face.",
+      "right": "Las previsualizaciones de mensajes aparecen en la pantalla de bloqueo sólo cuando el teléfono reconoce tu cara.",
+      "wrong": "Las previsualizaciones de mensajes aparecen en la pantalla de bloqueo incluso cuando el teléfono no reconoce tu cara."
+    },
+    {
+      "id": "cond-updates-wifi",
+      "kind": "condition",
+      "source": "Updates download automatically only when you are connected to wifi.",
+      "right": "Las actualizaciones se descargan automáticamente sólo cuando está conectado a wifi.",
+      "wrong": "Las actualizaciones se descargan automáticamente cuando está conectado a cualquier red."
+    },
+    {
+      "id": "cond-appointment-unless",
+      "kind": "condition",
+      "source": "Your appointment stays booked unless you cancel it.",
+      "right": "Su cita se mantiene reservada a menos que la cancele.",
+      "wrong": "Su cita se queda reservada sólo si lo confirma."
+    },
+    {
+      "id": "cond-free-delivery",
+      "kind": "condition",
+      "source": "Delivery is free if your order is over the minimum amount.",
+      "right": "La entrega es gratuita si su pedido supera el importe mínimo.",
+      "wrong": "La entrega es gratuita incluso si su pedido está por debajo del importe mínimo."
+    },
+    {
+      "id": "cond-pin-same-day",
+      "kind": "condition",
+      "source": "Your card is blocked after three wrong PIN attempts, even if they happen on different days.",
+      "right": "Su tarjeta está bloqueada después de tres intentos de PIN incorrectos, incluso si suceden en días diferentes.",
+      "wrong": "Su tarjeta está bloqueada después de tres intentos de PIN incorrectos, pero sólo si suceden en el mismo día."
+    },
+    {
+      "id": "cond-link-signed-in",
+      "kind": "condition",
+      "source": "Anyone with the link can view this file if they are signed in.",
+      "right": "Cualquier persona con el enlace puede ver este archivo si se ha iniciado sesión.",
+      "wrong": "Cualquier persona con el enlace puede ver este archivo, incluso si no se ha iniciado sesión."
+    },
+    {
+      "id": "cond-refund-unused",
+      "kind": "condition",
+      "source": "You can get a full refund if the ticket has not been used.",
+      "right": "Usted puede obtener un reembolso completo si el billete no se ha utilizado.",
+      "wrong": "Usted puede obtener un reembolso completo incluso si el billete ha sido utilizado."
+    },
+    {
+      "id": "cond-extra-tablet",
+      "kind": "condition",
+      "source": "Take one extra tablet if the pain returns. Call your doctor if you feel unwell.",
+      "right": "Tome un comprimido extra si el dolor vuelve. Llame a su médico si se siente mal.",
+      "wrong": "Tome un comprimido adicional, ya sea que el dolor vuelva o no. Llame a su médico si se siente mal."
+    },
+    {
+      "id": "cond-draft-saved",
+      "kind": "condition",
+      "source": "Your draft is saved even if you close the page without pressing save.",
+      "right": "Su borrador se guarda incluso si cierra la página sin pulsar guardar.",
+      "wrong": "Su borrador se guarda sólo si pulsa guardar antes de cerrar la página."
+    },
+    {
+      "id": "cond-guest-list-visible",
+      "kind": "condition",
+      "source": "Guests can see the other people invited only if you allow it. You can change this in the event settings.",
+      "right": "Los huéspedes pueden ver a las otras personas invitadas sólo si lo permite. Puede cambiar esto en la configuración del evento.",
+      "wrong": "Los invitados pueden ver a las otras personas invitadas a menos que lo apagues. Puede cambiar esto en la configuración del evento."
+    },
+    {
+      "id": "cond-transfer-above-limit",
+      "kind": "condition",
+      "source": "Transfers above your daily limit need approval from the second account holder.",
+      "right": "Las transferencias por encima de su límite diario necesitan la aprobación del segundo titular de la cuenta.",
+      "wrong": "Las transferencias necesitan la aprobación del segundo titular de la cuenta, cualquiera que sea la cantidad."
+    },
+    {
+      "id": "mod-verify-email",
+      "kind": "modality",
+      "source": "You must verify your email address before posting. Check your inbox for the message we sent.",
+      "right": "Debe verificar su dirección de correo electrónico antes de publicarla. Compruebe su bandeja de entrada para el mensaje que enviamos.",
+      "wrong": "Usted puede verificar su dirección de correo electrónico antes de publicar. Compruebe su bandeja de entrada para el mensaje que enviamos."
+    },
+    {
+      "id": "mod-keep-plan",
+      "kind": "modality",
+      "source": "You can keep your current plan after the price change.",
+      "right": "Puede mantener su plan actual después del cambio de precio.",
+      "wrong": "Debe mantener su plan actual después del cambio de precio."
+    },
+    {
+      "id": "mod-doctor-before-stop",
+      "kind": "modality",
+      "source": "You must talk to your doctor before you stop taking this medicine.",
+      "right": "Debe consultar a su médico antes de dejar de tomar este medicamento.",
+      "wrong": "Puede consultar a su médico antes de dejar de tomar este medicamento."
+    },
+    {
+      "id": "mod-bank-may-charge",
+      "kind": "modality",
+      "source": "Your bank may charge a fee for this transfer.",
+      "right": "Su banco puede cobrar una cuota por esta transferencia.",
+      "wrong": "Su banco cobrará una cuota por esta transferencia."
+    },
+    {
+      "id": "mod-photo-id",
+      "kind": "modality",
+      "source": "You will need to show photo identification when you collect the parcel.",
+      "right": "Usted tendrá que mostrar la identificación con foto cuando recoja el paquete.",
+      "wrong": "Se le puede pedir que muestre la identificación con foto cuando recoja el paquete."
+    },
+    {
+      "id": "mod-update-payment",
+      "kind": "modality",
+      "source": "You may update your payment details now. Your current card expires next month.",
+      "right": "Puede actualizar sus datos de pago ahora. Su tarjeta actual expira el mes que viene.",
+      "wrong": "Debe actualizar sus datos de pago ahora. Su tarjeta actual expira el mes que viene."
+    },
+    {
+      "id": "mod-backup-recommended",
+      "kind": "modality",
+      "source": "We recommend that you back up your phone before installing this update.",
+      "right": "Le recomendamos que haga una copia de seguridad del teléfono antes de instalar esta actualización.",
+      "wrong": "Debe hacer una copia de seguridad del teléfono antes de instalar esta actualización."
+    },
+    {
+      "id": "mod-delivery-might",
+      "kind": "modality",
+      "source": "Your delivery might be delayed because of the weather.",
+      "right": "Su entrega podría retrasarse debido al tiempo.",
+      "wrong": "Su entrega se retrasará debido al tiempo."
+    },
+    {
+      "id": "mod-phone-optional",
+      "kind": "modality",
+      "source": "A phone number is optional, but it helps us reach you about your order.",
+      "right": "Un número de teléfono es opcional, pero nos ayuda a contactarte sobre tu pedido.",
+      "wrong": "Se requiere un número de teléfono, y nos ayuda a contactarte sobre tu pedido."
+    },
+    {
+      "id": "mod-could-slow",
+      "kind": "modality",
+      "source": "Changing this setting could slow down your device. You can turn it back on later in settings.",
+      "right": "Cambiar esta configuración podría ralentizar tu dispositivo. Puedes volver a encenderlo más tarde en la configuración.",
+      "wrong": "Cambiar esta configuración ralentizará tu dispositivo. Puedes volver a encenderlo más tarde en la configuración."
+    },
+    {
+      "id": "mod-wait-deposit",
+      "kind": "modality",
+      "source": "You must wait one day before withdrawing money you deposited.",
+      "right": "Debes esperar un día antes de retirar el dinero que has depositado.",
+      "wrong": "Usted puede elegir esperar un día antes de retirar el dinero que depositó."
+    },
+    {
+      "id": "mod-employer-may-see",
+      "kind": "modality",
+      "source": "Your employer may be able to see which apps are installed on this work profile, but not what you do in them.",
+      "right": "Su empleador puede ver qué aplicaciones están instaladas en este perfil de trabajo, pero no lo que usted hace en ellas.",
+      "wrong": "Su empleador puede ver qué aplicaciones están instaladas en este perfil de trabajo, pero no lo que usted hace en ellas."
+    },
+    {
+      "id": "drop-new-card-coming",
+      "kind": "dropped",
+      "source": "Your card has been blocked. A new one is on its way.",
+      "right": "Tu tarjeta ha sido bloqueada. Una nueva está en camino.",
+      "wrong": "Tu tarjeta ha sido bloqueada."
+    },
+    {
+      "id": "drop-fee-waived",
+      "kind": "dropped",
+      "source": "The transfer went through, and the usual fee was waived.",
+      "right": "La transferencia pasó, y la tarifa habitual fue eximida.",
+      "wrong": "La transferencia pasó."
+    },
+    {
+      "id": "drop-arrive-early",
+      "kind": "dropped",
+      "source": "Your appointment is confirmed. Please arrive fifteen minutes early to fill in a form.",
+      "right": "Su cita está confirmada. Por favor, llegue quince minutos antes para rellenar un formulario.",
+      "wrong": "Su cita está confirmada."
+    },
+    {
+      "id": "drop-leave-group-messages",
+      "kind": "dropped",
+      "source": "If you leave the group, you will lose access to all shared files and past messages.",
+      "right": "Si abandonas el grupo, perderás el acceso a todos los archivos compartidos y a los mensajes pasados.",
+      "wrong": "Si abandonas el grupo, perderás el acceso a todos los archivos compartidos."
+    },
+    {
+      "id": "drop-reset-link-expires",
+      "kind": "dropped",
+      "source": "We sent a reset link to your email. It stops working after one hour.",
+      "right": "Enviamos un enlace de restablecimiento a su correo electrónico. Deja de funcionar después de una hora.",
+      "wrong": "Enviamos un enlace de restablecimiento a su correo electrónico."
+    },
+    {
+      "id": "drop-export-attachments",
+      "kind": "dropped",
+      "source": "Your export is ready, but some attachments were too large to include.",
+      "right": "Su exportación está lista, pero algunos accesorios eran demasiado grandes para incluir.",
+      "wrong": "Su exportación está lista."
+    },
+    {
+      "id": "drop-left-with-neighbour",
+      "kind": "dropped",
+      "source": "We could not deliver your parcel, so we left it with a neighbour.",
+      "right": "No pudimos entregar su paquete, así que lo dejamos con un vecino.",
+      "wrong": "No pudimos entregar su paquete."
+    },
+    {
+      "id": "drop-keep-features",
+      "kind": "dropped",
+      "source": "Your plan will change at the end of the billing period. Until then, you keep all current features.",
+      "right": "Su plan cambiará al final del período de facturación. Hasta entonces, mantienes todas las características actuales.",
+      "wrong": "Su plan cambiará al final del período de facturación."
+    },
+    {
+      "id": "drop-room-floor",
+      "kind": "dropped",
+      "source": "The event has moved to a new room on the second floor, next to the main stairs.",
+      "right": "El evento se ha trasladado a una nueva habitación en el segundo piso, junto a las escaleras principales.",
+      "wrong": "El evento se ha trasladado a una nueva habitación."
+    },
+    {
+      "id": "drop-drowsy-drive",
+      "kind": "dropped",
+      "source": "This medicine can cause drowsiness, so do not drive after taking it.",
+      "right": "Este medicamento puede causar somnolencia, así que no conduzca después de tomarlo.",
+      "wrong": "Este medicamento puede causar somnolencia."
+    },
+    {
+      "id": "drop-confirm-phone",
+      "kind": "dropped",
+      "source": "Your account is almost ready. Confirm your phone number to finish setting it up.",
+      "right": "Su cuenta está casi lista. Confirma tu número de teléfono para terminar de configurarlo.",
+      "wrong": "Su cuenta está casi lista."
+    },
+    {
+      "id": "drop-album-others",
+      "kind": "dropped",
+      "source": "These photos will be shared with everyone in the album, including people you have not added yourself.",
+      "right": "Estas fotos serán compartidas con todos en el álbum, incluyendo a personas que no has añadido.",
+      "wrong": "Estas fotos serán compartidas con todos en el álbum."
+    },
+    {
+      "id": "roles-ownership-transfer",
+      "kind": "roles",
+      "source": "You transferred ownership of this folder to your colleague.",
+      "right": "Transferiste la propiedad de esta carpeta a tu colega.",
+      "wrong": "Su colega le transfirió la propiedad de esta carpeta."
+    },
+    {
+      "id": "roles-doctor-shared",
+      "kind": "roles",
+      "source": "Your doctor shared your test results with you.",
+      "right": "Su médico le compartió los resultados de su examen.",
+      "wrong": "Usted compartió los resultados de sus exámenes con su médico."
+    },
+    {
+      "id": "roles-landlord-request",
+      "kind": "roles",
+      "source": "Your landlord has requested the rent payment from you.",
+      "right": "Su propietario le ha pedido el pago del alquiler.",
+      "wrong": "Usted ha solicitado el pago del alquiler a su propietario."
+    },
+    {
+      "id": "roles-new-follower",
+      "kind": "roles",
+      "source": "A new person started following you. You can see who it is on your profile page.",
+      "right": "Una nueva persona empezó a seguirte. Puedes ver quién es en tu página de perfil.",
+      "wrong": "Empezaste a seguir a una nueva persona. Puedes ver quién es en tu página de perfil."
+    },
+    {
+      "id": "roles-driver-waiting",
+      "kind": "roles",
+      "source": "Your driver is waiting for you outside.",
+      "right": "Su conductor le está esperando afuera.",
+      "wrong": "Estás esperando a tu chofer afuera."
+    },
+    {
+      "id": "roles-contact-blocked",
+      "kind": "roles",
+      "source": "This contact has blocked you, so your messages will not be delivered.",
+      "right": "Este contacto le ha bloqueado, por lo que sus mensajes no serán entregados.",
+      "wrong": "Ha bloqueado este contacto, por lo que sus mensajes no serán entregados."
+    },
+    {
+      "id": "roles-admin-removed",
+      "kind": "roles",
+      "source": "The group admin removed you from the chat.",
+      "right": "El administrador del grupo te eliminó del chat.",
+      "wrong": "Usted eliminó el administrador del grupo del chat."
+    },
+    {
+      "id": "roles-merchant-owes",
+      "kind": "roles",
+      "source": "The merchant owes you a refund for this purchase.",
+      "right": "El comerciante le debe un reembolso por esta compra.",
+      "wrong": "Le debes al comerciante un reembolso por esta compra."
+    },
+    {
+      "id": "roles-review-request",
+      "kind": "roles",
+      "source": "Your teammate asked you to review the document. Open it to leave comments.",
+      "right": "Su compañero de equipo le pidió que revisara el documento. Ábrelo para dejar comentarios.",
+      "wrong": "Le pediste a tu compañero que revisara el documento. Ábrelo para dejar comentarios."
+    },
+    {
+      "id": "roles-buyer-question",
+      "kind": "roles",
+      "source": "The buyer sent you a question about the item.",
+      "right": "El comprador le envió una pregunta sobre el artículo.",
+      "wrong": "Le enviaste al comprador una pregunta sobre el artículo."
+    },
+    {
+      "id": "roles-caregiver-schedule",
+      "kind": "roles",
+      "source": "Your caregiver can now see your medication schedule and will get an alert if you miss a dose.",
+      "right": "Su cuidador puede ver ahora su programa de medicación y recibirá una alerta si olvida una dosis.",
+      "wrong": "Ahora puede ver el programa de medicación de su cuidador y obtendrá una alerta si olvidan una dosis."
+    },
+    {
+      "id": "roles-friend-paid-back",
+      "kind": "roles",
+      "source": "Your friend paid you back for the dinner. The money is now in your balance.",
+      "right": "Tu amigo te pagó la cena. El dinero está ahora en su balanza.",
+      "wrong": "Le devolviste la cena a tu amigo. El dinero está ahora en su balanza."
+    },
+    {
+      "id": "obj-delete-file-folder",
+      "kind": "object",
+      "source": "Are you sure you want to delete this file?",
+      "right": "¿Está seguro de que desea borrar este archivo?",
+      "wrong": "¿Estás seguro de que quieres borrar esta carpeta?"
+    },
+    {
+      "id": "obj-code-email-phone",
+      "kind": "object",
+      "source": "We sent a verification code to your email address. Enter it below to continue.",
+      "right": "Enviamos un código de verificación a su dirección de correo electrónico. Ingrese abajo para continuar.",
+      "wrong": "Enviamos un código de verificación a tu número de teléfono. Ingrese abajo para continuar."
+    },
+    {
+      "id": "obj-money-savings",
+      "kind": "object",
+      "source": "The money was moved to your savings account.",
+      "right": "El dinero fue trasladado a su cuenta de ahorros.",
+      "wrong": "El dinero fue trasladado a tu tarjeta de crédito."
+    },
+    {
+      "id": "obj-camera-microphone",
+      "kind": "object",
+      "source": "This app wants to use your camera. You can change this later in your privacy settings.",
+      "right": "Esta aplicación quiere usar tu cámara. Puede cambiar esto más tarde en sus ajustes de privacidad.",
+      "wrong": "Esta aplicación quiere usar tu micrófono. Puede cambiar esto más tarde en sus ajustes de privacidad."
+    },
+    {
+      "id": "obj-delivery-billing-address",
+      "kind": "object",
+      "source": "Your delivery address has been updated for all future orders.",
+      "right": "Su dirección de entrega ha sido actualizada para todos los pedidos futuros.",
+      "wrong": "Su dirección de facturación ha sido actualizada para todos los pedidos futuros."
+    },
+    {
+      "id": "obj-remove-photo-video",
+      "kind": "object",
+      "source": "Remove this photo from the album? It will stay in your library.",
+      "right": "¿Quitar esta foto del álbum? Se quedará en tu biblioteca.",
+      "wrong": "¿Quitar este video del álbum? Se quedará en tu biblioteca."
+    },
+    {
+      "id": "obj-password-username",
+      "kind": "object",
+      "source": "Your password was changed from a new device. If this was not you, contact support.",
+      "right": "Su contraseña fue cambiada de un nuevo dispositivo. Si no fuiste tú, contacta con el apoyo.",
+      "wrong": "Su nombre de usuario se cambió de un dispositivo nuevo. Si no fuiste tú, contacta con el apoyo."
+    },
+    {
+      "id": "obj-lost-card-phone",
+      "kind": "object",
+      "source": "To report a lost card, tap the button below and follow the steps.",
+      "right": "Para informar de una tarjeta perdida, pulse el botón de abajo y siga los pasos.",
+      "wrong": "Para informar de un teléfono perdido, pulse el botón de abajo y siga los pasos."
+    },
+    {
+      "id": "obj-muted-channel-person",
+      "kind": "object",
+      "source": "You muted this channel. You will not get notifications for new messages.",
+      "right": "Apagó este canal. No recibirá notificaciones de mensajes nuevos.",
+      "wrong": "Apagó a esta persona. No recibirá notificaciones de mensajes nuevos."
+    },
+    {
+      "id": "obj-prescription-test-kit",
+      "kind": "object",
+      "source": "Your prescription is ready to collect at the pharmacy.",
+      "right": "Su receta está lista para ser recogida en la farmacia.",
+      "wrong": "Su kit de pruebas está listo para recoger en la farmacia."
+    },
+    {
+      "id": "obj-event-series",
+      "kind": "object",
+      "source": "The organiser cancelled this event. It has been removed from your calendar.",
+      "right": "El organizador canceló este evento. Se ha eliminado de su calendario.",
+      "wrong": "El organizador canceló esta serie. Se ha eliminado de su calendario."
+    },
+    {
+      "id": "obj-invoice-label",
+      "kind": "object",
+      "source": "You can download the invoice for this order from your account page, along with any past invoices.",
+      "right": "Puede descargar la factura de este pedido desde su página de cuenta, junto con cualquier factura anterior.",
+      "wrong": "Puede descargar la etiqueta de envío de este pedido desde su página de cuenta, junto con cualquier factura anterior."
+    }
+  ]
+}
