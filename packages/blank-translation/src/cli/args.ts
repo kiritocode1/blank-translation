@@ -26,8 +26,9 @@ next.config or vite.config. A file that exists is never replaced.
 Options
   --locale <locale>   A language to translate into, such as pl or pt-BR. Repeat it for more.
   --source <locale>   The language your code is written in. Default: en
-  --model <name>      What translates: claude-code, codex, claude-api or gateway. Default: the first one that is
-                      signed in or has its key, in this order.
+  --model <name>      What translates: claude-code, codex, opencode, claude-api, gateway or local. Default: the
+                      first of claude-code, codex, claude-api and gateway that is signed in or has its key,
+                      or else local, which runs on this computer.
   --dry-run           Show what would change, and change nothing
 `,
   translate: `Usage: blank-translation translate [options]

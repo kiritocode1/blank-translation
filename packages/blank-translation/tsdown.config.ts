@@ -6,6 +6,7 @@ const config: UserConfig = defineConfig({
     'ai-sdk': 'src/ai-sdk.ts',
     claude: 'src/claude.ts',
     codex: 'src/codex.ts',
+    opencode: 'src/opencode.ts',
     local: 'src/local.ts',
     editor: 'src/editor/index.ts',
     react: 'src/react/client.ts',

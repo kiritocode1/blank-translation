@@ -7,6 +7,8 @@ export type Program = {
   /** Goes to the program's input, where no other user of the computer can read it. */
   readonly input?: string;
   readonly cwd: string;
+  /** Variables that the program gets besides the ones of this process. */
+  readonly env?: Readonly<Record<string, string>>;
   /** Variables of this process that the program must not get. */
   readonly without?: readonly string[];
   /** What to say when the program is not installed. */
@@ -23,7 +25,7 @@ export type Ended = {
 /** Runs a program of this computer to its end. Rejects when it cannot start, and when `signal` stops it. */
 export function runProgram(program: Program): Promise<Ended> {
   const { command, args, input = '', cwd, without = [], missing, signal } = program;
-  const env = { ...process.env };
+  const env = { ...process.env, ...program.env };
   for (const name of without) delete env[name];
   return new Promise((resolve, reject) => {
     const child = spawn(command, [...args], {

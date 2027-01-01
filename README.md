@@ -30,7 +30,7 @@ import { Plural, T } from 'blank-translation/react';
 In Polish the link moves to the front of the sentence and the word changes with the number. It stays the same link, with the same click behaviour. You do not wrap variables or number your tags. The bundler plugin reads them from your code.
 
 - **Works in server and client components**, with Next.js (Turbopack and webpack) and Vite.
-- **Any model.** Use [Claude Code](#translate-with-claude) or [Codex](#translate-with-codex) without a key, the [AI SDK](https://ai-sdk.dev) or [your own function](#use-any-model).
+- **Any model.** Use a [small model on your own computer](#translate-on-your-own-computer) without an account, [Claude Code](#translate-with-claude), [Codex](#translate-with-codex) or [OpenCode](#translate-with-opencode) without a key, the [AI SDK](https://ai-sdk.dev) or [your own function](#use-any-model).
 - **Every answer is checked** for lost links, variables and plural forms [before it is saved](#what-happens-to-a-translation).
 - **Small pages.** In Next.js, a page contains [only its own messages](#page-size-in-nextjs).
 - **No request at run time.** The translations are part of your build, so showing a page calls no model and no database.
@@ -45,7 +45,7 @@ npm install blank-translation
 npx blank-translation init --locale pl --locale ja
 ```
 
-If you have [Claude Code](https://code.claude.com/docs/en/setup) or [Codex](https://developers.openai.com/codex/cli) and are signed in, `init` finds it and you need no API key. Otherwise it uses your `ANTHROPIC_API_KEY`, or the [AI Gateway](https://vercel.com/docs/ai-gateway). To choose yourself, add `--model claude-code`, `codex`, `claude-api` or `gateway`.
+If you have [Claude Code](https://code.claude.com/docs/en/setup) or [Codex](https://developers.openai.com/codex/cli) and are signed in, `init` finds it and you need no API key. Otherwise it uses your `ANTHROPIC_API_KEY` or `AI_GATEWAY_API_KEY`. With none of these, a small model translates on your computer, and you need no account at all. To choose yourself, add `--model claude-code`, `codex`, `opencode`, `claude-api`, `gateway` or `local`.
 
 `init` does steps 1 and 3 for a Next.js or Vite app. It writes the setup files, adds the plugin to your config and prints what is left, such as the provider in your layout. It never replaces a file that exists, and `--dry-run` shows what it would change. To do the same by hand:
 
@@ -69,6 +69,7 @@ Any other model works too:
 | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `claudeCode()`, `claudeCode('sonnet')`                     | [Claude Code](#translate-with-claude), signed in                                             |
 | `codex()`, `codex('sol')`                                  | [Codex](#translate-with-codex), signed in                                                    |
+| `opencode()`, `opencode('provider/model')`                 | [OpenCode](#translate-with-opencode), with a provider                                        |
 | `claudeApi()`, `claudeApi('sonnet')`                       | `ANTHROPIC_API_KEY` and `npm install -D @anthropic-ai/sdk`                                   |
 | `aiSdk('provider/model')`, from `blank-translation/ai-sdk` | `AI_GATEWAY_API_KEY` and `npm install ai`, or a provider of the [AI SDK](https://ai-sdk.dev) |
 | `localModel()`, from `blank-translation/local`             | Nothing but [your computer](#translate-on-your-own-computer)                                 |
@@ -254,21 +255,25 @@ Keep the language in the URL if you can. When `translation.request.ts` reads a c
 
 ## Translate on your own computer
 
-`localModel()` translates on your computer, with no API key and no cost. Put a hosted model after it, and each text goes to the first model that can do it well:
+`localModel()` translates on your computer, with no API key, no cost and no other package. Put a hosted model after it, and each text goes to the first model that can do it well:
 
 ```ts
 import { blankTranslation } from 'blank-translation';
-import { aiSdk } from 'blank-translation/ai-sdk';
+import { claudeCode } from 'blank-translation/claude';
 import { localModel } from 'blank-translation/local';
 
 export const bt = blankTranslation({
   sourceLocale: 'en',
   locales: ['en', 'pl', 'ja'],
-  model: [localModel(), aiSdk('anthropic/claude-haiku-5-5')],
+  model: [localModel(), claudeCode()],
 });
 ```
 
-It needs one more package, about 485 MB with what it depends on: `npm install -D @huggingface/transformers`. The first run downloads the model to your cache folder, about 900 MB, once.
+It runs the models that Firefox translates web pages with. The first run downloads one model per language to your cache folder, 20 to 60 MB, once. They are licensed MPL 2.0, so you can use the translations in a commercial app. There are models from English to 58 languages, and from most of them to English.
+
+On an Apple M2, 2,000 short texts took 38 seconds on one core, with 330 MB of memory. In [our benchmark](benchmarks/results/README.md) of ten languages, 3.4% of the accepted texts failed a check, such as a product name that was translated. For NLLB it was 16%.
+
+The models come from [our copy](https://github.com/kiritocode1/blank-translation-models) of Mozilla's files, and each file is checked against a checksum in this package. If your network blocks GitHub, serve the files of a release yourself and pass the address: `localModel({ host: 'https://models.example.com' })`.
 
 A translation model knows sentences, not the message format. So each message is split into plain sentences, one for each plural form and select case, with a number in place of each variable. The answers are put back together and go through the same checks as any other answer.
 
@@ -278,7 +283,7 @@ The local model leaves these texts to the next model in the list:
 - A label of one or two words, such as "Receive", whose meaning depends on its context.
 - An answer that the checks rejected.
 
-Without a model after it, the local model also translates the short labels, but they wait for review: in tests, NLLB turned "Search messages" into "search shipments" in Polish. The other texts fail with their reason.
+Without a model after it, the local model also translates the short labels, but they wait for review: in tests, one model turned "Search messages" into "search shipments" in Polish. The other texts fail with their reason.
 
 ### In the build
 
@@ -293,7 +298,12 @@ withBlankTranslation(config, { translate: false }); // next.config.ts
 
 In CI, cache the model folder between builds, or each build downloads the model again. It is `~/.cache/blank-translation/models` on Linux, `~/Library/Caches/blank-translation/models` on macOS, and in `%LOCALAPPDATA%` on Windows. Set `cacheDir` in `localModel()` to choose another one.
 
-The default model is NLLB-200, which covers 200 languages. **Its licence, CC-BY-NC 4.0, does not allow commercial use**, and the command says so each time it runs. For a commercial app, use `localModel({ engine: 'opus-mt' })`. Opus-MT is licensed CC-BY 4.0 and is about 100 MB per language pair, but it covers fewer languages, so check that yours have a model. It has no Korean or Polish model from English, and its Japanese models were trained on the Bible, so the library refuses Opus-MT for Japanese.
+### Other local models
+
+For a language that Firefox has no model for, or to translate between two languages without English, there are two older engines. Both need one more package, about 485 MB with what it depends on: `npm install -D @huggingface/transformers`.
+
+- `localModel({ engine: 'nllb' })` covers 200 languages with one model of about 900 MB. It needs about 100 times as much computing time as the default. **Its licence, CC-BY-NC 4.0, does not allow commercial use**, and the command says so each time it runs.
+- `localModel({ engine: 'opus-mt' })` is licensed CC-BY 4.0 and is about 100 MB per language pair. It has no Korean or Polish model from English, and its Japanese models were trained on the Bible, so the library refuses it for Japanese.
 
 ## Edit translations in your app
 
@@ -366,6 +376,19 @@ model: codex('sol', { effort: 'high' }), // thinks longer before it answers
 ```
 
 It runs `codex` on your computer, and the use counts toward your own ChatGPT plan, which also decides which models you can use. For this, Codex cannot run commands, read your files or use the network, and your `config.toml`, MCP servers and plugins are left out. Codex always loads your personal `AGENTS.md`. It is told not to apply it, but a long file still uses more of your plan.
+
+## Translate with OpenCode
+
+With [OpenCode](https://opencode.ai/docs) installed and a provider connected, you need no API key in your app:
+
+```ts
+import { opencode } from 'blank-translation/opencode';
+
+model: opencode(), // the model that OpenCode uses by itself
+model: opencode('anthropic/claude-haiku-5-5'), // or any model that `opencode models` lists
+```
+
+It runs `opencode` on your computer. For this, OpenCode gets no tools, and your `AGENTS.md`, commands and skills are left out. Your `opencode.json` still counts, because it can define the provider.
 
 ## Use any model
 

@@ -12,6 +12,7 @@ const APP_ENTRIES = [
   'ai-sdk',
   'claude',
   'codex',
+  'opencode',
   'local',
   'editor',
   'react',
