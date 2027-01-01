@@ -5,7 +5,7 @@ import { showDraft } from 'blank-translation/react/marker';
 import type { ReactNode } from 'react';
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { Case, Issue, State, TextEntry } from '../data';
-import { ISSUES, request } from '../data';
+import { ISSUES, request, shareSaved } from '../data';
 import type { Tab } from '../utils/model';
 import { isApple } from '../utils/shortcut';
 import { InfoIcon, WarnIcon } from './icons';
@@ -24,7 +24,7 @@ interface TextPageProps {
   focusField: boolean;
 }
 
-type SaveAnswer = { issues: Array<Issue>; state: string };
+type SaveAnswer = { target: string; issues: Array<Issue>; state: string };
 
 export function TextPage({
   entry,
@@ -134,6 +134,13 @@ export function TextPage({
 
       return;
     }
+
+    // A text that waits for review shows its source, as it will after a reload.
+    shareSaved({
+      locale,
+      text: text.id,
+      message: approve ? answer.data.target : text.source,
+    });
 
     setStatus(approve ? 'Approved.' : 'Saved for later.');
     onSaved(approve);

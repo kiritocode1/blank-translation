@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import type { Logger, Plugin } from 'vite';
 import { type BuildTranslation, translateInBuild } from './build.ts';
@@ -26,6 +27,8 @@ export function blankTranslation({
   let root = process.cwd();
   let building = false;
   let logger: Logger | undefined;
+  /** What the editor last wrote to each locale file. Resolves when its save is answered. */
+  const editorSaves = new Map<string, Promise<string | null>>();
   return {
     name: 'blank-translation',
     enforce: 'pre',
@@ -45,6 +48,17 @@ export function blankTranslation({
           response.end(JSON.stringify({ message: 'Only this computer can use the editor.' }));
           return;
         }
+        const { pathname, searchParams } = new URL(request.url, 'http://localhost');
+        if (pathname === `${EDITOR_PATH}/api/save`) {
+          const file = normalizePath(
+            resolve(root, directory, `${searchParams.get('locale')}.json`),
+          );
+          const answered = new Promise((done) => response.once('close', done));
+          editorSaves.set(
+            file,
+            answered.then(() => readFile(file, 'utf8').catch(() => null)),
+          );
+        }
         target.then((to) => (to ? forward(to, request, response) : next()));
       });
     },
@@ -52,6 +66,17 @@ export function blankTranslation({
       root = config.root;
       building = config.command === 'build';
       logger = config.logger;
+    },
+    // A changed locale file reloads the page, because nothing in the app accepts the change. After a save in
+    // the editor that would lose the language and the state of the app, and the page already shows the saved
+    // words. A server that renders the app still gets the new file.
+    async hotUpdate({ file, read }) {
+      const save = this.environment.name === 'client' ? editorSaves.get(file) : undefined;
+      if (!save) return undefined;
+      if ((await save) === (await read())) return [];
+      // Someone else changed the file since.
+      editorSaves.delete(file);
+      return undefined;
     },
     // Before any file is read, so the bundle gets the new translations.
     async buildStart() {

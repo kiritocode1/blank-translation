@@ -12,25 +12,48 @@ export type Scan = {
   readonly warnings: readonly string[];
 };
 
-/** Finds every message in the source files below `root` and in the extra folders. */
-export async function scan(root: string, include: readonly string[] = []): Promise<Scan> {
+type SourceFile = { readonly path: string; readonly version: string };
+/** What each file held when it was last read. A file with another `version` is read again. */
+export type KnownFiles = Map<
+  string,
+  { readonly version: string; readonly found: ReturnType<typeof transform> }
+>;
+
+/**
+ * Finds every message in the source files below `root` and in the extra folders. With `known`, it reads only
+ * the files that changed since the last call with the same map and root.
+ */
+export async function scan(
+  root: string,
+  include: readonly string[] = [],
+  known: KnownFiles = new Map(),
+): Promise<Scan> {
   const messages = new Map<string, FoundMessage & { places: string[] }>();
   const warnings: string[] = [];
   const seen = new Set<string>();
-  const files: string[] = [];
+  const files: SourceFile[] = [];
   for (const folder of [root, ...include.map((path) => resolve(root, path))]) {
     files.push(...(await sourceFiles(folder, OUTPUT, seen)));
   }
-  for (const path of files) {
-    const code = await readFile(path, 'utf8');
-    if (!mayHaveMessages(code)) continue;
-    const result = transform(code, normalizePath(relative(root, path)));
+  const present = new Set(files.map(({ path }) => path));
+  for (const path of known.keys()) if (!present.has(path)) known.delete(path);
+  for (const { path, version } of files) {
+    let file = known.get(path);
+    if (file?.version !== version) {
+      const code = await readFile(path, 'utf8');
+      const found = mayHaveMessages(code)
+        ? transform(code, normalizePath(relative(root, path)))
+        : null;
+      file = { version, found };
+      known.set(path, file);
+    }
+    const result = file.found;
     if (!result) continue;
     warnings.push(...result.warnings);
     for (const message of result.messages) {
       const place = `${message.file}:${message.line}`;
-      const known = messages.get(message.id);
-      if (known) known.places.push(place);
+      const same = messages.get(message.id);
+      if (same) same.places.push(place);
       else messages.set(message.id, { ...message, places: [place] });
     }
   }
@@ -42,11 +65,11 @@ async function sourceFiles(
   directory: string,
   skipped: ReadonlySet<string>,
   seen: Set<string>,
-): Promise<string[]> {
+): Promise<SourceFile[]> {
   const real = await realpath(directory);
   if (seen.has(real)) return [];
   seen.add(real);
-  const files: string[] = [];
+  const files: SourceFile[] = [];
   const names = await readdir(directory);
   for (const name of names.sort()) {
     if (name.startsWith('.') || name === 'node_modules' || skipped.has(name)) continue;
@@ -54,7 +77,10 @@ async function sourceFiles(
     // Follows links. A broken link has no source code.
     const info = await stat(path).catch(() => null);
     if (info?.isDirectory()) files.push(...(await sourceFiles(path, new Set(), seen)));
-    else if (info?.isFile() && isSource(name)) files.push(path);
+    else if (info?.isFile() && isSource(name)) {
+      // The change time moves with every write, also when a tool puts the old modification time back.
+      files.push({ path, version: `${info.size} ${info.mtimeMs} ${info.ctimeMs}` });
+    }
   }
   return files;
 }

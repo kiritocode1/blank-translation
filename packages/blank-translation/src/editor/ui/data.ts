@@ -1,3 +1,4 @@
+import { showSaved } from 'blank-translation/react/marker';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { EDITOR_PATH } from '../../editor-path.ts';
 import { markersOn } from './utils/owner';
@@ -106,6 +107,47 @@ function editorBase(): string {
   } catch {
     return EDITOR_PATH;
   }
+}
+
+/** In Next.js the page gets a changed translation by itself. In Vite it keeps the words it loaded. */
+const keepsLoadedWords = (): boolean => editorBase() === EDITOR_PATH;
+
+type SavedWords = { locale: string; text: string; message: string };
+
+// The other tabs of the app in this browser. One channel for the page, because a channel does not hear itself.
+let tabs: BroadcastChannel | undefined;
+const otherTabs = (): BroadcastChannel => {
+  tabs ??= new BroadcastChannel('blank-translation-editor');
+
+  return tabs;
+};
+
+/** Shows the words of a save on this page and in the other tabs, where the page does not load them itself. */
+export function shareSaved(words: SavedWords): void {
+  if (!keepsLoadedWords()) {
+    return;
+  }
+
+  showSaved(words, words.message);
+  otherTabs().postMessage(words);
+}
+
+/** Shows what another tab saved, and loads the texts again. */
+export function useSavesElsewhere(reload: () => Promise<void>): void {
+  useEffect(() => {
+    if (!keepsLoadedWords()) {
+      return;
+    }
+
+    const channel = otherTabs();
+    const onMessage = ({ data }: MessageEvent<SavedWords>): void => {
+      showSaved(data, data.message);
+      void reload();
+    };
+    channel.addEventListener('message', onMessage);
+
+    return () => channel.removeEventListener('message', onMessage);
+  }, [reload]);
 }
 
 export interface Answer<T> {
