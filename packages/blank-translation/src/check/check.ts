@@ -224,6 +224,8 @@ function checkValues(source: string, target: string, where: string, report: Repo
   for (const address of from.match(EMAIL) ?? []) {
     if (!addresses.has(address.toLowerCase())) report('reject', 'value-lost', address + where);
   }
+  const needed = exactNumbers(from);
+  if (!needed.length) return;
   // A translation can put two numbers side by side, as in "48213 03/04/2026". Read apart, they are
   // still the numbers of the source. "1.234" in the source can be 1234 or 1.234, so a decimal with
   // three digits after the point, such as Arabic "١٫٢٣٤", also counts as 1234.
@@ -233,7 +235,7 @@ function checkValues(source: string, target: string, where: string, report: Repo
   // an IBAN with a group repeated or dropped is still caught.
   const grouped = groupedNumbers(from);
   const alone = singleGroups(to);
-  for (const number of exactNumbers(from)) {
+  for (const number of needed) {
     if (numbers.has(number)) continue;
     if (grouped.get(number)?.every((group) => alone.has(group))) continue;
     report('reject', 'value-lost', number + where);
@@ -288,8 +290,16 @@ function readDates(text: string, order: DateOrder) {
   return dates;
 }
 
+const dateOrders = new Map<string, DateOrder | undefined>();
+
 /** The order of day, month and year in the locale's short date, such as "dmy" for German. */
 function dateOrder(locale: string): DateOrder | undefined {
+  // A date formatter takes longer to make than all the other checks of a text together.
+  if (!dateOrders.has(locale)) dateOrders.set(locale, readDateOrder(locale));
+  return dateOrders.get(locale);
+}
+
+function readDateOrder(locale: string): DateOrder | undefined {
   try {
     const parts = new Intl.DateTimeFormat(locale, { dateStyle: 'short' })
       .formatToParts(0)
@@ -319,6 +329,7 @@ const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
  */
 function exactNumbers(text: string, spaces = true, both = false): string[] {
   const raw = toAscii(text);
+  if (!/\d/.test(raw)) return [];
   const ascii = withoutSeparators(raw);
   const joined = spaces
     ? ascii.replace(SPACED, (run) =>
