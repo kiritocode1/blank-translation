@@ -46,6 +46,26 @@ describe('translate', () => {
     expect(calls).toBeLessThanOrEqual(2);
   });
 
+  test('with two hosted models, a rejected key of the second one is said at once, and of the first one is not', async () => {
+    const rejected: Model = async () => {
+      throw Object.assign(new Error('Unauthenticated'), { name: 'GatewayAuthenticationError' });
+    };
+    const empty: Model = async () => ({});
+    const early = 'A model stopped, and the ones before it go on: Unauthenticated';
+    const both = (models: Model[]) =>
+      translateCommand({
+        root,
+        log: (line) => log.push(line),
+        config: blankTranslation({ sourceLocale: 'en', locales: ['en', 'de'], model: models }),
+        client: { retries: 0, timeout: '5 seconds' },
+      });
+    await expect(both([empty, rejected])).rejects.toThrow('Unauthenticated');
+    expect(log).toContain(early);
+    log = [];
+    await expect(both([rejected, empty])).rejects.toThrow('Unauthenticated');
+    expect(log).not.toContain(early);
+  });
+
   test('a reason that is the same for many texts is printed once per language', async () => {
     const model: Model = async () => {
       throw new Error('socket hang up');
