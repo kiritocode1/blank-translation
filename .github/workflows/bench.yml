@@ -8,8 +8,8 @@ on:
       engine:
         description: Engine
         type: choice
-        options: [both, nllb, opus-mt]
-        default: both
+        options: [all, firefox, nllb, opus-mt]
+        default: all
       lang:
         description: Languages, separated by spaces. Empty for all ten.
         type: string
@@ -50,9 +50,9 @@ jobs:
           SAMPLE: ${{ inputs.sample }}
         # The committed results come from another machine. A run of a few languages would report them too.
         run: |
-          rm -rf benchmarks/results/nllb benchmarks/results/opus-mt benchmarks/results/machine.json
+          rm -rf benchmarks/results/firefox benchmarks/results/nllb benchmarks/results/opus-mt benchmarks/results/machine.json
           args=(--sample "$SAMPLE" --machine-name "GitHub Actions ubuntu-latest")
-          if [ "$ENGINE" != both ]; then args+=(--engine "$ENGINE"); fi
+          if [ "$ENGINE" != all ]; then args+=(--engine "$ENGINE"); fi
           for lang in $LANGS; do args+=(--lang "$lang"); done
           pnpm bench "${args[@]}"
       # Scores and the suites' own translations only. The reference sentences stay in the cache.
