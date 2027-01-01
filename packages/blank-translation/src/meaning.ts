@@ -127,11 +127,12 @@ export function plainText(message: string): string | undefined {
  * only the encoder, so its last layer comes from the original model and runs here.
  */
 export async function labse(cacheDir: string, notice?: (message: string) => void): Promise<Embed> {
-  const { env, pipeline } = await importTransformers();
-  env.cacheDir = cacheDir;
+  const { pipeline } = await importTransformers();
   const cached = existsSync(join(cacheDir, EMBEDDER));
   let told = false;
   const extract = await pipeline('feature-extraction', EMBEDDER, {
+    // Per load, not the global env.cacheDir, which a local model loading at the same time also sets.
+    cache_dir: cacheDir,
     dtype: 'q8',
     device: 'cpu',
     progress_callback: (event: { status?: string }) => {
