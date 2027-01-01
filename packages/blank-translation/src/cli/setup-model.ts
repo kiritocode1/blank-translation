@@ -1,0 +1,103 @@
+import { execFile } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { Effect, Option } from 'effect';
+
+/** The models that `init` can write into a setup file. */
+export const SETUP_MODELS = ['claude-code', 'claude-api', 'gateway'] as const;
+export type SetupModel = (typeof SETUP_MODELS)[number];
+
+/** What a setup file with this model says, and what it needs besides this package. */
+export type ModelSetup = {
+  readonly import: string;
+  readonly comment: string;
+  readonly call: string;
+  readonly packages: readonly string[];
+  /** What is left to do, unless `init` found that it is done. */
+  readonly step: string;
+};
+
+export const MODEL_SETUPS: Readonly<Record<SetupModel, ModelSetup>> = {
+  'claude-code': {
+    import: "import { claudeCode } from 'blank-translation/claude';",
+    comment:
+      "The Claude Code on this computer, with Claude Haiku. For a better model: claudeCode('sonnet').",
+    call: 'claudeCode()',
+    packages: [],
+    step: 'Install Claude Code and sign in with: claude auth login',
+  },
+  'claude-api': {
+    import: "import { claudeApi } from 'blank-translation/claude';",
+    comment:
+      "Claude Haiku, with the ANTHROPIC_API_KEY in .env.local. For a better model: claudeApi('sonnet').",
+    call: 'claudeApi()',
+    packages: ['@anthropic-ai/sdk'],
+    step: 'Put ANTHROPIC_API_KEY in .env.local.',
+  },
+  gateway: {
+    import: "import { aiSdk } from 'blank-translation/ai-sdk';",
+    comment: 'Any AI SDK model. Through the AI Gateway, it needs AI_GATEWAY_API_KEY in .env.local.',
+    call: "aiSdk('anthropic/claude-haiku-5-5')",
+    packages: ['ai'],
+    step: 'Put AI_GATEWAY_API_KEY in .env.local, or choose another model in translation.ts.',
+  },
+};
+
+/** The model for a new setup file, whether it can work right away, and the sentence that says why. */
+export type ModelChoice = {
+  readonly model: SetupModel;
+  readonly ready: boolean;
+  readonly reason?: string;
+};
+
+/**
+ * Takes the model that `--model` names, or else what this computer already has, so that a first translation
+ * needs as little setup as possible. It asks Claude Code only whether it is signed in, which sends nothing.
+ */
+export const chooseModel = Effect.fn('chooseModel')(function* (root: string, named?: SetupModel) {
+  const [signedIn, keys] = yield* Effect.all(
+    [named && named !== 'claude-code' ? Effect.succeed(false) : claudeCodeSignedIn, keysOf(root)],
+    { concurrency: 'unbounded' },
+  );
+  const ready: Record<SetupModel, boolean> = {
+    'claude-code': signedIn,
+    'claude-api': keys.includes('ANTHROPIC_API_KEY'),
+    gateway: keys.includes('AI_GATEWAY_API_KEY'),
+  };
+  if (named) return { model: named, ready: ready[named] } satisfies ModelChoice;
+  if (ready['claude-code']) {
+    return choice(
+      'claude-code',
+      'Found Claude Code, signed in. translation.ts uses it, so you need no API key.',
+    );
+  }
+  if (ready['claude-api']) {
+    return choice('claude-api', 'Found ANTHROPIC_API_KEY, so translation.ts uses the Claude API.');
+  }
+  return { model: 'gateway', ready: ready.gateway } satisfies ModelChoice;
+});
+
+const choice = (model: SetupModel, reason: string): ModelChoice => ({ model, ready: true, reason });
+
+/** `claude auth status` ends with 0 when a person is signed in. Not installed counts as not signed in. */
+const claudeCodeSignedIn = Effect.callback<boolean>((resume) => {
+  const child = execFile('claude', ['auth', 'status'], { windowsHide: true }, (error) =>
+    resume(Effect.succeed(error === null)),
+  );
+  return Effect.sync(() => void child.kill());
+}).pipe(Effect.timeoutOption('5 seconds'), Effect.map(Option.getOrElse(() => false)));
+
+/** The names of the keys with a value, in the environment or in the files that `translate` loads. */
+const keysOf = (root: string) =>
+  Effect.promise(async () => {
+    const files = await Promise.all(
+      ['.env.local', '.env'].map((name) => readFile(join(root, name), 'utf8').catch(() => '')),
+    );
+    return ['ANTHROPIC_API_KEY', 'AI_GATEWAY_API_KEY'].filter(
+      (name) =>
+        process.env[name] ||
+        files.some((text) =>
+          new RegExp(`^\\s*(?:export\\s+)?${name}\\s*=\\s*[^\\s#]`, 'm').test(text),
+        ),
+    );
+  });

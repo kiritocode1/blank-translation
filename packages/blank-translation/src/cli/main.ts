@@ -10,16 +10,26 @@ import { init } from './init.ts';
 import { review } from './review.ts';
 import { runCommand } from './run.ts';
 import { diskLayer, SetupLoader } from './services.ts';
+import { SETUP_MODELS } from './setup-model.ts';
 
 /** The command as one Effect program, with the setup loaded first for every command except init. */
 function program(command: Command, values: Values) {
   const root = process.cwd();
   const dryRun = values['dry-run'] === true;
   if (command === 'init') {
+    const model = SETUP_MODELS.find((name) => name === values.model);
+    if (values.model !== undefined && !model) {
+      return Effect.fail(
+        new SetupProblem({
+          message: `--model must be one of ${SETUP_MODELS.join(', ')}, not "${values.model}"`,
+        }),
+      );
+    }
     return init({
       root,
       sourceLocale: values.source ?? 'en',
       locales: values.locale ?? [],
+      ...(model ? { model } : {}),
       dryRun,
     });
   }

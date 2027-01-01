@@ -9,6 +9,13 @@ import { blankTranslation } from '../config.ts';
 import { type Log, prepareLocales, runWithLog } from './commands.ts';
 import { SetupProblem } from './errors.ts';
 import { LocaleFiles, Lock, Output } from './services.ts';
+import {
+  chooseModel,
+  MODEL_SETUPS,
+  type ModelChoice,
+  type ModelSetup,
+  type SetupModel,
+} from './setup-model.ts';
 
 export type InitInput = {
   readonly root: string;
@@ -16,6 +23,8 @@ export type InitInput = {
   readonly sourceLocale: string;
   /** The languages to translate into. */
   readonly locales: readonly string[];
+  /** The model of a new setup file. Default: what this computer already has. */
+  readonly model?: SetupModel;
   readonly dryRun?: boolean;
 };
 export type InitOptions = InitInput & { readonly log: Log };
@@ -26,6 +35,11 @@ type FileChange = { readonly path: string; readonly after: string | null; readon
 
 const CONFIG_ENDS = ['ts', 'mts', 'js', 'mjs'];
 
+const findSetupFile = (root: string): string | undefined =>
+  CONFIG_ENDS.flatMap((end) => [`translation.${end}`, `src/translation.${end}`]).find((name) =>
+    existsSync(join(root, name)),
+  );
+
 /**
  * Sets up a Next.js or Vite app: the setup file, the locale files, the request file and the bundler plugin.
  * Never replaces a file that exists. What it cannot change safely, it prints as a next step.
@@ -34,8 +48,10 @@ export const init = Effect.fn('init')(function* (input: InitInput) {
   const { root, dryRun } = input;
   const out = yield* Output;
   const files = yield* LocaleFiles;
+  // A setup file that exists already has its model.
+  const choice = findSetupFile(root) ? undefined : yield* chooseModel(root, input.model);
   const { config, changes, steps, keptSetup } = yield* Effect.tryPromise({
-    try: () => planInit(input),
+    try: () => planInit(input, choice),
     catch: (error) => new SetupProblem({ message: (error as Error).message }),
   });
 
@@ -47,7 +63,7 @@ export const init = Effect.fn('init')(function* (input: InitInput) {
   ];
   const verb = (created: boolean) =>
     dryRun ? (created ? 'would create' : 'would update') : created ? 'created' : 'updated';
-  const report: string[] = [];
+  const report: string[] = choice?.reason ? [`  ${choice.reason}`] : [];
   for (const change of changes) {
     const exists = existsSync(join(root, change.path));
     if (change.after === null)
@@ -85,7 +101,10 @@ export const initCommand = (options: InitOptions): Promise<boolean> =>
   runWithLog(init(options), options.log);
 
 /** Reads the app and decides every file change and next step, without writing anything. */
-async function planInit({ root, sourceLocale, ...options }: InitInput) {
+async function planInit(
+  { root, sourceLocale, ...options }: InitInput,
+  choice: ModelChoice | undefined,
+) {
   if (options.locales.length === 0) {
     throw new Error(
       'Name the languages to translate into, such as: npx blank-translation init --locale pl --locale ja',
@@ -104,14 +123,12 @@ async function planInit({ root, sourceLocale, ...options }: InitInput) {
 
   const changes: FileChange[] = [];
   const steps: string[] = [];
-  const setupFile = CONFIG_ENDS.flatMap((end) => [
-    `translation.${end}`,
-    `src/translation.${end}`,
-  ]).find((name) => existsSync(join(root, name)));
+  const setupFile = findSetupFile(root);
+  const model = choice && MODEL_SETUPS[choice.model];
   changes.push(
-    setupFile
-      ? { path: setupFile, after: null }
-      : { path: 'translation.ts', after: setupSource(sourceLocale, locales) },
+    setupFile || !model
+      ? { path: setupFile ?? 'translation.ts', after: null }
+      : { path: 'translation.ts', after: setupSource(sourceLocale, locales, model) },
   );
   if (setupFile) {
     // The setup file decides the languages. Locale files written from --locale would disagree with it.
@@ -187,11 +204,13 @@ async function planInit({ root, sourceLocale, ...options }: InitInput) {
   }
 
   const installer = packageManager(root);
-  const missing = ['blank-translation', 'ai'].filter((name) => !dependsOn(manifest, name));
+  const missing = ['blank-translation', ...(model?.packages ?? [])].filter(
+    (name) => !dependsOn(manifest, name),
+  );
   if (missing.length)
     steps.unshift(`Install ${missing.join(' and ')}: ${installer} ${missing.join(' ')}`);
   steps.push(
-    'Put AI_GATEWAY_API_KEY in .env.local, or choose another model in translation.ts.',
+    ...(model && !choice.ready ? [model.step] : []),
     'Wrap text in <T> from blank-translation/react, then run: npx blank-translation translate',
   );
   return { config, changes, steps, keptSetup: setupFile !== undefined };
@@ -435,15 +454,15 @@ function parseModule(code: string, file: string): t.Program | null {
   }
 }
 
-function setupSource(sourceLocale: string, locales: readonly string[]): string {
+function setupSource(sourceLocale: string, locales: readonly string[], model: ModelSetup): string {
   return `import { blankTranslation } from 'blank-translation';
-import { aiSdk } from 'blank-translation/ai-sdk';
+${model.import}
 
 export const bt = blankTranslation({
   sourceLocale: '${sourceLocale}',
   locales: [${locales.map((locale) => `'${locale}'`).join(', ')}],
-  // Any AI SDK model. Through the AI Gateway, it needs AI_GATEWAY_API_KEY in .env.local.
-  model: aiSdk('anthropic/claude-haiku-5-5'),
+  // ${model.comment}
+  model: ${model.call},
   // Style rules for the model, such as: 'Speak to the reader informally.'
   // instructions: '',
 });

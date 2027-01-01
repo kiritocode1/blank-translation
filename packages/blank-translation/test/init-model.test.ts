@@ -1,0 +1,90 @@
+import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { initCommand } from '../src/cli/init.ts';
+import type { SetupModel } from '../src/cli/setup-model.ts';
+
+let root = '';
+let log: string[] = [];
+beforeEach(async () => {
+  root = await mkdtemp(join(tmpdir(), 'bt-init-model-'));
+  log = [];
+  await writeFile(
+    join(root, 'package.json'),
+    JSON.stringify({ dependencies: { vite: '8.4.6', 'blank-translation': '0.5.0' } }),
+  );
+  await mkdir(join(root, 'bin'));
+  // Only the stand-in below, never the Claude Code or the keys of this computer.
+  vi.stubEnv('PATH', join(root, 'bin'));
+  vi.stubEnv('ANTHROPIC_API_KEY', undefined);
+  vi.stubEnv('AI_GATEWAY_API_KEY', undefined);
+});
+afterEach(async () => {
+  vi.unstubAllEnvs();
+  await rm(root, { recursive: true, force: true });
+});
+
+const claude = async (exitCode: number) => {
+  const path = join(root, 'bin/claude');
+  await writeFile(path, `#!/bin/sh\n[ "$1 $2" = "auth status" ] && exit ${exitCode}\nexit 9\n`);
+  await chmod(path, 0o755);
+};
+const init = async (model?: SetupModel) => {
+  await initCommand({
+    root,
+    log: (line) => log.push(line),
+    sourceLocale: 'en',
+    locales: ['pl'],
+    ...(model ? { model } : {}),
+  });
+  return { setup: await readFile(join(root, 'translation.ts'), 'utf8'), said: log.join('\n') };
+};
+
+describe.skipIf(process.platform === 'win32')('the model that init chooses', () => {
+  test('Claude Code when it is signed in, with nothing to install and no key to find', async () => {
+    await claude(0);
+    await writeFile(join(root, '.env.local'), 'ANTHROPIC_API_KEY=sk-test\n');
+    const { setup, said } = await init();
+    expect(setup).toContain("import { claudeCode } from 'blank-translation/claude';");
+    expect(setup).toContain('model: claudeCode(),');
+    expect(said).toContain('Found Claude Code, signed in');
+    expect(said).not.toContain('_API_KEY');
+    expect(said).not.toContain('Install');
+  });
+
+  test('the Claude API when Claude Code is signed out and there is a key', async () => {
+    await claude(1);
+    await writeFile(join(root, '.env.local'), 'OTHER=1\nANTHROPIC_API_KEY="sk-test"\n');
+    const { setup, said } = await init();
+    expect(setup).toContain('model: claudeApi(),');
+    expect(said).toContain('Found ANTHROPIC_API_KEY');
+    expect(said).toContain('npm install @anthropic-ai/sdk');
+    expect(said).not.toContain('sk-test');
+    expect(said).not.toContain('Put ANTHROPIC_API_KEY');
+  });
+
+  test('the AI Gateway without either, and an empty key is no key', async () => {
+    await writeFile(join(root, '.env.local'), 'ANTHROPIC_API_KEY=\n# ANTHROPIC_API_KEY=old\n');
+    const { setup, said } = await init();
+    expect(setup).toContain("model: aiSdk('anthropic/claude-haiku-5-5'),");
+    expect(said).toContain('npm install ai');
+    expect(said).toContain('Put AI_GATEWAY_API_KEY in .env.local');
+  });
+
+  test('a named model wins, and says what it still needs', async () => {
+    await claude(1);
+    const { setup, said } = await init('claude-code');
+    expect(setup).toContain('model: claudeCode(),');
+    expect(said).toContain('claude auth login');
+  });
+
+  test('a setup file that exists keeps its model', async () => {
+    await claude(0);
+    await writeFile(join(root, 'translation.ts'), 'export const bt = {};');
+    const { setup, said } = await init();
+    expect(setup).toBe('export const bt = {};');
+    expect(said).not.toContain('Claude');
+    expect(said).not.toContain('_API_KEY');
+  });
+});

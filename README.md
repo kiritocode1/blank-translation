@@ -30,7 +30,7 @@ import { Plural, T } from 'blank-translation/react';
 In Polish the link moves to the front of the sentence and the word changes with the number. It stays the same link, with the same click behaviour. You do not wrap variables or number your tags. The bundler plugin reads them from your code.
 
 - **Works in server and client components**, with Next.js (Turbopack and webpack) and Vite.
-- **Any model.** Use the [AI SDK](https://ai-sdk.dev) or [your own function](#use-any-model).
+- **Any model.** Use [Claude Code](#translate-with-claude) without a key, the [AI SDK](https://ai-sdk.dev) or [your own function](#use-any-model).
 - **Every answer is checked** for lost links, variables and plural forms [before it is saved](#what-happens-to-a-translation).
 - **Small pages.** In Next.js, a page contains [only its own messages](#page-size-in-nextjs).
 - **No request at run time.** The translations are part of your build, so showing a page calls no model and no database.
@@ -41,25 +41,37 @@ In Polish the link moves to the front of the sentence and the word changes with 
 ## Quick start
 
 ```sh
-npm install blank-translation ai
+npm install blank-translation
 npx blank-translation init --locale pl --locale ja
 ```
 
+If you have [Claude Code](https://code.claude.com/docs/en/setup) and are signed in, `init` finds it and you need no API key. Otherwise it uses your `ANTHROPIC_API_KEY`, or the [AI Gateway](https://vercel.com/docs/ai-gateway). To choose yourself, add `--model claude-code`, `--model claude-api` or `--model gateway`.
+
 `init` does steps 1 and 3 for a Next.js or Vite app. It writes the setup files, adds the plugin to your config and prints what is left, such as the provider in your layout. It never replaces a file that exists, and `--dry-run` shows what it would change. To do the same by hand:
 
-**1. Describe your setup.** Create `translation.ts` next to your `package.json`. Any [AI SDK](https://ai-sdk.dev) model works, and so does [your own function](#use-any-model).
+**1. Describe your setup.** Create `translation.ts` next to your `package.json`.
 
 ```ts
 import { blankTranslation } from 'blank-translation';
-import { aiSdk } from 'blank-translation/ai-sdk';
+import { claudeCode } from 'blank-translation/claude';
 
 export const bt = blankTranslation({
   sourceLocale: 'en',
   locales: ['en', 'pl', 'ja'],
-  model: aiSdk('anthropic/claude-haiku-5-5'), // needs AI_GATEWAY_API_KEY in .env.local
+  model: claudeCode(), // your own Claude Code, with Claude Haiku
   instructions: 'Speak to the reader informally.',
 });
 ```
+
+Any other model works too:
+
+| Model                                                      | What it needs                                                                                |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `claudeCode()`, `claudeCode('sonnet')`                     | [Claude Code](#translate-with-claude), signed in                                             |
+| `claudeApi()`, `claudeApi('sonnet')`                       | `ANTHROPIC_API_KEY` and `npm install -D @anthropic-ai/sdk`                                   |
+| `aiSdk('provider/model')`, from `blank-translation/ai-sdk` | `AI_GATEWAY_API_KEY` and `npm install ai`, or a provider of the [AI SDK](https://ai-sdk.dev) |
+| `localModel()`, from `blank-translation/local`             | Nothing but [your computer](#translate-on-your-own-computer)                                 |
+| [Your own function](#use-any-model)                        | Nothing                                                                                      |
 
 **2. Translate.** This finds the text in your code, translates what is new and writes `locales/`. Commit that folder.
 
