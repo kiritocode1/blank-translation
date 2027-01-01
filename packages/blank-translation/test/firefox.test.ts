@@ -67,7 +67,7 @@ describe('the download', () => {
   test('says which address failed', async () => {
     reply = () => ({ status: 404, body: Buffer.from('') });
     await expect(ask(localModel({ host, cacheDir, onNotice: () => {} }))).rejects.toThrow(
-      /the Firefox model en-de could not be loaded: http:\/\/127\.0\.0\.1:\d+\/models\/en-de\/.* answered 404/,
+      /the Firefox model en-de could not be loaded: http:\/\/127\.0\.0\.1:\d+\/en-de\.\w+\.gz answered 404/,
     );
   });
 
