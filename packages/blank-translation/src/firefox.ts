@@ -1,14 +1,13 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
-import { basename, join } from 'node:path';
+import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { gunzip } from 'node:zlib';
-import { FIREFOX_MODELS, type FirefoxFile } from './firefox-models.ts';
+import { FIREFOX_MODELS, FIREFOX_RELEASE, type FirefoxFile } from './firefox-models.ts';
 
-/** Where Mozilla publishes the models. `host` in `localModel()` replaces it with a copy of your own. */
-const MOZILLA =
-  'https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data';
+/** Our copy of Mozilla's models. Its files never change: a newer list of models gets a release of its own. */
+const HOST = `https://github.com/kiritocode1/blank-translation-models/releases/download/${FIREFOX_RELEASE}`;
 
 /** A loaded model for one language pair. Takes one sentence at a time. */
 export type FirefoxModel = (sentence: string) => string;
@@ -41,28 +40,32 @@ export async function loadFirefoxModel(
   if (!files) throw new Error(`there is no Firefox model "${pair}"`);
   const folder = join(options.cacheDir, 'firefox', pair);
   // The start of the checksum is in the name, so a newer model never mixes with an older one.
-  const pathOf = ({ path, sha256 }: FirefoxFile) =>
-    join(folder, `${sha256.slice(0, 8)}-${basename(path, '.gz')}`);
-  const missing = Object.values(files).filter((file) => !existsSync(pathOf(file)));
+  const pathOf = (part: string, { sha256 }: FirefoxFile) =>
+    join(folder, `${part}-${sha256.slice(0, 8)}`);
+  const missing = Object.entries(files).filter(([part, file]) => !existsSync(pathOf(part, file)));
   if (missing.length) {
-    const size = missing.reduce((sum, file) => sum + file.download, 0);
+    const size = missing.reduce((sum, [, file]) => sum + file.download, 0);
     options.onDownload(Math.ceil(size / 1e6), folder);
     await mkdir(folder, { recursive: true });
-    await Promise.all(missing.map((file) => download(options.host ?? MOZILLA, file, pathOf(file))));
+    const host = (options.host ?? HOST).replace(/\/$/, '');
+    await Promise.all(
+      missing.map(([part, file]) =>
+        download(`${host}/${pair}.${part}.gz`, file, pathOf(part, file)),
+      ),
+    );
   }
-  const read = (file: FirefoxFile) => readFile(pathOf(file));
+  const read = (part: string, file: FirefoxFile) => readFile(pathOf(part, file));
   const [engine, model, source, target, shortlist] = await Promise.all([
     startEngine(),
-    read(files.model),
-    read(files.source),
-    read(files.target ?? files.source),
-    read(files.shortlist),
+    read('model', files.model),
+    read('source', files.source),
+    files.target && read('target', files.target),
+    read('shortlist', files.shortlist),
   ]);
-  return loadInto(engine, [model, source, target, shortlist]);
+  return loadInto(engine, [model, source, target ?? source, shortlist]);
 }
 
-async function download(host: string, file: FirefoxFile, path: string): Promise<void> {
-  const url = `${host.replace(/\/$/, '')}/${file.path}`;
+async function download(url: string, file: FirefoxFile, path: string): Promise<void> {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${url} answered ${response.status}`);
   const content = await promisify(gunzip)(Buffer.from(await response.arrayBuffer()));

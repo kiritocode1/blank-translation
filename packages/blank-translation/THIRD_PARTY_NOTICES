@@ -39,3 +39,4 @@ packages/blank-translation/engine
 The models that localModel() downloads are not part of this package. Mozilla
 publishes them under the same licence:
 https://github.com/mozilla/translations
+Our copy of them: https://github.com/kiritocode1/blank-translation-models

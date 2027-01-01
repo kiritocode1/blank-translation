@@ -83,8 +83,8 @@ export type LocalModelOptions = {
   /** Folder for the downloaded models. Default: `blank-translation/models` in your cache folder. */
   readonly cacheDir?: string;
   /**
-   * Where the `firefox` models come from: the address of your own copy, with the same paths as Mozilla's
-   * storage. Mozilla runs that storage for Firefox and can change it, so a team can keep a copy.
+   * For `firefox`: the address of your own copy of the files, such as `en-de.model.gz`. Default: the releases of
+   * https://github.com/kiritocode1/blank-translation-models.
    */
   readonly host?: string;
   /** NLLB codes for languages missing from the built-in list, such as `{ fy: 'fry_Latn' }`. */
