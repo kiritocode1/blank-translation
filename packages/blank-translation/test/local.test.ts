@@ -341,7 +341,7 @@ describe('bySentence', () => {
 describe('localModel', () => {
   test('prints the NLLB licence, and names a language it cannot do', async () => {
     const notices: string[] = [];
-    const model = localModel({ onNotice: (m) => notices.push(m) });
+    const model = localModel({ engine: 'nllb', onNotice: (m) => notices.push(m) });
     expect(model.local).toBe(true);
     await expect(
       model({ from: 'en', to: 'sr-Latn', messages: [{ id: 'a', source: 'Turn off' }] }),

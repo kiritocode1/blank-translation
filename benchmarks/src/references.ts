@@ -52,7 +52,8 @@ async function flores(language: Language, sample: number, dataDir: string) {
         archive,
         '-C',
         unpacked,
-        'flores200_dataset/devtest',
+        // With "./", as in the archive. The tar of Linux does not find it otherwise.
+        './flores200_dataset/devtest',
       ]);
       await rm(join(dataDir, 'flores200_dataset'), { recursive: true, force: true });
       await rename(join(unpacked, 'flores200_dataset'), join(dataDir, 'flores200_dataset'));

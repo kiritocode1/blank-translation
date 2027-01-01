@@ -22,6 +22,8 @@ const config: UserConfig = defineConfig({
   platform: 'neutral',
   target: 'es2023',
   dts: true,
+  // Next to dist/local.js, which reads it from there.
+  copy: ['src/firefox.wasm'],
   // Bundlers must see these as separate modules: one is a client boundary, the app replaces the other.
   // Effect is compiled into the command's file. No entry that an app imports may contain it: see
   // test/boundary.test.ts. Users install 0.4 MB instead of 62 MB, and no Effect type is public.

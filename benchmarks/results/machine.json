@@ -1,0 +1,30 @@
+{
+  "name": "Apple M2",
+  "machine": "Apple M2, 8 cores, 16 GB, Darwin 27.0.0, Node 24.19.0",
+  "date": "2027-01-01",
+  "cores": 8,
+  "memoryGB": 16,
+  "engines": {
+    "nllb": {
+      "load": 10.8824814125,
+      "wall": 26.434717409631126,
+      "cpu": 87.55685922680668,
+      "peakMB": 4615,
+      "languages": 10
+    },
+    "opus-mt": {
+      "load": 0.9143487202857142,
+      "wall": 2.4778075764612915,
+      "cpu": 10.890218574510655,
+      "peakMB": 933,
+      "languages": 7
+    },
+    "firefox": {
+      "load": 0.1105010125,
+      "wall": 0.6267829180053387,
+      "cpu": 0.5416376615883087,
+      "peakMB": 339,
+      "languages": 10
+    }
+  }
+}

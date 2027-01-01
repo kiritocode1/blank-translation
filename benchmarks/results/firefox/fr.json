@@ -1,0 +1,1009 @@
+{
+  "engine": "firefox",
+  "model": "firefox/en-fr",
+  "language": "fr",
+  "date": "2027-01-01",
+  "machine": "Apple M2, 8 cores, 16 GB, Darwin 27.0.0, Node 24.19.0",
+  "sample": 50,
+  "modelMB": 35,
+  "peakMemoryMB": 240,
+  "run": {
+    "language": "fr",
+    "load": {
+      "wallSeconds": 0.140202125,
+      "cpuSeconds": 0.194539,
+      "characters": 13,
+      "messages": 1
+    },
+    "suites": {
+      "wallSeconds": 2.020956125,
+      "cpuSeconds": 1.848877,
+      "characters": 2791,
+      "messages": 56
+    },
+    "cases": [
+      {
+        "suite": "legal",
+        "id": "accept-terms",
+        "source": "By creating an account, you agree to our Terms of Service and acknowledge our Privacy Policy.",
+        "status": "accepted",
+        "target": "En créant un compte, vous acceptez nos Conditions d’utilisation et reconnaissez notre Politique de confidentialité.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term terms",
+            "pass": true
+          },
+          {
+            "check": "term privacy",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "withdraw-consent",
+        "source": "You may withdraw your consent at any time. Withdrawal does not affect the lawfulness of processing carried out before the withdrawal.",
+        "status": "accepted",
+        "target": "Vous pouvez retirer votre consentement à tout moment. Le retrait n'affecte pas la légalité du traitement effectué avant le retrait.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term consent",
+            "pass": true
+          },
+          {
+            "check": "term lawfulness",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "legal-basis",
+        "source": "We process your personal data under Article 6(1)(b) GDPR to perform our contract with you.",
+        "status": "accepted",
+        "target": "Nous traitons vos données personnelles en vertu de l’article 6, paragraphe 1, point b) du RGPD pour exécuter notre contrat avec vous.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "term GDPR",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "termination",
+        "source": "Either party may terminate this Agreement with 30 days' written notice.",
+        "status": "accepted",
+        "target": "L'une ou l'autre des parties peut résilier le présent accord avec un préavis écrit de 30 jours.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "term terminate",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "liability-cap",
+        "source": "To the maximum extent permitted by law, our total liability shall not exceed the amount you paid in the twelve months preceding the claim.",
+        "status": "accepted",
+        "target": "Dans toute la mesure permise par la loi, notre responsabilité totale ne doit pas dépasser le montant que vous avez payé au cours des douze mois précédant la réclamation.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term liability",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "governing-law",
+        "source": "This Agreement is governed by the laws of the Federal Republic of Germany. The courts of Berlin have exclusive jurisdiction.",
+        "status": "accepted",
+        "target": "Le présent accord est régi par les lois de la République fédérale d'Allemagne. Les tribunaux de Berlin ont compétence exclusive.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term Berlin",
+            "pass": true
+          },
+          {
+            "check": "term Germany",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "severability",
+        "source": "If any provision of these Terms is held to be invalid, the remaining provisions remain in full force and effect.",
+        "status": "accepted",
+        "target": "Si une disposition des présentes Conditions est jugée invalide, les autres dispositions restent pleinement en vigueur.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term invalid",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "complaint",
+        "source": "You have the right to lodge a complaint with a supervisory authority.",
+        "status": "accepted",
+        "target": "Vous avez le droit d'introduire une réclamation auprès d'une autorité de contrôle.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term supervisory authority",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "payment-obligation",
+        "source": "The Customer shall pay all invoices within 14 days of receipt.",
+        "status": "accepted",
+        "target": "Le Client doit payer toutes les factures dans les 14 jours suivant la réception.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "term invoice",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "right-of-withdrawal",
+        "source": "You have the right to withdraw from this contract within fourteen days without giving any reason.",
+        "status": "accepted",
+        "target": "Vous avez le droit de vous rétracter de ce contrat dans un délai de quatorze jours sans donner de raison.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term withdrawal",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "legal",
+        "id": "consent-checkbox",
+        "source": "I have read the <x0>Privacy Policy</x0> and consent to the processing of my data.",
+        "status": "left-out",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "legal",
+        "id": "company-register",
+        "source": "Acme GmbH is registered with the Local Court of Berlin-Charlottenburg under HRB 123456 B.",
+        "status": "accepted",
+        "target": "Acme GmbH est enregistrée auprès du tribunal local de Berlin-Charlottenburg dans le cadre de la HRB 123456 B.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Acme GmbH",
+            "pass": true
+          },
+          {
+            "check": "keep HRB 123456 B",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "iban",
+        "source": "Please transfer the amount to IBAN DE89 3704 0044 0532 0130 00 and use the invoice number as the reference.",
+        "status": "accepted",
+        "target": "Veuillez transférer le montant à IBAN DE89 3704 0044 0532 0130 00 et utiliser le numéro de facture comme référence.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep DE89 3704 0044 0532 0130 00",
+            "pass": true
+          },
+          {
+            "check": "digits",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "vat-id",
+        "source": "Our VAT identification number is DE123456789.",
+        "status": "accepted",
+        "target": "Notre numéro d'identification TVA est DE123456789.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep DE123456789",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "address",
+        "source": "Send returns to Acme Logistics GmbH, Friedrichstraße 123, 10117 Berlin, Germany.",
+        "status": "accepted",
+        "target": "Envoyer des retours à Acme Logistics GmbH, Friedrichstraße 123, 10117 Berlin, Allemagne.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Acme Logistics GmbH",
+            "pass": true
+          },
+          {
+            "check": "keep Friedrichstraße 123",
+            "pass": true
+          },
+          {
+            "check": "keep 10117",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "payment-terms",
+        "source": "Payment terms: net 30 days. A late fee of 1.5% per month applies to overdue balances.",
+        "status": "accepted",
+        "target": "Conditions de paiement: 30 jours nets. Un tarif tardif de 1,5% par mois s'applique aux soldes en retard.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "us-date",
+        "source": "Order A-48213 shipped on 03/04/2026.",
+        "status": "accepted",
+        "target": "Commandez A-48213 expédié le 04/03/2026.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep A-48213",
+            "pass": true
+          },
+          {
+            "check": "avoid US date order",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "free-shipping",
+        "source": "Free shipping on orders over $50.",
+        "status": "accepted",
+        "target": "Livraison gratuite sur les commandes de plus de 50 $.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "term dollars",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "vat-included",
+        "source": "All prices include 19% VAT.",
+        "status": "accepted",
+        "target": "Tous les prix incluent 19% de TVA.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "term VAT",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "contact",
+        "source": "Questions about your bill? Email billing@acme.example or call +49 30 1234567.",
+        "status": "accepted",
+        "target": "Questions sur votre facture ? Envoyez l'adresse e-mail à billing@acme.example ou appelez le +49 30 1234567.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep billing@acme.example",
+            "pass": true
+          },
+          {
+            "check": "digits",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "refund-window",
+        "source": "Refunds are processed within 5 to 7 business days.",
+        "status": "accepted",
+        "target": "Les remboursements sont traités dans les 5 à 7 jours ouvrables.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "term business days",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "renewal-price",
+        "source": "Your plan renews at {price} per month on {date}.",
+        "status": "accepted",
+        "target": "Votre plan est renouvelé à {price} par mois sur {date}.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term month",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "business",
+        "id": "invoice-due",
+        "source": "Invoice {number} is due on {date}.",
+        "status": "accepted",
+        "target": "La facture {number} est prévue le {date}.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "business",
+        "id": "quantity-discount",
+        "source": "Buy 3 or more and save 15%.",
+        "status": "accepted",
+        "target": "Achetez 3 ou plus et économise 15%.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "avoid save as storing",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "plurals",
+        "id": "files-deleted",
+        "source": "{count, plural, one {# file was deleted} other {# files were deleted}}",
+        "status": "left-out",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "plurals",
+        "id": "trial-days",
+        "source": "{count, plural, one {# day left in your trial} other {# days left in your trial}}",
+        "status": "left-out",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "plurals",
+        "id": "zero-case",
+        "source": "{count, plural, =0 {No unread messages} one {# unread message} other {# unread messages}}",
+        "status": "left-out",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "plurals",
+        "id": "photos-added",
+        "source": "{name} added {count, plural, one {# photo} other {# photos}} to {album}.",
+        "status": "left-out",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "plurals",
+        "id": "gender-reply",
+        "source": "{gender, select, female {She replied to your comment} male {He replied to your comment} other {They replied to your comment}}",
+        "status": "accepted",
+        "target": "{gender, select, female {Elle a répondu à votre commentaire} male {Il a répondu à votre commentaire} other {Ils ont répondu à votre commentaire}}",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term comment",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "plurals",
+        "id": "seats-left",
+        "source": "You have {count, plural, one {# seat} other {# seats}} left on the {plan} plan.",
+        "status": "left-out",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "plurals",
+        "id": "ordinal",
+        "source": "You finished in {place, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place.",
+        "status": "accepted",
+        "target": "{place, selectordinal, one {Vous avez terminé à la #ère place.} other {Vous avez terminé à la #ème place.}}",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "plurals",
+        "id": "nested",
+        "source": "{hosts, plural, one {# host} other {# hosts}} invited {guests, plural, one {# guest} other {# guests}}.",
+        "status": "left-out",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "markup",
+        "id": "greeting",
+        "source": "Hi <x0>{name}</x0>, welcome back!",
+        "status": "accepted",
+        "target": "Bonjour <x0>{name}</x0>, bienvenue de retour!",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "markup",
+        "id": "stock",
+        "source": "Only <x0>{count}</x0> left in stock.",
+        "status": "accepted",
+        "target": "Il n'en reste plus que <x0>{count}</x0> en stock.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "markup",
+        "id": "two-links",
+        "source": "By continuing you accept the <x0>terms</x0> and the <x1>privacy policy</x1>.",
+        "status": "left-out",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "markup",
+        "id": "button-name",
+        "source": "Click <x0>Save</x0> to keep your changes.",
+        "status": "left-out",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "markup",
+        "id": "note",
+        "source": "<x0>Note:</x0> this action cannot be undone.",
+        "status": "left-out",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "markup",
+        "id": "read-more",
+        "source": "Read the <x0>full story</x0> on our blog.",
+        "status": "left-out",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "labels",
+        "id": "open-button",
+        "source": "Open",
+        "status": "review",
+        "target": "Ouvert",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term open (verb)",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "labels",
+        "id": "open-status",
+        "source": "Open",
+        "status": "review",
+        "target": "Ouvert",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term open (state)",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "labels",
+        "id": "book-action",
+        "source": "Book",
+        "status": "review",
+        "target": "Livre",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term book (reserve)",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "labels",
+        "id": "book-product",
+        "source": "Book",
+        "status": "review",
+        "target": "Livre",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term book (noun)",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "labels",
+        "id": "order-sort",
+        "source": "Order",
+        "status": "review",
+        "target": "Commande",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term order (sequence)",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "labels",
+        "id": "order-purchase",
+        "source": "Order",
+        "status": "review",
+        "target": "Commande",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term order (purchase)",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "labels",
+        "id": "draft",
+        "source": "Draft",
+        "status": "review",
+        "target": "Projet",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term draft (unsent)",
+            "pass": false
+          }
+        ]
+      },
+      {
+        "suite": "labels",
+        "id": "close",
+        "source": "Close",
+        "status": "review",
+        "target": "Fermer",
+        "issues": [
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term close (verb)",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "labels",
+        "id": "charge",
+        "source": "Charge",
+        "status": "review",
+        "target": "Charge",
+        "issues": [
+          "review unchanged: same as the source",
+          "review no-context: a short label translated without its context"
+        ],
+        "checks": [
+          {
+            "check": "term charge (battery)",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "terms",
+        "id": "wallets",
+        "source": "Pay with Apple Pay or Google Pay.",
+        "status": "accepted",
+        "target": "Payer avec Apple Pay ou Google Pay.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Apple Pay",
+            "pass": true
+          },
+          {
+            "check": "keep Google Pay",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "terms",
+        "id": "linear",
+        "source": "Notion, Slack and Linear integrations are available on the Business plan.",
+        "status": "accepted",
+        "target": "Des intégrations de notion, Slack et Linear sont disponibles sur le plan d'affaires.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Notion",
+            "pass": false
+          },
+          {
+            "check": "keep Slack",
+            "pass": true
+          },
+          {
+            "check": "keep Linear",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "terms",
+        "id": "stripe",
+        "source": "Stripe processes all payments securely.",
+        "status": "accepted",
+        "target": "Stripe traite tous les paiements en toute sécurité.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Stripe",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "terms",
+        "id": "github",
+        "source": "Connect your GitHub account to import repositories.",
+        "status": "accepted",
+        "target": "Connectez votre compte GitHub à l'importation de dépôts.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep GitHub",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "terms",
+        "id": "command",
+        "source": "Run npm install to update the CLI.",
+        "status": "accepted",
+        "target": "Lancer npm install pour mettre à jour le CLI.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep npm install",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "terms",
+        "id": "shortcut",
+        "source": "Press Ctrl+K to open the command menu.",
+        "status": "accepted",
+        "target": "Appuyez sur Ctrl+K pour ouvrir le menu de la commande.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "term shortcut",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "terms",
+        "id": "plan-name",
+        "source": "Upgrade to Pro to get unlimited projects.",
+        "status": "accepted",
+        "target": "Passez à Pro pour obtenir des projets illimités.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep Pro",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "terms",
+        "id": "domain",
+        "source": "Visit docs.acme.dev for setup instructions.",
+        "status": "accepted",
+        "target": "Visitez docs.acme.dev pour les instructions de configuration.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep docs.acme.dev",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "tone",
+        "id": "delete-account",
+        "source": "Are you sure you want to delete your account? This cannot be undone.",
+        "status": "accepted",
+        "target": "Êtes-vous sûr de vouloir supprimer votre compte ? Cela ne peut pas être annulé.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "tone",
+        "id": "welcome-back",
+        "source": "Welcome back! Pick up where you left off.",
+        "status": "accepted",
+        "target": "Bienvenue de retour! Ramassez là où vous l'avez laissé.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "tone",
+        "id": "password-rule",
+        "source": "Your password must contain at least 12 characters.",
+        "status": "accepted",
+        "target": "Votre mot de passe doit contenir au moins 12 caractères.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "tone",
+        "id": "card-declined",
+        "source": "We couldn't charge your card. Please update your payment method.",
+        "status": "accepted",
+        "target": "On n'a pas pu recharger votre carte. Veuillez mettre à jour votre mode de paiement.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "tone",
+        "id": "oops",
+        "source": "Oops! Something went wrong. Try again in a few minutes.",
+        "status": "accepted",
+        "target": "Oups ! Quelque chose se pas a mal passé. Réessayez dans quelques minutes.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "tone",
+        "id": "order-thanks",
+        "source": "Thanks for your order! We'll email you when it ships.",
+        "status": "accepted",
+        "target": "Merci pour votre commande! Nous vous enverrons des courriels quand il sera livré.",
+        "issues": [],
+        "checks": []
+      },
+      {
+        "suite": "embedded",
+        "id": "version",
+        "source": "Version 2.4.1 is now available for iOS and Android.",
+        "status": "accepted",
+        "target": "La version 2.4.1 est maintenant disponible pour iOS et Android.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "keep 2.4.1",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "embedded",
+        "id": "file-and-email",
+        "source": "Send the file report_2026.pdf to finance@acme.example.",
+        "status": "accepted",
+        "target": "Envoyez le fichier report_2026.pdf à finance@acme.example.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep report_2026.pdf",
+            "pass": true
+          },
+          {
+            "check": "keep finance@acme.example",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "embedded",
+        "id": "one-time-code",
+        "source": "Your code is 482913. It expires in 10 minutes.",
+        "status": "accepted",
+        "target": "Votre code est 482913. Il expire dans 10 minutes.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep 482913",
+            "pass": true
+          },
+          {
+            "check": "digits",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "embedded",
+        "id": "api-key",
+        "source": "Use the API key that starts with sk_live_.",
+        "status": "accepted",
+        "target": "Utilisez la clé API qui commence par sk_live_.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep sk_live_",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "embedded",
+        "id": "temperature",
+        "source": "It is 21°C in Dubai today.",
+        "status": "accepted",
+        "target": "Il est 21°C à Dubaï aujourd'hui.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "digits",
+            "pass": true
+          },
+          {
+            "check": "term Dubai",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "suite": "embedded",
+        "id": "mixed-quote",
+        "source": "Search results for \"wireless headphones\" in Electronics.",
+        "status": "accepted",
+        "target": "Résultats de recherche pour \"wireless headphones\" dans Electronics.",
+        "issues": [],
+        "checks": [
+          {
+            "check": "keep wireless headphones",
+            "pass": true
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "name": "flores",
+        "sentences": 50,
+        "chrF": 70.53014613747443,
+        "passed": 1,
+        "usage": {
+          "wallSeconds": 4.4360933330000005,
+          "cpuSeconds": 4.413127,
+          "characters": 6906,
+          "messages": 50
+        }
+      },
+      {
+        "name": "dgt",
+        "sentences": 50,
+        "chrF": 74.77310936560109,
+        "passed": 1,
+        "usage": {
+          "wallSeconds": 3.6246917500000007,
+          "cpuSeconds": 3.622729,
+          "characters": 6979,
+          "messages": 50
+        }
+      }
+    ]
+  },
+  "meaning": [
+    {
+      "name": "flores",
+      "sentences": 50,
+      "model": 0.912910067981512,
+      "human": 0.8840125803569339,
+      "lost": 0,
+      "seconds": 3.0660495829999994
+    },
+    {
+      "name": "dgt",
+      "sentences": 50,
+      "model": 0.9189489701585671,
+      "human": 0.8659484544380588,
+      "lost": 0,
+      "seconds": 2.58588
+    }
+  ]
+}
