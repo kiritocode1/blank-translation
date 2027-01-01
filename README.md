@@ -104,8 +104,9 @@ Wrap your root layout, so that client components get the language as well.
 
 ```tsx
 import { TranslationProvider } from 'blank-translation/server';
+import { locales } from '../../locales';
 
-export const generateStaticParams = () => [{ locale: 'en' }, { locale: 'pl' }, { locale: 'ja' }];
+export const generateStaticParams = () => locales.locales.map((locale) => ({ locale }));
 
 <body>
   <TranslationProvider>{children}</TranslationProvider>
