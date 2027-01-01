@@ -67,11 +67,22 @@ async function flores(language: Language, sample: number, dataDir: string) {
   );
 }
 
+/**
+ * DGT through OPUS pairs some English lines with an unrelated line, such as a sentence about court
+ * security with "Artikel 48". A translation into Polish, German, French or Spanish is 0.6 to 1.8 times
+ * as long as its English line; outside that, the pair is left out.
+ */
+const aligned = ({ source, reference }: { source: string; reference: string }) => {
+  const ratio = reference.length / source.length;
+  return ratio >= 0.6 && ratio <= 1.8;
+};
+
 async function dgt(language: Language, sample: number, dataDir: string) {
   const file = join(dataDir, `dgt-${language}.json`);
   if (existsSync(file)) {
     const saved: { source: string; reference: string }[] = JSON.parse(await readFile(file, 'utf8'));
-    return spread(saved, sample);
+    // A file saved before the length check still holds pairs of unrelated lines.
+    return spread(saved.filter(aligned), sample);
   }
   // The archives are 300 MB or more. The first 1.5 MB of each text holds thousands of sentences.
   const pair = ['en', language].sort().join('-');
@@ -97,7 +108,8 @@ async function dgt(language: Language, sample: number, dataDir: string) {
       !/[a-z]/.test(source) ||
       !/[.;:]$/.test(source) ||
       source === reference ||
-      seen.has(source)
+      seen.has(source) ||
+      !aligned({ source, reference })
     ) {
       continue;
     }
