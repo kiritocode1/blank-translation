@@ -148,8 +148,22 @@ describe('the printed steps build in a new app', () => {
   test('a [locale] folder names its languages, and needs no <Suspense>', async () => {
     await app({ ...NEXT, next: '16.5.3' }, { 'app/[locale]/layout.tsx': '' });
     await init(['pl', 'ja']);
-    expect(log.join('\n')).toContain("[{ locale: 'en' }, { locale: 'pl' }, { locale: 'ja' }]");
+    expect(log.join('\n')).toContain("import { locales } from '../../locales'");
+    expect(log.join('\n')).toContain('locales.locales.map((locale) => ({ locale }))');
     expect(log.join('\n')).not.toContain('Suspense');
+  });
+
+  test.each([
+    ["import { cookies } from 'next/headers';", true],
+    ["import { locale } from 'next/root-params';", false],
+  ])('a request file that was kept decides about <Suspense>: %s', async (code, suspense) => {
+    await app(
+      { ...NEXT, next: '16.5.3' },
+      { 'src/app/[locale]/layout.tsx': '', 'translation.request.ts': code },
+    );
+    await init();
+    expect(log.join('\n').includes('<Suspense>')).toBe(suspense);
+    expect(log.join('\n')).toContain("import { locales } from '../../../locales'");
   });
 
   test.each([
