@@ -1,6 +1,148 @@
 # Benchmark results
 
-Measured on Apple M2, 8 cores, 16 GB, Darwin 27.0.0, Node 24.19.0, on 2026-12-27. Written by `pnpm bench`; see the README next to this folder for what each number means.
+Measured on Apple M2, 8 cores, 16 GB, Darwin 27.0.0, Node 24.19.0, on 2026-12-27, 2026-12-28, 2027-01-01. Written by `pnpm bench`; see the README next to this folder for what each number means.
+
+## Scorecard
+
+A language **ships alone** when under 2.0% of its accepted texts are wrong, its meaning kept is at least 0.97, and under 5.0% of its reference sentences lost their meaning. From 20% lost, the engine is **not supported** for it. Otherwise it **needs review**. The two meaning bars are provisional. "Meaning kept" is the model's mean LaBSE score over the human translations' on the same reference sentences.
+
+### firefox
+
+| Language | Tier | Accepted but wrong | Meaning kept | Meaning lost | Misses |
+| --- | --- | --- | --- | --- | --- |
+| ar | needs review | 1 of 48 | 1.040 | 0.0% (0/50) | 2.1% accepted but wrong |
+| de | needs review | 1 of 48 | 1.035 | 0.0% (0/100) | 2.1% accepted but wrong |
+| es | needs review | 2 of 44 | 1.052 | 0.0% (0/100) | 4.5% accepted but wrong |
+| fr | needs review | 1 of 47 | 1.047 | 0.0% (0/100) | 2.1% accepted but wrong |
+| hi | needs review | 4 of 46 | 1.034 | 0.0% (0/50) | 8.7% accepted but wrong |
+| ja | needs review | 1 of 49 | 1.028 | 2.0% (1/50) | 2.0% accepted but wrong |
+| ko | needs review | 2 of 50 | 1.062 | 0.0% (0/50) | 4.0% accepted but wrong |
+| pl | needs review | 2 of 48 | 1.065 | 0.0% (0/100) | 4.2% accepted but wrong |
+| ru | needs review | 1 of 48 | 1.051 | 0.0% (0/50) | 2.1% accepted but wrong |
+| zh | needs review | 1 of 45 | 1.025 | 0.0% (0/50) | 2.2% accepted but wrong |
+
+### nllb
+
+| Language | Tier | Accepted but wrong | Meaning kept | Meaning lost | Misses |
+| --- | --- | --- | --- | --- | --- |
+| ar | needs review | 9 of 50 | 1.023 | 2.0% (1/50) | 18% accepted but wrong |
+| de | needs review | 7 of 50 | 1.034 | 0.0% (0/100) | 14% accepted but wrong |
+| es | needs review | 5 of 44 |  |  | 11% accepted but wrong; meaning not measured |
+| fr | needs review | 6 of 45 | 1.050 | 0.0% (0/100) | 13% accepted but wrong |
+| hi | needs review | 6 of 47 |  |  | 13% accepted but wrong; meaning not measured |
+| ja | needs review | 12 of 53 | 0.998 | 4.0% (2/50) | 23% accepted but wrong |
+| ko | needs review | 10 of 50 |  |  | 20% accepted but wrong; meaning not measured |
+| pl | needs review | 6 of 50 | 1.050 | 2.0% (2/100) | 12% accepted but wrong |
+| ru | needs review | 3 of 49 |  |  | 6.1% accepted but wrong; meaning not measured |
+| zh | needs review | 8 of 49 |  |  | 16% accepted but wrong; meaning not measured |
+
+### opus-mt
+
+| Language | Tier | Accepted but wrong | Meaning kept | Meaning lost | Misses |
+| --- | --- | --- | --- | --- | --- |
+| ar | needs review | 15 of 43 |  |  | 35% accepted but wrong; meaning not measured |
+| de | needs review | 3 of 51 |  |  | 5.9% accepted but wrong; meaning not measured |
+| es | needs review | 5 of 42 |  |  | 12% accepted but wrong; meaning not measured |
+| fr | needs review | 3 of 42 |  |  | 7.1% accepted but wrong; meaning not measured |
+| hi | needs review | 18 of 40 |  |  | 45% accepted but wrong; meaning not measured |
+| ja | not supported |  |  |  | Opus-MT has no usable Japanese model |
+| ko | not supported |  |  |  | Opus-MT has no model from en to ko, or it could not be downloaded |
+| pl | not supported |  |  |  | Opus-MT has no model from en to pl, or it could not be downloaded |
+| ru | needs review | 13 of 47 |  |  | 28% accepted but wrong; meaning not measured |
+| zh | needs review | 14 of 46 |  |  | 30% accepted but wrong; meaning not measured |
+
+## Who can run it
+
+"Fits in memory": the peak takes at most half the machine's memory, because the bundler and an editor run too. "Typical change": 20 new messages of 40 characters in 10 languages, against the build step's 120 s limit. A local model translates one batch at a time, so the languages add up. Projected rows assume each core is as fast as on Apple M2; machine specs are in `src/machines.ts` with their sources.
+
+| Machine | Numbers | firefox: fits in memory | firefox: typical change | nllb: fits in memory | nllb: typical change | opus-mt: fits in memory | opus-mt: typical change |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Apple M2 | measured 2027-01-01 | yes (0.6 of 16 GB) | fits, 50 s | yes (4.5 of 16 GB) | too slow, 222 s | yes (0.9 of 16 GB) | fits, 29 s |
+| Laptop, 4 cores, 8 GB | projected from Apple M2 | yes (0.6 of 8 GB) | fits, 50 s | no (4.5 of 8 GB) | too slow, 222 s | yes (0.9 of 8 GB) | fits, 32 s |
+| GitHub Actions ubuntu-latest | projected from Apple M2 | yes (0.6 of 16 GB) | fits, 50 s | yes (4.5 of 16 GB) | too slow, 222 s | yes (0.9 of 16 GB) | fits, 32 s |
+| Vercel Basic build (Hobby) | projected from Apple M2 | yes (0.6 of 8 GB) | fits, 50 s | no (4.5 of 8 GB) | too slow, 368 s | yes (0.9 of 8 GB) | fits, 64 s |
+| Vercel Standard build | projected from Apple M2 | yes (0.6 of 8 GB) | fits, 50 s | no (4.5 of 8 GB) | too slow, 222 s | yes (0.9 of 8 GB) | fits, 32 s |
+
+### What a first full translation costs
+
+Estimates in US dollars, for an app of that many messages in 10 languages. On your own machine or a GitHub Actions runner of a public repository, a local model costs nothing but time. Vercel bills paid build time at $0.0035 per CPU minute (https://vercel.com/docs/builds/managing-builds, 2026-12-28). Hosted prices are from https://platform.claude.com/docs/en/about-claude/pricing (2026-12-10), at an assumed 43 input and 25 output tokens per message and language. Nothing was sent to a hosted model.
+
+| Option | 300 | 3,000 | 30,000 |
+| --- | --- | --- | --- |
+| firefox in a Vercel Standard build | $0.02 | $0.19 | $1.87 |
+| nllb in a Vercel Standard build | $0.74 | $7.40 | $74 |
+| opus-mt in a Vercel Standard build | $0.08 | $0.76 | $7.62 |
+| Claude Haiku 5.5 | $0.05 | $0.50 | $5.04 |
+| Claude Sonnet 5.6 | $1.01 | $10 | $101 |
+
+## firefox
+
+Model: `firefox/en-*`.
+
+"Translated": texts the model took; the rest go to the next model in the list or wait for a person. "Accepted": saved without review. "Accepted but wrong": accepted by the checker, yet a check below failed, so it would ship.
+
+| Language | Translated | Accepted | Checks passed | Accepted but wrong | chrF general | chrF legal |
+| --- | --- | --- | --- | --- | --- | --- |
+| ar | 91% (61/67) | 72% (48/67) | 89% (55/62) | 1 of 48 | 61.1 |  |
+| de | 91% (61/67) | 72% (48/67) | 90% (66/73) | 1 of 48 | 67.5 | 74.6 |
+| es | 84% (56/67) | 66% (44/67) | 87% (61/70) | 2 of 44 | 56.2 | 75.3 |
+| fr | 84% (56/67) | 70% (47/67) | 93% (65/70) | 1 of 47 | 70.5 | 74.8 |
+| hi | 93% (62/67) | 69% (46/67) | 75% (47/63) | 4 of 46 | 61.0 |  |
+| ja | 93% (62/67) | 73% (49/67) | 80% (55/69) | 1 of 49 | 39.1 |  |
+| ko | 93% (62/67) | 75% (50/67) | 88% (61/69) | 2 of 50 | 36.3 |  |
+| pl | 91% (61/67) | 72% (48/67) | 84% (61/73) | 2 of 48 | 54.1 | 69.8 |
+| ru | 93% (62/67) | 72% (48/67) | 86% (62/72) | 1 of 48 | 55.7 |  |
+| zh | 93% (62/67) | 67% (45/67) | 77% (53/69) | 1 of 45 | 32.7 |  |
+
+### Cost
+
+Rates come from the reference sentences, after the model is loaded. Load time is paid once per run and language. Wall time depends on what else the machine is doing; CPU time is the steadier number. A language whose wall time is far above the others with a similar CPU time was slowed by other work.
+
+| Language | Load, s | Wall s per 1,000 characters | CPU s per 1,000 characters | Peak memory, MB | Model on disk, MB |
+| --- | --- | --- | --- | --- | --- |
+| ar | 3.9 | 0.5 | 0.5 | 387 | 34 |
+| de | 0.1 | 0.4 | 0.4 | 240 | 35 |
+| es | 3.9 | 0.6 | 0.6 | 467 | 35 |
+| fr | 4.1 | 0.5 | 0.5 | 482 | 35 |
+| hi | 3.1 | 0.4 | 0.3 | 274 | 21 |
+| ja | 5.4 | 0.4 | 0.4 | 470 | 47 |
+| ko | 6.9 | 0.9 | 0.8 | 613 | 64 |
+| pl | 7.1 | 1.0 | 0.9 | 406 | 34 |
+| ru | 5.0 | 1.4 | 1.1 | 448 | 45 |
+| zh | 5.4 | 0.6 | 0.6 | 468 | 48 |
+
+A whole app translated from nothing, at an assumed 40 characters per message. Later runs translate only new and changed text.
+
+| Messages | Wall time, 1 language | Wall time, 10 languages | CPU hours, 10 languages |
+| --- | --- | --- | --- |
+| 300 | 8 s | 80 s | 0.02 |
+| 3,000 | 80 s | 13 min | 0.20 |
+| 30,000 | 13 min | 2.2 h | 2.01 |
+
+### Checks passed by suite
+
+A suite without checks shows how many of its texts were saved.
+
+| Suite | ar | de | es | fr | hi | ja | ko | pl | ru | zh |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| legal | 100% (13/13) | 100% (18/18) | 94% (17/18) | 100% (18/18) | 92% (12/13) | 93% (14/15) | 93% (14/15) | 89% (16/18) | 100% (17/17) | 100% (15/15) |
+| business | 100% (17/17) | 95% (19/20) | 95% (19/20) | 100% (20/20) | 83% (15/18) | 79% (15/19) | 100% (19/19) | 95% (19/20) | 90% (18/20) | 79% (15/19) |
+| plurals | 100% (4/4) | 100% (4/4) | 100% (1/1) | 100% (1/1) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) |
+| markup | 2 of 6 saved | 2 of 6 saved | 2 of 6 saved | 2 of 6 saved | 2 of 6 saved | 2 of 6 saved | 2 of 6 saved | 2 of 6 saved | 2 of 6 saved | 1 of 6 saved |
+| labels | 67% (4/6) | 44% (4/9) | 56% (5/9) | 56% (5/9) | 50% (3/6) | 33% (3/9) | 56% (5/9) | 22% (2/9) | 44% (4/9) | 22% (2/9) |
+| terms | 64% (7/11) | 91% (10/11) | 73% (8/11) | 91% (10/11) | 45% (5/11) | 100% (11/11) | 82% (9/11) | 100% (11/11) | 82% (9/11) | 82% (9/11) |
+| tone | 100% (1/1) | 100% (1/1) | 100% (1/1) | 100% (1/1) | 100% (1/1) | 100% (1/1) | 100% (1/1) | 100% (1/1) | 100% (1/1) | 100% (1/1) |
+| embedded | 90% (9/10) | 100% (10/10) | 100% (10/10) | 100% (10/10) | 70% (7/10) | 70% (7/10) | 90% (9/10) | 80% (8/10) | 90% (9/10) | 70% (7/10) |
+
+### Form of "you"
+
+Texts that address the reader formally or informally. An app should use one form.
+
+| Language | Formal | Informal | Both in one text |
+| --- | --- | --- | --- |
+| de | 26 | 1 | 1 |
+| fr | 17 | 0 | 0 |
+| ru | 15 | 3 | 0 |
 
 ## nllb
 
@@ -16,7 +158,7 @@ Model: `Xenova/nllb-200-distilled-600M`.
 | fr | 84% (56/67) | 67% (45/67) | 81% (57/70) | 6 of 45 | 68.5 | 69.6 |
 | hi | 93% (62/67) | 70% (47/67) | 78% (49/63) | 6 of 47 | 56.4 |  |
 | ja | 93% (62/67) | 79% (53/67) | 67% (46/69) | 12 of 53 | 28.3 |  |
-| ko | 93% (62/67) | 75% (50/67) | 59% (41/69) | 15 of 50 | 31.3 |  |
+| ko | 93% (62/67) | 75% (50/67) | 70% (48/69) | 10 of 50 | 31.3 |  |
 | pl | 91% (61/67) | 75% (50/67) | 81% (59/73) | 6 of 50 | 50.1 | 65.5 |
 | ru | 93% (62/67) | 73% (49/67) | 86% (62/72) | 3 of 49 | 54.2 |  |
 | zh | 93% (62/67) | 73% (49/67) | 74% (51/69) | 8 of 49 | 22.7 |  |
@@ -27,14 +169,14 @@ Rates come from the reference sentences, after the model is loaded. Load time is
 
 | Language | Load, s | Wall s per 1,000 characters | CPU s per 1,000 characters | Peak memory, MB | Model on disk, MB |
 | --- | --- | --- | --- | --- | --- |
-| ar | 2.1 | 26.0 | 93.0 | 3589 | 870 |
-| de | 2.1 | 23.4 | 83.1 | 4677 | 870 |
+| ar | 3.6 | 37.7 | 113.2 | 2677 | 870 |
+| de | 2.9 | 26.8 | 92.3 | 3901 | 870 |
 | es | 2.2 | 23.0 | 80.9 | 4615 | 870 |
-| fr | 2.4 | 25.2 | 89.0 | 4674 | 870 |
+| fr | 3.2 | 37.0 | 101.0 | 3815 | 870 |
 | hi | 2.4 | 25.0 | 87.3 | 4169 | 870 |
-| ja | 2.6 | 17.4 | 63.2 | 3301 | 870 |
+| ja | 3.1 | 21.9 | 75.8 | 3218 | 870 |
 | ko | 2.0 | 21.7 | 75.6 | 3712 | 870 |
-| pl | 3.4 | 27.5 | 95.3 | 3796 | 870 |
+| pl | 84.8 | 25.8 | 90.2 | 2922 | 870 |
 | ru | 2.3 | 26.7 | 93.7 | 4276 | 870 |
 | zh | 2.3 | 18.7 | 65.7 | 3942 | 870 |
 
@@ -42,9 +184,9 @@ A whole app translated from nothing, at an assumed 40 characters per message. La
 
 | Messages | Wall time, 1 language | Wall time, 10 languages | CPU hours, 10 languages |
 | --- | --- | --- | --- |
-| 300 | 5 min | 47 min | 2.76 |
-| 3,000 | 47 min | 7.8 h | 27.56 |
-| 30,000 | 7.8 h | 78.2 h | 275.56 |
+| 300 | 5 min | 53 min | 2.92 |
+| 3,000 | 53 min | 8.8 h | 29.19 |
+| 30,000 | 8.8 h | 88.1 h | 291.86 |
 
 ### Checks passed by suite
 
@@ -52,14 +194,14 @@ A suite without checks shows how many of its texts were saved.
 
 | Suite | ar | de | es | fr | hi | ja | ko | pl | ru | zh |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| legal | 92% (12/13) | 94% (17/18) | 94% (17/18) | 89% (16/18) | 100% (13/13) | 80% (12/15) | 87% (13/15) | 94% (17/18) | 100% (17/17) | 93% (14/15) |
-| business | 100% (17/17) | 90% (18/20) | 95% (19/20) | 90% (18/20) | 89% (16/18) | 79% (15/19) | 68% (13/19) | 95% (19/20) | 95% (19/20) | 95% (18/19) |
+| legal | 92% (12/13) | 94% (17/18) | 94% (17/18) | 89% (16/18) | 100% (13/13) | 80% (12/15) | 100% (15/15) | 94% (17/18) | 100% (17/17) | 93% (14/15) |
+| business | 100% (17/17) | 90% (18/20) | 95% (19/20) | 90% (18/20) | 89% (16/18) | 79% (15/19) | 74% (14/19) | 95% (19/20) | 95% (19/20) | 95% (18/19) |
 | plurals | 100% (4/4) | 100% (4/4) | 100% (1/1) | 100% (1/1) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) | 100% (4/4) |
 | markup | 2 of 6 saved | 2 of 6 saved | 2 of 6 saved | 2 of 6 saved | 2 of 6 saved | 2 of 6 saved | 2 of 6 saved | 2 of 6 saved | 2 of 6 saved | 2 of 6 saved |
 | labels | 17% (1/6) | 33% (3/9) | 22% (2/9) | 44% (4/9) | 33% (2/6) | 11% (1/9) | 22% (2/9) | 22% (2/9) | 33% (3/9) | 22% (2/9) |
-| terms | 27% (3/11) | 64% (7/11) | 64% (7/11) | 82% (9/11) | 36% (4/11) | 55% (6/11) | 27% (3/11) | 73% (8/11) | 82% (9/11) | 36% (4/11) |
+| terms | 27% (3/11) | 64% (7/11) | 64% (7/11) | 82% (9/11) | 36% (4/11) | 55% (6/11) | 36% (4/11) | 73% (8/11) | 82% (9/11) | 36% (4/11) |
 | tone | 100% (1/1) | 100% (1/1) | 100% (1/1) | 100% (1/1) | 100% (1/1) | 100% (1/1) | 100% (1/1) | 100% (1/1) | 100% (1/1) | 100% (1/1) |
-| embedded | 80% (8/10) | 80% (8/10) | 80% (8/10) | 80% (8/10) | 90% (9/10) | 70% (7/10) | 50% (5/10) | 80% (8/10) | 90% (9/10) | 80% (8/10) |
+| embedded | 80% (8/10) | 80% (8/10) | 80% (8/10) | 80% (8/10) | 90% (9/10) | 70% (7/10) | 80% (8/10) | 80% (8/10) | 90% (9/10) | 80% (8/10) |
 
 ### Form of "you"
 
@@ -143,6 +285,22 @@ Every translation the checker accepted although a check failed. These would ship
 
 | Engine | Language | Case | Failed check | Translation |
 | --- | --- | --- | --- | --- |
+| firefox | ar | terms/linear | keep Notion; keep Slack; keep Linear | تتوفر الدمجات الخطية والتكاميل في خطة العمل. |
+| firefox | de | terms/linear | keep Notion | Vorstellungs-, Slack- und Linear-Integrationen sind im Business-Plan verfügbar. |
+| firefox | es | legal/complaint | term supervisory authority | Usted tiene derecho a presentar una queja ante una autoridad de supervisión. |
+| firefox | es | terms/linear | keep Notion; keep Linear | Noción, Slack y integraciones lineales están disponibles en el plan de negocio. |
+| firefox | fr | terms/linear | keep Notion | Des intégrations de notion, Slack et Linear sont disponibles sur le plan d'affaires. |
+| firefox | hi | legal/company-register | keep HRB 123456 B | Acme GmbH एचआरबी 123456 बी के तहत बर्लिन-चार्लोटनबर्ग के स्थानीय न्यायालय के साथ पंजीकृत है। |
+| firefox | hi | terms/linear | keep Notion; keep Slack; keep Linear | व्यवसाय योजना पर धारणा, स्लैक और रैखिक एकीकरण उपलब्ध हैं। |
+| firefox | hi | terms/stripe | keep Stripe | स्ट्राइप सभी भुगतानों को सुरक्षित रूप से संसाधित करता है। |
+| firefox | hi | terms/plan-name | keep Pro | असीमित परियोजनाओं को प्राप्त करने के लिए प्रो में अपग्रेड करें। |
+| firefox | ja | legal/company-register | keep HRB 123456 B | Acme GmbHは、HRTB 123456 Bに基づき、ベルリン・シャルロッテンブルク地方裁判所に登録されています。 |
+| firefox | ko | legal/accept-terms | term privacy | 계정을 만들면 귀하는 당사의 서비스 약관에 동의하고 당사의 개인 정보 보호 정책을 인정합니다. |
+| firefox | ko | terms/stripe | keep Stripe | 스트라이프는 모든 결제를 안전하게 처리합니다. |
+| firefox | pl | legal/complaint | term supervisory authority | Masz prawo do wniesienia skargi do organu nadzorczego. |
+| firefox | pl | legal/company-register | keep HRB 123456 B | Acme GmbH jest zarejestrowana w Sądzie Lokalnym w Berlinie-Charlottenburgu pod HB 123456 B. |
+| firefox | ru | terms/linear | keep Notion | В бизнес-плане доступны интеграция Slack и Linear. |
+| firefox | zh | terms/linear | keep Linear | Notion、Slack和线性集成可在业务计划中使用。 |
 | nllb | ar | legal/governing-law | term Germany | يتنظم هذا الاتفاق بموجب قوانين الجمهورية الاتحادية الألمانية. محاكم برلين هي ذات اختصاص حصري. |
 | nllb | ar | terms/linear | keep Notion; keep Slack; keep Linear | فكرة، التكاملات السلبية والخطية متاحة في خطة الأعمال. |
 | nllb | ar | terms/stripe | keep Stripe | سترايب تقوم بمعالجة جميع المدفوعات بأمان |
@@ -188,8 +346,6 @@ Every translation the checker accepted although a check failed. These would ship
 | nllb | ja | embedded/file-and-email | keep report_2026.pdf | ファイルレポート_2026.pdfを finance@acme.exampleに送信する. |
 | nllb | ja | embedded/api-key | keep sk_live_ | スク_ライブ_ で始まる API キーを使います. |
 | nllb | ja | embedded/mixed-quote | keep wireless headphones | 電子で"無線ヘッドホン"の検索結果 |
-| nllb | ko | legal/company-register | keep Acme GmbH; keep HRB 123456 B | Acme GmbH는 베를린-차를텐부르크 지방법원에서 HRB 123456 B로 등록되어 있습니다. |
-| nllb | ko | business/iban | keep DE89 3704 0044 0532 0130 00 | IBAN DE89 3704 0044 0532 0130 00로 금액을 송신하고 청구서 번호를 참고로 사용하시기 바랍니다. |
 | nllb | ko | business/address | keep Acme Logistics GmbH; keep Friedrichstraße 123 | 환불을 독일의 프리드리히 스트레이스 123, 10117 베를린에 보내십시오. |
 | nllb | ko | business/vat-included | term VAT | 모든 가격에는 19%의 mom가 포함되어 있습니다. |
 | nllb | ko | business/refund-window | term business days | 환불은 5~7일 이내에 처리됩니다. |
@@ -198,10 +354,7 @@ Every translation the checker accepted although a check failed. These would ship
 | nllb | ko | terms/stripe | keep Stripe | 스트라이프는 모든 결제를 안전하게 처리합니다. |
 | nllb | ko | terms/command | keep npm install | CLI를 업데이트하기 위해 npm 설치를 실행하십시오. |
 | nllb | ko | terms/plan-name | keep Pro | 프로로 업그레이드해서 무한한 프로젝트를 받을 수 있습니다. |
-| nllb | ko | terms/domain | keep docs.acme.dev | 설치 지침을 위해 docs.acme.dev에 방문하십시오. |
-| nllb | ko | embedded/version | keep 2.4.1 | 버전 2.4.1은 이제 iOS 및 Android에 사용할 수 있습니다. |
-| nllb | ko | embedded/file-and-email | keep report_2026.pdf; keep finance@acme.example | 파일 보고서_2026.pdf를 finance@acme.example에 보내십시오. |
-| nllb | ko | embedded/one-time-code | keep 482913 | 코드 482913입니다 10분 후에 만료됩니다. |
+| nllb | ko | embedded/file-and-email | keep report_2026.pdf | 파일 보고서_2026.pdf를 finance@acme.example에 보내십시오. |
 | nllb | ko | embedded/mixed-quote | keep wireless headphones | 전자에서 "무선 헤드폰"을 검색한 결과 |
 | nllb | pl | legal/complaint | term supervisory authority | Masz prawo złożyć skargę do organu nadzorczego. |
 | nllb | pl | terms/linear | keep Notion | Pojęcie, integracje Slack i Linear są dostępne w planie biznesowym. |
