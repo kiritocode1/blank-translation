@@ -365,7 +365,7 @@ model: codex('sol'), // or 'astra', or a full name such as 'gpt-6-luna'
 model: codex('sol', { effort: 'high' }), // thinks longer before it answers
 ```
 
-It runs `codex` on your computer, and the use counts toward your own ChatGPT plan, which also decides which models you can use. Codex gets no tools for this, and your `config.toml`, MCP servers and plugins are left out. Codex always loads your personal `AGENTS.md`. It is told not to apply it, but a long file still uses more of your plan.
+It runs `codex` on your computer, and the use counts toward your own ChatGPT plan, which also decides which models you can use. For this, Codex cannot run commands, read your files or use the network, and your `config.toml`, MCP servers and plugins are left out. Codex always loads your personal `AGENTS.md`. It is told not to apply it, but a long file still uses more of your plan.
 
 ## Use any model
 

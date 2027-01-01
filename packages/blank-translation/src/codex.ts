@@ -28,7 +28,9 @@ const NEWEST = new Map([
   ['astra', 'gpt-6.3-astra'],
 ]);
 
-// Everything that Codex can do besides answering. A name that this version of Codex does not know is ignored.
+// What Codex can do besides answering. A name that this version of Codex does not know is ignored. Its models
+// keep a mode in which they run small scripts, and no option turns it off. Without these features, such a
+// script reaches no files, no network and no commands.
 const TOOLS = [
   'shell_tool',
   'unified_exec',
@@ -41,6 +43,7 @@ const TOOLS = [
   'view_image',
   'goals',
   'tool_suggest',
+  'sleep_tool',
 ];
 
 // Codex always loads the AGENTS.md of a person, and has no option against it.
@@ -51,7 +54,8 @@ const IGNORE_AGENTS =
  * Uses the Codex that is installed and signed in on this computer: `codex()`, or `codex('sol')`. It needs no
  * API key and no package, and counts toward your own ChatGPT plan.
  *
- * Runs `codex exec` once per batch, without tools and without your `config.toml`, MCP servers and plugins.
+ * Runs `codex exec` once per batch, without your `config.toml`, MCP servers and plugins. Codex cannot run
+ * commands, read your files or use the network for it.
  */
 export function codex(
   model: CodexModel = 'luna',
@@ -85,6 +89,7 @@ export function codex(
         developer_instructions: JSON.stringify(IGNORE_AGENTS),
         project_doc_max_bytes: '0',
         web_search: '"disabled"',
+        'agents.enabled': 'false',
         'skills.include_instructions': 'false',
         ...Object.fromEntries(TOOLS.map((name) => [`features.${name}`, 'false'])),
       };
