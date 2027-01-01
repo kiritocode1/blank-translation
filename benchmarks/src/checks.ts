@@ -44,8 +44,9 @@ export function runChecks(
 const fold = (text: string) => text.normalize('NFC').toLocaleLowerCase('und');
 
 const LETTER_OR_DIGIT = /[\p{L}\p{N}]/u;
-// These scripts put no space between words, so a letter next to the text does not join it.
-const NO_SPACES = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
+// These scripts put no space between words, or, in Korean, put a particle right after a word, so a
+// letter of theirs next to the text does not join it: `F2를` keeps `F2`.
+const NO_SPACES = /[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}\p{scx=Hangul}\p{scx=Thai}]/u;
 const joins = (char: string | undefined) =>
   char !== undefined && LETTER_OR_DIGIT.test(char) && !NO_SPACES.test(char);
 
