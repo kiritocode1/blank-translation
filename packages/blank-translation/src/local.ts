@@ -1,7 +1,9 @@
 import { existsSync } from 'node:fs';
 import { totalmem } from 'node:os';
 import { join } from 'node:path';
+import { setImmediate } from 'node:timers/promises';
 import { BlankTranslationError } from './errors.ts';
+import { firefoxPair, loadFirefoxModel } from './firefox.ts';
 import { isShortLabel, type Split, splitMessage } from './split.ts';
 import { defaultCacheDir, importTransformers, type Transformers } from './transformers.ts';
 import type { Model } from './translate.ts';
@@ -71,13 +73,20 @@ export function sentenceModel(
 
 export type LocalModelOptions = {
   /**
-   * `nllb` (default): NLLB-200 distilled 600M, one model of about 900 MB for 200 languages. Its licence,
-   * CC-BY-NC 4.0, does not allow commercial use. `opus-mt`: one model of about 100 MB per language
-   * pair, under CC-BY 4.0, for fewer languages.
+   * - `firefox` (default): the models that Firefox translates pages with, from and to English. About 20 to 60 MB
+   *   per language, under MPL 2.0, and no other package. The fastest by far.
+   * - `nllb`: NLLB-200 distilled 600M, one model of about 900 MB for 200 languages. Its licence, CC-BY-NC 4.0,
+   *   does not allow commercial use. Needs `@huggingface/transformers`.
+   * - `opus-mt`: about 100 MB per language pair, under CC-BY 4.0. Needs `@huggingface/transformers`.
    */
-  readonly engine?: 'nllb' | 'opus-mt';
+  readonly engine?: 'firefox' | 'nllb' | 'opus-mt';
   /** Folder for the downloaded models. Default: `blank-translation/models` in your cache folder. */
   readonly cacheDir?: string;
+  /**
+   * Where the `firefox` models come from: the address of your own copy, with the same paths as Mozilla's
+   * storage. Mozilla runs that storage for Firefox and can change it, so a team can keep a copy.
+   */
+  readonly host?: string;
   /** NLLB codes for languages missing from the built-in list, such as `{ fy: 'fry_Latn' }`. */
   readonly languages?: Readonly<Record<string, string>>;
   /** Receives the licence notice and download messages. Default: printed to stderr. */
@@ -92,7 +101,7 @@ type Pipeline = (
 const NLLB_MODEL = 'Xenova/nllb-200-distilled-600M';
 const NLLB_LICENCE =
   'NLLB-200 is licensed CC-BY-NC 4.0: its translations may not be used commercially. ' +
-  "For a commercial app, use localModel({ engine: 'opus-mt' }) or a hosted model.";
+  'For a commercial app, use localModel() or a hosted model.';
 
 /**
  * ONNX Runtime turns the 8-bit vocabulary table of these models into 32-bit numbers again for every word it
@@ -117,23 +126,103 @@ export function hasRoomToUnpack(
   return Math.min(total, limit || total) >= 15e9;
 }
 
+/** Translates one sentence. Found once per call of the model, so it can load what the languages need. */
+type TranslateSentence = (sentence: string) => string | Promise<string>;
+type Engine = (languages: { from: string; to: string }) => () => Promise<TranslateSentence>;
+
 /**
- * Translates on this computer, with no API key and no cost. Needs `@huggingface/transformers`.
- * Put a hosted model after it to take what it cannot do: `model: [localModel(), aiSdk('...')]`.
+ * Translates on this computer, with no API key and no cost.
+ * Put a hosted model after it to take what it cannot do: `model: [localModel(), claudeCode()]`.
  */
 export function localModel(options: LocalModelOptions = {}): Model {
-  const { engine = 'nllb', languages = {} } = options;
   const notice = options.onNotice ?? ((message: string) => process.stderr.write(`${message}\n`));
-  const cacheDir = options.cacheDir ?? defaultCacheDir();
-  const pipelines = new Map<string, Promise<Pipeline>>();
-  let library: Promise<Transformers> | undefined;
-  let queue: Promise<unknown> = Promise.resolve();
   const told = new Set<string>();
   const tell = (message: string) => {
     if (told.has(message)) return;
     told.add(message);
     notice(message);
   };
+  const settings = { ...options, cacheDir: options.cacheDir ?? defaultCacheDir(), tell };
+  const { engine = 'firefox' } = options;
+  const find = engine === 'firefox' ? firefoxEngine(settings) : onnxEngine(engine, settings);
+
+  let queue: Promise<unknown> = Promise.resolve();
+  const translate: SentenceTranslator = (sentences, { from, to, signal }) => {
+    const load = find({ from, to });
+    // One model at a time: a second one in parallel would only share the same CPU.
+    const run = queue.then(async () => {
+      const translateSentence = await load();
+      // Plural forms of one text share most of their sentences.
+      const done = new Map<string, string>();
+      const translateOne = async (sentence: string): Promise<string> => {
+        const known = done.get(sentence);
+        if (known !== undefined) return known;
+        // An engine can keep this thread busy. Ctrl+C and the time limit get their turn here.
+        await setImmediate();
+        signal?.throwIfAborted();
+        const answer = await translateSentence(sentence);
+        done.set(sentence, answer);
+        return answer;
+      };
+      const out: string[] = [];
+      for (const text of sentences) out.push(await bySentence(text, from, translateOne));
+      return out;
+    });
+    queue = run.catch(() => undefined);
+    return run;
+  };
+  return sentenceModel(translate, { local: true });
+}
+
+type EngineSettings = LocalModelOptions & {
+  readonly cacheDir: string;
+  readonly tell: (message: string) => void;
+};
+
+/** The command translates four languages at a time. A model that it is done with gives its memory back. */
+const FIREFOX_LOADED = 4;
+
+function firefoxEngine({ cacheDir, host, tell }: EngineSettings): Engine {
+  const models = new Map<string, Promise<TranslateSentence>>();
+  return ({ from, to }) => {
+    const pair = firefoxPair(from, to);
+    if (!pair) {
+      throw new Error(
+        `Firefox has no model from ${from} to ${to}. It translates only from or to English. Use localModel({ engine: 'nllb' }) for this language, or a hosted model.`,
+      );
+    }
+    return () => {
+      const model =
+        models.get(pair) ??
+        loadFirefoxModel(pair, {
+          cacheDir,
+          ...(host ? { host } : {}),
+          onDownload: (megabytes, folder) =>
+            tell(
+              `Downloading the ${pair} model, ${megabytes} MB, to ${folder}. This happens once.`,
+            ),
+        }).catch((error: unknown) => {
+          // A failed download is tried again on the next call, not remembered.
+          models.delete(pair);
+          throw new Error(`the Firefox model ${pair} could not be loaded: ${describe(error)}`);
+        });
+      // The last one used is at the end, so the first one is the one to drop.
+      models.delete(pair);
+      models.set(pair, model);
+      for (const old of models.keys()) {
+        if (models.size <= FIREFOX_LOADED) break;
+        models.delete(old);
+      }
+      return model;
+    };
+  };
+}
+
+/** NLLB and Opus-MT, which ONNX Runtime runs through `@huggingface/transformers`. */
+function onnxEngine(engine: 'nllb' | 'opus-mt', settings: EngineSettings): Engine {
+  const { cacheDir, tell, languages = {} } = settings;
+  const pipelines = new Map<string, Promise<Pipeline>>();
+  let library: Promise<Transformers> | undefined;
 
   const load = (name: string): Promise<Pipeline> => {
     let found = pipelines.get(name);
@@ -162,9 +251,9 @@ export function localModel(options: LocalModelOptions = {}): Model {
     return found;
   };
 
-  const translate: SentenceTranslator = (sentences, { from, to, signal }) => {
+  return ({ from, to }) => {
     let name: string;
-    let settings: Record<string, unknown> = {};
+    let codes: Record<string, unknown> = {};
     if (engine === 'nllb') {
       tell(NLLB_LICENCE);
       const source = nllbCode(from, languages);
@@ -176,7 +265,7 @@ export function localModel(options: LocalModelOptions = {}): Model {
         );
       }
       name = NLLB_MODEL;
-      settings = { src_lang: source, tgt_lang: target };
+      codes = { src_lang: source, tgt_lang: target };
     } else {
       const [source, target] = [from, to].map((locale) => new Intl.Locale(locale).language);
       // Opus-MT's Japanese models ("jap") learned from Bible translations. On app and legal text
@@ -189,8 +278,7 @@ export function localModel(options: LocalModelOptions = {}): Model {
       }
       name = `Xenova/opus-mt-${source}-${target}`;
     }
-    // One model at a time: a second one in parallel would only share the same CPU.
-    const run = queue.then(async () => {
+    return async () => {
       const translator = await load(name).catch((error: unknown) => {
         if (error instanceof BlankTranslationError) throw error;
         throw new Error(
@@ -199,31 +287,17 @@ export function localModel(options: LocalModelOptions = {}): Model {
             : `the NLLB model could not be loaded: ${describe(error)}`,
         );
       });
-      // Plural forms of one text share most of their sentences.
-      const done = new Map<string, string>();
       // One sentence per call. transformers.js ends a batch only when all its sentences end at the same
       // word, so the others go on with words from other languages. Batches that end correctly still
       // changed about a fifth of NLLB's answers in tests.
-      const translateOne = async (sentence: string): Promise<string> => {
-        const known = done.get(sentence);
-        if (known !== undefined) return known;
-        signal?.throwIfAborted();
+      return async (sentence) => {
         // A loop stops here instead of running for minutes. App text is short.
         const limit = Math.min(512, 32 + sentence.length * 2);
-        const [result] = await translator([sentence], { ...settings, max_new_tokens: limit });
-        const answer = result?.translation_text ?? '';
-        done.set(sentence, answer);
-        return answer;
+        const [result] = await translator([sentence], { ...codes, max_new_tokens: limit });
+        return result?.translation_text ?? '';
       };
-      const out: string[] = [];
-      for (const text of sentences) out.push(await bySentence(text, from, translateOne));
-      return out;
-    });
-    queue = run.catch(() => undefined);
-    return run;
+    };
   };
-
-  return sentenceModel(translate, { local: true });
 }
 
 /**

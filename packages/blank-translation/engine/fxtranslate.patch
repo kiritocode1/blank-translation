@@ -1,0 +1,109 @@
+
+--- a/src/gemm.rs
++++ b/src/gemm.rs
+@@ -282,12 +282,27 @@ mod imp {
+             // SAFETY: this build enabled `simd128` (the module cfg), so the wasm SIMD
+             // instructions in `dot` are available. Slices are bounds-checked here and
+             // `dot` reads exactly `k` bytes from each.
++            let mut low = vec![0u8; self.k];
++            let mut high = vec![0u8; self.k];
+             for row in 0..m {
+                 let a_row = &a[row * self.k..(row + 1) * self.k];
+-                for col in 0..self.n {
+-                    let b_col = &self.packed[col * self.k_padded..col * self.k_padded + self.k];
+-                    let acc = unsafe { dot(a_row, b_col) };
+-                    out[row * self.n + col] = unquant * acc as f32 + bias[col];
++                let out_row = &mut out[row * self.n..(row + 1) * self.n];
++                for ((&value, low), high) in a_row.iter().zip(&mut low).zip(&mut high) {
++                    *low = value.min(127);
++                    *high = value - *low;
++                }
++                let mut col = 0;
++                while col + 4 <= self.n {
++                    let b = &self.packed[col * self.k_padded..(col + 4) * self.k_padded];
++                    let sums = unsafe { dot4(&low, &high, b) };
++                    for i in 0..4 {
++                        out_row[col + i] = unquant * sums[i] as f32 + bias[col + i];
++                    }
++                    col += 4;
++                }
++                for col in col..self.n {
++                    let b = &self.packed[col * self.k_padded..col * self.k_padded + self.k];
++                    out_row[col] = unquant * unsafe { dot(a_row, b) } as f32 + bias[col];
+                 }
+             }
+         }
+@@ -307,6 +322,41 @@ mod imp {
+         }
+     }
+ 
++    /// The exact dot products of one activation row with four weight columns.
++    ///
++    /// `relaxed_dot` is one instruction on ARM (`sdot`) and on x86 with VNNI, but the specification
++    /// fixes its result only while the second operand is below 128. An activation goes up to 254, so
++    /// the caller splits it into `low + high`, each at most 127. Two products of at most 127 * 128
++    /// also fit the 16-bit sum that x86 without VNNI uses, so every engine gives the same integers.
++    ///
++    /// # Safety
++    /// Requires `relaxed-simd`. `low` and `high` have the same length, a multiple of 16, and `b`
++    /// holds four columns of that length.
++    #[target_feature(enable = "simd128,relaxed-simd")]
++    unsafe fn dot4(low: &[u8], high: &[u8], b: &[i8]) -> [i32; 4] {
++        let k = low.len();
++        debug_assert_eq!(high.len(), k);
++        debug_assert_eq!(b.len(), 4 * k);
++        let mut acc = [i32x4_splat(0); 4];
++        let mut off = 0;
++        while off < k {
++            let l = v128_load(low.as_ptr().add(off) as *const v128);
++            let h = v128_load(high.as_ptr().add(off) as *const v128);
++            for (col, acc) in acc.iter_mut().enumerate() {
++                let w = v128_load(b.as_ptr().add(col * k + off) as *const v128);
++                *acc = i32x4_relaxed_dot_i8x16_i7x16_add(w, l, *acc);
++                *acc = i32x4_relaxed_dot_i8x16_i7x16_add(w, h, *acc);
++            }
++            off += LANES;
++        }
++        acc.map(|v| {
++            i32x4_extract_lane::<0>(v)
++                + i32x4_extract_lane::<1>(v)
++                + i32x4_extract_lane::<2>(v)
++                + i32x4_extract_lane::<3>(v)
++        })
++    }
++
+     /// Exact int8 dot product of a `u8` activation row and an `i8` weight column,
+     /// both length `k` (a multiple of 16). Widens each 16-byte block to two
+     /// `i16x8` halves — `a` zero-extended (it is unsigned, range 0..=254), `b`
+
+--- a/src/spm.rs
++++ b/src/spm.rs
+@@ -296,7 +296,7 @@ impl SpmVocab {
+     /// Decode token ids back to text: concatenate pieces, turn `▁` into spaces,
+     /// strip the leading space, and skip control/unknown pieces.
+     pub fn decode(&self, ids: &[u32]) -> String {
+-        let mut out = String::new();
++        let mut out: Vec<u8> = Vec::new();
+         for &id in ids {
+             let t = self
+                 .types
+@@ -306,9 +306,17 @@ impl SpmVocab {
+             if t == PieceType::Control || t == PieceType::Unknown {
+                 continue;
+             }
+-            out.push_str(self.piece(id));
++            // `<0x24>` is the raw byte of a character without a piece, such as "$".
++            let piece = self.piece(id);
++            match parse_byte_piece(piece) {
++                Some(byte) => out.push(byte),
++                None => out.extend_from_slice(piece.as_bytes()),
++            }
+         }
+-        out.replace(SPACE, " ").trim_start().to_string()
++        String::from_utf8_lossy(&out)
++            .replace(SPACE, " ")
++            .trim_start()
++            .to_string()
+     }
+ 
+     /// Like [`decode`](Self::decode), but also returns each input id's byte range
