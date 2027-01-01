@@ -222,7 +222,7 @@ function listing(waiting: ReadonlyMap<string, readonly Waiting[]>): string[] {
 /** For a text that the checks accept. A locale file does not say why `translate` sent it to review. */
 const unsavedReason = (source: string): string =>
   isShortLabel(source)
-    ? 'a label of one or two words: make sure that it fits its place in the app'
+    ? 'the reason was not saved. This is a label of one or two words: make sure that it fits its place in the app'
     : 'the reason was not saved: the meaning check, or an edit that nobody approved yet';
 
 /** Resolves to false when a key is wrong or a text cannot be approved. */
