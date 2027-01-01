@@ -45,7 +45,7 @@ npm install blank-translation
 npx blank-translation init --locale pl --locale ja
 ```
 
-If you have [Claude Code](https://code.claude.com/docs/en/setup) and are signed in, `init` finds it and you need no API key. Otherwise it uses your `ANTHROPIC_API_KEY`, or the [AI Gateway](https://vercel.com/docs/ai-gateway). To choose yourself, add `--model claude-code`, `--model claude-api` or `--model gateway`.
+If you have [Claude Code](https://code.claude.com/docs/en/setup) or [Codex](https://developers.openai.com/codex/cli) and are signed in, `init` finds it and you need no API key. Otherwise it uses your `ANTHROPIC_API_KEY`, or the [AI Gateway](https://vercel.com/docs/ai-gateway). To choose yourself, add `--model claude-code`, `codex`, `claude-api` or `gateway`.
 
 `init` does steps 1 and 3 for a Next.js or Vite app. It writes the setup files, adds the plugin to your config and prints what is left, such as the provider in your layout. It never replaces a file that exists, and `--dry-run` shows what it would change. To do the same by hand:
 

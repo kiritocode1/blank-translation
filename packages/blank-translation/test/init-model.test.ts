@@ -25,11 +25,13 @@ afterEach(async () => {
   await rm(root, { recursive: true, force: true });
 });
 
-const claude = async (exitCode: number) => {
-  const path = join(root, 'bin/claude');
-  await writeFile(path, `#!/bin/sh\n[ "$1 $2" = "auth status" ] && exit ${exitCode}\nexit 9\n`);
+const program = (name: string, command: string) => async (exitCode: number) => {
+  const path = join(root, 'bin', name);
+  await writeFile(path, `#!/bin/sh\n[ "$1 $2" = "${command}" ] && exit ${exitCode}\nexit 9\n`);
   await chmod(path, 0o755);
 };
+const claude = program('claude', 'auth status');
+const codex = program('codex', 'login status');
 const init = async (model?: SetupModel) => {
   await initCommand({
     root,
@@ -53,8 +55,37 @@ describe.skipIf(process.platform === 'win32')('the model that init chooses', () 
     expect(said).not.toContain('Install');
   });
 
-  test('the Claude API when Claude Code is signed out and there is a key', async () => {
+  test('Codex when only Codex is signed in, also with a key', async () => {
     await claude(1);
+    await codex(0);
+    await writeFile(join(root, '.env.local'), 'ANTHROPIC_API_KEY=sk-test\n');
+    const { setup, said } = await init();
+    expect(setup).toContain("import { codex } from 'blank-translation/codex';");
+    expect(setup).toContain('model: codex(),');
+    expect(said).toContain('Found Codex, signed in');
+    expect(said).not.toContain('_API_KEY');
+    expect(said).not.toContain('Install');
+  });
+
+  test('Claude Code when both are signed in, and it says how to take Codex', async () => {
+    await claude(0);
+    await codex(0);
+    const { setup, said } = await init();
+    expect(setup).toContain('model: claudeCode(),');
+    expect(said).toContain('--model codex');
+  });
+
+  test('a named Codex that is signed out says how to sign in', async () => {
+    await claude(0);
+    await codex(1);
+    const { setup, said } = await init('codex');
+    expect(setup).toContain('model: codex(),');
+    expect(said).toContain('codex login');
+  });
+
+  test('the Claude API when both are signed out and there is a key', async () => {
+    await claude(1);
+    await codex(1);
     await writeFile(join(root, '.env.local'), 'OTHER=1\nANTHROPIC_API_KEY="sk-test"\n');
     const { setup, said } = await init();
     expect(setup).toContain('model: claudeApi(),');

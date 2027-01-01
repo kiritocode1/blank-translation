@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { Effect, Option } from 'effect';
 
 /** The models that `init` can write into a setup file. */
-export const SETUP_MODELS = ['claude-code', 'claude-api', 'gateway'] as const;
+export const SETUP_MODELS = ['claude-code', 'codex', 'claude-api', 'gateway'] as const;
 export type SetupModel = (typeof SETUP_MODELS)[number];
 
 /** What a setup file with this model says, and what it needs besides this package. */
@@ -25,6 +25,14 @@ export const MODEL_SETUPS: Readonly<Record<SetupModel, ModelSetup>> = {
     call: 'claudeCode()',
     packages: [],
     step: 'Install Claude Code and sign in with: claude auth login',
+  },
+  codex: {
+    import: "import { codex } from 'blank-translation/codex';",
+    comment:
+      "The Codex on this computer, with GPT-6 Luna. For another model of your plan: codex('sol').",
+    call: 'codex()',
+    packages: [],
+    step: 'Install Codex and sign in with: codex login',
   },
   'claude-api': {
     import: "import { claudeApi } from 'blank-translation/claude';",
@@ -59,15 +67,22 @@ export type ModelChoice = {
 
 /**
  * Takes the model that `--model` names, or else what this computer already has, so that a first translation
- * needs as little setup as possible. It asks Claude Code only whether it is signed in, which sends nothing.
+ * needs as little setup as possible. It asks Claude Code and Codex only whether they are signed in, which sends
+ * nothing to a model.
  */
 export const chooseModel = Effect.fn('chooseModel')(function* (root: string, named?: SetupModel) {
-  const [signedIn, keys] = yield* Effect.all(
-    [named && named !== 'claude-code' ? Effect.succeed(false) : claudeCodeSignedIn, keysOf(root)],
+  const wanted = (model: SetupModel) => named === undefined || named === model;
+  const [claude, codex, keys] = yield* Effect.all(
+    [
+      wanted('claude-code') ? signedIn('claude', ['auth', 'status']) : Effect.succeed(false),
+      wanted('codex') ? signedIn('codex', ['login', 'status']) : Effect.succeed(false),
+      keysOf(root),
+    ],
     { concurrency: 'unbounded' },
   );
   const ready: Record<SetupModel, boolean> = {
-    'claude-code': signedIn,
+    'claude-code': claude,
+    codex,
     'claude-api': keys.includes('ANTHROPIC_API_KEY'),
     gateway: keys.includes('AI_GATEWAY_API_KEY'),
   };
@@ -75,7 +90,13 @@ export const chooseModel = Effect.fn('chooseModel')(function* (root: string, nam
   if (ready['claude-code']) {
     return choice(
       'claude-code',
-      'Found Claude Code, signed in. translation.ts uses it, so you need no API key.',
+      `Found Claude Code, signed in. translation.ts uses it, so you need no API key.${ready.codex ? ' Codex works too: --model codex' : ''}`,
+    );
+  }
+  if (ready.codex) {
+    return choice(
+      'codex',
+      'Found Codex, signed in. translation.ts uses it, so you need no API key.',
     );
   }
   if (ready['claude-api']) {
@@ -86,13 +107,14 @@ export const chooseModel = Effect.fn('chooseModel')(function* (root: string, nam
 
 const choice = (model: SetupModel, reason: string): ModelChoice => ({ model, ready: true, reason });
 
-/** `claude auth status` ends with 0 when a person is signed in. Not installed counts as not signed in. */
-const claudeCodeSignedIn = Effect.callback<boolean>((resume) => {
-  const child = execFile('claude', ['auth', 'status'], { windowsHide: true }, (error) =>
-    resume(Effect.succeed(error === null)),
-  );
-  return Effect.sync(() => void child.kill());
-}).pipe(Effect.timeoutOption('5 seconds'), Effect.map(Option.getOrElse(() => false)));
+/** Both programs end their status command with 0 when a person is signed in. Not installed counts as not. */
+const signedIn = (command: string, args: readonly string[]) =>
+  Effect.callback<boolean>((resume) => {
+    const child = execFile(command, args, { windowsHide: true }, (error) =>
+      resume(Effect.succeed(error === null)),
+    );
+    return Effect.sync(() => void child.kill());
+  }).pipe(Effect.timeoutOption('5 seconds'), Effect.map(Option.getOrElse(() => false)));
 
 /** The names of the keys with a value, in the environment or in the files that `translate` loads. */
 const keysOf = (root: string) =>
