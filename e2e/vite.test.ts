@@ -72,10 +72,11 @@ test('a save in the editor keeps the page and shows the new words', async ({ pag
     await writeFile(file, original);
   }
   // That was an edit by hand, which reloads the page into its first language.
+  // Vite runs the example's entry again just before, so the first language can show before the reload.
+  await expect.poll(() => loads).toEqual(['load']);
   await expect(page.locator('h1')).toHaveText('Good morning, Ada');
-  expect(loads).toEqual(['load']);
   await page.getByRole('button', { name: 'Polski' }).click();
   await expect(page.getByRole('button', { name: 'Odbierz' }).first()).toBeVisible();
-  // Before that reload, Vite runs the example's entry again, and React warns about the second root.
+  // React warns about the second root that this makes.
   problems.length = 0;
 });
