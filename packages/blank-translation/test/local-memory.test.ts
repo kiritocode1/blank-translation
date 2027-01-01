@@ -36,7 +36,7 @@ test.each([
 ])('with %d bytes of memory, the model gets the setting: %s', async (total, expected) => {
   memory.total = total;
   loaded.length = 0;
-  const model = localModel({ onNotice: () => {} });
+  const model = localModel({ engine: 'nllb', onNotice: () => {} });
   await model({ from: 'en', to: 'de', messages: [{ id: 'a', source: 'Hello to you' }] });
   expect(loaded).toHaveLength(1);
   expect('session_options' in (loaded[0] ?? {})).toBe(expected);
