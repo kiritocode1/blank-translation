@@ -146,6 +146,10 @@ async function planInit({ root, sourceLocale, ...options }: InitInput) {
       'app/layout.tsx',
       'src/app/layout.tsx',
     ].find((path) => existsSync(join(root, path)));
+    // A request file that was kept can read a cookie, also when the routes have a [locale] folder.
+    const readsFolder = requestFile
+      ? (await readFile(join(root, requestFile), 'utf8')).includes('next/root-params')
+      : rootParams;
     const layoutCode = layout ? await readFile(join(root, layout), 'utf8') : '';
     if (!layoutCode.includes('TranslationProvider')) {
       // With cacheComponents, which create-next-app turns on, a build fails when a page reads a cookie
@@ -153,15 +157,18 @@ async function planInit({ root, sourceLocale, ...options }: InitInput) {
       const provider = '<TranslationProvider>{children}</TranslationProvider>';
       steps.push(
         `Wrap the content of <body> in ${layout ?? 'your root layout'}, so that client components get the language:\n` +
-          (rootParams ? '' : `       import { Suspense } from 'react';\n`) +
+          (readsFolder ? '' : `       import { Suspense } from 'react';\n`) +
           `       import { TranslationProvider } from 'blank-translation/server';\n` +
-          `       <body>${rootParams ? provider : `<Suspense>${provider}</Suspense>`}</body>`,
+          `       <body>${readsFolder ? provider : `<Suspense>${provider}</Suspense>`}</body>`,
       );
     }
-    if (rootParams && !layoutCode.includes('generateStaticParams')) {
+    if (rootParams && layout && !layoutCode.includes('generateStaticParams')) {
+      // From the locale index, because a setup file that was kept can have other languages than --locale.
+      const index = `${'../'.repeat(layout.split('/').length - 1)}locales`;
       steps.push(
         `Name the languages in ${layout}, so that Next.js builds each page once per language:\n` +
-          `       export const generateStaticParams = () => [${locales.map((locale) => `{ locale: '${locale}' }`).join(', ')}];`,
+          `       import { locales } from '${index}';\n` +
+          '       export const generateStaticParams = () => locales.locales.map((locale) => ({ locale }));',
       );
     }
   } else {
