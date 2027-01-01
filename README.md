@@ -326,7 +326,7 @@ model: claudeCode('sonnet'), // or 'opus', or a full name such as 'claude-haiku-
 model: claudeCode('opus', { effort: 'high' }), // thinks longer before it answers
 ```
 
-It runs `claude` on your computer, and the use counts toward your own Claude plan. Claude gets no tools for this and does not read your `CLAUDE.md`, so your rules for writing code do not change a translation. When your plan reaches its limit, the run stops with the message of Claude Code, and the next run continues.
+It runs `claude` on your computer, and the use counts toward your own Claude plan. Claude gets no tools for this and does not read your `CLAUDE.md`, so your rules for writing code do not change a translation. If your organization manages Claude Code, its own hooks and settings stay on. When your plan reaches its limit, the run stops with the message of Claude Code, and the next run continues.
 
 In CI, or for a team that shares one account, use the Claude API with a key:
 
