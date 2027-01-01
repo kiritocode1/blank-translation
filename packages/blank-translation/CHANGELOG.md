@@ -1,5 +1,17 @@
 # blank-translation
 
+## 0.6.0
+
+### Minor Changes
+
+- 7d80d04: `claudeApi()` from the new `blank-translation/claude` entry translates with the Claude API and your own key. Claude Haiku is the default, and `claudeApi('sonnet')` or `claudeApi('opus')` picks another model. It needs `@anthropic-ai/sdk`, an optional package.
+  
+  An error with a `status`, as the SDKs of Anthropic and OpenAI throw it, now counts like one with a `statusCode`: a wrong key stops the run once, and a rate limit is tried again. A 404, such as a wrong model name, also stops the run.
+- 88f1590: `claudeCode()` from `blank-translation/claude` translates with the Claude Code that is installed and signed in on your computer, so you need no API key and no other package. Claude Haiku is the default, and `claudeCode('sonnet')` or `claudeCode('opus')` picks another model. Claude gets no tools and does not read your `CLAUDE.md`, hooks or MCP servers, except for what an organization manages. A missing sign-in, a wrong model name or a plan limit stops the run once, with a message that says what to do.
+- 67c8825: `codex()` from the new `blank-translation/codex` entry translates with the Codex that is installed and signed in on your computer, so you need no API key and no other package. GPT-6 Luna is the default, and `codex('sol')` or a full model name picks another one that your plan has. Codex cannot run commands, read your files or use the network for this, and your `config.toml`, MCP servers and plugins are left out.
+- c0ba676: `init` also finds Codex. When Claude Code is not signed in and Codex is, the new `translation.ts` uses `codex()`, so you need no API key. `init --model codex` picks it yourself.
+- 645e003: `init` uses what you already have. When Claude Code is installed and signed in, the new `translation.ts` uses `claudeCode()`, so the first translation needs no API key. Otherwise it uses `claudeApi()` when it finds an `ANTHROPIC_API_KEY`, and else the AI Gateway as before. `init --model claude-code`, `claude-api` or `gateway` picks one yourself.
+
 ## 0.5.0
 
 ### Minor Changes

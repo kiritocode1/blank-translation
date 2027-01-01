@@ -1,6 +1,6 @@
 {
   "name": "blank-translation",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Translate your React app with your own model. The translations are checked files in your repository, with no service to depend on.",
   "keywords": [
     "i18n",
