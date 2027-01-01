@@ -29,14 +29,19 @@ export const isAnswer = (value: unknown): value is Answer =>
   Array.isArray(value.translations) &&
   value.translations.every((entry: unknown) => typeof entry === 'object' && entry !== null);
 
-/** The answer in a model's text, or nothing when it is not JSON of that shape. */
-export function parseAnswer(text: string): Answer | undefined {
+/** The value of a JSON text, or nothing when it is not JSON. */
+export function parseJson(text: string): unknown {
   try {
-    const value: unknown = JSON.parse(text);
-    return isAnswer(value) ? value : undefined;
+    return JSON.parse(text);
   } catch {
     return undefined;
   }
+}
+
+/** The answer in a model's text, or nothing when it is not JSON of that shape. */
+export function parseAnswer(text: string): Answer | undefined {
+  const value = parseJson(text);
+  return isAnswer(value) ? value : undefined;
 }
 
 /** The JSON schema of an answer. */

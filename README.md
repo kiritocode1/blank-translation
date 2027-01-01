@@ -316,17 +316,29 @@ The toolbar, the panel and the pick tool are copied from [glimse](https://github
 
 ## Translate with Claude
 
-`claudeApi()` uses the Claude API with your own key, without a gateway in between:
+If you have [Claude Code](https://code.claude.com/docs/en/setup) and are signed in, you need no API key:
+
+```ts
+import { claudeCode } from 'blank-translation/claude';
+
+model: claudeCode(), // Claude Haiku, fast
+model: claudeCode('sonnet'), // or 'opus', or a full name such as 'claude-haiku-4-5'
+model: claudeCode('opus', { effort: 'high' }), // thinks longer before it answers
+```
+
+It runs `claude` on your computer, and the use counts toward your own Claude plan. Claude gets no tools for this and does not read your `CLAUDE.md`, so your rules for writing code do not change a translation. If your organization manages Claude Code, its own hooks and settings stay on. When your plan reaches its limit, the run stops with the message of Claude Code, and the next run continues.
+
+In CI, or for a team that shares one account, use the Claude API with a key:
 
 ```ts
 import { claudeApi } from 'blank-translation/claude';
 
-model: claudeApi(), // Claude Haiku, fast and cheap
-model: claudeApi('sonnet'), // or 'opus', or a full name such as 'claude-haiku-4-5'
-model: claudeApi('opus', { effort: 'high' }), // thinks longer before it answers
+model: claudeApi(), // takes the same names and options
 ```
 
-Install the SDK with `npm install -D @anthropic-ai/sdk`, and put `ANTHROPIC_API_KEY` in `.env.local`. A short name means the newest model of that size that this version of the package knows, so an update of the package can change it. A full name never changes.
+Install its SDK with `npm install -D @anthropic-ai/sdk`, and put `ANTHROPIC_API_KEY` in `.env.local`. Here a short name means the newest model of that size that this version of the package knows, so an update of the package can change it. A full name never changes.
+
+A build calls neither of them, because it uses only [models on your computer](#in-the-build).
 
 ## Use any model
 
