@@ -131,7 +131,7 @@ export const generateStaticParams = () => locales.locales.map((locale) => ({ loc
 
 `<T>` now works in server and client components. See the [complete example](examples/next).
 
-If your translations are not in `locales`, pass the folder: `withBlankTranslation({}, { directory: 'translations' })`.
+If your translations are not in `locales`, set `directory: 'translations'` in `translation.ts`. The plugins read it from there.
 
 </details>
 

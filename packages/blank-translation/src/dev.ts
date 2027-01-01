@@ -1,11 +1,10 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { existsSync } from 'node:fs';
 import { request as httpRequest, type IncomingMessage, type ServerResponse } from 'node:http';
-import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { EDITOR_PATH } from './editor-path.ts';
+import { findSetupFile } from './setup-file.ts';
 
 export { EDITOR_PATH };
 
@@ -93,11 +92,6 @@ export const TOKEN_ENV = 'BLANK_TRANSLATION_EDITOR_TOKEN';
 /** Where the page finds the editor in Next.js: http://127.0.0.1:<port>/<token>. */
 export const URL_ENV = 'BLANK_TRANSLATION_EDITOR_URL';
 
-const SETUP_FILES = ['ts', 'mts', 'js', 'mjs'].flatMap((end) => [
-  `translation.${end}`,
-  `src/translation.${end}`,
-]);
-
 /**
  * Starts the editor for a Next.js app and returns its address at once, because next.config gives it to
  * the page through `env`, which cannot wait. A Next.js rewrite would let any machine on the network
@@ -108,7 +102,7 @@ export function startEditorForNext(root: string, log: (line: string) => void): s
   // next.config loads more than once, also in child processes. All of them share the first editor.
   const known = process.env[URL_ENV];
   if (known) return known;
-  if (!SETUP_FILES.some((name) => existsSync(join(root, name)))) return null;
+  if (!findSetupFile(root)) return null;
   const port = freePort();
   const token = randomBytes(24).toString('base64url');
   const url = `http://127.0.0.1:${port}/${token}`;
