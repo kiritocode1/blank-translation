@@ -33,12 +33,12 @@ const program = (name: string, command: string) => async (exitCode: number) => {
 };
 const claude = program('claude', 'auth status');
 const codex = program('codex', 'login status');
-const init = async (model?: SetupModel) => {
+const init = async (model?: SetupModel, locales = ['pl']) => {
   await initCommand({
     root,
     log: (line) => log.push(line),
     sourceLocale: 'en',
-    locales: ['pl'],
+    locales,
     ...(model ? { model } : {}),
   });
   return { setup: await readFile(join(root, 'translation.ts'), 'utf8'), said: log.join('\n') };
@@ -70,7 +70,7 @@ describe.skipIf(process.platform === 'win32')('the model that init chooses', () 
 
   test('Codex with its own key needs no sign-in, but it must be installed', async () => {
     await writeFile(join(root, '.env.local'), 'CODEX_API_KEY=sk-test\n');
-    expect((await init()).setup).toContain('aiSdk(');
+    expect((await init()).setup).toContain('localModel()');
     await rm(join(root, 'translation.ts'));
     log = [];
     await program('codex', '--version ')(0);
@@ -108,12 +108,42 @@ describe.skipIf(process.platform === 'win32')('the model that init chooses', () 
     expect(said).not.toContain('Put ANTHROPIC_API_KEY');
   });
 
-  test('the AI Gateway without either, and an empty key is no key', async () => {
+  test('this computer without an account or a key, with nothing left to install', async () => {
     await writeFile(join(root, '.env.local'), 'ANTHROPIC_API_KEY=\n# ANTHROPIC_API_KEY=old\n');
     const { setup, said } = await init();
-    expect(setup).toContain("model: aiSdk('anthropic/claude-haiku-5-5'),");
-    expect(said).toContain('npm install ai');
-    expect(said).toContain('Put AI_GATEWAY_API_KEY in .env.local');
+    expect(setup).toContain("import { localModel } from 'blank-translation/local';");
+    expect(setup).toContain('model: localModel(),');
+    expect(said).toContain('translates on this computer');
+    expect(said).not.toContain('Install');
+    expect(said).not.toContain('_API_KEY');
+  });
+
+  test('the AI Gateway with its key, or when no small model knows a language', async () => {
+    await writeFile(join(root, '.env.local'), 'AI_GATEWAY_API_KEY=test\n');
+    const withKey = await init();
+    expect(withKey.setup).toContain("model: aiSdk('anthropic/claude-haiku-5-5'),");
+    expect(withKey.said).toContain('Found AI_GATEWAY_API_KEY');
+    expect(withKey.said).not.toContain('Put AI_GATEWAY_API_KEY');
+
+    await rm(join(root, 'translation.ts'));
+    await rm(join(root, '.env.local'));
+    log = [];
+    const welsh = await init(undefined, ['pl', 'cy']);
+    expect(welsh.setup).toContain('aiSdk(');
+    expect(welsh.said).toContain('npm install ai');
+    expect(welsh.said).toContain('Put AI_GATEWAY_API_KEY in .env.local');
+  });
+
+  test('a named OpenCode, and what it needs when it is not installed', async () => {
+    const without = await init('opencode');
+    expect(without.setup).toContain("import { opencode } from 'blank-translation/opencode';");
+    expect(without.setup).toContain('model: opencode(),');
+    expect(without.said).toContain('Install OpenCode');
+
+    await rm(join(root, 'translation.ts'));
+    log = [];
+    await program('opencode', '--version ')(0);
+    expect((await init('opencode')).said).not.toContain('Install');
   });
 
   test('a named model wins, and says what it still needs', async () => {
@@ -136,9 +166,10 @@ describe.skipIf(process.platform === 'win32')('the model that init chooses', () 
     ["import { aiSdk } from 'blank-translation/ai-sdk';", 'npm install ai'],
     ["import { claudeApi } from 'blank-translation/claude';", 'npm install @anthropic-ai/sdk'],
     [
-      "import { localModel } from 'blank-translation/local';",
+      "import { localModel } from 'blank-translation/local';\nlocalModel({ engine: 'nllb' });",
       'npm install @huggingface/transformers',
     ],
+    ["import { localModel } from 'blank-translation/local';\nlocalModel();", undefined],
     ["import { claudeCode } from 'blank-translation/claude';", undefined],
   ])('names the package that an existing setup file needs: %s', async (code, command) => {
     await writeFile(join(root, 'translation.ts'), code);

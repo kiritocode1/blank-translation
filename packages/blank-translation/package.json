@@ -30,6 +30,7 @@
     "./ai-sdk": "./dist/ai-sdk.js",
     "./claude": "./dist/claude.js",
     "./codex": "./dist/codex.js",
+    "./opencode": "./dist/opencode.js",
     "./local": "./dist/local.js",
     "./editor": "./dist/editor.js",
     "./react": {

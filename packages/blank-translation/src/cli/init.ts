@@ -50,7 +50,9 @@ export const init = Effect.fn('init')(function* (input: InitInput) {
   const out = yield* Output;
   const files = yield* LocaleFiles;
   // A setup file that exists already has its model.
-  const choice = findSetupFile(root) ? undefined : yield* chooseModel(root, input.model);
+  const choice = findSetupFile(root)
+    ? undefined
+    : yield* chooseModel(root, { from: input.sourceLocale, to: input.locales }, input.model);
   const { config, changes, steps, keptSetup } = yield* Effect.tryPromise({
     try: () => planInit(input, choice),
     catch: (error) => new SetupProblem({ message: (error as Error).message }),
