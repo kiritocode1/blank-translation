@@ -1,5 +1,5 @@
-import { readFile, writeFile } from 'node:fs/promises';
-import { countUp, expect, test, whileEdited } from './shared.ts';
+import { readFile } from 'node:fs/promises';
+import { countUp, expect, replaceFile, test, whileEdited } from './shared.ts';
 
 test('starts in the source language and changes without a reload', async ({ page }) => {
   await page.goto('/');
@@ -69,7 +69,7 @@ test('a save in the editor keeps the page and shows the new words', async ({ pag
     expect(loads).toEqual([]);
     expect(problems).toEqual([]);
   } finally {
-    await writeFile(file, original);
+    await replaceFile(file, original);
   }
   // That was an edit by hand, which reloads the page into its first language.
   // Vite runs the example's entry again just before, so the first language can show before the reload.
