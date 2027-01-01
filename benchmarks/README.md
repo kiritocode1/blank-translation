@@ -31,6 +31,20 @@ pnpm --filter benchmarks replay --human 100 --details            # also count fa
 
 It runs today's checker on every saved translation in under a second and prints, as JSON, how many wrong texts it sends to review and how many correct ones. `--human` counts `name-lost` issues on FLORES-200 and DGT human translations, where each one is a false alarm.
 
+### The meaning check's bars
+
+`meaning/set-1` and `meaning/set-2` hold English interface texts, each with a twin that changes one thing about its meaning, such as a lost "not" or a dropped sentence, and both local models' translations of each. The twin's translation, paired with the original, is a known wrong translation, so no person has to label anything. Set 2 was written as held-out data by someone who had not seen the check.
+
+```sh
+node benchmarks/meaning/translate.ts benchmarks/meaning/set-1 nllb   # translate a set, about 60 minutes
+node benchmarks/meaning/score.ts benchmarks/meaning/set-1            # LaBSE scores, cached in scores.json
+node benchmarks/meaning/bars.ts fit benchmarks/meaning/set-1         # the bar per language
+node benchmarks/meaning/bars.ts test benchmarks/meaning/set-2        # what the shipped bars catch
+node benchmarks/meaning/human.ts                                     # LaBSE scores of human translations
+```
+
+Each language's bar is the highest that flags at most 5% of the right translations and at most 5% of the human translations. With the bars fitted on set 1, set 2 came out at 371 of 1,686 wrong translations caught, 76 of 1,685 right ones flagged and 45 of 1,387 human ones flagged. It caught 140 of 187 dropped sentences and clauses, and 11 of 187 swapped roles. Many of the flagged "right" translations are wrong in a way the twin did not plan, such as a Chinese sentence cut off halfway, so the true false-alarm rate is lower. DGT through OPUS pairs some English lines with the wrong sentence; `bars.ts` leaves out DGT pairs whose lengths differ by more than 0.6 to 1.8 times.
+
 CI does not run the models. `pnpm test` checks the suites, the scoring, the KPI verdicts and the report with a stand-in translator and a stand-in embedder.
 
 ### On a GitHub Actions runner
