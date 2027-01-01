@@ -6,18 +6,18 @@
   "machine": "Apple M2, 8 cores, 16 GB, Darwin 27.0.0, Node 24.19.0",
   "sample": 50,
   "modelMB": 45,
-  "peakMemoryMB": 448,
+  "peakMemoryMB": 271,
   "run": {
     "language": "ru",
     "load": {
-      "wallSeconds": 5.0459742919999995,
-      "cpuSeconds": 1.262676,
+      "wallSeconds": 0.09580741699999999,
+      "cpuSeconds": 0.106682,
       "characters": 13,
       "messages": 1
     },
     "suites": {
-      "wallSeconds": 4.632237,
-      "cpuSeconds": 3.198929,
+      "wallSeconds": 1.475885125,
+      "cpuSeconds": 1.515141,
       "characters": 2926,
       "messages": 62
     },
@@ -994,8 +994,8 @@
         "chrF": 55.73954970096713,
         "passed": 1,
         "usage": {
-          "wallSeconds": 10.00705575,
-          "cpuSeconds": 7.642606,
+          "wallSeconds": 3.4110134999999997,
+          "cpuSeconds": 3.428197,
           "characters": 6906,
           "messages": 50
         }
@@ -1009,7 +1009,7 @@
       "model": 0.8878556255016372,
       "human": 0.8448883994527502,
       "lost": 0,
-      "seconds": 9.416050707999998
+      "seconds": 1.8741109170000003
     }
   ]
 }

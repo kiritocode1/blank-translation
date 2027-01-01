@@ -57,11 +57,11 @@ A language **ships alone** when under 2.0% of its accepted texts are wrong, its 
 
 | Machine | Numbers | firefox: fits in memory | firefox: typical change | nllb: fits in memory | nllb: typical change | opus-mt: fits in memory | opus-mt: typical change |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Apple M2 | measured 2027-01-01 | yes (0.6 of 16 GB) | fits, 50 s | yes (4.5 of 16 GB) | too slow, 222 s | yes (0.9 of 16 GB) | fits, 29 s |
-| Laptop, 4 cores, 8 GB | projected from Apple M2 | yes (0.6 of 8 GB) | fits, 50 s | no (4.5 of 8 GB) | too slow, 222 s | yes (0.9 of 8 GB) | fits, 32 s |
-| GitHub Actions ubuntu-latest | projected from Apple M2 | yes (0.6 of 16 GB) | fits, 50 s | yes (4.5 of 16 GB) | too slow, 222 s | yes (0.9 of 16 GB) | fits, 32 s |
-| Vercel Basic build (Hobby) | projected from Apple M2 | yes (0.6 of 8 GB) | fits, 50 s | no (4.5 of 8 GB) | too slow, 368 s | yes (0.9 of 8 GB) | fits, 64 s |
-| Vercel Standard build | projected from Apple M2 | yes (0.6 of 8 GB) | fits, 50 s | no (4.5 of 8 GB) | too slow, 222 s | yes (0.9 of 8 GB) | fits, 32 s |
+| Apple M2 | measured 2027-01-01 | yes (0.3 of 16 GB) | fits, 6 s | yes (4.5 of 16 GB) | too slow, 222 s | yes (0.9 of 16 GB) | fits, 29 s |
+| Laptop, 4 cores, 8 GB | projected from Apple M2 | yes (0.3 of 8 GB) | fits, 6 s | no (4.5 of 8 GB) | too slow, 222 s | yes (0.9 of 8 GB) | fits, 32 s |
+| GitHub Actions ubuntu-latest | projected from Apple M2 | yes (0.3 of 16 GB) | fits, 6 s | yes (4.5 of 16 GB) | too slow, 222 s | yes (0.9 of 16 GB) | fits, 32 s |
+| Vercel Basic build (Hobby) | projected from Apple M2 | yes (0.3 of 8 GB) | fits, 6 s | no (4.5 of 8 GB) | too slow, 368 s | yes (0.9 of 8 GB) | fits, 64 s |
+| Vercel Standard build | projected from Apple M2 | yes (0.3 of 8 GB) | fits, 6 s | no (4.5 of 8 GB) | too slow, 222 s | yes (0.9 of 8 GB) | fits, 32 s |
 
 ### What a first full translation costs
 
@@ -69,7 +69,7 @@ Estimates in US dollars, for an app of that many messages in 10 languages. On yo
 
 | Option | 300 | 3,000 | 30,000 |
 | --- | --- | --- | --- |
-| firefox in a Vercel Standard build | $0.02 | $0.19 | $1.87 |
+| firefox in a Vercel Standard build | $0.02 | $0.18 | $1.75 |
 | nllb in a Vercel Standard build | $0.74 | $7.40 | $74 |
 | opus-mt in a Vercel Standard build | $0.08 | $0.76 | $7.62 |
 | Claude Haiku 5.5 | $0.05 | $0.50 | $5.04 |
@@ -100,24 +100,24 @@ Rates come from the reference sentences, after the model is loaded. Load time is
 
 | Language | Load, s | Wall s per 1,000 characters | CPU s per 1,000 characters | Peak memory, MB | Model on disk, MB |
 | --- | --- | --- | --- | --- | --- |
-| ar | 3.9 | 0.5 | 0.5 | 387 | 34 |
-| de | 0.1 | 0.4 | 0.4 | 240 | 35 |
-| es | 3.9 | 0.6 | 0.6 | 467 | 35 |
-| fr | 4.1 | 0.5 | 0.5 | 482 | 35 |
-| hi | 3.1 | 0.4 | 0.3 | 274 | 21 |
-| ja | 5.4 | 0.4 | 0.4 | 470 | 47 |
-| ko | 6.9 | 0.9 | 0.8 | 613 | 64 |
-| pl | 7.1 | 1.0 | 0.9 | 406 | 34 |
-| ru | 5.0 | 1.4 | 1.1 | 448 | 45 |
-| zh | 5.4 | 0.6 | 0.6 | 468 | 48 |
+| ar | 0.1 | 0.6 | 0.6 | 234 | 34 |
+| de | 0.1 | 0.9 | 0.8 | 240 | 35 |
+| es | 0.1 | 0.5 | 0.5 | 239 | 35 |
+| fr | 0.1 | 0.6 | 0.6 | 240 | 35 |
+| hi | 0.1 | 0.2 | 0.2 | 183 | 21 |
+| ja | 0.1 | 0.7 | 0.6 | 273 | 47 |
+| ko | 0.1 | 0.4 | 0.4 | 339 | 64 |
+| pl | 0.1 | 1.4 | 0.8 | 230 | 34 |
+| ru | 0.1 | 0.5 | 0.5 | 271 | 45 |
+| zh | 0.1 | 0.4 | 0.4 | 275 | 48 |
 
 A whole app translated from nothing, at an assumed 40 characters per message. Later runs translate only new and changed text.
 
 | Messages | Wall time, 1 language | Wall time, 10 languages | CPU hours, 10 languages |
 | --- | --- | --- | --- |
-| 300 | 8 s | 80 s | 0.02 |
-| 3,000 | 80 s | 13 min | 0.20 |
-| 30,000 | 13 min | 2.2 h | 2.01 |
+| 300 | 8 s | 75 s | 0.02 |
+| 3,000 | 75 s | 13 min | 0.18 |
+| 30,000 | 13 min | 2.1 h | 1.81 |
 
 ### Checks passed by suite
 

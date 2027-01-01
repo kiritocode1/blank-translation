@@ -10,14 +10,14 @@
   "run": {
     "language": "de",
     "load": {
-      "wallSeconds": 0.073271916,
-      "cpuSeconds": 0.099017,
+      "wallSeconds": 0.11928779199999999,
+      "cpuSeconds": 0.182658,
       "characters": 13,
       "messages": 1
     },
     "suites": {
-      "wallSeconds": 1.01747325,
-      "cpuSeconds": 1.070252,
+      "wallSeconds": 1.5314485,
+      "cpuSeconds": 1.607738,
       "characters": 2903,
       "messages": 61
     },
@@ -995,8 +995,8 @@
         "chrF": 67.53499109971989,
         "passed": 1,
         "usage": {
-          "wallSeconds": 2.9781247919999996,
-          "cpuSeconds": 2.987707,
+          "wallSeconds": 6.407440041000001,
+          "cpuSeconds": 5.682177,
           "characters": 6906,
           "messages": 50
         }
@@ -1007,8 +1007,8 @@
         "chrF": 74.6203494145635,
         "passed": 0.98,
         "usage": {
-          "wallSeconds": 3.1474417920000004,
-          "cpuSeconds": 3.050964,
+          "wallSeconds": 6.611681542,
+          "cpuSeconds": 5.84033,
           "characters": 7086,
           "messages": 50
         }
@@ -1022,7 +1022,7 @@
       "model": 0.8970051585980463,
       "human": 0.8699244579753175,
       "lost": 0,
-      "seconds": 5.420903291999999
+      "seconds": 4.078108791999999
     },
     {
       "name": "dgt",
@@ -1030,7 +1030,7 @@
       "model": 0.8927616500472365,
       "human": 0.8585324637150751,
       "lost": 0,
-      "seconds": 4.441782749999999
+      "seconds": 4.097115542
     }
   ]
 }
