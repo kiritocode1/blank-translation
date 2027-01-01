@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { Deferred, Effect, type Layer } from 'effect';
+import { Deferred, Effect, type Layer, Option, Ref, Schedule } from 'effect';
 import { NO_LOCAL_MODEL } from '../build.ts';
 import { checkTranslation } from '../check/check.ts';
 import { type BlankTranslation, termsOf } from '../config.ts';
@@ -12,6 +12,10 @@ import type { Scan } from './scan.ts';
 import { diskLayer, LocaleFiles, Lock, Output, SourceScanner } from './services.ts';
 
 const PARALLEL_LOCALES = 4;
+/** Between two progress lines of a build. Short enough to show that it works, and few lines in a CI log. */
+const PROGRESS_EVERY = '15 seconds';
+/** On a terminal, a local model reports every 20th text and the last one. */
+const PROGRESS_TEXTS = 20;
 const DEFAULT_CLIENT: ModelClientOptions = { permits: 6, timeout: '90 seconds', retries: 2 };
 
 export type Log = (line: string) => void;
@@ -29,6 +33,8 @@ export type CommandInput = {
   readonly dryRun?: boolean;
   /** Use only the models that run on this computer. The build sets it, so a build costs nothing. */
   readonly localOnly?: boolean;
+  /** Seconds after which `translate` stops, reports what is missing and succeeds with false. */
+  readonly timeLimit?: number;
   /** Retries, timeout and parallel calls for the model. Tests make them fast. */
   readonly client?: Partial<ModelClientOptions>;
 };
@@ -80,11 +86,48 @@ export const translate = Effect.fn('translate')(function* (input: CommandInput) 
         ),
         Effect.forkScoped,
       );
-      const done = yield* Effect.forEach(
-        waiting,
-        (locale) => translateLocale(locale, messages, input, client),
+      const work = yield* Effect.forEach(waiting, (locale) => findWork(locale, messages, input));
+      const saved = yield* Ref.make<Saved>(new Map());
+      const counts = Ref.get(saved).pipe(Effect.map((now) => countsOf(work, now)));
+      const total = work.reduce((sum, { missing }) => sum + missing.length, 0);
+      // A build takes minutes with a local model, and its log is not a terminal.
+      if (input.localOnly && total) {
+        const limit = input.timeLimit ? `, for up to ${input.timeLimit} seconds` : '';
+        const each = work
+          .filter((w) => w.missing.length)
+          .map((w) => `${w.locale} ${w.missing.length}`);
+        yield* out.line(
+          `Translating ${total} ${total === 1 ? 'text' : 'texts'} on this computer${limit}: ${each.join(', ')}`,
+        );
+        yield* counts.pipe(
+          Effect.flatMap((text) => out.line(`Saved so far: ${text}`)),
+          Effect.delay(PROGRESS_EVERY),
+          Effect.repeat(Schedule.forever),
+          Effect.forkScoped,
+        );
+      }
+      const all = Effect.forEach(
+        work,
+        (one) => translateLocale(one, messages, input, client, saved),
         { concurrency: PARALLEL_LOCALES },
       );
+      const finished = yield* (
+        input.timeLimit
+          ? Effect.timeoutOption(all, `${input.timeLimit} seconds`)
+          : Effect.asSome(all)
+      ).pipe(
+        Effect.onInterrupt(() =>
+          total ? Effect.flatMap(counts, (text) => out.line(`Saved: ${text}`)) : Effect.void,
+        ),
+      );
+      if (Option.isNone(finished)) {
+        yield* out.line(
+          `Stopped after ${input.timeLimit} seconds. Saved: ${yield* counts}\n` +
+            'Texts without a translation show the source text. The next build continues, or run: npx blank-translation translate',
+        );
+        return false;
+      }
+      const done = finished.value;
       // One sentence for the whole run, instead of the same error under every text.
       if (yield* Deferred.isDone(client.fatal)) return yield* Deferred.await(client.fatal);
       if (done.some((d) => d.review)) yield* out.line(REVIEW_HINT);
@@ -123,11 +166,42 @@ const planTranslation = Effect.fn('planTranslation')(function* (
 
 type ModelClient = Effect.Success<ReturnType<typeof makeModelClient>>;
 
-const translateLocale = Effect.fn('translateLocale')(function* (
+/** What one language needs: the texts without an entry, and the entries without a text. */
+type Work = {
+  readonly locale: string;
+  readonly missing: readonly FoundMessage[];
+  readonly unused: readonly string[];
+};
+/** How many texts of this run are in each language's file. */
+type Saved = ReadonlyMap<string, number>;
+
+/** Such as "pl 60/60, ja 25/65". A language with nothing to translate is left out. */
+const countsOf = (work: readonly Work[], saved: Saved): string =>
+  work
+    .filter(({ missing }) => missing.length)
+    .map(({ locale, missing }) => `${locale} ${saved.get(locale) ?? 0}/${missing.length}`)
+    .join(', ');
+
+const findWork = Effect.fn('findWork')(function* (
   locale: string,
   messages: Scan['messages'],
   input: CommandInput,
+) {
+  const entries = yield* (yield* LocaleFiles).read(localePath(input, locale));
+  const work: Work = {
+    locale,
+    missing: [...messages.values()].filter((message) => !Object.hasOwn(entries, message.id)),
+    unused: Object.keys(entries).filter((id) => !messages.has(id)),
+  };
+  return work;
+});
+
+const translateLocale = Effect.fn('translateLocale')(function* (
+  { locale, missing, unused }: Work,
+  messages: Scan['messages'],
+  input: CommandInput,
   client: ModelClient,
+  saved: Ref.Ref<Saved>,
 ) {
   const { config, prune } = input;
   const files = yield* LocaleFiles;
@@ -136,9 +210,6 @@ const translateLocale = Effect.fn('translateLocale')(function* (
   // A build runs only the local models. What they leave out must stay missing, or the next
   // `translate` would not send it to the hosted model.
   const laterModel = input.localOnly === true && ![config.model].flat().at(-1)?.local;
-  const entries = yield* files.read(path);
-  const missing = [...messages.values()].filter((message) => !Object.hasOwn(entries, message.id));
-  const unused = Object.keys(entries).filter((id) => !messages.has(id));
   if (prune && unused.length) yield* files.remove(path, unused);
 
   // The loop in translate.ts is plain code, so it saves each batch through a plain function.
@@ -163,12 +234,22 @@ const translateLocale = Effect.fn('translateLocale')(function* (
             if (result.status === 'failed' || source === undefined) continue;
             added[result.id] = { source, target: result.target, state: result.status };
           }
+          const before = finished;
           finished += batch.length;
+          const count = Object.keys(added).length;
+          const show =
+            finished === missing.length ||
+            Math.floor(before / PROGRESS_TEXTS) < Math.floor(finished / PROGRESS_TEXTS);
           return run(
-            Effect.andThen(
-              files.add(path, added),
-              out.progress(`${locale}  ${finished}/${missing.length}`),
-            ),
+            Effect.gen(function* () {
+              if (count) {
+                yield* files.add(path, added);
+                yield* Ref.update(saved, (now) =>
+                  new Map(now).set(locale, (now.get(locale) ?? 0) + count),
+                );
+              }
+              if (show) yield* out.progress(`${locale}  ${finished}/${missing.length}`);
+            }),
           );
         },
       }),

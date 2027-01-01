@@ -219,7 +219,7 @@ In a monorepo, list the other folders with text in your setup file: `include: ['
 
 - **A wrong API key or model name stops the run once**, with the model's own message, and exits with 2. It does not repeat the error under every text. Models before it in the list, such as `localModel()`, finish their part first.
 - **A rate limit, a server error or a call that takes longer than 90 seconds is tried again** after a pause, twice at most. A model call that fails after that fails only its batch. The other batches go on, and texts that fail for the same reason are listed under it once.
-- **Ctrl+C stops the model calls that are running** and keeps every batch that is saved. The next run continues where this one stopped.
+- **Ctrl+C stops the model calls that are running**, keeps every batch that is saved and prints how many texts each language has. The next run continues where this one stopped.
 - **At most 6 model calls run at once, over all languages.** For a strict rate limit, set `concurrency: 2` in your setup file.
 
 Exit codes: 0 when everything worked, 1 when a text failed, 2 for a problem with the setup or the command, 130 when stopped.
@@ -269,7 +269,7 @@ Without a model after it, the local model also translates the short labels, but 
 
 ### In the build
 
-With a local model in the list, `vite build` and `next build` translate new text before they bundle, for up to 120 seconds. A build never calls a hosted model, so it needs no key and costs nothing. A text that the build leaves out shows the source text, and the build lists it. With a hosted model after the local one, that includes the short labels and the texts that lack a glossary word. Run `npx blank-translation translate` to send those texts to the hosted model.
+With a local model in the list, `vite build` and `next build` translate new text before they bundle, for up to 120 seconds. The log says how many texts there are, shows the progress every 15 seconds, and says what is missing if the time was not enough. Each text is saved as soon as it is done, so the next build continues there. A model that is still downloading at the limit gets 10 more seconds, so run `npx blank-translation translate` once before your first build. A build never calls a hosted model, so it needs no key and costs nothing. A text that the build leaves out shows the source text, and the build lists it. With a hosted model after the local one, that includes the short labels and the texts that lack a glossary word. Run `npx blank-translation translate` to send those texts to the hosted model.
 
 Change the time limit, or turn it off with `false`:
 

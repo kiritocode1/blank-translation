@@ -1,4 +1,5 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, rename, writeFile } from 'node:fs/promises';
+import { basename, dirname, join } from 'node:path';
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
 
 export { expect };
@@ -55,6 +56,16 @@ export async function countUp(page: Page, texts: readonly string[]): Promise<voi
 }
 
 /**
+ * Replaces a file in one step. A dev server that reads a file while it is written in place can find it empty
+ * and answer with an error.
+ */
+export async function replaceFile(path: string, content: string): Promise<void> {
+  const ready = join(dirname(path), `.${basename(path)}.tmp`);
+  await writeFile(ready, content);
+  await rename(ready, path);
+}
+
+/**
  * Changes a source file while the test runs, and always puts it back. It waits until React owns
  * `watched`, the element the test expects to change: a client component can hydrate after the rest
  * of the page.
@@ -69,10 +80,10 @@ export async function whileEdited(
   await hydrated(watched);
   const original = await readFile(path, 'utf8');
   if (!original.includes(from)) throw new Error(`${path} does not contain "${from}"`);
-  await writeFile(path, original.replace(from, to));
+  await replaceFile(path, original.replace(from, to));
   try {
     await run();
   } finally {
-    await writeFile(path, original);
+    await replaceFile(path, original);
   }
 }

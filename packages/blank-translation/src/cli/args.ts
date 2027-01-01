@@ -37,6 +37,8 @@ Options
   --prune             Also delete translations of text that is no longer in the code
   --dry-run           Show what would be translated or deleted. Calls no model and changes nothing.
   --local-only        Use only the models of your list that run on this computer. Builds run this.
+  --time-limit <s>    Stop after this many seconds, and say what is missing. Builds set it.
+  --attached          Stop when the process that started it closes its input. The plugins use it.
   --config <file>     Setup file. Default: translation.ts, also in src
 `,
   check: `Usage: blank-translation check [options]
@@ -83,6 +85,7 @@ const OPTIONS = {
   prune: { type: 'boolean' },
   'dry-run': { type: 'boolean' },
   'local-only': { type: 'boolean' },
+  'time-limit': { type: 'string' },
   port: { type: 'string' },
   attached: { type: 'boolean' },
   config: { type: 'string' },
@@ -92,7 +95,7 @@ const OPTIONS = {
 
 const ALLOWED: Record<Command, readonly string[]> = {
   init: ['locale', 'source', 'dry-run'],
-  translate: ['locale', 'prune', 'dry-run', 'local-only', 'config'],
+  translate: ['locale', 'prune', 'dry-run', 'local-only', 'time-limit', 'attached', 'config'],
   check: ['locale', 'config'],
   review: ['locale', 'accept', 'reject', 'dry-run', 'config'],
   edit: ['locale', 'port', 'attached', 'config'],
