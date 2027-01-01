@@ -758,6 +758,20 @@ describe('checkTranslation finds a word the reader must see as written', () => {
       ['red shoes'],
     ],
     [
+      'quoted name the user gave',
+      'You created a project called "Spring launch".',
+      'Vous avez créé un projet appelé « Lancement de printemps ».',
+      'fr',
+      ['Spring launch'],
+    ],
+    [
+      'quoted item of the user',
+      'Your note "pick up paint" is due today.',
+      'Ihre Notiz „Farbe abholen“ ist heute fällig.',
+      'de',
+      ['pick up paint'],
+    ],
+    [
       'file name',
       'Upload config_v2.yaml to continue.',
       'Laden Sie Konfiguration_v2.yaml hoch, um fortzufahren.',
@@ -981,6 +995,18 @@ describe('checkTranslation finds a word the reader must see as written', () => {
       'Our editor wrote "Notes From a Small Kitchen" last winter.',
       'Unsere Redakteurin schrieb letzten Winter „Notizen aus einer kleinen Küche“.',
       'de',
+    ],
+    [
+      'quoted button label',
+      'Press "Send invoice" when you are ready.',
+      'Drücken Sie auf „Rechnung senden“, wenn Sie bereit sind.',
+      'de',
+    ],
+    [
+      'quoted title with no verb of writing',
+      'Watch part 3, "Cooking With Leftovers", tonight.',
+      'Regardez la partie 3, « Cuisiner avec les restes », ce soir.',
+      'fr',
     ],
     [
       'abbreviation in a document number',

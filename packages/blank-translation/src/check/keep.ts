@@ -12,15 +12,15 @@ const TOKEN = /[\p{L}\p{N}][\p{L}\p{N}._/+-]*[\p{L}\p{N}_]|[\p{L}\p{N}]/gu;
 const typed = (quote: string) => !/[,.;!?]$/.test(quote.trim());
 
 /**
- * True when the words before a quote make it a mention or a scare quote, which a translator
- * translates: an article (`the "invisible team"`), "as" (`referred to as "chatter"`), "term" or
- * "word" (`the term "Community funding"`), ", or" (`the Giza Plateau, or "Giza Necropolis"`), or a
- * word that names a label or a title ("headed", "labelled", "marked", "titled", "read"), whose
- * translation must match the label in the translated interface or document, or a verb of writing
- * ("wrote", "written", "published") before the title of a work (`wrote "Why Small Shops Win"`).
+ * True when the words right before a quote say the user wrote it: a search or a match (`No results
+ * for "blue mug"`, `No files match "invoice"`), something to type (`Type "yes"`), a name the user
+ * gave (`a folder called "Taxes"`, `set to "Away"`), or one of the user's own items (`your search
+ * "two bedroom flat"`, `Your reminder "call the landlord"`). Any other quote is a button label, a
+ * title, speech or a scare quote, which a translator translates; the shape of a quote alone cannot
+ * tell these apart.
  */
-const mention = (before: string) =>
-  /(?:\b(?:the|a|an|as|term|word|so-called|headed|label+ed|marked|titled|reads?|wrote|writes?|written|published)|,\s*or)\s*$/i.test(
+const userText = (before: string) =>
+  /\b(?:(?:results|search(?:es|ed|ing)?) for|search(?:es)?|match(?:es|ed|ing)?|found|contain(?:s|ing)?|type[ds]?|enter(?:ed)?|called|named|(?:set|renamed|changed) to|reminder|note|status|folder|file|list|project|workspace|channel|network|tag)\s*:?\s*$/i.test(
     before,
   );
 
@@ -70,7 +70,7 @@ function keptWords(source: string): Set<string> {
   const found = new Set<string>();
   for (const match of source.matchAll(QUOTED)) {
     const quote = match[1];
-    if (quote && typed(quote) && !mention(source.slice(0, match.index))) found.add(quote.trim());
+    if (quote && typed(quote) && userText(source.slice(0, match.index))) found.add(quote.trim());
   }
   for (const match of source.matchAll(TOKEN)) {
     const [token] = match;
@@ -170,7 +170,8 @@ const FUNCTION_WORDS = new Set(
 
 /**
  * Sends a translation to review when it changed a word the reader must see as written:
- * - text in double quotes that the user typed, such as a search term (`No files match "invoice"`);
+ * - text in double quotes that the words before it say the user wrote, such as a search term (`No
+ *   files match "invoice"`) or a name they gave (`a folder called "Taxes"`);
  * - tokens shaped like code, such as `docs.acme.dev`, `sk_live_`, `GitHub`, `2.4.1`, `A-48213`,
  *   `X-Request-Id`, `⌘K`, `/remind`, `localhost:5173`, `.png`, `C:\ProgramData\Acme` or
  *   `@acme_help`, with the capitalised words that belong to a name such as `iCloud Drive`; of a
@@ -183,9 +184,8 @@ const FUNCTION_WORDS = new Set(
  *   AKIA`).
  *
  * It lets the translator change:
- * - a quote that is speech (it ends in punctuation), a scare quote or mention (`the "quiet hours"`,
- *   `as "done"`), the name of a label (`labelled "Save"`) or the title of a work (`wrote "Why Small
- *   Shops Win"`);
+ * - any other quote: speech (it ends in punctuation), a scare quote (`Our "no questions asked"
+ *   returns`), a button label (`Tap "Add to cart"`) or a title (`reading "The Quiet Orchard"`);
  * - a date with dots, words or units joined by a slash (`and/or`, `g/m2`), a two-letter unit (`pH`),
  *   a decade (`1850s`), an abbreviation (`U.S.`), a two-part hyphenated word (`T-Shirt`) and the
  *   abbreviation of a document number (`/EC`);
