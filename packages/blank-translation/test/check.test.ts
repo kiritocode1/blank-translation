@@ -816,6 +816,20 @@ describe('checkTranslation finds a word the reader must see as written', () => {
       [],
     ],
     [
+      'Japanese long vowel mark before a kept word',
+      'Press F2.',
+      'ファンクションキーF2を押してください。',
+      'ja',
+      [],
+    ],
+    [
+      'word of every plural case one case stands for',
+      '{n, plural, one {Open {n} file in GitLab} other {Open {n} files in GitHub}}',
+      '{n} 個のファイルを GitLab で開く',
+      'ja',
+      ['GitHub'],
+    ],
+    [
       'keyboard shortcut in symbols',
       'Press ⌘K to search.',
       'Drücken Sie K, um zu suchen.',

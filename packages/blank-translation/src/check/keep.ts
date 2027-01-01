@@ -212,10 +212,10 @@ const plain = (text: string) => text.normalize('NFC');
 const withoutAddresses = (text: string) =>
   text.replace(/https?:\/\/[^\s<>"')]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g, ' ');
 
-// Korean, Chinese, Japanese and Thai write a particle or the next word right after a name.
+// Korean, Chinese, Japanese and Thai write a particle or the next word right after a name. Script
+// extensions also cover marks those scripts share, such as the Japanese long vowel mark ー.
 const JOINS = /[\p{L}\p{N}]/u;
-const NO_SPACES =
-  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}]/u;
+const NO_SPACES = /[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}\p{scx=Hangul}\p{scx=Thai}]/u;
 const joins = (char: string | undefined) => !!char && JOINS.test(char) && !NO_SPACES.test(char);
 
 /**
