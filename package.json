@@ -17,6 +17,7 @@
     "release": "pnpm check && changeset publish",
     "test:e2e": "pnpm build && pnpm --filter e2e test:e2e",
     "test:e2e:webpack": "pnpm --filter blank-translation build && pnpm --filter example-next exec next build --webpack && BUNDLER=webpack pnpm --filter e2e test:e2e",
+    "test:oldest": "pnpm --filter blank-translation build && node e2e/oldest.ts",
     "bench": "pnpm --filter benchmarks bench"
   },
   "devDependencies": {

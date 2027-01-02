@@ -5,6 +5,7 @@ pnpm install
 pnpm check      # lint, types, tests and build
 pnpm test:e2e   # both example apps in a browser. First: pnpm --filter e2e exec playwright install chromium
 pnpm test:e2e:webpack  # the Next.js example again, built and served with webpack
+pnpm test:oldest  # the packed package in new apps, with the oldest Next.js, Vite and React it allows
 pnpm fix        # format and fix lint
 pnpm changeset  # describe a change that users will notice
 ```
@@ -18,6 +19,8 @@ pnpm changeset  # describe a change that users will notice
 - **ES modules only.**
 - **Model output is untrusted input.** Bad output returns a result. It never throws, and it never runs without a limit.
 - **Wrong use by a developer throws** a `BlankTranslationError` with a `code`.
+- **The public types are in `test/public-api`.** A change there is a change for users, so it needs a changeset. Update the files with `pnpm build` and `pnpm --filter blank-translation exec vitest run -u test/public-api.test.ts`. The same test limits the size of `blank-translation/react` in the browser.
+- **The oldest versions in `peerDependencies` are tested.** Raise one only when something needs it.
 - **Message keys are stable.** Changing how a key is made means every user pays to translate again. A test protects it.
 - **Original code only.** Do not copy or adapt code from other translation products.
 - **An entry point is added when it works**, not as an empty placeholder.
