@@ -211,7 +211,7 @@ const plain = (text: string) => text.normalize('NFC');
 /** Links and email addresses have checks of their own, and a link may point to a localized page. */
 const withoutAddresses = (text: string) =>
   text.replace(
-    /https?:\/\/[^\s<>"')]+|[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g,
+    /https?:\/\/[^\s<>"')]+|[A-Za-z0-9._%+-]{1,254}@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g,
     ' ',
   );
 
