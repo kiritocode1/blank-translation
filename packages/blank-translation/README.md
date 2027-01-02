@@ -28,7 +28,7 @@ npx blank-translation translate
 - In Next.js, each page contains only its own messages
 - Translates with the Claude Code, Codex or OpenCode you are signed in to, a small model on your computer, any AI SDK model or your own function
 - Every answer is checked for lost variables, elements and plural forms before it is saved
-- Adds about 2.6 KB to the browser bundle
+- Adds 2.4 KB to the browser bundle, compressed
 
 **How to wrap each kind of text, for people and coding agents: [GUIDE.md](https://github.com/kiritocode1/blank-translation/blob/main/packages/blank-translation/GUIDE.md)**, also in `node_modules/blank-translation/GUIDE.md`.
 

@@ -39,7 +39,13 @@ export function renderMessage(
   const { nodes, locale } = findMessage(translations, id, source);
 
   const words = renderNodes(nodes, values, elements, locale);
-  if (editing() && !words.some(isTablePart)) {
+  // Written out here, because a bundler only drops the marker when it can see that this is false. A production
+  // build sets it to "", and without the plugin there may be no `process`.
+  if (
+    typeof process !== 'undefined' &&
+    process.env.BLANK_TRANSLATION_EDITOR === '1' &&
+    !words.some(isTablePart)
+  ) {
     // A box-less element tells the in-app editor which words came from which text, and shows its draft
     // while the editor has the text open. The key tells two texts with the same source and another
     // context apart. When the Next.js plugin wrote the translations into the code, it keeps the key
@@ -87,17 +93,9 @@ const isTablePart = (child: ReactNode): boolean =>
   typeof child.type === 'string' &&
   TABLE_PARTS.has(child.type);
 
-// The plugins replace this exact text with "1" in development, on the server and in the browser.
+// The plugins replace `process.env.BLANK_TRANSLATION_EDITOR` with "1" in development and with "" in a build, on
+// the server and in the browser.
 declare const process: { readonly env: Readonly<Record<string, string | undefined>> };
-
-function editing(): boolean {
-  try {
-    return process.env.BLANK_TRANSLATION_EDITOR === '1';
-  } catch {
-    // A runtime without process, and no plugin that replaced the text.
-    return false;
-  }
-}
 
 const warned = new Set<string>();
 
