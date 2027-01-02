@@ -50,7 +50,7 @@ function show(locale: string) {
   document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
 }
 
-const initial = await locales.load(navigator.language.split('-')[0]);
+const initial = await locales.load(navigator.languages);
 show(initial.locale);
 const root = document.getElementById('root');
 if (root) {

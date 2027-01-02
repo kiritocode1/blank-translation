@@ -47,7 +47,7 @@ npx blank-translation init --locale pl --locale ja
 
 If you have [Claude Code](https://code.claude.com/docs/en/setup) or [Codex](https://developers.openai.com/codex/cli) and are signed in, `init` finds it and you need no API key. Otherwise it uses your `ANTHROPIC_API_KEY` or `AI_GATEWAY_API_KEY`. With none of these, a small model translates on your computer, and you need no account at all. To choose yourself, add `--model claude-code`, `codex`, `opencode`, `claude-api`, `gateway` or `local`.
 
-`init` does steps 1 and 3 for a Next.js or Vite app. It writes the setup files, adds the plugin to your config and prints what is left, such as the provider in your layout. It never replaces a file that exists, and `--dry-run` shows what it would change. To do the same by hand:
+`init` does steps 1 and 3 for a Next.js or Vite app. It writes the setup files and adds the plugin to your config and the provider to your layout. What is left is to wrap your text in `<T>`: `npx blank-translation find` lists the text that is not wrapped yet, with its file and line. `init` never replaces a file that exists, and `--dry-run` shows what it would change. To do the same by hand:
 
 **1. Describe your setup.** Create `translation.ts` next to your `package.json`.
 
@@ -151,14 +151,14 @@ In `src/main.tsx`:
 import { TranslationProvider } from 'blank-translation/react';
 import { locales } from '../locales';
 
-const translations = await locales.load('pl');
+const translations = await locales.load(navigator.languages);
 
 <TranslationProvider translations={translations}>
   <App />
 </TranslationProvider>;
 ```
 
-Each language is loaded only when you ask for it. See the [complete example](examples/vite).
+`load` takes a locale, or a list such as `navigator.languages`, and finds the closest one of your languages. Each language is loaded only when you ask for it. See the [complete example](examples/vite).
 
 </details>
 
@@ -212,7 +212,7 @@ A model can write a fluent sentence and still drop your link, rename a variable 
 - **Your edits are safe.** The command never changes an entry that already exists.
 - **You pay once.** Only new text is sent to the model.
 - **A missing translation shows the source text**, never a key or an empty space.
-- **Run `npx blank-translation check` in CI.** It fails when a translation is missing or broken, and it calls no model.
+- **Run `npx blank-translation check` in CI.** It fails when a translation is missing or broken, or when your code has no `<T>` or `t()` at all, and it calls no model.
 
 The checks also catch an answer that is not a translation at all: the source copied back, the wrong alphabet, a note such as "Here is the translation:", the context copied into the text, or the same word in a loop. They also reject a translation that changes an email address or a number that no translation writes in words: four digits or more, such as an IBAN, an order number or a one-time code, or a number with a decimal part, such as a rate of 1.5%. The digits may change script or grouping: `10,000`, `10.000`, `1,00,000` and `١٠٬٠٠٠` are read the same way, and so are `1.5` and `1,5`, but `-1.5` and `1.5` are different numbers. Each plural or select case is checked against the source case a reader would see, so a code or a link cannot move to another case. A date such as `03/04/2026` that keeps the source's order, where the reader's language puts the day first, waits for review. They cannot tell you whether the meaning is right.
 
