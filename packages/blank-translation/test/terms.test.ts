@@ -61,6 +61,24 @@ test('after three answers without the word, the last one waits for review', asyn
   expect(result).toMatchObject({ status: 'review', target: wrong, attempts: 3 });
 });
 
+test('an answer that only misses the word is kept when wrong answers follow it', async () => {
+  const seen: unknown[] = [];
+  const bt = setup(async ({ messages: [message] }) => {
+    seen.push(message?.rejected?.target);
+    // The source copied back is rejected.
+    return { a: seen.length === 1 ? wrong : source };
+  });
+  const [result] = await bt.translateMessages({ to: 'de', messages });
+  expect(result).toMatchObject({
+    status: 'review',
+    target: wrong,
+    issues: [{ code: 'term-missing' }],
+    attempts: 3,
+  });
+  // The model still sees its last answer, not the kept one.
+  expect(seen).toEqual([undefined, wrong, source]);
+});
+
 test('a local model alone keeps its answer for review', async () => {
   const local = sentenceModel(async (sentences) => sentences.map(() => wrong), 'computer');
   const [result] = await setup(local).translateMessages({ to: 'de', messages });

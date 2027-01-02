@@ -1,7 +1,7 @@
 import { checkTranslation, type Issue } from './check/check.ts';
 import { type Terms, termsIn } from './check/terms.ts';
 import type { Answers, ModelMessage, ReadyModel, SourceMessage } from './model.ts';
-import { type Ending, nextStep, type Reply } from './next-step.ts';
+import { type Checked, type Ending, nextStep, type Reply } from './next-step.ts';
 import { isShortLabel } from './split.ts';
 
 export type TranslateResult =
@@ -136,16 +136,16 @@ async function translateBatch(
       const messages = open.map(({ message }) => message);
       const replyTo = await askModel(model, messages, after !== 'nobody', options);
       const again: Open[] = [];
-      for (const { message, attempts: before } of open) {
+      for (const { message, attempts: before, usable: kept } of open) {
         const { rejected: last, ...text } = message;
         const attempts = before + 1;
-        const step = nextStep(replyTo(message), { round, after, rejected: last });
+        const step = nextStep(replyTo(message), { round, after, rejected: last, usable: kept });
         if (step.go === 'end') {
           results.push({ id: text.id, ...withGuess(step.ending, message, model), attempts });
           continue;
         }
-        const { rejected } = step;
-        const next = { message: rejected ? { ...text, rejected } : text, attempts };
+        const { rejected, usable } = step;
+        const next = { message: rejected ? { ...text, rejected } : text, attempts, usable };
         (step.go === 'again' ? again : passed).push(next);
       }
       open = again;
@@ -157,7 +157,11 @@ async function translateBatch(
 }
 
 /** A text that no model has finished yet. */
-type Open = { readonly message: ModelMessage; readonly attempts: number };
+type Open = {
+  readonly message: ModelMessage;
+  readonly attempts: number;
+  readonly usable?: Checked | undefined;
+};
 
 /** Asks one model for all these texts in one call, and checks each answer. A failed call is a reply too. */
 async function askModel(
