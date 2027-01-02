@@ -1,4 +1,5 @@
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { writeFileSync } from 'node:fs';
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
@@ -36,6 +37,34 @@ describe('LocaleStore', () => {
     await writeFile(path, '{}');
     await store.edit(add({ a: entry('Speichern') }));
     expect(JSON.parse(await readFile(path, 'utf8'))).toEqual({ a: entry('Speichern') });
+  });
+
+  test('a file that a person saves while a change is being written keeps both', async () => {
+    const path = join(folder, 'de.json');
+    const store = new LocaleStore(path);
+    await store.edit(add({ a: entry('Speichern') }));
+    const mine = { ...entry('Sichern', 'accepted'), note: 'mine' };
+    let runs = 0;
+    await store.edit((entries) => {
+      // The command has read the file and has not replaced it yet.
+      if (++runs === 1) writeFileSync(path, JSON.stringify({ a: mine }));
+      return add({ b: entry('Ablegen') })(entries);
+    });
+    expect(runs).toBe(2);
+    expect(await store.read()).toEqual({ a: mine, b: entry('Ablegen') });
+    expect(await readdir(folder)).toEqual(['de.json']);
+  });
+
+  test('a file that changes without end stops the save with a reason', async () => {
+    const path = join(folder, 'de.json');
+    const store = new LocaleStore(path);
+    let runs = 0;
+    const save = store.edit((entries) => {
+      writeFileSync(path, JSON.stringify({ a: entry(`${++runs}`) }));
+      return add({ b: entry('Ablegen') })(entries);
+    });
+    await expect(save).rejects.toThrow('changes all the time');
+    expect(await readdir(folder)).toEqual(['de.json']);
   });
 
   test('decide approves and deletes only what still matches the checked entry', async () => {

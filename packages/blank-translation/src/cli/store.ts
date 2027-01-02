@@ -1,21 +1,45 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { link, mkdir, readFile, realpath, rename, rm, writeFile } from 'node:fs/promises';
+import { renameSync, statSync } from 'node:fs';
+import { link, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { setTimeout } from 'node:timers/promises';
 import { parseLocaleFile } from '../locale-files.ts';
 import { type Edit, type Entries, printEntries } from './entries.ts';
 
 /** Replaces the file in one step, so that a crash cannot leave half a file. */
 export async function writeIfChanged(path: string, content: string): Promise<void> {
   const current = await readFile(path, 'utf8').catch(() => null);
-  if (current !== content) await replaceFile(path, content);
+  if (current !== content) await replaceFile(path, content, () => true);
 }
 
-async function replaceFile(path: string, content: string): Promise<void> {
+/** Resolves to false, and changes nothing, when `isCurrent` says no at the last moment. */
+async function replaceFile(
+  path: string,
+  content: string,
+  isCurrent: () => boolean,
+): Promise<boolean> {
   const temporary = `${path}.${randomUUID()}.tmp`;
-  await writeFile(temporary, content);
-  await rename(temporary, path);
+  try {
+    await writeFile(temporary, content);
+    // Both without a pause in between. No file system does them as one step, so a write that starts during the
+    // rename itself, a fraction of a millisecond, is still lost.
+    if (!isCurrent()) return false;
+    renameSync(temporary, path);
+    return true;
+  } finally {
+    await rm(temporary, { force: true });
+  }
 }
+
+/** Changes with every write, also when a tool puts the old modification time back. Null without a file. */
+const versionOf = (path: string): string | null => {
+  const info = statSync(path, { bigint: true, throwIfNoEntry: false });
+  return info ? `${info.ino} ${info.size} ${info.mtimeNs} ${info.ctimeNs}` : null;
+};
+
+/** How often a save starts again because someone else wrote the file meanwhile. An editor does that once. */
+const SAVE_TRIES = 20;
 
 /** One locale file. A person can edit it while the command runs, so every save starts from the file on disk. */
 export class LocaleStore {
@@ -36,12 +60,23 @@ export class LocaleStore {
   /** Saves one change, after the ones that were asked for before it. */
   edit<Answer>(change: Edit<Answer>): Promise<Answer> {
     const save = async () => {
-      const current = await this.#content();
-      const [answer, entries] = change(this.#parse(current));
-      const content = printEntries(entries);
-      if (content !== current) await replaceFile(this.path, content);
-      this.#last = { content, entries };
-      return answer;
+      // A person can save the file while this one is being written. Then the change starts again from their file.
+      for (let tries = 1; ; tries++) {
+        const version = versionOf(this.path);
+        const current = await this.#content();
+        const [answer, entries] = change(this.#parse(current));
+        const content = printEntries(entries);
+        const saved =
+          content === current ||
+          (await replaceFile(this.path, content, () => versionOf(this.path) === version));
+        if (saved) {
+          this.#last = { content, entries };
+          return answer;
+        }
+        if (tries === SAVE_TRIES) throw new Error(`${this.path} changes all the time. Try again.`);
+        // Time for the other program to finish writing.
+        await setTimeout(5);
+      }
     };
     const saved = this.#saving.then(save);
     // A failed save rejects for its caller only. The next one still runs.
