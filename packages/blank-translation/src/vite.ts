@@ -15,7 +15,10 @@ export type VitePluginOptions = {
    * `localModel()`. It never calls a hosted model. `false` turns it off.
    */
   readonly translate?: false | BuildTranslation;
-  /** The in-app editor, `<TranslationEditor />` from `blank-translation/editor`. Default: on in `vite dev`. */
+  /**
+   * The in-app editor, `<TranslationEditor />` from `blank-translation/editor`. Default: on in `vite dev`, and off
+   * in Vitest, where it would add its marks to the HTML that your tests see.
+   */
   readonly editor?: boolean;
 };
 
@@ -23,7 +26,7 @@ export type VitePluginOptions = {
 export function blankTranslation({
   directory: given,
   translate = {},
-  editor = true,
+  editor = process.env.VITEST === undefined,
 }: VitePluginOptions = {}): Plugin {
   let root = process.cwd();
   /** The folder of the translation files, as a full path. */

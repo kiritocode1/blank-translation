@@ -118,6 +118,23 @@ export const OpenSign = () => <T context="adjective, the shop is open now">Open<
 
 The command and the bundler name the file and line of each of these. Text that comes from a database or an API is not in your code, so it is not translated.
 
+## Testing your components
+
+The bundler plugin has to run in your tests too. In a Vite app, Vitest already uses it from `vite.config.ts`. In a Next.js app, add it to `vitest.config.ts`:
+
+```ts
+import react from '@vitejs/plugin-react';
+import { blankTranslation } from 'blank-translation/vite';
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  plugins: [blankTranslation(), react()],
+  test: { environment: 'jsdom' },
+});
+```
+
+Without a provider, components show the source text, so most tests need no change. To test a language, put `<TranslationProvider translations={await locales.load('de')}>` from `blank-translation/react` around the component.
+
 ## Translations that wait for a person
 
 `translate` saves a doubtful translation with the state `review`, and the app shows the source text until someone approves it.

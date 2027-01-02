@@ -1,6 +1,7 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { request as httpRequest, type IncomingMessage, type ServerResponse } from 'node:http';
+import type { Socket } from 'node:net';
 import { fileURLToPath } from 'node:url';
 
 import { EDITOR_PATH } from './editor-path.ts';
@@ -76,6 +77,9 @@ function launch(
       }
       finish(null);
     });
+    // It must not keep this process running, such as a script that starts and closes a Vite server.
+    child.unref();
+    for (const pipe of child.stdio) (pipe as Partial<Socket> | null)?.unref?.();
     // The child stops when this process ends, because its input closes.
     process.once('exit', () => child.kill());
   });

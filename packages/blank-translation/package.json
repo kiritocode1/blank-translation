@@ -87,6 +87,7 @@
   "peerDependencies": {
     "@anthropic-ai/sdk": ">=1",
     "@huggingface/transformers": ">=4",
+    "@types/react": ">=19",
     "ai": ">=7",
     "next": ">=16",
     "react": ">=19",
@@ -98,6 +99,9 @@
       "optional": true
     },
     "@huggingface/transformers": {
+      "optional": true
+    },
+    "@types/react": {
       "optional": true
     },
     "ai": {
