@@ -51,6 +51,7 @@
     "build": "node src/editor/ui/build-styles.mjs && tsdown",
     "dev": "tsdown --watch",
     "test": "vitest run",
+    "mutation": "stryker run",
     "typecheck": "tsc && tsc -p tsconfig.public.json && tsc -p tsconfig.runtime.json",
     "verify": "tla models/lock.tla.ts && tla models/ladder.tla.ts && tla models/editor-save.tla.ts && tla models/review.tla.ts"
   },
@@ -65,6 +66,8 @@
     "@arethetypeswrong/core": "0.18.5",
     "@effect/vitest": "4.2.2",
     "@huggingface/transformers": "4.3.2",
+    "@stryker-mutator/core": "10.3.0",
+    "@stryker-mutator/vitest-runner": "10.3.0",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "^19.3.0",
