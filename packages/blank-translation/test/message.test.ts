@@ -83,16 +83,16 @@ const message = fc.tuple(line, line, name, fc.nat(9)).map(([a, b, n, id]): Messa
 ]);
 
 describe('any input', () => {
-  test('a printed message reads back the same', () => {
-    fc.assert(
+  test('a printed message reads back the same', async () => {
+    await fc.assert(
       fc.property(message, (nodes) => {
         expect(parseMessage(print(nodes))).toEqual(nodes);
       }),
     );
   });
 
-  test('printMessage writes what parseMessage reads', () => {
-    fc.assert(
+  test('printMessage writes what parseMessage reads', async () => {
+    await fc.assert(
       fc.property(message, (nodes) => {
         const printed = printMessage(nodes);
         expect(parseMessage(printed)).toEqual(nodes);
@@ -100,11 +100,11 @@ describe('any input', () => {
     );
   });
 
-  test('the structure of a message always passes as its own translation', () => {
+  test('the structure of a message always passes as its own translation', async () => {
     // Random text can be Greek in an "en" message, so the checks on letters and words do not apply here.
     const unstructural =
       /control|direction|wrong-script|untranslated|commentary|context|repetition/;
-    fc.assert(
+    await fc.assert(
       fc.property(message, (nodes) => {
         const source = print(nodes);
         const { issues } = checkTranslation({ source, target: source, locale: 'en' });
@@ -116,7 +116,7 @@ describe('any input', () => {
     );
   });
 
-  test('model output never throws', () => {
+  test('model output never throws', async () => {
     const piece = fc.constantFrom(
       '{',
       '}',
@@ -136,7 +136,7 @@ describe('any input', () => {
       fc.string({ unit: 'binary' }),
       fc.array(piece).map((p) => p.join('')),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(answer, (target) => {
         checkTranslation({ source: 'Hi <x0>{n}</x0>', target, locale: 'pl' });
       }),
