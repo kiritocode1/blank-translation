@@ -110,6 +110,14 @@ export function checkTranslation(input: CheckInput): CheckResult {
     return { verdict: 'reject', issues: [issue] };
   }
 
+  // A small model can repeat itself until it reaches its limit. That is no translation, and the checks below
+  // would take seconds to say so, in which nothing else runs.
+  const [before, after] = [longest(from.variants), longest(to.variants)];
+  if (after > ENDLESS && after > before * 5) {
+    const detail = `${after} characters from ${before}`;
+    return { verdict: 'reject', issues: [{ severity: 'reject', code: 'too-long', detail }] };
+  }
+
   const issues = new Map<string, Issue>();
   const report: Report = (severity, code, detail) => {
     const key = `${severity} ${code} ${detail}`;
@@ -192,6 +200,8 @@ const linksIn = (text: string) =>
   (text.match(URL_PATTERN) ?? []).map((url) => url.replace(/[.,;:!?。、，！？]+$/u, ''));
 // biome-ignore lint/suspicious/noControlCharactersInRegex: finding control characters is the purpose
 const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\ufffd]/;
+/** In characters. Longer than any interface text that is five times its source. */
+const ENDLESS = 2000;
 const longest = (variants: readonly Variant[]) => Math.max(...variants.map((v) => v.length));
 
 function checkText(from: Side, to: Side, report: Report): void {
@@ -326,7 +336,9 @@ function readDateOrder(locale: string): DateOrder | undefined {
 }
 
 // ASCII only: Japanese and Korean write a particle right after an address, as in "billing@acme.exampleに".
-const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
+// At most 64 characters before the @, as the standard says. Without a limit, a long run of letters is read again
+// from each of them.
+const EMAIL = /[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
 
 /**
  * Numbers that no translation writes in words: four digits or more, such as a year, an IBAN, an
@@ -408,7 +420,7 @@ function withoutSeparators(ascii: string): string {
     .replace(/(\d)[.,'’٬](?=\d{3}(?!\d))/g, '$1');
 }
 
-const SPACED = /\d+(?:[ \u00a0\u202f]\d+)+/g;
+const SPACED = /(?<!\d)\d+(?:[ \u00a0\u202f]\d+)+/g;
 
 /** The numbers that `exactNumbers` joins from groups, such as 123456 from "123 456", with their groups. */
 function groupedNumbers(text: string): Map<string, string[]> {

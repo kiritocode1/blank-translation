@@ -63,7 +63,7 @@ function looksLikeCode(token: string): boolean {
  * with its mark (`@acme_help`, `#DeskTour`).
  */
 const SHAPES =
-  /[⌘⌥⇧⌃⎋⏎⌫⌦⇥]+[\p{L}\p{N}]?|(?<![\p{L}\p{N}/.~])\/\p{Ll}[\p{L}\p{N}_-]*|\p{L}[\p{L}\p{N}.-]*:\d{2,5}(?!\d)|\.\p{Ll}[\p{Ll}\p{N}]{1,4}(?![\p{L}\p{N}])|\b\p{Lu}:\\[\p{L}\p{N}._\\-]*[\p{L}\p{N}_]|(?<![\p{L}\p{N}_&])[@#]\p{L}[\p{L}\p{N}_]*/gu;
+  /[⌘⌥⇧⌃⎋⏎⌫⌦⇥]+[\p{L}\p{N}]?|(?<![\p{L}\p{N}/.~])\/\p{Ll}[\p{L}\p{N}_-]*|\p{L}[\p{L}\p{N}.-]{0,252}:\d{2,5}(?!\d)|\.\p{Ll}[\p{Ll}\p{N}]{1,4}(?![\p{L}\p{N}])|\b\p{Lu}:\\[\p{L}\p{N}._\\-]*[\p{L}\p{N}_]|(?<![\p{L}\p{N}_&])[@#]\p{L}[\p{L}\p{N}_]*/gu;
 
 /** Words of the source a translation must show unchanged. */
 function keptWords(source: string): Set<string> {
@@ -210,7 +210,10 @@ const plain = (text: string) => text.normalize('NFC');
 
 /** Links and email addresses have checks of their own, and a link may point to a localized page. */
 const withoutAddresses = (text: string) =>
-  text.replace(/https?:\/\/[^\s<>"')]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g, ' ');
+  text.replace(
+    /https?:\/\/[^\s<>"')]+|[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g,
+    ' ',
+  );
 
 // Korean, Chinese, Japanese and Thai write a particle or the next word right after a name. Script
 // extensions also cover marks those scripts share, such as the Japanese long vowel mark ー.
