@@ -211,9 +211,9 @@ const message = fc
   .array(fc.oneof(plain, choice), { minLength: 1, maxLength: 3 })
   .map((parts) => parts.join(' '));
 
-test('with answers that keep the numbers, every target passes the structural checks', () => {
+test('with answers that keep the numbers, every target passes the structural checks', async () => {
   const meaning = /unchanged|untranslated|wrong-script|commentary|repetition|context/;
-  fc.assert(
+  await fc.assert(
     fc.property(message, fc.constantFrom('de', 'pl', 'ar', 'ja', 'ru', 'fr'), (source, to) => {
       const structural = (target: string) =>
         checkTranslation({ source, target, locale: to }).issues.filter(
