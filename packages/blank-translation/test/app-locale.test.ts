@@ -3,8 +3,10 @@ import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { Effect } from 'effect';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { prepareLocales, runWithLog } from '../src/cli/commands.ts';
+import { LocaleFiles, Lock } from '../src/cli/services.ts';
 import { blankTranslation } from '../src/index.ts';
 
 const library = join(import.meta.dirname, '..');
@@ -55,7 +57,12 @@ describe.skipIf(!existsSync(join(library, 'dist/index.d.ts')))(
         locales: ['en', 'pl', 'pt-BR'],
         model: async () => ({}),
       });
-      await runWithLog(prepareLocales(root, config), () => {});
+      const prepare = Effect.gen(function* () {
+        const held = yield* (yield* Lock).hold(join(root, config.directory));
+        yield* (yield* LocaleFiles).makeDirectory(held.directory);
+        yield* prepareLocales(held, config);
+      });
+      await runWithLog(Effect.scoped(prepare), () => {});
       expect(await typecheck()).toBe('');
     });
 

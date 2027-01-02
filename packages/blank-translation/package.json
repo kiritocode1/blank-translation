@@ -52,7 +52,7 @@
     "dev": "tsdown --watch",
     "test": "vitest run",
     "typecheck": "tsc && tsc -p tsconfig.public.json && tsc -p tsconfig.runtime.json",
-    "verify": "tla models/lock.tla.ts && tla models/ladder.tla.ts && tla models/editor-save.tla.ts"
+    "verify": "tla models/lock.tla.ts && tla models/ladder.tla.ts && tla models/editor-save.tla.ts && tla models/review.tla.ts"
   },
   "engines": {
     "node": ">=22.18"

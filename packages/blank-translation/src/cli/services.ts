@@ -1,4 +1,5 @@
 import { mkdir } from 'node:fs/promises';
+import { join } from 'node:path';
 import { Context, Effect, Layer, Ref, type Scope } from 'effect';
 import type { BlankTranslation } from '../config.ts';
 import { parseLocaleFile } from '../locale-files.ts';
@@ -51,6 +52,46 @@ export class Output extends Context.Service<
     });
 }
 
+// ---- The proof that the lock is held ----
+
+/** Not exported, so no other file can make an object with it. */
+declare const PROOF: unique symbol;
+
+/**
+ * Proof that this command holds the lock of a locale folder. Only `Lock.hold` makes one. Everything that writes takes
+ * it, so a command that forgets the lock does not compile. It names the folder, so it cannot be the lock of another
+ * one. The idea is from "Ghosts of Departed Proofs", see https://github.com/rauchg/gdp-ts.
+ */
+export interface Held {
+  readonly directory: string;
+  /** Runs a write only while the lock is held. A model can answer after Ctrl+C released it. */
+  readonly guard: <A, E>(write: Effect.Effect<A, E>) => Effect.Effect<A, E>;
+  readonly [PROOF]: true;
+}
+
+/** Makes the proof for the time between `acquire` and `release`. */
+const holding = <Taken, E>(
+  directory: string,
+  acquire: Effect.Effect<Taken, E>,
+  release: (taken: Taken) => Effect.Effect<void>,
+): Effect.Effect<Held, E, Scope.Scope> =>
+  Effect.suspend(() => {
+    let released = false;
+    const guard: Held['guard'] = (write) =>
+      Effect.suspend(() =>
+        released
+          ? Effect.die(new Error(`The lock of ${directory} was released before this write.`))
+          : write,
+      );
+    return Effect.acquireRelease(acquire, (taken) => {
+      // First the proof, so that no write starts while the lock goes.
+      released = true;
+      return release(taken);
+    }).pipe(Effect.as({ directory, guard } as Held));
+  });
+
+const localeFile = (held: Held, locale: string) => join(held.directory, `${locale}.json`);
+
 // ---- LocaleFiles ----
 
 type LocaleFileError = LocaleFileInvalid | FileFailed;
@@ -63,11 +104,12 @@ export class LocaleFiles extends Context.Service<
     readonly read: (path: string) => Effect.Effect<Entries, LocaleFileError>;
     /** Saves one change from `entries.ts`, such as `add(...)`, and succeeds with its answer. */
     readonly edit: <Answer>(
-      path: string,
+      held: Held,
+      locale: string,
       change: Edit<Answer>,
     ) => Effect.Effect<Answer, LocaleFileError>;
     /** Writes a file in one step, and only when its content changes. */
-    readonly write: (path: string, content: string) => Effect.Effect<void, FileFailed>;
+    readonly write: (held: Held, path: string, content: string) => Effect.Effect<void, FileFailed>;
     readonly makeDirectory: (path: string) => Effect.Effect<void, FileFailed>;
   }
 >()('blank-translation/LocaleFiles') {
@@ -91,8 +133,9 @@ export class LocaleFiles extends Context.Service<
       }).pipe(Effect.asVoid);
     return {
       read: (path) => use(path, (store) => store.read()),
-      edit: (path, change) => use(path, (store) => store.edit(change)),
-      write: (path, content) => io(() => writeIfChanged(path, content)),
+      edit: (held, locale, change) =>
+        held.guard(use(localeFile(held, locale), (store) => store.edit(change))),
+      write: (held, path, content) => held.guard(io(() => writeIfChanged(path, content))),
       makeDirectory: (path) => io(() => mkdir(path, { recursive: true })),
     };
   });
@@ -106,16 +149,20 @@ export class LocaleFiles extends Context.Service<
       };
       return {
         read: (path) => Effect.try({ try: () => read(path), catch: fromLocaleFile }),
-        edit: (path, change) =>
-          Effect.try({
-            try: () => {
-              const [answer, entries] = change(read(path));
-              files.set(path, printEntries(entries));
-              return answer;
-            },
-            catch: fromLocaleFile,
-          }),
-        write: (path, content) => Effect.sync(() => void files.set(path, content)),
+        edit: (held, locale, change) =>
+          held.guard(
+            Effect.try({
+              try: () => {
+                const path = localeFile(held, locale);
+                const [answer, entries] = change(read(path));
+                files.set(path, printEntries(entries));
+                return answer;
+              },
+              catch: fromLocaleFile,
+            }),
+          ),
+        write: (held, path, content) =>
+          held.guard(Effect.sync(() => void files.set(path, content))),
         makeDirectory: () => Effect.void,
       };
     });
@@ -127,12 +174,13 @@ export class LocaleFiles extends Context.Service<
 export class Lock extends Context.Service<
   Lock,
   {
-    readonly hold: (directory: string) => Effect.Effect<void, LockHeld | FileFailed, Scope.Scope>;
+    readonly hold: (directory: string) => Effect.Effect<Held, LockHeld | FileFailed, Scope.Scope>;
   }
 >()('blank-translation/Lock') {
   static readonly disk = Layer.succeed(Lock, {
     hold: (directory) =>
-      Effect.acquireRelease(
+      holding(
+        directory,
         Effect.tryPromise({
           try: () => acquireLock(directory),
           catch: (error) =>
@@ -141,7 +189,7 @@ export class Lock extends Context.Service<
               : new FileFailed({ message: (error as Error).message }),
         }),
         (path) => Effect.promise(() => releaseLock(path)),
-      ).pipe(Effect.asVoid),
+      ),
   });
 
   static readonly memory = Layer.effect(
@@ -150,7 +198,8 @@ export class Lock extends Context.Service<
       const held = yield* Ref.make(new Set<string>());
       return {
         hold: (directory: string) =>
-          Effect.acquireRelease(
+          holding(
+            directory,
             Effect.gen(function* () {
               const taken = yield* Ref.modify(held, (set) =>
                 set.has(directory)

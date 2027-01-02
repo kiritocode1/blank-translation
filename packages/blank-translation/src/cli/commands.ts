@@ -12,7 +12,7 @@ import { add, remove } from './entries.ts';
 import { fromThrown, isCliError, SetupProblem } from './errors.ts';
 import { type ModelClientOptions, makeModelClient } from './model-client.ts';
 import type { Scan } from './scan.ts';
-import { diskLayer, LocaleFiles, Lock, Output, SourceScanner } from './services.ts';
+import { diskLayer, type Held, LocaleFiles, Lock, Output, SourceScanner } from './services.ts';
 
 const PARALLEL_LOCALES = 4;
 /** Between two progress lines of a build. Short enough to show that it works, and few lines in a CI log. */
@@ -76,8 +76,8 @@ export const translate = Effect.fn('translate')(function* (input: CommandInput) 
   yield* files.makeDirectory(directory);
   return yield* Effect.scoped(
     Effect.gen(function* () {
-      yield* (yield* Lock).hold(directory);
-      yield* prepareLocales(root, config);
+      const held = yield* (yield* Lock).hold(directory);
+      yield* prepareLocales(held, config);
       const client = yield* makeModelClient(models, {
         ...DEFAULT_CLIENT,
         ...(config.concurrency ? { permits: config.concurrency } : {}),
@@ -115,7 +115,7 @@ export const translate = Effect.fn('translate')(function* (input: CommandInput) 
       }
       const all = Effect.forEach(
         work,
-        (one) => translateLocale(one, messages, input, client, saved),
+        (one) => translateLocale(held, one, messages, input, client, saved),
         { concurrency: PARALLEL_LOCALES },
       );
       const finished = yield* (
@@ -204,6 +204,7 @@ const findWork = Effect.fn('findWork')(function* (
 });
 
 const translateLocale = Effect.fn('translateLocale')(function* (
+  held: Held,
   { locale, missing, unused }: Work,
   messages: Scan['messages'],
   input: CommandInput,
@@ -213,12 +214,11 @@ const translateLocale = Effect.fn('translateLocale')(function* (
   const { config, prune } = input;
   const files = yield* LocaleFiles;
   const out = yield* Output;
-  const path = localePath(input, locale);
   // A build runs only the local models. What they leave out must stay missing, or the next
   // `translate` would not send it to the hosted model.
   const laterModel =
     input.localOnly === true && readModels(config.model).at(-1)?.runsOn === 'service';
-  if (prune && unused.length) yield* files.edit(path, remove(unused));
+  if (prune && unused.length) yield* files.edit(held, locale, remove(unused));
 
   // The loop in translate.ts is plain code, so it saves each batch through a plain function.
   const run = Effect.runPromiseWith(yield* Effect.context<LocaleFiles | Output>());
@@ -251,7 +251,7 @@ const translateLocale = Effect.fn('translateLocale')(function* (
           return run(
             Effect.gen(function* () {
               if (count) {
-                yield* files.edit(path, add(added));
+                yield* files.edit(held, locale, add(added));
                 yield* Ref.update(saved, (now) =>
                   new Map(now).set(locale, (now.get(locale) ?? 0) + count),
                 );
@@ -412,16 +412,13 @@ export const check = Effect.fn('check')(function* (input: CommandInput) {
 // ---- shared ----
 
 /** The locale file of every language, and the generated index that imports them. */
-export const prepareLocales = Effect.fn('prepareLocales')(function* (root: string, config: Setup) {
+export const prepareLocales = Effect.fn('prepareLocales')(function* (held: Held, config: Setup) {
   const files = yield* LocaleFiles;
-  const directory = join(root, config.directory);
-  yield* files.makeDirectory(directory);
   // The index imports the file of every language, so each one must exist, also with --locale.
   for (const locale of config.locales) {
-    if (locale !== config.sourceLocale)
-      yield* files.edit(join(directory, `${locale}.json`), add({}));
+    if (locale !== config.sourceLocale) yield* files.edit(held, locale, add({}));
   }
-  yield* files.write(join(directory, 'index.ts'), indexSource(config));
+  yield* files.write(held, join(held.directory, 'index.ts'), indexSource(config));
 });
 
 export const localePath = (
