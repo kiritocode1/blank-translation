@@ -1,5 +1,60 @@
 # blank-translation
 
+## 0.7.0
+
+### Minor Changes
+
+- f2e0cf7: `translate`, `check` and the bundler plugins show every `<T>` and `t()` that cannot be translated, not only the first one. Each has its place, its code and how to write it, such as `<Plural value={n} ...>` for `{n === 1 ? '' : 's'}`. A `<T>` that holds only a variable, such as `<T>{title}</T>`, now gives a warning, because nothing in it is translated.
+- 3373576: `npx blank-translation find` lists the text in your code that is not in `<T>` or `t()` yet, with its file and line. Text in an element with `translate="no"` is left out.
+  
+  `check` now fails when the code has no `<T>` or `t()` at all. Before, it passed, which looked like a translated app. The command no longer prints a Node warning in an app whose `package.json` has no `"type"`, such as a new Next.js app. A wrong option shows the help of its command, and a missing `translation.ts` says how to create it.
+- 9b610dd: `localModel()` now translates with the models that Firefox uses, and needs no other package. Before, its default was NLLB, which needed `@huggingface/transformers` and a download of 900 MB, and did not allow commercial use. A Firefox model is 20 to 60 MB per language and its licence allows commercial use.
+  
+  In the benchmark of ten languages, 3.4% of the accepted texts failed a check, against 16% for NLLB. On an Apple M2, 20 new messages in 10 languages take about 6 seconds instead of 222, and the peak memory is 0.3 GB instead of 4.5 GB.
+  
+  The Firefox models translate only from or to English. For other pairs, or to keep the old behavior, use `localModel({ engine: 'nllb' })`. Translations that are already in your locale files do not change.
+  
+  A local model's texts are now saved four times a second instead of one by one.
+- 4223d9e: The package contains `GUIDE.md`, a short guide for people and coding agents: the commands in order, how to write each kind of text, and what does not work. `--help` and `init` say where it is, and `init` prints a line for your `AGENTS.md`.
+- be1ae5f: `init` also puts the provider into your app: around the content of `<body>` in the root layout of Next.js, and around what the entry of a Vite app renders. What is left is to wrap your text. When it cannot tell where the provider belongs, it prints the step as before.
+  
+  `locales.load()` takes a list, such as `locales.load(navigator.languages)`, and finds the closest language: `de-AT` gives `de`, and `pt` gives `pt-BR`, when your app has only those.
+- 2223434: **Breaking for your own models that are not a plain function.** A model now says what it is: what it `reads`, `'messages'` or `'sentences'`, and where it `runsOn`, `'service'` or `'computer'`. A plain function works as before and is a hosted model that reads messages.
+  
+  `sentenceModel(translate, { local: true })` is removed. Write `{ reads: 'sentences', runsOn: 'computer', translate }`, or `runsOn: 'service'` for a translation API. A function with `local` or `usesContext` set on it becomes an object in the same way. These fields, and `hasFallback` in a request, no longer exist: the library decides itself what to send to a sentence model.
+  
+  `localModel()` returns such an object, so it can no longer be called as a function. The types `SentenceModel`, `MessageModel`, `SentenceTranslator` and `MessageTranslator` come from `blank-translation`.
+- b06c524: The Vite and Next.js plugins read `directory` from your `translation.ts`, so you set the folder of the translation files once. Before, each plugin needed it too. A Vite app that set it only in `translation.ts` got no warning, and its browser bundle contained every source text and every translation that still waited for review.
+  
+  If `directory` in `translation.ts` is computed, the plugin stops with an error that says what to do. The `directory` option of the plugins still works and wins, for a setup file with another name.
+- 2fc573e: `opencode()` from the new `blank-translation/opencode` entry translates with the OpenCode that is installed on your computer, so your app needs no API key. It takes the model that OpenCode uses by itself, or one that you name, such as `opencode('anthropic/claude-haiku-5-5')`. OpenCode gets no tools for this, and your `AGENTS.md`, commands and skills are left out.
+  
+  `init` no longer needs an account. Without a signed-in Claude Code or Codex and without an API key, the new `translation.ts` uses `localModel()`, if it has a model for each of your languages. Before, it used the AI Gateway, which needs a key. `init --model opencode` and `init --model local` pick one yourself.
+- 174cf3c: `useLocale()` and `getLocale()` return the type of your own languages, such as `'en' | 'pl' | 'ja'`, instead of `string`. The new type `AppLocale` names it. It comes from the generated `locales/index.ts`, so run `npx blank-translation translate` once after the update. Until then the type stays `string`.
+  
+  After that, comparing the language with one that your app does not have is a type error.
+- 8a74a3c: `t()` now reads the variables from its text, without a declaration or a generated file. `t('Search in {folder}')` is a type error without `folder` or with another name, and the value of a plural must be a number. Before, the page showed an empty space.
+  
+  Giving `t` to a parameter such as `(text: string) => string` is a type error too. The bundler plugin cannot follow `t` there, so those texts stayed untranslated. Give the parameter the type `Translate`.
+  
+  If you replace `t` in a test, a stand-in now needs a rest parameter: `const t: Translate = (text: string, ..._values: unknown[]) => text`.
+
+### Patch Changes
+
+- 063a380: Wrong data stops where it comes in, with a message that says what is wrong:
+  
+  - A sentence translator that returned text instead of a list could get one letter saved as a translation. Now the text fails with the reason.
+  - Each option of `blankTranslation()` is checked, so `include: '../ui'` or `directory: 3` is an error and not a later crash.
+  - A model function that returns a list or text is named as the cause, instead of "the model gave no answer".
+  - The editor answers a wrong request with 400, and a `tsconfig.json` with a broken alias no longer stops the command.
+- 30623e9: The command uses less CPU time. In a test app with 2,000 files and 2,500 texts, `check` takes 1.0 seconds instead of 1.6, and a full `translate` spends 2.4 seconds on its own work instead of 3.9. In a build without a local model, the translation step now takes 0.1 seconds instead of 0.6, because it no longer reads your source files first.
+- 18555da: A translation whose only fault is a missing glossary word is no longer lost when the model's next answers are worse. It waits for review, where the text used to fail.
+- 2422c09: A production build leaves out the code that marks each `<T>` for the in-app editor. `blank-translation/react` is now 2.4 KB in the browser instead of 3.1 KB, minified and compressed with brotli.
+- 34845ba: A locale file with a wrong entry gives the same clear message in the command as in the bundler plugins, such as `"1bc9fb07" needs a source and a target`.
+- 7f9dd0e: Vitest no longer waits 10 seconds at the end of a run in a Vite app with the plugin, and the HTML in your tests no longer has the marks of the in-app editor. The editor is off in Vitest.
+  
+  React types in this package no longer turn into `any` with pnpm's global virtual store. `@types/react` is now an optional peer dependency, so that TypeScript finds the one of your app.
+
 ## 0.6.0
 
 ### Minor Changes
