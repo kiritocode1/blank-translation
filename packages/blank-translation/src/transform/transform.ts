@@ -515,11 +515,9 @@ export function transform(
   /** How to write text that depends on a value. */
   function adviceFor(expression: t.Node): string {
     if (expression.type === 'ConditionalExpression') {
-      const { test } = expression;
-      const number =
-        test.type === 'BinaryExpression' && test.right.type === 'NumericLiteral' ? test.left : null;
-      return number
-        ? `Use <Plural value={${original(number)}} one="# file" other="# files" /> with your own words.`
+      const count = countOf(expression.test);
+      return count
+        ? `Use <Plural value={${original(count)}} one="# file" other="# files" /> with your own words.`
         : 'Put a <T> in each branch: {ok ? <T>Yes</T> : <T>No</T>}. Inside a longer text, use <Select>.';
     }
     if (expression.type === 'CallExpression' || expression.type === 'OptionalCallExpression')
@@ -561,6 +559,16 @@ export function transform(
     warnings,
   };
 }
+
+/** `n` in `n === 1`, `n !== 1` and `n > 1`. Another test, such as `n > 10` or `n % 2 === 1`, is not about a plural. */
+const countOf = (test: t.Node): t.Node | null =>
+  test.type === 'BinaryExpression' &&
+  /^([!=]==?|>)$/.test(test.operator) &&
+  test.right.type === 'NumericLiteral' &&
+  test.right.value === 1 &&
+  /^(Identifier|(Optional)?MemberExpression)$/.test(test.left.type)
+    ? test.left
+    : null;
 
 /** One place that cannot be translated. Only used inside `transform`, which collects them. */
 class Mistake extends Error {}
