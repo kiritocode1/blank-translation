@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import type { Socket } from 'node:net';
 import { Effect } from 'effect';
 import { type Command, parseCommand, type Values } from './args.ts';
-import { check, translate } from './commands.ts';
+import { check, find, translate } from './commands.ts';
 import { edit } from './edit.ts';
 import { SetupProblem } from './errors.ts';
 import { init } from './init.ts';
@@ -13,7 +13,7 @@ import { diskLayer, SetupLoader } from './services.ts';
 import { SETUP_MODELS } from './setup-model.ts';
 
 /** The command as one Effect program, with the setup loaded first for every command except init. */
-function program(command: Command, values: Values) {
+function program(command: Command, values: Values, path: string | undefined) {
   const root = process.cwd();
   const dryRun = values['dry-run'] === true;
   if (command === 'init') {
@@ -69,6 +69,7 @@ function program(command: Command, values: Values) {
         ),
       );
     }
+    if (command === 'find') return yield* find(path === undefined ? input : { ...input, path });
     if (command === 'check') return yield* check(input);
     if (command === 'edit') {
       // PORT is how tools such as portless give a server its port.
@@ -94,9 +95,9 @@ if (parsed.kind === 'answer') {
   (parsed.stderr ? console.error : console.log)(parsed.text);
   process.exitCode = parsed.code;
 } else {
-  runCommand(program(parsed.command, parsed.values).pipe(Effect.provide(diskLayer(null)))).then(
-    (code) => {
-      process.exitCode = code;
-    },
-  );
+  runCommand(
+    program(parsed.command, parsed.values, parsed.path).pipe(Effect.provide(diskLayer(null))),
+  ).then((code) => {
+    process.exitCode = code;
+  });
 }

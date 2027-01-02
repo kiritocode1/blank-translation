@@ -2,6 +2,7 @@ import { mkdir } from 'node:fs/promises';
 import { Context, Effect, Layer, Ref, type Scope } from 'effect';
 import type { BlankTranslation } from '../config.ts';
 import { parseLocaleFile } from '../locale-files.ts';
+import type { Unwrapped } from '../transform/unwrapped.ts';
 import { type Edit, type Entries, printEntries } from './entries.ts';
 import {
   FileFailed,
@@ -13,7 +14,7 @@ import {
   type Untranslatable,
 } from './errors.ts';
 import { loadConfig } from './load-config.ts';
-import { type KnownFiles, type Scan, scan } from './scan.ts';
+import { type KnownFiles, type Scan, scan, scanUnwrapped } from './scan.ts';
 import { acquireLock, LocaleStore, LockIsHeld, releaseLock, writeIfChanged } from './store.ts';
 
 // The command's view of the outside world. Each service has a layer for the real disk and terminal, and
@@ -176,14 +177,27 @@ export class Lock extends Context.Service<
 
 // ---- SourceScanner ----
 
+type ScanError = Untranslatable | FileFailed | SetupProblem;
+
+const scanError = (error: unknown): ScanError => {
+  const failure = fromThrown(error);
+  return failure._tag === 'Untranslatable' ||
+    failure._tag === 'FileFailed' ||
+    failure._tag === 'SetupProblem'
+    ? failure
+    : new FileFailed({ message: failure.message });
+};
+
 /** Finds the messages in the source code. */
 export class SourceScanner extends Context.Service<
   SourceScanner,
   {
-    readonly scan: (
+    readonly scan: (root: string, include: readonly string[]) => Effect.Effect<Scan, ScanError>;
+    /** The text that is not in `<T>` or `t()` yet, by file. */
+    readonly unwrapped: (
       root: string,
       include: readonly string[],
-    ) => Effect.Effect<Scan, Untranslatable | FileFailed | SetupProblem>;
+    ) => Effect.Effect<ReadonlyMap<string, readonly Unwrapped[]>, ScanError>;
   }
 >()('blank-translation/SourceScanner') {
   /** Keeps what it found per root. The editor scans for every check while a person types. */
@@ -197,15 +211,10 @@ export class SourceScanner extends Context.Service<
             roots.set(root, known);
             return scan(root, include, known);
           },
-          catch: (error) => {
-            const failure = fromThrown(error);
-            return failure._tag === 'Untranslatable' ||
-              failure._tag === 'FileFailed' ||
-              failure._tag === 'SetupProblem'
-              ? failure
-              : new FileFailed({ message: failure.message });
-          },
+          catch: scanError,
         }),
+      unwrapped: (root, include) =>
+        Effect.tryPromise({ try: () => scanUnwrapped(root, include), catch: scanError }),
     };
   });
 }

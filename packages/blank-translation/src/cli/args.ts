@@ -7,6 +7,7 @@ const HELP = `Usage: blank-translation <command> [options]
 
 Commands
   init        Set up a Next.js or Vite app: the setup file, the locale files and the plugin
+  find        List the text in your code that is not in <T> or t() yet
   translate   Find new text in your code, translate it and save it in your locale files
   check       Fail when a translation is missing or broken. For CI. Calls no model.
   review      List the translations that wait for a person, and approve or reject them
@@ -31,6 +32,14 @@ Options
                       or else local, which runs on this computer.
   --dry-run           Show what would change, and change nothing
 `,
+  find: `Usage: blank-translation find [file or folder] [options]
+
+Lists the text that people see and that is not in <T> or t() yet, with its file and line. Changes nothing
+and calls no model. It reads the files with JSX. Text with translate="no" on its element is left out.
+
+Options
+  --config <file>     Setup file. Default: translation.ts, also in src
+`,
   translate: `Usage: blank-translation translate [options]
 
 Saves each batch as it finishes, so Ctrl+C keeps what is done and the next run continues.
@@ -46,7 +55,8 @@ Options
 `,
   check: `Usage: blank-translation check [options]
 
-Exits with an error when a text has no translation or a translation is broken. Calls no model.
+Exits with an error when a text has no translation, a translation is broken, or the code has no <T> or
+t() at all. Calls no model.
 
 Options
   --locale <locale>   Only this language. Repeat it for more.
@@ -100,6 +110,7 @@ const OPTIONS = {
 const ALLOWED: Record<Command, readonly string[]> = {
   init: ['locale', 'source', 'model', 'dry-run'],
   translate: ['locale', 'prune', 'dry-run', 'local-only', 'time-limit', 'attached', 'config'],
+  find: ['config'],
   check: ['locale', 'config'],
   review: ['locale', 'accept', 'reject', 'dry-run', 'config'],
   edit: ['locale', 'port', 'attached', 'config'],
@@ -116,7 +127,12 @@ export type Parsed =
       readonly code: 0 | 2;
       readonly stderr: boolean;
     }
-  | { readonly kind: 'run'; readonly command: Command; readonly values: Values };
+  | {
+      readonly kind: 'run';
+      readonly command: Command;
+      readonly values: Values;
+      readonly path?: string;
+    };
 
 /** Reads the arguments. Wrong input gets a short reason, a suggestion when one is close, and the help. */
 export function parseCommand(argv: readonly string[]): Parsed {
@@ -127,8 +143,9 @@ export function parseCommand(argv: readonly string[]): Parsed {
   } catch (error) {
     const option = /'(-{1,2}[^']+)'/.exec((error as Error).message)?.[1] ?? '';
     const name = option.replace(/^-+/, '');
+    const command = argv.find(isCommand);
     return usage(
-      `Unknown option ${option}.${suggest(name, Object.keys(OPTIONS), '--')}\n\n${HELP}`,
+      `Unknown option ${option}.${suggest(name, command ? ALLOWED[command] : Object.keys(OPTIONS), '--')}\n\n${command ? COMMANDS[command] : HELP}`,
     );
   }
   const { values, positionals } = parsed;
@@ -143,7 +160,7 @@ export function parseCommand(argv: readonly string[]): Parsed {
     );
   }
   if (values.help) return { kind: 'answer', text: COMMANDS[command], code: 0, stderr: false };
-  if (extra !== undefined) {
+  if (extra !== undefined && command !== 'find') {
     return usage(`Unexpected "${extra}". Use --locale for a language.\n\n${COMMANDS[command]}`);
   }
   const wrong = Object.keys(values).find((name) => !ALLOWED[command].includes(name));
@@ -152,7 +169,7 @@ export function parseCommand(argv: readonly string[]): Parsed {
       `${command} has no option --${wrong}.${suggest(wrong, ALLOWED[command], '--')}\n\n${COMMANDS[command]}`,
     );
   }
-  return { kind: 'run', command, values };
+  return { kind: 'run', command, values, ...(extra === undefined ? {} : { path: extra }) };
 }
 
 /** " Did you mean translate?" when a known name is at most two edits away. */
