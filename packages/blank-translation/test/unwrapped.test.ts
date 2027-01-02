@@ -24,7 +24,7 @@ test('finds the attributes that people read, also inside an element that is list
   expect(
     find('const a = <p className="Big Red">Hi <input type="text" placeholder="Search" /></p>;'),
   ).toEqual([
-    'element 1 <p className="Big Red">Hi <input type="text" placeholder="Search" /></p>',
+    'element 1 <p>Hi <input type="text" placeholder="Search" /></p>',
     'attribute 1 placeholder="Search"',
   ]);
 });

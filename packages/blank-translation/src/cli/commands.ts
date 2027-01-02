@@ -1,8 +1,9 @@
-import { join } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 import { Deferred, Effect, type Layer, Option, Ref, Schedule } from 'effect';
 import { NO_LOCAL_MODEL } from '../build.ts';
 import { checkTranslation } from '../check/check.ts';
 import { type BlankTranslation, termsOf } from '../config.ts';
+import { normalizePath } from '../locale-files.ts';
 import type { LocaleEntry } from '../locales.ts';
 import { readModels } from '../model.ts';
 import type { FoundMessage } from '../transform/transform.ts';
@@ -319,10 +320,17 @@ const HOW_TO_WRAP = {
 export const find = Effect.fn('find')(function* ({
   root,
   config,
-}: Pick<CommandInput, 'root' | 'config'>) {
+  path = '',
+}: Pick<CommandInput, 'root' | 'config'> & {
+  /** Only this file or folder. */
+  readonly path?: string;
+}) {
   const out = yield* Output;
   const files = yield* (yield* SourceScanner).unwrapped(root, config.include);
-  const all = [...files].flatMap(([file, found]) => found.map((one) => ({ file, ...one })));
+  const only = normalizePath(relative(root, resolve(root, path)));
+  const all = [...files]
+    .filter(([file]) => !only || file === only || file.startsWith(`${only}/`))
+    .flatMap(([file, found]) => found.map((one) => ({ file, ...one })));
   for (const kind of ['element', 'attribute', 'string'] as const) {
     const places = all.filter((one) => one.kind === kind);
     if (!places.length) continue;

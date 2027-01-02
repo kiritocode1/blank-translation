@@ -13,7 +13,7 @@ import { diskLayer, SetupLoader } from './services.ts';
 import { SETUP_MODELS } from './setup-model.ts';
 
 /** The command as one Effect program, with the setup loaded first for every command except init. */
-function program(command: Command, values: Values) {
+function program(command: Command, values: Values, path: string | undefined) {
   const root = process.cwd();
   const dryRun = values['dry-run'] === true;
   if (command === 'init') {
@@ -69,7 +69,7 @@ function program(command: Command, values: Values) {
         ),
       );
     }
-    if (command === 'find') return yield* find(input);
+    if (command === 'find') return yield* find(path === undefined ? input : { ...input, path });
     if (command === 'check') return yield* check(input);
     if (command === 'edit') {
       // PORT is how tools such as portless give a server its port.
@@ -95,9 +95,9 @@ if (parsed.kind === 'answer') {
   (parsed.stderr ? console.error : console.log)(parsed.text);
   process.exitCode = parsed.code;
 } else {
-  runCommand(program(parsed.command, parsed.values).pipe(Effect.provide(diskLayer(null)))).then(
-    (code) => {
-      process.exitCode = code;
-    },
-  );
+  runCommand(
+    program(parsed.command, parsed.values, parsed.path).pipe(Effect.provide(diskLayer(null))),
+  ).then((code) => {
+    process.exitCode = code;
+  });
 }

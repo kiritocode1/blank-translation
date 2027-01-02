@@ -39,17 +39,22 @@ export function findUnwrapped(code: string, file: string): Unwrapped[] {
   const program = parseFile(code, file, true);
   const imports = findImports(program);
   const found: Unwrapped[] = [];
+  const tagOf = (element: t.JSXElement) => {
+    const { name } = element.openingElement;
+    return name.type === 'JSXIdentifier' ? name.name : '';
+  };
   const add = (node: t.Node, kind: Unwrapped['kind']) => {
-    const text = code.slice(node.start ?? 0, node.end ?? 0).replace(/\s+/g, ' ');
+    // An element without its attributes, which would push the text out of the line.
+    const text = (
+      node.type === 'JSXElement'
+        ? `<${tagOf(node) || '...'}>${code.slice(node.openingElement.end ?? 0, node.end ?? 0)}`
+        : code.slice(node.start ?? 0, node.end ?? 0)
+    ).replace(/\s+/g, ' ');
     found.push({
       line: node.loc?.start.line ?? 0,
       code: text.length > LENGTH ? `${text.slice(0, LENGTH)}...` : text,
       kind,
     });
-  };
-  const tagOf = (element: t.JSXElement) => {
-    const { name } = element.openingElement;
-    return name.type === 'JSXIdentifier' ? name.name : '';
   };
   const isT = (element: t.JSXElement) => imports?.T.has(tagOf(element)) ?? false;
   const shows = (child: t.Node) =>

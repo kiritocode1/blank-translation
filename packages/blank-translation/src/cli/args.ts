@@ -32,7 +32,7 @@ Options
                       or else local, which runs on this computer.
   --dry-run           Show what would change, and change nothing
 `,
-  find: `Usage: blank-translation find [options]
+  find: `Usage: blank-translation find [file or folder] [options]
 
 Lists the text that people see and that is not in <T> or t() yet, with its file and line. Changes nothing
 and calls no model. It reads the files with JSX. Text with translate="no" on its element is left out.
@@ -127,7 +127,12 @@ export type Parsed =
       readonly code: 0 | 2;
       readonly stderr: boolean;
     }
-  | { readonly kind: 'run'; readonly command: Command; readonly values: Values };
+  | {
+      readonly kind: 'run';
+      readonly command: Command;
+      readonly values: Values;
+      readonly path?: string;
+    };
 
 /** Reads the arguments. Wrong input gets a short reason, a suggestion when one is close, and the help. */
 export function parseCommand(argv: readonly string[]): Parsed {
@@ -155,7 +160,7 @@ export function parseCommand(argv: readonly string[]): Parsed {
     );
   }
   if (values.help) return { kind: 'answer', text: COMMANDS[command], code: 0, stderr: false };
-  if (extra !== undefined) {
+  if (extra !== undefined && command !== 'find') {
     return usage(`Unexpected "${extra}". Use --locale for a language.\n\n${COMMANDS[command]}`);
   }
   const wrong = Object.keys(values).find((name) => !ALLOWED[command].includes(name));
@@ -164,7 +169,7 @@ export function parseCommand(argv: readonly string[]): Parsed {
       `${command} has no option --${wrong}.${suggest(wrong, ALLOWED[command], '--')}\n\n${COMMANDS[command]}`,
     );
   }
-  return { kind: 'run', command, values };
+  return { kind: 'run', command, values, ...(extra === undefined ? {} : { path: extra }) };
 }
 
 /** " Did you mean translate?" when a known name is at most two edits away. */
