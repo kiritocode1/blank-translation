@@ -2,8 +2,25 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createRequire, type ResolveFnOutput, registerHooks } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { Result, Schema } from 'effect';
 import type { BlankTranslation } from '../config.ts';
 import { findSetupFile } from '../setup-file.ts';
+import { fromJson, TsConfig } from './schemas.ts';
+
+/**
+ * What `blankTranslation()` returns. It already checked its options, so this only tells it from another export, and
+ * from one of a version with other fields.
+ */
+const isSetup = Schema.is(
+  Schema.declare(
+    (value): value is BlankTranslation<string> =>
+      typeof value === 'object' &&
+      value !== null &&
+      'translateMessages' in value &&
+      typeof value.translateMessages === 'function' &&
+      ['locales', 'include', 'directory', 'sourceLocale', 'model'].every((key) => key in value),
+  ),
+);
 
 /**
  * Imports the setup file, `translation.ts` by default, and returns the `blankTranslation(...)` it exports.
@@ -29,9 +46,7 @@ export async function loadConfig(
     throw new Error(`Could not load ${path}: ${explain(error)}`);
   }
   for (const value of Object.values(exported)) {
-    if (typeof value === 'object' && value !== null && 'translateMessages' in value) {
-      return value as BlankTranslation<string>;
-    }
+    if (isSetup(value)) return value;
   }
   throw new Error(`${path} does not export blankTranslation({ ... }).`);
 }
@@ -149,21 +164,22 @@ function withExtensions(bases: readonly string[]): string[] {
     .map((path) => pathToFileURL(path).href);
 }
 
+const readTsConfig = fromJson(TsConfig);
+
 /** The `paths` of `tsconfig.json`, following `extends`, as full paths. */
 export function readPaths(root: string): Alias[] {
-  let paths: Record<string, string[]> | undefined;
+  let paths: NonNullable<TsConfig['compilerOptions']>['paths'];
   let pathsBase = root;
   let baseUrl: string | undefined;
   const seen = new Set<string>();
   const visit = (file: string) => {
     if (seen.has(file) || !existsSync(file)) return;
     seen.add(file);
-    let config: { extends?: string | string[]; compilerOptions?: Record<string, unknown> };
-    try {
-      config = JSON.parse(stripJsonComments(readFileSync(file, 'utf8')));
-    } catch {
-      return;
-    }
+    // A file that is broken has no aliases. TypeScript and the editor already say what is wrong with it.
+    const config = Result.getOrUndefined(
+      readTsConfig(stripJsonComments(readFileSync(file, 'utf8'))),
+    );
+    if (!config) return;
     // A parent comes first, so that the file's own options win.
     for (const parent of [config.extends ?? []].flat()) {
       const parentFile = parent.startsWith('.')
@@ -172,9 +188,9 @@ export function readPaths(root: string): Alias[] {
       if (parentFile) visit(parentFile);
     }
     const options = config.compilerOptions ?? {};
-    if (typeof options.baseUrl === 'string') baseUrl = resolve(dirname(file), options.baseUrl);
-    if (typeof options.paths === 'object' && options.paths !== null) {
-      paths = options.paths as Record<string, string[]>;
+    if (options.baseUrl !== undefined) baseUrl = resolve(dirname(file), options.baseUrl);
+    if (options.paths) {
+      paths = options.paths;
       pathsBase = dirname(file);
     }
   };

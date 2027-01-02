@@ -195,6 +195,24 @@ describe('the editor server', () => {
     });
   });
 
+  test.each([
+    ['a case that is a number', { cases: { one: 3 } }],
+    ['a target that is a list', { target: ['Hallo'] }],
+    ['approve as text', { target: 'Hallo', approve: 'yes' }],
+    ['no id', { id: undefined, target: 'Hallo' }],
+  ])('refuses %s, and changes no file', async (_, wrong) => {
+    await withEditor(async (editor) => {
+      const id = await idOf(editor, 'Turn off email notifications');
+      const answer = await call(editor, '/api/save?locale=de', {
+        method: 'POST',
+        body: { id, ...wrong },
+      });
+      expect(answer.status).toBe(400);
+      expect(JSON.parse(answer.body).message).toContain('The request is not valid');
+      await expect(readFile(join(root, 'locales/de.json'), 'utf8')).rejects.toThrow();
+    });
+  });
+
   test('saves an approved translation over one that waited for review', async () => {
     await mkdir(join(root, 'locales'));
     await withEditor(async (editor) => {

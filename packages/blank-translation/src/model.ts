@@ -78,12 +78,25 @@ export type ReadyModel = Pick<MessageModel | SentenceModel, 'reads' | 'runsOn'> 
 /** One model or a list, as the setup file has it. */
 export const readModels = (model: Model | readonly Model[]): readonly ReadyModel[] =>
   [model].flat().map((one: Model): ReadyModel => {
-    if (typeof one === 'function') return { reads: 'messages', runsOn: 'service', ask: one };
+    if (typeof one === 'function')
+      return {
+        reads: 'messages',
+        runsOn: 'service',
+        ask: async (request) => answersOf(await one(request)),
+      };
     const { reads, runsOn } = one;
     return one.reads === 'messages'
-      ? { reads, runsOn, ask: (request) => one.translate(request) }
+      ? { reads, runsOn, ask: async (request) => answersOf(await one.translate(request)) }
       : { reads, runsOn, ask: (...asked) => askSentences(one.translate, ...asked) };
   });
+
+/** A model function is your own code, so its type is only a promise. Nothing at all is no answer. */
+function answersOf(value: unknown): Answers {
+  if (value === undefined || value === null) return {};
+  if (typeof value === 'object' && !Array.isArray(value)) return value as Answers;
+  const got = Array.isArray(value) ? 'a list' : `a ${typeof value}`;
+  throw new Error(`the model returned ${got}, not an object with the text for each id`);
+}
 
 /** Says why a value from the setup file is not a model, or nothing when it is one. */
 export function modelProblem(value: unknown): string | undefined {
@@ -102,6 +115,9 @@ export function modelProblem(value: unknown): string | undefined {
     return "a model with \"translate\" needs runsOn: 'service' or runsOn: 'computer'";
   return undefined;
 }
+
+const isTexts = (value: unknown): value is readonly string[] =>
+  Array.isArray(value) && value.every((one) => typeof one === 'string');
 
 async function askSentences(
   translate: SentenceTranslator,
@@ -123,7 +139,9 @@ async function askSentences(
   }
   const unique = [...new Set(plans.flatMap(({ split }) => split.sentences))];
   if (!unique.length) return {};
-  const translated = await translate(unique, { from, to, ...(signal ? { signal } : {}) });
+  const translated: unknown = await translate(unique, { from, to, ...(signal ? { signal } : {}) });
+  if (!isTexts(translated))
+    throw new Error('the translator must return a list with one text for each sentence');
   if (translated.length !== unique.length) {
     throw new Error(`the translator gave ${translated.length} sentences for ${unique.length}`);
   }

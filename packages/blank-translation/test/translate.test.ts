@@ -88,6 +88,25 @@ test('refuses a setup that cannot work', () => {
   expect(make(['en', 'pt_BR'])).toThrow(invalid);
 });
 
+// A setup file runs without a type check, so each of these gets here.
+test.each([
+  ['nothing', undefined, 'sourceLocale must be text'],
+  ['no locales', { locales: undefined }, 'locales must be a list of texts'],
+  ['locales as text', { locales: 'en' }, 'locales must be a list of texts'],
+  ['a folder that is a number', { directory: 3 }, 'directory must be text'],
+  ['one folder as text', { include: '../ui' }, 'include must be a list of texts'],
+  ['instructions as an object', { instructions: {} }, 'instructions must be text'],
+  ['terms as a list', { terms: ['withdraw'] }, 'terms must be such as'],
+  ['a term without words', { terms: { withdraw: null } }, 'terms must be such as'],
+  ['no model', { model: undefined }, 'model must be a function'],
+])('says which option is wrong: %s', (_, wrong, message) => {
+  const right = { sourceLocale: 'en', locales: ['en', 'de'], model: async () => ({}) };
+  const config = wrong && { ...right, ...wrong };
+  expect(() => blankTranslation(config as never)).toThrow(
+    expect.objectContaining({ code: 'invalid-config', message: expect.stringContaining(message) }),
+  );
+});
+
 test('only accepts your own locales', () => {
   const bt = setup(async () => ({}));
   expectTypeOf(bt.translateMessages).parameter(0).toHaveProperty('to').toEqualTypeOf<'en' | 'de'>();
@@ -117,14 +136,30 @@ test('reports a text that can never pass, without paying for it', async () => {
   expect(asked).toEqual(['ok']);
 });
 
-test.each([null, undefined, 'text', 3, [], { a: null }, { __proto__: { a: 'Hallo {name}' } }])(
-  'survives a model that returns %j',
-  async (answer) => {
-    const bt = setup(async () => answer as never);
-    const [result] = await bt.translateMessages({ to: 'de', messages });
-    expect(result).toMatchObject({ status: 'failed', reason: 'the model gave no answer' });
-  },
-);
+test.each([
+  null,
+  undefined,
+  { a: null },
+  { a: { text: 'Hi' } },
+  { __proto__: { a: 'Hallo {name}' } },
+])('survives a model that returns %j', async (answer) => {
+  const bt = setup(async () => answer as never);
+  const [result] = await bt.translateMessages({ to: 'de', messages });
+  expect(result).toMatchObject({ status: 'failed', reason: 'the model gave no answer' });
+});
+
+test.each([
+  ['text', 'a string'],
+  [3, 'a number'],
+  [[{ id: 'a', text: 'Hallo {name}' }], 'a list'],
+])('says what a model function returned instead of texts: %j', async (answer, got) => {
+  const bt = setup(async () => answer as never);
+  const [result] = await bt.translateMessages({ to: 'de', messages });
+  expect(result).toMatchObject({
+    status: 'failed',
+    reason: `the model call failed: the model returned ${got}, not an object with the text for each id`,
+  });
+});
 
 test('sends an accepted translation to review when its meaning check fails', async () => {
   const checked: unknown[] = [];

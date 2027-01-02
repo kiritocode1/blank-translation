@@ -163,10 +163,12 @@ export async function request<T>(path: string, body?: unknown): Promise<Answer<T
       headers: body ? { 'content-type': 'application/json' } : {},
       body: body ? JSON.stringify(body) : null,
     });
-    // SAFETY: the editor server answers with this shape; a broken answer only fails to show.
-    const data = (await response.json().catch(() => ({}))) as T & { message?: string };
+    // SAFETY: the editor server answers with this shape. Something else that answers, such as a proxy with an
+    // HTML page, is not JSON, and then the answer is not ok.
+    const json: unknown = await response.json().catch(() => null);
+    const data = (json ?? {}) as T & { message?: string };
 
-    return { ok: response.ok, status: response.status, data };
+    return { ok: response.ok && json !== null, status: response.status, data };
   } catch {
     // SAFETY: the message is the only field a failed request has.
     return {

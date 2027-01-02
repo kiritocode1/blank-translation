@@ -372,7 +372,7 @@ describe('the setup file', () => {
   const cli = join(import.meta.dirname, '../src/cli/main.ts');
   const setup = `export const bt = {
     sourceLocale: 'en', locales: ['en'], directory: 'locales', include: [],
-    translateMessages: async () => [], instructions,
+    model: [], translateMessages: async () => [], instructions,
   };`;
 
   test('may import without an extension, with .js for .ts, and through tsconfig paths', async () => {

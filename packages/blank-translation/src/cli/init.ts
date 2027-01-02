@@ -1,12 +1,13 @@
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { Effect, Schema } from 'effect';
+import { Effect, Result } from 'effect';
 import { blankTranslation } from '../config.ts';
 import { findSetupFile } from '../setup-file.ts';
 import { type Log, prepareLocales, runWithLog } from './commands.ts';
 import { addVitePlugin, wrapEntry, wrapLayout, wrapNextConfig } from './edit-code.ts';
 import { SetupProblem } from './errors.ts';
+import { fromJson, PackageJson } from './schemas.ts';
 import { LocaleFiles, Lock, Output } from './services.ts';
 import {
   chooseModel,
@@ -251,11 +252,11 @@ export function localeIsRootParam(root: string): boolean {
 /** The installed version of a package, or else the lowest version its range in package.json allows. */
 async function installedVersion(
   root: string,
-  manifest: Manifest,
+  manifest: PackageJson,
   name: string,
 ): Promise<[number, number] | null> {
   const installed = await readFile(join(root, 'node_modules', name, 'package.json'), 'utf8')
-    .then((text) => (JSON.parse(text) as { version?: string }).version)
+    .then((text) => Result.getOrUndefined(readPackageJson(text))?.version)
     .catch(() => undefined);
   const range = installed ?? manifest.dependencies?.[name] ?? manifest.devDependencies?.[name];
   const found = range?.match(/(\d+)\.(\d+)/);
@@ -265,15 +266,9 @@ async function installedVersion(
 const compare = (a: readonly [number, number], b: readonly [number, number]): number =>
   a[0] - b[0] || a[1] - b[1];
 
-/** The parts of package.json that init reads. Other fields are ignored. */
-const Manifest = Schema.Struct({
-  dependencies: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
-  devDependencies: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
-});
-type Manifest = typeof Manifest.Type;
-const decodeManifest = Schema.decodeUnknownSync(Schema.fromJsonString(Manifest));
+const readPackageJson = fromJson(PackageJson);
 
-async function readPackage(root: string): Promise<Manifest> {
+async function readPackage(root: string): Promise<PackageJson> {
   const path = join(root, 'package.json');
   let content: string;
   try {
@@ -281,17 +276,15 @@ async function readPackage(root: string): Promise<Manifest> {
   } catch {
     throw new Error(`Could not read ${path}. Run init in the folder of your app.`);
   }
-  try {
-    return decodeManifest(content);
-  } catch (issue) {
-    throw new Error(`${path} is not a valid package.json: ${String(issue)}`);
-  }
+  const manifest = readPackageJson(content);
+  if (Result.isSuccess(manifest)) return manifest.success;
+  throw new Error(`${path} is not a valid package.json: ${manifest.failure}`);
 }
 
-const dependsOn = (manifest: Manifest, name: string): boolean =>
+const dependsOn = (manifest: PackageJson, name: string): boolean =>
   !!(manifest.dependencies?.[name] ?? manifest.devDependencies?.[name]);
 
-const detect = (manifest: Manifest): Framework | null =>
+const detect = (manifest: PackageJson): Framework | null =>
   dependsOn(manifest, 'next') ? 'next' : dependsOn(manifest, 'vite') ? 'vite' : null;
 
 function packageManager(root: string): string {
