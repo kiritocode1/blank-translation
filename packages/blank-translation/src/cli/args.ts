@@ -7,6 +7,7 @@ const HELP = `Usage: blank-translation <command> [options]
 
 Commands
   init        Set up a Next.js or Vite app: the setup file, the locale files and the plugin
+  find        List the text in your code that is not in <T> or t() yet
   translate   Find new text in your code, translate it and save it in your locale files
   check       Fail when a translation is missing or broken. For CI. Calls no model.
   review      List the translations that wait for a person, and approve or reject them
@@ -31,6 +32,14 @@ Options
                       or else local, which runs on this computer.
   --dry-run           Show what would change, and change nothing
 `,
+  find: `Usage: blank-translation find [options]
+
+Lists the text that people see and that is not in <T> or t() yet, with its file and line. Changes nothing
+and calls no model. It reads the files with JSX. Text with translate="no" on its element is left out.
+
+Options
+  --config <file>     Setup file. Default: translation.ts, also in src
+`,
   translate: `Usage: blank-translation translate [options]
 
 Saves each batch as it finishes, so Ctrl+C keeps what is done and the next run continues.
@@ -46,7 +55,8 @@ Options
 `,
   check: `Usage: blank-translation check [options]
 
-Exits with an error when a text has no translation or a translation is broken. Calls no model.
+Exits with an error when a text has no translation, a translation is broken, or the code has no <T> or
+t() at all. Calls no model.
 
 Options
   --locale <locale>   Only this language. Repeat it for more.
@@ -100,6 +110,7 @@ const OPTIONS = {
 const ALLOWED: Record<Command, readonly string[]> = {
   init: ['locale', 'source', 'model', 'dry-run'],
   translate: ['locale', 'prune', 'dry-run', 'local-only', 'time-limit', 'attached', 'config'],
+  find: ['config'],
   check: ['locale', 'config'],
   review: ['locale', 'accept', 'reject', 'dry-run', 'config'],
   edit: ['locale', 'port', 'attached', 'config'],
@@ -127,8 +138,9 @@ export function parseCommand(argv: readonly string[]): Parsed {
   } catch (error) {
     const option = /'(-{1,2}[^']+)'/.exec((error as Error).message)?.[1] ?? '';
     const name = option.replace(/^-+/, '');
+    const command = argv.find(isCommand);
     return usage(
-      `Unknown option ${option}.${suggest(name, Object.keys(OPTIONS), '--')}\n\n${HELP}`,
+      `Unknown option ${option}.${suggest(name, command ? ALLOWED[command] : Object.keys(OPTIONS), '--')}\n\n${command ? COMMANDS[command] : HELP}`,
     );
   }
   const { values, positionals } = parsed;

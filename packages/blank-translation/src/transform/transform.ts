@@ -574,7 +574,7 @@ const hasWords = (source: string): boolean =>
   source.includes(', plural,') ||
   source.includes(', select,');
 
-function findImports(program: t.Program): Imports | null {
+export function findImports(program: t.Program): Imports | null {
   const imports: Imports = {
     T: new Set(),
     Plural: new Set(),
@@ -661,7 +661,7 @@ const SKIPPED = new Set([
   'errors',
 ]);
 
-function childrenOf(node: t.Node): t.Node[] {
+export function childrenOf(node: t.Node): t.Node[] {
   const children: t.Node[] = [];
   const add = (value: unknown) => {
     if (typeof value === 'object' && value !== null && 'type' in value) {
@@ -698,20 +698,24 @@ function namesIn(node: t.Node): string[] {
   }
 }
 
-/** Text in an expression, such as `isNew ? 'New' : 'Old'`, would silently stay in the source language. */
-function hidesText(
+/**
+ * Text in an expression, such as `isNew ? 'New' : 'Old'`, would silently stay in the source language.
+ * Without `inElements`, text of an element in the expression does not count.
+ */
+export function hidesText(
   node: t.Node | null | undefined,
   isT: (element: t.JSXElement) => boolean,
+  inElements = true,
 ): boolean {
-  const hides = (inner: t.Node | null | undefined): boolean => hidesText(inner, isT);
+  const hides = (inner: t.Node | null | undefined): boolean => hidesText(inner, isT, inElements);
   switch (node?.type) {
     case 'JSXText':
       return /\p{L}/u.test(node.value);
     case 'JSXElement':
       // Text in its own <T> is translated there.
-      return !isT(node) && node.children.some(hides);
+      return inElements && !isT(node) && node.children.some(hides);
     case 'JSXFragment':
-      return node.children.some(hides);
+      return inElements && node.children.some(hides);
     case 'JSXExpressionContainer':
       return hides(node.expression);
     case 'StringLiteral':
@@ -854,7 +858,7 @@ function nameCounts(nodes: readonly MessageNode[], name: string): MessageNode[] 
   });
 }
 
-function parseFile(code: string, file: string, jsx: boolean): t.Program {
+export function parseFile(code: string, file: string, jsx: boolean): t.Program {
   try {
     const plugins = ['typescript', 'decorators', ...(jsx ? (['jsx'] as const) : [])] as const;
     return parse(code, { sourceType: 'module', plugins: [...plugins] }).program;

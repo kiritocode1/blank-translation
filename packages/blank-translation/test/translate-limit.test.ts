@@ -45,7 +45,10 @@ const setup = (answers: number, input: Partial<CommandInput> = {}) => {
         Output.lines((line) => lines.push(line)),
         LocaleFiles.memory(files),
         Lock.memory,
-        Layer.succeed(SourceScanner, { scan: () => Effect.succeed({ messages, warnings: [] }) }),
+        Layer.succeed(SourceScanner, {
+          scan: () => Effect.succeed({ messages, warnings: [] }),
+          unwrapped: () => Effect.succeed(new Map()),
+        }),
       ),
     ),
   );

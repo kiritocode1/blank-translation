@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { createRequire, registerHooks } from 'node:module';
+import { createRequire, type ResolveFnOutput, registerHooks } from 'node:module';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { BlankTranslation } from '../config.ts';
@@ -16,7 +16,11 @@ export async function loadConfig(
   const name = file ?? findSetupFile(root);
   const path = name && resolve(root, name);
   if (!path || !existsSync(path))
-    throw new Error(`Could not find ${file ?? 'translation.ts or src/translation.ts'}.`);
+    throw new Error(
+      file
+        ? `Could not find ${file}.`
+        : 'Could not find translation.ts or src/translation.ts. Run this in the folder of your app. To set up an app: npx blank-translation init --locale de',
+    );
   resolveLikeTypeScript(root);
   let exported: Record<string, unknown>;
   try {
@@ -54,7 +58,8 @@ export function resolveLikeTypeScript(root: string): void {
   registered = true;
   const aliases = readPaths(root);
   registerHooks({
-    resolve(specifier, context, nextResolve) {
+    resolve(specifier, context, next) {
+      const nextResolve: typeof next = (...asked) => asModule(next(...asked));
       const parent = context.parentURL;
       const local = parent?.startsWith('file:') === true && !parent.includes('/node_modules/');
       const alias = local ? bestAlias(specifier, aliases) : undefined;
@@ -87,6 +92,19 @@ export function resolveLikeTypeScript(root: string): void {
       }
     },
   });
+}
+
+/**
+ * Node warns on every run about a file with `import` when package.json has no "type", as in a new Next.js app.
+ * Saying that the file is a module gives the same result without the warning.
+ */
+function asModule(found: ResolveFnOutput): ResolveFnOutput {
+  const typescript = /\.ts$/.test(found.url);
+  if (found.format || !/^file:.*\.[jt]s$/.test(found.url) || found.url.includes('/node_modules/'))
+    return found;
+  const code = readFileSync(fileURLToPath(found.url), 'utf8');
+  if (!/^\s*(import|export)\b/m.test(code)) return found;
+  return { ...found, format: typescript ? 'module-typescript' : 'module' };
 }
 
 type Alias = {

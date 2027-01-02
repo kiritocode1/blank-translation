@@ -386,8 +386,10 @@ describe('the setup file', () => {
       join(root, 'translation.ts'),
       `import { style } from '@/lib';\nimport { style as again } from './src/lib/style';\nconst instructions = style + again;\n${setup}`,
     );
-    const { stdout } = await promisify(execFile)(process.execPath, [cli, 'check'], { cwd: root });
-    expect(stdout).toBe('');
+    // Without "type", Node warns about each of these files, unless the command says that they are modules.
+    await writeFile(join(root, 'package.json'), '{}');
+    const { stderr } = await promisify(execFile)(process.execPath, [cli, 'find'], { cwd: root });
+    expect(stderr).toBe('');
   });
 
   test('names the file when it cannot be loaded', async () => {
@@ -404,6 +406,15 @@ describe('the setup file', () => {
       c: '/* kept */',
     });
   });
+});
+
+test('an app without a single message is not a pass', async () => {
+  await page('<p>Save</p>');
+  expect(await checkCommand(options())).toBe(false);
+  expect(log.join('\n')).toContain('npx blank-translation find');
+  log.length = 0;
+  expect(await translateCommand(options())).toBe(true);
+  expect(log.join('\n')).toContain('npx blank-translation find');
 });
 
 test('check fails on an accepted translation without a word the glossary added later', async () => {

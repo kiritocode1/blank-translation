@@ -3,6 +3,7 @@ import { join, relative, resolve } from 'node:path';
 import { BlankTranslationError } from '../errors.ts';
 import { normalizePath } from '../locale-files.ts';
 import { type FoundMessage, transform } from '../transform/transform.ts';
+import { findUnwrapped, type Unwrapped } from '../transform/unwrapped.ts';
 
 /** Build output. Only skipped at the top, because `app/public/page.tsx` is a normal route. */
 const OUTPUT = new Set(['dist', 'build', 'out', 'coverage', 'public']);
@@ -33,11 +34,7 @@ export async function scan(
 ): Promise<Scan> {
   const messages = new Map<string, FoundMessage & { places: string[] }>();
   const warnings: string[] = [];
-  const seen = new Set<string>();
-  const files: SourceFile[] = [];
-  for (const folder of [root, ...include.map((path) => resolve(root, path))]) {
-    files.push(...(await sourceFiles(folder, OUTPUT, seen)));
-  }
+  const files = await allFiles(root, include);
   const present = new Set(files.map(({ path }) => path));
   const mistakes: string[] = [];
   for (const path of known.keys()) if (!present.has(path)) known.delete(path);
@@ -70,6 +67,29 @@ export async function scan(
   }
   if (mistakes.length) throw new BlankTranslationError('untranslatable', mistakes.join('\n'));
   return { messages, warnings };
+}
+
+/** The text in the same files that is not in `<T>` or `t()` yet, by file. A file with a syntax error throws. */
+export async function scanUnwrapped(
+  root: string,
+  include: readonly string[] = [],
+): Promise<ReadonlyMap<string, readonly Unwrapped[]>> {
+  const unwrapped = new Map<string, readonly Unwrapped[]>();
+  for (const { path } of await allFiles(root, include)) {
+    const file = normalizePath(relative(root, path));
+    const found = findUnwrapped(await readFile(path, 'utf8'), file);
+    if (found.length) unwrapped.set(file, found);
+  }
+  return unwrapped;
+}
+
+async function allFiles(root: string, include: readonly string[]): Promise<SourceFile[]> {
+  const seen = new Set<string>();
+  const files: SourceFile[] = [];
+  for (const folder of [root, ...include.map((path) => resolve(root, path))]) {
+    files.push(...(await sourceFiles(folder, OUTPUT, seen)));
+  }
+  return files;
 }
 
 /** `seen` holds real paths, so that a link to a parent folder does not run in circles. */

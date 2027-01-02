@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import type { Socket } from 'node:net';
 import { Effect } from 'effect';
 import { type Command, parseCommand, type Values } from './args.ts';
-import { check, translate } from './commands.ts';
+import { check, find, translate } from './commands.ts';
 import { edit } from './edit.ts';
 import { SetupProblem } from './errors.ts';
 import { init } from './init.ts';
@@ -69,6 +69,7 @@ function program(command: Command, values: Values) {
         ),
       );
     }
+    if (command === 'find') return yield* find(input);
     if (command === 'check') return yield* check(input);
     if (command === 'edit') {
       // PORT is how tools such as portless give a server its port.

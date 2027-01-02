@@ -67,6 +67,7 @@ export const translate = Effect.fn('translate')(function* (input: CommandInput) 
   }
   const { messages, warnings } = yield* (yield* SourceScanner).scan(root, config.include);
   if (warnings.length) yield* out.line(warnings.map((w) => `warning  ${w}`).join('\n'));
+  if (!messages.size) yield* out.line(NO_TEXT);
   if (input.dryRun) return yield* planTranslation(waiting, messages, input);
 
   const files = yield* LocaleFiles;
@@ -306,11 +307,46 @@ const translateLocale = Effect.fn('translateLocale')(function* (
   return { complete: !failed, review: count('review') > 0 };
 });
 
+// ---- find ----
+
+const HOW_TO_WRAP = {
+  element: 'Text in elements. Put it in <T>:',
+  attribute: "Text in attributes. Use t('...') from useT():",
+  string: "Strings that look like text. Use t('...') if people see them:",
+} as const;
+
+/** Lists the text in the code that is not in `<T>` or `t()` yet. Changes nothing and calls no model. */
+export const find = Effect.fn('find')(function* ({
+  root,
+  config,
+}: Pick<CommandInput, 'root' | 'config'>) {
+  const out = yield* Output;
+  const files = yield* (yield* SourceScanner).unwrapped(root, config.include);
+  const all = [...files].flatMap(([file, found]) => found.map((one) => ({ file, ...one })));
+  for (const kind of ['element', 'attribute', 'string'] as const) {
+    const places = all.filter((one) => one.kind === kind);
+    if (!places.length) continue;
+    const lines = places.map(({ file, line, code }) => `  ${file}:${line}  ${code}`);
+    yield* out.line([HOW_TO_WRAP[kind], ...lines, ''].join('\n'));
+  }
+  yield* out.line(
+    all.length
+      ? `${all.length} ${all.length === 1 ? 'place is' : 'places are'} not wrapped. <T> and useT come from blank-translation/react. An element with translate="no" is left out.`
+      : 'All the text that was found is in <T> or t().',
+  );
+  return true;
+});
+
+/** For an app without a single message, where "nothing new" would hide that nothing is set up. */
+const NO_TEXT =
+  'No <T> or t() from blank-translation in your code, so there is nothing to translate. List the text to wrap: npx blank-translation find';
+
 // ---- check ----
 
 /**
  * Fails when a language misses a text, a file has a broken translation, or an accepted translation
- * lacks a word of the glossary, which can happen when the glossary changes. Calls no model.
+ * lacks a word of the glossary, which can happen when the glossary changes. Also fails when the code has no
+ * text at all, because a check of nothing would look like a pass. Calls no model.
  */
 export const check = Effect.fn('check')(function* (input: CommandInput) {
   const { root, config } = input;
@@ -319,6 +355,10 @@ export const check = Effect.fn('check')(function* (input: CommandInput) {
   const locales = yield* targetLocales(input);
   const { messages, warnings } = yield* (yield* SourceScanner).scan(root, config.include);
   if (warnings.length) yield* out.line(warnings.map((w) => `warning  ${w}`).join('\n'));
+  if (!messages.size) {
+    yield* out.line(NO_TEXT);
+    return false;
+  }
   let passed = true;
   let review = false;
   for (const locale of locales) {
