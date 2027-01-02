@@ -1083,3 +1083,11 @@ test('a translation that is not text is rejected, and a missing source or locale
   });
   expect(() => check({ source: 'Hi', target: 'Hallo' })).toThrow('needs a source and a locale');
 });
+
+test('a letter added to the longest possible email address is noticed', () => {
+  const address = `${'a'.repeat(64)}@example.com`;
+  const check = (target: string) =>
+    checkTranslation({ source: `Contact ${address}`, target, locale: 'de' }).verdict;
+  expect(check(`Kontakt ${address}`)).toBe('accept');
+  expect(check(`Kontakt b${address}`)).toBe('reject');
+});
