@@ -3,7 +3,7 @@
 **Translate your React app with your own model.** Wrap text in `<T>`, run one command, and commit the translations. There is no account to create and no translation service to depend on.
 
 ```sh
-npm install blank-translation ai
+npm install blank-translation
 npx blank-translation init --locale pl --locale ja
 ```
 
@@ -20,14 +20,17 @@ import { Plural, T } from 'blank-translation/react';
 ```
 
 ```sh
+npx blank-translation find        # lists the text that is not wrapped yet
 npx blank-translation translate
 ```
 
 - Works with Next.js and Vite, in server and client components
 - In Next.js, each page contains only its own messages
-- Any AI SDK model, or your own function
+- Translates with the Claude Code, Codex or OpenCode you are signed in to, a small model on your computer, any AI SDK model or your own function
 - Every answer is checked for lost variables, elements and plural forms before it is saved
 - Adds about 2.6 KB to the browser bundle
+
+**How to wrap each kind of text, for people and coding agents: [GUIDE.md](https://github.com/kiritocode1/blank-translation/blob/main/packages/blank-translation/GUIDE.md)**, also in `node_modules/blank-translation/GUIDE.md`.
 
 This is early. The API may still change, so pin the version you use.
 

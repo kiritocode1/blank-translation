@@ -16,6 +16,8 @@ Commands
 Run blank-translation <command> --help for the options of a command, or --version.
 
 Exit codes: 0 done, 1 a text failed, 2 a problem with the setup or the command, 130 stopped.
+
+How to write each kind of text, for people and coding agents: node_modules/blank-translation/GUIDE.md
 `;
 
 const COMMANDS = {
