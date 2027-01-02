@@ -336,9 +336,9 @@ function readDateOrder(locale: string): DateOrder | undefined {
 }
 
 // ASCII only: Japanese and Korean write a particle right after an address, as in "billing@acme.exampleに".
-// At most 64 characters before the @, as the standard says. Without a limit, a long run of letters is read again
+// At most 254 characters before the @, which is more than a whole address can have. Without a limit, a long run of letters is read again
 // from each of them.
-const EMAIL = /[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
+const EMAIL = /[A-Za-z0-9._%+-]{1,254}@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
 
 /**
  * Numbers that no translation writes in words: four digits or more, such as a year, an IBAN, an
