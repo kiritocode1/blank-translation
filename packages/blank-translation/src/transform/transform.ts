@@ -687,7 +687,7 @@ export function childrenOf(node: t.Node): t.Node[] {
 }
 
 /** Every name that a pattern such as `{ a, b: [c] }` declares. */
-function namesIn(node: t.Node): string[] {
+export function namesIn(node: t.Node): string[] {
   switch (node.type) {
     case 'Identifier':
       return [node.name];

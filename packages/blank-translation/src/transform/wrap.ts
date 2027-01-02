@@ -6,10 +6,20 @@ import {
   findImports,
   hidesText,
   type Imports,
+  namesIn,
   parseFile,
   transform,
 } from './transform.ts';
-import { ATTRIBUTES, CODE, hasJsx, isOff, shorten, shortened, tagOf } from './unwrapped.ts';
+import {
+  ATTRIBUTES,
+  CODE,
+  findUnwrapped,
+  hasJsx,
+  isOff,
+  shorten,
+  shortened,
+  tagOf,
+} from './unwrapped.ts';
 
 /** A text that a person has to wrap, with the reason. */
 export type Left = { readonly line: number; readonly code: string; readonly why: string };
@@ -285,8 +295,14 @@ export function wrapText(
     return { name: 't' };
   }
 
-  // A value called T, such as an import from another package, would be taken for ours.
-  if (!imports?.T.size && declares(program, 'T')) return nothing;
+  // Another value with one of our names, in the file or in one component, would be taken for ours.
+  const ours = new Set([...(imports ? [names.T, names.useT, names.getT] : ['T', 'useT', 'getT'])]);
+  const taken = declaredNames(program).find((name) => ours.has(name));
+  if (taken) {
+    if (!findUnwrapped(code, file).some(({ kind }) => kind !== 'string')) return nothing;
+    const why = `This file has its own "${taken}", so nothing in it was wrapped. Import ours under another name, such as { T as Text }`;
+    return { ...nothing, left: [{ line: 1, code: '', why }] };
+  }
   visit(program, []);
   if (!count) return { ...nothing, left };
   addImports(out, program, imports, needed, style);
@@ -393,24 +409,25 @@ function identifiers(node: t.Node, found = new Set<string>()): Set<string> {
   return found;
 }
 
-/** True when the top of the file declares or imports a value with this name. */
-function declares(program: t.Program, name: string): boolean {
-  return program.body.some((statement) => {
-    const inner =
-      statement.type === 'ExportNamedDeclaration' && statement.declaration
-        ? statement.declaration
-        : statement;
-    if (inner.type === 'ImportDeclaration')
-      return inner.specifiers.some((one) => one.local.name === name);
-    if (inner.type === 'VariableDeclaration')
-      return inner.declarations.some(({ id }) => id.type === 'Identifier' && id.name === name);
-    return (
-      'id' in inner &&
-      inner.id?.type === 'Identifier' &&
-      !inner.type.startsWith('TS') &&
-      inner.id.name === name
-    );
-  });
+/** The names of every value that the code declares, in any scope, without what it imports from us. */
+function declaredNames(node: t.Node): string[] {
+  const own: string[] = [];
+  if (node.type === 'ImportDeclaration') {
+    if (node.source.value.startsWith('blank-translation/')) return [];
+    return node.importKind === 'type' ? [] : node.specifiers.map(({ local }) => local.name);
+  }
+  if (node.type === 'VariableDeclarator' || node.type === 'CatchClause') {
+    const target = node.type === 'CatchClause' ? node.param : node.id;
+    if (target) own.push(...namesIn(target));
+  }
+  if ('params' in node && 'body' in node) own.push(...node.params.flatMap((one) => namesIn(one)));
+  const isNamed =
+    node.type === 'FunctionDeclaration' ||
+    node.type === 'FunctionExpression' ||
+    node.type === 'ClassDeclaration' ||
+    node.type === 'ClassExpression';
+  if (isNamed && node.id) own.push(node.id.name);
+  return [...own, ...childrenOf(node).flatMap(declaredNames)];
 }
 
 function styleOf(program: t.Program, code: string): Style {

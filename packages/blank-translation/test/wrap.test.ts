@@ -235,9 +235,35 @@ export function Search() {
     expect(result.left).toEqual([expect.objectContaining({ why: expect.stringContaining(why) })]);
   });
 
-  test('a file with another T is left alone', () => {
-    const code = "import { T } from 'three';\nconst A = () => <p>Hi</p>;";
+  test.each([
+    ['an import', "import { T } from 'three';\nconst A = () => <p>Hi</p>;"],
+    ['a prop', 'const A = ({ T }) => <p>Hi</p>;'],
+    ['a variable in a component', 'function A() {\n  const T = pick();\n  return <p>Hi</p>;\n}'],
+    ['its own useT', 'function useT() {}\nconst A = () => <p title="One" />;'],
+    [
+      'a prop that hides our import',
+      "import { T } from 'blank-translation/react';\nconst A = ({ T }) => <p>Hi</p>;\nconst B = () => <T>Yo</T>;",
+    ],
+  ])('a file where T or useT is %s is left alone, with the reason', (_, code) => {
+    const { left, ...result } = wrap(code);
+    expect(result).toEqual({ code, count: 0 });
+    expect(left).toEqual([
+      expect.objectContaining({ why: expect.stringContaining('has its own') }),
+    ]);
+  });
+
+  test('a file with its own T and no text is not mentioned', () => {
+    const code = 'const A = ({ T }) => <T />;';
     expect(wrap(code)).toEqual({ code, count: 0, left: [] });
+  });
+
+  test('a type called T is no value, and our T under another name is free', () => {
+    expect(wrap('const A = <T,>({ of }: { of: T }) => <p>Hi</p>;').code).toContain(
+      '<p><T>Hi</T></p>',
+    );
+    const named =
+      "import { T as Text } from 'blank-translation/react';\nconst A = ({ T }) => <p>Hi</p>;";
+    expect(wrap(named).code).toContain('<p><Text>Hi</Text></p>');
   });
 });
 
