@@ -2,8 +2,8 @@
 // The loop around it, translateBatch in src/translate.ts, is modeled here. Two texts go to a list of two
 // models. On every call, each text can get a good answer, an answer the checks reject, an answer without a
 // glossary word, or no answer, and the whole call can throw. The checker tries every combination and proves
-// that each text ends exactly once, and that a text whose last answer only missed a glossary word is saved
-// for review, unless a later run can still translate it.
+// that each text ends exactly once, and that a text with any answer that only missed a glossary word is saved,
+// unless a later run can still translate it.
 
 import { type Checked, MAX_ROUNDS, nextStep, type Reply } from '../src/next-step.ts';
 
@@ -33,10 +33,14 @@ type Where = 'open' | 'passed' | 'accepted' | 'review' | 'failed';
 const where: { a: Where; b: Where } = { a: 'open', b: 'open' };
 /** The last answer that was not good enough. */
 const rejected: { a: Checked | null; b: Checked | null } = { a: null, b: null };
+/** The last answer that only missed a glossary word, as nextStep gave it back. */
+const kept: { a: Checked | null; b: Checked | null } = { a: null, b: null };
 /** How often each text ended: it must be exactly once when every model is done. */
 const ended = { a: 0, b: 0 };
-/** Set when a text whose last answer only missed a glossary word fails with nobody left to ask. */
-let heldFailed = false;
+/** The text had an answer that only missed a glossary word. */
+const usable = { a: false, b: false };
+/** Set when such a text fails with nobody left to ask. */
+let usableFailed = false;
 /** Set when an answer that the checks reject is saved. */
 let savedRejected = false;
 
@@ -44,9 +48,16 @@ let savedRejected = false;
 const handle = (text: Text, reply: Reply) => {
   if (where[text] !== 'open') return;
   const after = model === 0 ? 'model' : afterLast;
-  const step = nextStep(reply, { round, after, rejected: rejected[text] ?? undefined });
+  if (reply === replies['missing-term']) usable[text] = true;
+  const step = nextStep(reply, {
+    round,
+    after,
+    rejected: rejected[text] ?? undefined,
+    usable: kept[text] ?? undefined,
+  });
   if (step.go !== 'end') {
     rejected[text] = step.rejected ?? null;
+    kept[text] = step.usable ?? null;
     if (step.go === 'pass') where[text] = 'passed';
     return;
   }
@@ -57,8 +68,7 @@ const handle = (text: Text, reply: Reply) => {
     if (ending.target === 'rejected') savedRejected = true;
     return;
   }
-  const last = reply === 'none' || 'error' in reply ? rejected[text] : reply;
-  if (after === 'nobody' && last?.target === 'missing-term') heldFailed = true;
+  if (after === 'nobody' && usable[text]) usableFailed = true;
 };
 
 /** After a call: the next round, or the next model with what this one passed on, or done. */
@@ -99,8 +109,8 @@ export const endsAtMostOnce = () => ended.a <= 1 && ended.b <= 1;
 /** When every model is done, every text has ended: none is lost between the models. */
 export const noTextIsLost = () => model !== 2 || (ended.a === 1 && ended.b === 1);
 
-/** A text whose last answer only missed a glossary word is kept for review. */
-export const heldIsKept = () => !heldFailed;
+/** A text with an answer that only missed a glossary word never fails, whatever came after that answer. */
+export const usableIsKept = () => !usableFailed;
 
 /** An answer that the checks reject is never saved. */
 export const rejectedIsNeverSaved = () => !savedRejected;
