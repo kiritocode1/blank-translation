@@ -51,7 +51,7 @@ describe('bestAlias', () => {
 });
 
 const run = promisify(execFile);
-const loader = join(import.meta.dirname, '../src/cli/load-config.ts');
+const loader = new URL('../src/cli/load-config.ts', import.meta.url).href;
 
 /** Loads translation.ts in a fresh Node, because the resolve hook is registered once per process. */
 async function load(): Promise<string> {
@@ -65,7 +65,7 @@ async function load(): Promise<string> {
 const setup = (from: string) =>
   writeFile(
     join(root, 'translation.ts'),
-    `import { blankTranslation } from ${JSON.stringify(join(import.meta.dirname, '../src/index.ts'))};
+    `import { blankTranslation } from ${JSON.stringify(new URL('../src/index.ts', import.meta.url).href)};
 import { style } from '${from}';
 export const bt = blankTranslation({ sourceLocale: 'en', locales: ['en'], model: async () => ({}), directory: style });
 `,

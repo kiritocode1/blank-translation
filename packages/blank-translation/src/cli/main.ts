@@ -46,7 +46,8 @@ function program(command: Command, values: Values, path: string | undefined) {
     };
     if (values.attached) {
       // The process that started it keeps its input open, and closes it on exit, also on a crash.
-      process.stdin.on('end', () => process.kill(process.pid, 'SIGTERM'));
+      // Only as an event: on Windows, process.kill would end it at once, and the lock would stay.
+      process.stdin.on('end', () => process.emit('SIGTERM', 'SIGTERM'));
       process.stdin.resume();
       // Waiting for that does not keep a finished command running.
       (process.stdin as Partial<Socket>).unref?.();

@@ -1,3 +1,4 @@
+import { realpathSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import type { Logger, Plugin } from 'vite';
@@ -22,6 +23,8 @@ export type VitePluginOptions = {
   readonly editor?: boolean;
 };
 
+const realPath = (path: string): string => normalizePath(realpathSync.native(path));
+
 /** Makes `<T>` and `t()` work. Put it before the React plugin. */
 export function blankTranslation({
   directory: given,
@@ -31,6 +34,20 @@ export function blankTranslation({
   let root = process.cwd();
   /** The folder of the translation files, as a full path. */
   let directory = '';
+  /**
+   * True for a file of the translation folder. Both are compared by their real path, because one file can have more
+   * names: a folder that apps share by a link, or a short name on Windows.
+   */
+  const isTranslation = (path: string): boolean => {
+    if (!path.endsWith('.json')) return false;
+    if (path.startsWith(`${directory}/`)) return true;
+    try {
+      return realPath(path).startsWith(`${realPath(directory)}/`);
+    } catch {
+      // Not a file, such as a module that another plugin makes up.
+      return false;
+    }
+  };
   let building = false;
   let logger: Logger | undefined;
   /** What the editor last wrote to each locale file. Resolves when its save is answered. */
@@ -96,9 +113,7 @@ export function blankTranslation({
       if (/(^|&)(raw|url)(&|$)/.test(query)) return null;
       if (path.includes('/node_modules/')) return null;
       if (path.endsWith('.json')) {
-        return path.startsWith(`${directory}/`)
-          ? { code: compactLocaleFile(code, path), map: null }
-          : null;
+        return isTranslation(path) ? { code: compactLocaleFile(code, path), map: null } : null;
       }
       if (!/\.[cm]?[jt]sx?$/.test(path)) return null;
       const result = transform(code, normalizePath(relative(root, path)));
