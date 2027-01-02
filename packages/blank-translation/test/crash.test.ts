@@ -26,7 +26,7 @@ beforeEach(async () => {
   await writeFile(
     join(root, 'translation.ts'),
     `import { appendFileSync } from 'node:fs';
-import { blankTranslation } from '${join(import.meta.dirname, '../src/index.ts')}';
+import { blankTranslation } from '${new URL('../src/index.ts', import.meta.url).href}';
 export const bt = blankTranslation({
   sourceLocale: 'en',
   locales: ['en', 'de', 'fr'],
@@ -108,15 +108,20 @@ test('of several at the same time, one works and the others say so', async () =>
   expect(new Set(asked).size).toBe(asked.length);
 }, 60_000);
 
-test('Ctrl+C ends with 130, keeps what is saved and frees the lock', async () => {
-  const { child, ended } = start('translate');
-  await working();
-  child.kill('SIGINT');
-  const { code, output } = await ended;
-  expect(code).toBe(130);
-  expect(output).toContain('Stopped.');
-  const kept = await saved();
-  expect(kept.length).toBeGreaterThan(0);
-  expect((await start('translate').ended).code).toBe(0);
-  expect(await saved()).toEqual(expect.arrayContaining(kept));
-}, 60_000);
+// Windows has no way to send Ctrl+C to one program.
+test.skipIf(process.platform === 'win32')(
+  'Ctrl+C ends with 130, keeps what is saved and frees the lock',
+  async () => {
+    const { child, ended } = start('translate');
+    await working();
+    child.kill('SIGINT');
+    const { code, output } = await ended;
+    expect(code).toBe(130);
+    expect(output).toContain('Stopped.');
+    const kept = await saved();
+    expect(kept.length).toBeGreaterThan(0);
+    expect((await start('translate').ended).code).toBe(0);
+    expect(await saved()).toEqual(expect.arrayContaining(kept));
+  },
+  60_000,
+);

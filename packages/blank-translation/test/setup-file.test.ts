@@ -1,8 +1,8 @@
-import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build } from 'vite';
-import { afterEach, beforeEach, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { localeDirectory } from '../src/setup-file.ts';
 import { blankTranslation } from '../src/vite.ts';
 
@@ -35,32 +35,51 @@ test('a computed folder is an error that says what to do, unless the plugin has 
   expect(localeDirectory(root, 'other')).toBe(join(root, 'other'));
 });
 
-test('a Vite build leaves source texts and drafts out, also in a folder that only the setup file names', async () => {
-  await setup(`directory: 'translations', model: async () => ({})`);
-  await mkdir(join(root, 'translations'));
+/** Builds an app that loads `locales/de.json`, and returns all the code that a visitor can get. */
+async function builtCode(app: string): Promise<string> {
+  const input = join(app, 'main.js');
   await writeFile(
-    join(root, 'translations/de.json'),
-    JSON.stringify({
-      a: { source: 'The source text', target: 'Ein Entwurf', state: 'review' },
-      b: { source: 'Another source', target: 'Fertig', state: 'accepted' },
-    }),
-  );
-  await writeFile(
-    join(root, 'main.js'),
+    input,
     `import('./translations/de.json').then((file) => console.log(file.default));`,
   );
   await build({
-    root,
+    root: app,
     configFile: false,
     logLevel: 'silent',
     plugins: [blankTranslation({ translate: false })],
-    build: { rollupOptions: { input: join(root, 'main.js') } },
+    build: { rollupOptions: { input } },
   });
-  const assets = join(root, 'dist/assets');
+  const assets = join(app, 'dist/assets');
   const names = await readdir(assets);
-  const code = (
-    await Promise.all(names.map((name) => readFile(join(assets, name), 'utf8')))
-  ).join();
-  expect(code).toContain('Fertig');
-  expect(code).not.toMatch(/The source text|Another source|Ein Entwurf/);
+  return (await Promise.all(names.map((name) => readFile(join(assets, name), 'utf8')))).join();
+}
+const german = JSON.stringify({
+  a: { source: 'The source text', target: 'Ein Entwurf', state: 'review' },
+  b: { source: 'Another source', target: 'Fertig', state: 'accepted' },
+});
+
+describe('a Vite build leaves source texts and drafts out', () => {
+  const folder = `directory: 'translations', model: async () => ({})`;
+
+  test('also in a folder that only the setup file names', async () => {
+    await setup(folder);
+    await mkdir(join(root, 'translations'));
+    await writeFile(join(root, 'translations/de.json'), german);
+    const code = await builtCode(root);
+    expect(code).toContain('Fertig');
+    expect(code).not.toMatch(/The source text|Another source|Ein Entwurf/);
+  });
+
+  test('also in a folder that apps share by a link', async () => {
+    const app = join(root, 'app');
+    await mkdir(join(root, 'shared'));
+    await mkdir(app);
+    await writeFile(join(root, 'shared/de.json'), german);
+    // Windows needs no rights for this kind of link.
+    await symlink(join(root, 'shared'), join(app, 'translations'), 'junction');
+    await setup(folder, 'app/translation.ts');
+    const code = await builtCode(app);
+    expect(code).toContain('Fertig');
+    expect(code).not.toMatch(/The source text|Another source|Ein Entwurf/);
+  });
 });

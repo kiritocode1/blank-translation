@@ -1,3 +1,4 @@
+import { existsSync, realpathSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import type { Logger, Plugin } from 'vite';
@@ -31,6 +32,17 @@ export function blankTranslation({
   let root = process.cwd();
   /** The folder of the translation files, as a full path. */
   let directory = '';
+  /**
+   * True for a file of the translation folder. Vite gives the real path of a file, so a folder that apps share by a
+   * link, or a short name on Windows, has two. Read late, because a first build can create the folder.
+   */
+  const isTranslation = (path: string): boolean => {
+    if (!path.endsWith('.json')) return false;
+    if (path.startsWith(`${directory}/`)) return true;
+    return (
+      existsSync(directory) && path.startsWith(`${normalizePath(realpathSync.native(directory))}/`)
+    );
+  };
   let building = false;
   let logger: Logger | undefined;
   /** What the editor last wrote to each locale file. Resolves when its save is answered. */
@@ -96,9 +108,7 @@ export function blankTranslation({
       if (/(^|&)(raw|url)(&|$)/.test(query)) return null;
       if (path.includes('/node_modules/')) return null;
       if (path.endsWith('.json')) {
-        return path.startsWith(`${directory}/`)
-          ? { code: compactLocaleFile(code, path), map: null }
-          : null;
+        return isTranslation(path) ? { code: compactLocaleFile(code, path), map: null } : null;
       }
       if (!/\.[cm]?[jt]sx?$/.test(path)) return null;
       const result = transform(code, normalizePath(relative(root, path)));

@@ -110,11 +110,14 @@ describe('the command line', () => {
     });
   });
 
-  test('Ctrl+C aborts the model call, releases the lock and exits with 130', async () => {
-    // A model that never answers, and records what happens to it.
-    await writeFile(
-      join(root, 'translation.ts'),
-      `import { writeFileSync } from 'node:fs';
+  // Windows has no way to send Ctrl+C to one program.
+  test.skipIf(process.platform === 'win32')(
+    'Ctrl+C aborts the model call, releases the lock and exits with 130',
+    async () => {
+      // A model that never answers, and records what happens to it.
+      await writeFile(
+        join(root, 'translation.ts'),
+        `import { writeFileSync } from 'node:fs';
 export const bt = {
   sourceLocale: 'en', locales: ['en', 'de'], directory: 'locales', include: [], translateMessages: () => [],
   model: ({ signal }) => {
@@ -125,29 +128,31 @@ export const bt = {
     }));
   },
 };`,
-    );
-    const child = spawn(
-      process.execPath,
-      [join(import.meta.dirname, '../src/cli/main.ts'), 'translate'],
-      {
-        cwd: root,
-      },
-    );
-    let stdout = '';
-    child.stdout.on('data', (chunk) => {
-      stdout += chunk;
-    });
-    const exited = new Promise<number | null>((resolve) => child.on('exit', resolve));
-    for (let waited = 0; !existsSync(join(root, 'called')); waited += 50) {
-      if (waited > 15_000) throw new Error('the model was never called');
-      await new Promise((resolve) => setTimeout(resolve, 50));
-    }
-    const lock = await lockPath(join(root, 'locales'));
-    expect(existsSync(lock)).toBe(true);
-    child.kill('SIGINT');
-    expect(await exited).toBe(130);
-    expect(stdout).toContain('Stopped. The translations saved so far are kept.');
-    expect(existsSync(join(root, 'aborted'))).toBe(true);
-    expect(existsSync(lock)).toBe(false);
-  }, 30_000);
+      );
+      const child = spawn(
+        process.execPath,
+        [join(import.meta.dirname, '../src/cli/main.ts'), 'translate'],
+        {
+          cwd: root,
+        },
+      );
+      let stdout = '';
+      child.stdout.on('data', (chunk) => {
+        stdout += chunk;
+      });
+      const exited = new Promise<number | null>((resolve) => child.on('exit', resolve));
+      for (let waited = 0; !existsSync(join(root, 'called')); waited += 50) {
+        if (waited > 15_000) throw new Error('the model was never called');
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      const lock = await lockPath(join(root, 'locales'));
+      expect(existsSync(lock)).toBe(true);
+      child.kill('SIGINT');
+      expect(await exited).toBe(130);
+      expect(stdout).toContain('Stopped. The translations saved so far are kept.');
+      expect(existsSync(join(root, 'aborted'))).toBe(true);
+      expect(existsSync(lock)).toBe(false);
+    },
+    30_000,
+  );
 });
