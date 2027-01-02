@@ -1,0 +1,11 @@
+import { ReactNode } from "react";
+import { AppLocale } from "./locales.js";
+import { PluralProps, SelectProps, TProps } from "./props.js";
+import { Translate } from "./render.js";
+import { TranslationProvider, TranslationProviderProps } from "./react-provider.js";
+export declare function T(props: TProps): ReactNode;
+export declare function Plural(_: PluralProps): ReactNode;
+export declare function Select(_: SelectProps): ReactNode;
+export declare function useT(): Translate;
+export declare function useLocale(): AppLocale;
+export { type PluralProps, type SelectProps, type TProps, type Translate, TranslationProvider, type TranslationProviderProps };

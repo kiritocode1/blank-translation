@@ -9,7 +9,8 @@
       "!.plannotator",
       "!benchmarks/results",
       "!reference",
-      "!**/styles.generated.ts"
+      "!**/styles.generated.ts",
+      "!packages/blank-translation/test/public-api"
     ]
   },
   "formatter": { "indentStyle": "space", "lineWidth": 100 },
