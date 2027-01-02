@@ -2,7 +2,8 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
-import { addVitePlugin, initCommand, localeIsRootParam, wrapNextConfig } from '../src/cli/init.ts';
+import { addVitePlugin, wrapEntry, wrapLayout, wrapNextConfig } from '../src/cli/edit-code.ts';
+import { initCommand, localeIsRootParam } from '../src/cli/init.ts';
 
 let root = '';
 let log: string[] = [];
@@ -140,6 +141,78 @@ describe('addVitePlugin', () => {
 
   test('gives up, instead of guessing, when the exported value is not a config it can read', () => {
     expect(addVitePlugin('export default makeConfig();', 'vite.config.ts')).toBeNull();
+  });
+});
+
+describe('wrapLayout', () => {
+  const layout = `import type { ReactNode } from 'react';
+import './globals.css';
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body className="x">{children}</body>
+    </html>
+  );
+}
+`;
+
+  test('puts the provider around the content of <body>', () => {
+    const out = wrapLayout(layout, 'app/layout.tsx', { suspense: true }) ?? '';
+    expect(out).toContain(
+      '<body className="x"><Suspense><TranslationProvider>{children}</TranslationProvider></Suspense></body>',
+    );
+    expect(out).toContain(
+      "import './globals.css';\nimport { Suspense } from 'react';\nimport { TranslationProvider } from 'blank-translation/server';",
+    );
+  });
+
+  test('a [locale] folder names its languages, and needs no <Suspense>', () => {
+    const languages = '../../locales';
+    const out = wrapLayout(layout, 'layout.tsx', { suspense: false, languages }) ?? '';
+    expect(out).toContain("import { locales } from '../../locales';");
+    expect(out).toContain('export const generateStaticParams = ');
+    expect(out).not.toContain('Suspense');
+  });
+
+  test('gives up when it does not find one <body>', () => {
+    expect(
+      wrapLayout('export default () => <Shell />;', 'layout.tsx', { suspense: true }),
+    ).toBeNull();
+  });
+});
+
+describe('wrapEntry', () => {
+  test('loads the language before the app is rendered', () => {
+    const code = `import { createRoot } from 'react-dom/client'
+import App from './App.tsx'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+`;
+    expect(
+      wrapEntry(code, 'src/main.tsx', '../locales'),
+    ).toBe(`import { createRoot } from 'react-dom/client'
+import App from './App.tsx'
+import { TranslationProvider } from 'blank-translation/react';
+import { locales } from '../locales';
+
+const translations = await locales.load(navigator.languages);
+
+createRoot(document.getElementById('root')!).render(
+  <TranslationProvider translations={translations}><StrictMode>
+    <App />
+  </StrictMode></TranslationProvider>,
+)
+`);
+  });
+
+  test('gives up when the app is rendered in a function, where await does not work', () => {
+    const code = 'function start() { root.render(<App />); }\nstart();';
+    expect(wrapEntry(code, 'src/main.tsx', '../locales')).toBeNull();
   });
 });
 

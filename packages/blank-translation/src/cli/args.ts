@@ -6,7 +6,7 @@ import { parseArgs } from 'node:util';
 const HELP = `Usage: blank-translation <command> [options]
 
 Commands
-  init        Set up a Next.js or Vite app: the setup file, the locale files and the plugin
+  init        Set up a Next.js or Vite app: the setup file, the locale files, the plugin and the provider
   find        List the text in your code that is not in <T> or t() yet
   translate   Find new text in your code, translate it and save it in your locale files
   check       Fail when a translation is missing or broken. For CI. Calls no model.
@@ -22,7 +22,8 @@ const COMMANDS = {
   init: `Usage: blank-translation init --locale <locale> [--locale <locale>] [options]
 
 Writes translation.ts, the locale files and, for Next.js, translation.request.ts. Adds the plugin to
-next.config or vite.config. A file that exists is never replaced.
+next.config or vite.config, and the provider to the root layout or src/main. Nothing else in your files
+changes, and what it cannot add safely, it prints as a next step.
 
 Options
   --locale <locale>   A language to translate into, such as pl or pt-BR. Repeat it for more.

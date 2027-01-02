@@ -1,13 +1,11 @@
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { parse } from '@babel/parser';
-import type * as t from '@babel/types';
 import { Effect, Schema } from 'effect';
-import MagicString from 'magic-string';
 import { blankTranslation } from '../config.ts';
 import { findSetupFile } from '../setup-file.ts';
 import { type Log, prepareLocales, runWithLog } from './commands.ts';
+import { addVitePlugin, wrapEntry, wrapLayout, wrapNextConfig } from './edit-code.ts';
 import { SetupProblem } from './errors.ts';
 import { LocaleFiles, Lock, Output } from './services.ts';
 import {
@@ -38,8 +36,8 @@ type FileChange = { readonly path: string; readonly after: string | null; readon
 const CONFIG_ENDS = ['ts', 'mts', 'js', 'mjs'];
 
 /**
- * Sets up a Next.js or Vite app: the setup file, the locale files, the request file and the bundler plugin.
- * Never replaces a file that exists. What it cannot change safely, it prints as a next step.
+ * Sets up a Next.js or Vite app: the setup file, the locale files, the request file, the bundler plugin and the
+ * provider. Never replaces a file that exists. What it cannot change safely, it prints as a next step.
  */
 export const init = Effect.fn('init')(function* (input: InitInput) {
   const { root, dryRun } = input;
@@ -167,23 +165,31 @@ async function planInit(
       ? (await readFile(join(root, requestFile), 'utf8')).includes('next/root-params')
       : rootParams;
     const layoutCode = layout ? await readFile(join(root, layout), 'utf8') : '';
+    // From the locale index, because a setup file that was kept can have other languages than --locale.
+    const languages =
+      rootParams && layout && !layoutCode.includes('generateStaticParams')
+        ? `${'../'.repeat(layout.split('/').length - 1)}locales`
+        : undefined;
     if (!layoutCode.includes('TranslationProvider')) {
       // With cacheComponents, which create-next-app turns on, a build fails when a page reads a cookie
       // outside <Suspense>.
-      const provider = '<TranslationProvider>{children}</TranslationProvider>';
-      steps.push(
-        `Wrap the content of <body> in ${layout ?? 'your root layout'}, so that client components get the language:\n` +
-          (readsFolder ? '' : `       import { Suspense } from 'react';\n`) +
-          `       import { TranslationProvider } from 'blank-translation/server';\n` +
-          `       <body>${readsFolder ? provider : `<Suspense>${provider}</Suspense>`}</body>`,
-      );
+      const wrapped =
+        layout && wrapLayout(layoutCode, layout, { suspense: !readsFolder, languages });
+      if (wrapped) changes.push({ path: layout, after: wrapped });
+      else {
+        const provider = '<TranslationProvider>{children}</TranslationProvider>';
+        steps.push(
+          `Wrap the content of <body> in ${layout ?? 'your root layout'}, so that client components get the language:\n` +
+            (readsFolder ? '' : `       import { Suspense } from 'react';\n`) +
+            `       import { TranslationProvider } from 'blank-translation/server';\n` +
+            `       <body>${readsFolder ? provider : `<Suspense>${provider}</Suspense>`}</body>`,
+        );
+      }
     }
-    if (rootParams && layout && !layoutCode.includes('generateStaticParams')) {
-      // From the locale index, because a setup file that was kept can have other languages than --locale.
-      const index = `${'../'.repeat(layout.split('/').length - 1)}locales`;
+    if (languages && !changes.some(({ path, after }) => path === layout && after)) {
       steps.push(
         `Name the languages in ${layout}, so that Next.js builds each page once per language:\n` +
-          `       import { locales } from '${index}';\n` +
+          `       import { locales } from '${languages}';\n` +
           '       export const generateStaticParams = () => locales.locales.map((locale) => ({ locale }));',
       );
     }
@@ -193,13 +199,20 @@ async function planInit(
     const entry = ['src/main.tsx', 'src/main.jsx', 'src/main.ts', 'src/main.js'].find((path) =>
       existsSync(join(root, path)),
     );
-    steps.push(
-      `Load a language and give it to your app${entry ? ` in ${entry}` : ''}:\n` +
-        `       import { TranslationProvider } from 'blank-translation/react';\n` +
-        `       import { locales } from '${entry ? '..' : '.'}/locales';\n` +
-        `       const translations = await locales.load(navigator.language.split('-')[0]);\n` +
-        '       <TranslationProvider translations={translations}><App /></TranslationProvider>',
-    );
+    const entryCode = entry ? await readFile(join(root, entry), 'utf8') : '';
+    if (!entryCode.includes('TranslationProvider')) {
+      const languages = entry ? '../locales' : './locales';
+      const wrapped = entry && wrapEntry(entryCode, entry, languages);
+      if (wrapped) changes.push({ path: entry, after: wrapped });
+      else
+        steps.push(
+          `Load a language and give it to your app${entry ? ` in ${entry}` : ''}:\n` +
+            `       import { TranslationProvider } from 'blank-translation/react';\n` +
+            `       import { locales } from '${languages}';\n` +
+            '       const translations = await locales.load(navigator.languages);\n' +
+            '       <TranslationProvider translations={translations}><App /></TranslationProvider>',
+        );
+    }
   }
 
   const installer = packageManager(root);
@@ -212,7 +225,8 @@ async function planInit(
     steps.unshift(`Install ${missing.join(' and ')}: ${installer} ${missing.join(' ')}`);
   steps.push(
     ...(model && !choice.ready ? [model.step] : []),
-    'Wrap text in <T> from blank-translation/react, then run: npx blank-translation translate',
+    'Wrap your text in <T> from blank-translation/react. To list it: npx blank-translation find',
+    'Translate it: npx blank-translation translate',
   );
   return { config, changes, steps, keptSetup: setupFile !== undefined };
 }
@@ -317,143 +331,6 @@ const NEXT_CONFIG = `import { withBlankTranslation } from 'blank-translation/nex
 
 export default withBlankTranslation({});
 `;
-
-/**
- * `export default config` becomes `export default withBlankTranslation(config)`. Returns the code as it is
- * when the exported value already calls withBlankTranslation, and null when there is no value to wrap.
- */
-export function wrapNextConfig(code: string, file: string): string | null {
-  const program = parseModule(code, file);
-  if (!program) return null;
-  const exported = program.body.find((node) => node.type === 'ExportDefaultDeclaration');
-  const value = exported?.declaration;
-  if (!value || value.type.endsWith('Declaration') || value.start == null || value.end == null)
-    return null;
-  const name = importedName(program, 'blank-translation/next', 'withBlankTranslation');
-  if (name && callsTo(value, name)) return code;
-  const out = new MagicString(code);
-  out.appendLeft(value.start, `${name ?? 'withBlankTranslation'}(`);
-  out.appendLeft(value.end, ')');
-  if (!name)
-    addImport(out, program, "import { withBlankTranslation } from 'blank-translation/next';");
-  return out.toString();
-}
-
-/**
- * Puts `blankTranslation()` first in the `plugins` of the exported config, before the React plugin.
- * Returns the code as it is when the plugin is already in that list, and null when the list is not found.
- */
-export function addVitePlugin(code: string, file: string): string | null {
-  const program = parseModule(code, file);
-  const plugins = program && exportedPlugins(program);
-  if (!program || !plugins || plugins.start == null) return null;
-  const name = importedName(program, 'blank-translation/vite', 'blankTranslation');
-  if (name && plugins.elements.some((element) => element && callsTo(element, name))) return code;
-  const out = new MagicString(code);
-  const call = `${name ?? 'blankTranslation'}()`;
-  const [first] = plugins.elements;
-  if (first?.start != null) out.appendLeft(first.start, `${call}, `);
-  else out.appendLeft(plugins.start + 1, call);
-  if (!name) addImport(out, program, "import { blankTranslation } from 'blank-translation/vite';");
-  return out.toString();
-}
-
-/** The local name of `exported` imported from `source`, such as `bt` in `import { blankTranslation as bt }`. */
-function importedName(program: t.Program, source: string, exported: string): string | null {
-  for (const node of program.body) {
-    if (node.type !== 'ImportDeclaration' || node.source.value !== source) continue;
-    for (const specifier of node.specifiers) {
-      if (specifier.type !== 'ImportSpecifier') continue;
-      const name =
-        specifier.imported.type === 'Identifier'
-          ? specifier.imported.name
-          : specifier.imported.value;
-      if (name === exported) return specifier.local.name;
-    }
-  }
-  return null;
-}
-
-/** True when `node` contains a call of the function `name`. */
-function callsTo(node: t.Node, name: string): boolean {
-  if (
-    node.type === 'CallExpression' &&
-    node.callee.type === 'Identifier' &&
-    node.callee.name === name
-  )
-    return true;
-  for (const [key, value] of Object.entries(node)) {
-    if (key === 'loc' || key.endsWith('Comments')) continue;
-    for (const child of Array.isArray(value) ? value : [value]) {
-      if (typeof child === 'object' && child !== null && typeof child.type === 'string') {
-        if (callsTo(child as t.Node, name)) return true;
-      }
-    }
-  }
-  return false;
-}
-
-/**
- * The `plugins` array of the config the file exports: `export default { ... }`, `defineConfig({ ... })`,
- * `defineConfig(() => ({ ... }))`, or a variable that holds one of those. Only its own `plugins`, not one
- * nested in an option such as `css.postcss.plugins`.
- */
-function exportedPlugins(program: t.Program): t.ArrayExpression | null {
-  const exported = program.body.find((node) => node.type === 'ExportDefaultDeclaration');
-  let value: t.Node | null | undefined = exported?.declaration;
-  for (let depth = 0; value && depth < 6; depth++) {
-    if (value.type === 'ObjectExpression') {
-      for (const property of value.properties) {
-        if (property.type !== 'ObjectProperty' || property.computed) continue;
-        const key = property.key;
-        const named =
-          (key.type === 'Identifier' && key.name === 'plugins') ||
-          (key.type === 'StringLiteral' && key.value === 'plugins');
-        if (named) return property.value.type === 'ArrayExpression' ? property.value : null;
-      }
-      return null;
-    }
-    if (value.type === 'CallExpression') value = value.arguments[0];
-    else if (value.type === 'ArrowFunctionExpression' || value.type === 'FunctionExpression') {
-      const body: t.Node = value.body;
-      value =
-        body.type === 'BlockStatement'
-          ? body.body.find((statement) => statement.type === 'ReturnStatement')?.argument
-          : body;
-    } else if (
-      value.type === 'TSAsExpression' ||
-      value.type === 'TSSatisfiesExpression' ||
-      value.type === 'ParenthesizedExpression'
-    ) {
-      value = value.expression;
-    } else if (value.type === 'Identifier') {
-      const name: string = value.name;
-      const declared: t.VariableDeclarator | undefined = program.body
-        .flatMap((node) => (node.type === 'VariableDeclaration' ? node.declarations : []))
-        .find(
-          (declaration) => declaration.id.type === 'Identifier' && declaration.id.name === name,
-        );
-      value = declared?.init;
-    } else return null;
-  }
-  return null;
-}
-
-/** After the last import, or at the top. */
-function addImport(out: MagicString, program: t.Program, line: string): void {
-  const last = program.body.filter((node) => node.type === 'ImportDeclaration').at(-1);
-  if (last?.end != null) out.appendLeft(last.end, `\n${line}`);
-  else out.prepend(`${line}\n\n`);
-}
-
-function parseModule(code: string, file: string): t.Program | null {
-  try {
-    const plugins = file.endsWith('.ts') || file.endsWith('.mts') ? (['typescript'] as const) : [];
-    return parse(code, { sourceType: 'module', plugins: [...plugins] }).program;
-  } catch {
-    return null;
-  }
-}
 
 function setupSource(sourceLocale: string, locales: readonly string[], model: ModelSetup): string {
   return `import { blankTranslation } from 'blank-translation';

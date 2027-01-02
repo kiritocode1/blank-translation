@@ -37,8 +37,12 @@ export type Locales<Locale extends string> = {
   readonly locales: readonly Locale[];
   /** Narrows a value such as a route parameter to one of your locales. */
   has(locale: string | undefined): locale is Locale;
-  /** Loads one language. A value that is not one of your locales gives the source language. */
-  load(locale: string | undefined): Promise<Translations>;
+  /**
+   * Loads one language. Takes a locale, or a list with the best one first, such as `navigator.languages`.
+   * `de-AT` gives `de`, and `pt` gives `pt-BR`, when your app has only those. Anything else gives the source
+   * language.
+   */
+  load(locale: string | readonly string[] | undefined): Promise<Translations>;
 };
 
 /** Used by the generated `locales/index.ts`. */
@@ -51,6 +55,16 @@ export function defineLocales<Source extends string, Target extends string>(
   const locales: readonly Locale[] = [sourceLocale, ...(Object.keys(loaders) as Target[])];
   const has = (locale: string | undefined): locale is Locale =>
     (locales as readonly (string | undefined)[]).includes(locale);
+
+  const closest = (wanted: readonly string[]): Locale | undefined => {
+    for (const one of wanted) {
+      for (let tag = one; tag; tag = tag.slice(0, Math.max(0, tag.lastIndexOf('-'))))
+        if (has(tag)) return tag;
+      const regional = locales.find((locale) => locale.startsWith(`${one}-`));
+      if (one && regional) return regional;
+    }
+    return undefined;
+  };
 
   async function read(locale: Locale): Promise<Translations> {
     const messages: Record<string, string> = {};
@@ -69,7 +83,7 @@ export function defineLocales<Source extends string, Target extends string>(
     locales,
     has,
     load(requested) {
-      const locale = has(requested) ? requested : sourceLocale;
+      const locale = closest([requested ?? []].flat()) ?? sourceLocale;
       const known = loaded.get(locale);
       if (known) return known;
       const pending = read(locale);
