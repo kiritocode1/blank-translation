@@ -35,7 +35,8 @@ const LENGTH = 100;
  * a text that comes from another file is only found there.
  */
 export function findUnwrapped(code: string, file: string): Unwrapped[] {
-  if (!/\.[cm]?[jt]sx$/.test(file)) return [];
+  // A .js file can hold JSX too. One without it is often not about people, such as a server or a script.
+  if (!/\.[cm]?[jt]sx$/.test(file) && !(/\.[cm]?js$/.test(file) && /<\/|\/>/.test(code))) return [];
   const program = parseFile(code, file, true);
   const imports = findImports(program);
   const found: Unwrapped[] = [];
@@ -70,7 +71,6 @@ export function findUnwrapped(code: string, file: string): Unwrapped[] {
         return;
       case 'JSXElement': {
         const { attributes } = node.openingElement;
-        for (const attribute of attributes) visit(attribute, listed);
         const off = attributes.some(
           (one) =>
             one.type === 'JSXAttribute' &&
@@ -78,7 +78,9 @@ export function findUnwrapped(code: string, file: string): Unwrapped[] {
             one.value?.type === 'StringLiteral' &&
             one.value.value === 'no',
         );
-        if (off || isT(node) || CODE.has(tagOf(node))) return;
+        if (off) return;
+        for (const attribute of attributes) visit(attribute, listed);
+        if (isT(node) || CODE.has(tagOf(node))) return;
         const here = !listed && node.children.some(shows);
         if (here) add(node, 'element');
         for (const child of node.children) visit(child, listed || here);
