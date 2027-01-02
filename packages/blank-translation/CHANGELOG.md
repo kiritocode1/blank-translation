@@ -1,5 +1,15 @@
 # blank-translation
 
+## 0.7.1
+
+### Patch Changes
+
+- 8e67e78: **If your `locales` folder is a link, such as one that several apps share, update and build again.** A Vite build of such an app contained every source text and every translation that still waited for review, because Vite names a file by its real path. Next.js was not affected.
+  
+  On Windows, a build that is stopped no longer leaves the lock of the locale files behind.
+- a7b8547: An answer that a model repeated until its limit is rejected at once. The checks took 15 seconds for 100,000 characters, and during that time the command did nothing else and did not react to Ctrl+C.
+- d346fc8: An edit in a locale file that you save while the command writes the same file is kept. The command looks at the file again right before it replaces it, and starts from your version when it changed. Only an edit in the fraction of a millisecond of the replacement itself can still be lost, because no file system can rule that out.
+
 ## 0.7.0
 
 ### Minor Changes
