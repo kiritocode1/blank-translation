@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { type MessageNode, parseMessage } from './message.ts';
+import { parseJson } from './prompt.ts';
 import { isShortLabel } from './split.ts';
 import { defaultCacheDir, importTransformers } from './transformers.ts';
 import type { MeaningCheck } from './translate.ts';
@@ -161,6 +162,11 @@ const DENSE_URL =
   'https://huggingface.co/sentence-transformers/LaBSE/resolve/main/2_Dense/model.safetensors';
 const SIZE = 768;
 
+/** What a safetensors file says about each tensor in it. Another file has none, so each tensor is looked for. */
+type Header = Readonly<
+  Record<string, { readonly dtype?: unknown; readonly data_offsets?: readonly [number, number] }>
+>;
+
 async function loadDense(file: string): Promise<(x: readonly number[]) => number[]> {
   if (!existsSync(file)) {
     const response = await fetch(DENSE_URL);
@@ -171,14 +177,12 @@ async function loadDense(file: string): Promise<(x: readonly number[]) => number
   }
   // safetensors: an 8-byte header length, a JSON header, then the raw tensors.
   const raw = await readFile(file);
-  const length = Number(raw.readBigUInt64LE(0));
-  const header: Record<string, { dtype: string; data_offsets: [number, number] }> = JSON.parse(
-    raw.toString('utf8', 8, 8 + length),
-  );
+  const length = raw.length < 8 ? 0 : Number(raw.readBigUInt64LE(0));
+  const header = parseJson(raw.toString('utf8', 8, 8 + length)) as Header | undefined;
   const tensor = (name: string, values: number) => {
-    const entry = header[name];
+    const entry = header?.[name];
     const [start, end] = entry?.data_offsets ?? [0, 0];
-    if (entry?.dtype !== 'F32' || end - start !== values * 4) {
+    if (entry?.dtype !== 'F32' || end - start !== values * 4 || raw.length < 8 + length + end) {
       throw new Error(
         `${file} has no ${values} F32 values for ${name}. Delete it to download it again.`,
       );

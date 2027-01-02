@@ -1,5 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
+import { Result } from 'effect';
+import { fromJson, PackageJson } from './schemas.ts';
 
 // Reading the command line. Kept apart from main.ts, which runs the command as soon as it loads.
 
@@ -202,11 +204,8 @@ function version(): string {
   for (const path of ['../package.json', '../../package.json']) {
     const url = new URL(path, import.meta.url);
     if (!existsSync(url)) continue;
-    const { name, version: number } = JSON.parse(readFileSync(url, 'utf8')) as {
-      name?: string;
-      version?: string;
-    };
-    if (name === 'blank-translation' && number) return number;
+    const found = Result.getOrUndefined(fromJson(PackageJson)(readFileSync(url, 'utf8')));
+    if (found?.name === 'blank-translation' && found.version) return found.version;
   }
   return 'unknown';
 }

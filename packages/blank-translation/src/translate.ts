@@ -179,8 +179,7 @@ async function askModel(
       ...(instructions ? { instructions } : {}),
       ...glossary(messages, terms),
     };
-    // A model function can return anything, so the type is only a promise.
-    answers = (await model.ask(request, hasFallback)) ?? {};
+    answers = await model.ask(request, hasFallback);
   } catch (error) {
     // One failed batch must not lose the others.
     const reply = { error: describeError(error) };

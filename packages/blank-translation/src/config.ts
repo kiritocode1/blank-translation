@@ -63,10 +63,59 @@ export type BlankTranslation<Locale extends string> = {
   }): Promise<TranslateResult[]>;
 };
 
+const text = (value: unknown) => (typeof value === 'string' ? undefined : 'must be text');
+const texts = (value: unknown) =>
+  Array.isArray(value) && value.every((one) => typeof one === 'string')
+    ? undefined
+    : 'must be a list of texts';
+
+/**
+ * What each option must be, for a setup file that no type check ran on. An option without a line here is a type
+ * error. What the values must be together is checked in `blankTranslation`.
+ */
+const OPTIONS: {
+  readonly [Name in keyof Config<string>]-?: (value: unknown) => string | undefined;
+} = {
+  sourceLocale: text,
+  locales: texts,
+  model: (value) => {
+    const models: readonly unknown[] = Array.isArray(value) ? value : [value];
+    return models.length
+      ? models.map(modelProblem).find((problem) => problem !== undefined)
+      : 'model is an empty list';
+  },
+  instructions: text,
+  terms: (value) => {
+    const byWord = typeof value === 'object' && value !== null && !Array.isArray(value);
+    const lists = byWord ? Object.values(value) : [null];
+    return lists.every((list) => typeof list === 'object' && list !== null)
+      ? undefined
+      : "must be such as { withdraw: { de: 'widerruf' } }";
+  },
+  directory: text,
+  include: texts,
+  concurrency: (value) =>
+    Number.isInteger(value) && Number(value) > 0 ? undefined : 'must be a whole number above 0',
+  meaning: (value) =>
+    typeof value === 'function' ? undefined : 'must be a function, such as labseMeaning()',
+};
+const REQUIRED: ReadonlySet<string> = new Set(['sourceLocale', 'locales', 'model']);
+
 /** Your setup, in one typed place. Export it from `translation.ts`. */
 export function blankTranslation<const Locale extends string>(
   config: Config<Locale>,
 ): BlankTranslation<Locale> {
+  const fail = (why: string): never => {
+    throw new BlankTranslationError('invalid-config', why);
+  };
+  const given: Readonly<Record<string, unknown>> = config ?? {};
+  for (const [name, problemOf] of Object.entries(OPTIONS)) {
+    const value = given[name];
+    if (value === undefined && !REQUIRED.has(name)) continue;
+    const problem = problemOf(value);
+    // A problem with a model is a sentence of its own.
+    if (problem) fail(name === 'model' ? problem : `${name} ${problem}`);
+  }
   const {
     locales,
     model,
@@ -77,19 +126,9 @@ export function blankTranslation<const Locale extends string>(
     meaning,
   } = config;
   const sourceLocale: Locale = config.sourceLocale;
-  const fail = (why: string): never => {
-    throw new BlankTranslationError('invalid-config', why);
-  };
   if (!locales.includes(sourceLocale))
     fail(`locales must include the source locale "${sourceLocale}"`);
   if (new Set(locales).size !== locales.length) fail('locales has the same locale twice');
-  const models: readonly unknown[] = Array.isArray(model) ? model : [model];
-  if (!models.length) fail('model is an empty list');
-  for (const problem of models.map(modelProblem)) if (problem) fail(problem);
-  if (concurrency !== undefined && !(Number.isInteger(concurrency) && concurrency > 0))
-    fail('concurrency must be a whole number above 0');
-  if (meaning !== undefined && typeof meaning !== 'function')
-    fail('meaning must be a function, such as labseMeaning()');
   const terms = config.terms ?? {};
   for (const [term, byLocale] of Object.entries(terms)) {
     if (!term.trim()) fail('terms has an empty source word');

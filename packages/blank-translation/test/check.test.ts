@@ -1074,3 +1074,12 @@ describe('checkTranslation finds a word the reader must see as written', () => {
     });
   });
 });
+
+test('a translation that is not text is rejected, and a missing source or locale throws', () => {
+  const check = (input: object) => checkTranslation(input as never);
+  expect(check({ source: 'Hi', locale: 'de' })).toMatchObject({
+    verdict: 'reject',
+    issues: [{ code: 'malformed' }],
+  });
+  expect(() => check({ source: 'Hi', target: 'Hallo' })).toThrow('needs a source and a locale');
+});

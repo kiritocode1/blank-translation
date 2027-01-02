@@ -83,10 +83,23 @@ type Choice = { readonly kind: ChoiceKind; readonly keys: Set<string> };
  * and catches answers that are not a translation at all, such as the source copied back or a note
  * from the model. It cannot prove that the meaning is right.
  *
- * @throws {BlankTranslationError} when `source` is malformed, or a plural needs a locale the runtime does not know.
+ * @throws {BlankTranslationError} when `source` is missing or malformed, or a plural needs a locale the runtime does not know.
  */
 export function checkTranslation(input: CheckInput): CheckResult {
   const { source, target, locale } = input;
+  if (typeof source !== 'string' || typeof locale !== 'string')
+    throw new BlankTranslationError(
+      'invalid-message',
+      'checkTranslation needs a source and a locale',
+    );
+  if (typeof target !== 'string') {
+    const issue: Issue = {
+      severity: 'reject',
+      code: 'malformed',
+      detail: 'the translation is not text',
+    };
+    return { verdict: 'reject', issues: [issue] };
+  }
   const from = read(source, input.sourceLocale ?? 'en');
   let to: Side;
   try {

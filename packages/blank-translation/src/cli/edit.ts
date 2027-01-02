@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { join } from 'node:path';
-import { Effect } from 'effect';
+import { Effect, Result } from 'effect';
 import { checkTranslation, type Issue } from '../check/check.ts';
 import { formsInOrder } from '../check/plural.ts';
 import { termsOf } from '../config.ts';
@@ -12,6 +12,7 @@ import type { FoundMessage } from '../transform/transform.ts';
 import { type CommandInput, localePath, modelContext, targetLocales } from './commands.ts';
 import { set } from './entries.ts';
 import { FileFailed, isCliError } from './errors.ts';
+import { EditRequest, fromJson } from './schemas.ts';
 import { LocaleFiles, Lock, Output, SourceScanner } from './services.ts';
 
 /**
@@ -29,7 +30,7 @@ export type Fields =
     };
 
 /** What a person sends back: the whole message, or one text per case. */
-export type Edit = { readonly target?: string; readonly cases?: Readonly<Record<string, string>> };
+export type Edit = Pick<EditRequest, 'target' | 'cases'>;
 
 type Choice = MessageNode & { type: 'choice' };
 
@@ -357,15 +358,22 @@ export const startEditor = Effect.fn('startEditor')(function* (input: EditorOpti
     try {
       if (request.method === 'GET' && path === '/api/state') return send(200, await state(locale));
       if (request.method !== 'POST') return send(405, { message: 'Use POST.' });
-      const body = (await readJson(request)) as { id?: unknown; approve?: unknown } & Edit;
-      if (typeof body.id !== 'string') return send(400, { message: 'The request has no text id.' });
+      const text = await readText(request);
+      if (text === null) return send(413, { message: 'The request is too large.' });
+      const read = readEdit(text);
+      if (Result.isFailure(read))
+        return send(400, { message: `The request is not valid: ${read.failure}` });
+      const body = read.success;
       if (path === '/api/check') {
-        const text = (await textsOf()).get(body.id);
-        if (!text) return send(404, { message: 'This text is no longer in the code.' });
+        const found = (await textsOf()).get(body.id);
+        if (!found) return send(404, { message: 'This text is no longer in the code.' });
         const entries = await run(files.read(localePath(input, locale)));
         const current = Object.hasOwn(entries, body.id) ? entries[body.id]?.target : undefined;
-        const target = targetOf(fieldsFor(text.source, current, locale, config.sourceLocale), body);
-        return send(200, { target, ...check(text, target, locale) });
+        const target = targetOf(
+          fieldsFor(found.source, current, locale, config.sourceLocale),
+          body,
+        );
+        return send(200, { target, ...check(found, target, locale) });
       }
       if (path === '/api/save') {
         const { status, body: answer } = await save(locale, body.id, body, body.approve === true);
@@ -430,15 +438,18 @@ function isLocalHost(host: string): boolean {
   );
 }
 
-async function readJson(request: IncomingMessage): Promise<unknown> {
+const readEdit = fromJson(EditRequest);
+
+/** The body of a request, or null when it is larger than any text. */
+async function readText(request: IncomingMessage): Promise<string | null> {
   let size = 0;
   const chunks: Buffer[] = [];
   for await (const chunk of request) {
     size += (chunk as Buffer).length;
-    if (size > MAX_BODY) throw new Error('The request is too large.');
+    if (size > MAX_BODY) return null;
     chunks.push(chunk as Buffer);
   }
-  return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+  return Buffer.concat(chunks).toString('utf8');
 }
 
 function closeServer(server: Server): Promise<void> {
