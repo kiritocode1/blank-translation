@@ -33,7 +33,7 @@ export const mayHaveMessages = (code: string): boolean =>
   code.includes('blank-translation/react') || code.includes('blank-translation/server');
 
 /** Local names of the imports, because `import { T as Text }` is allowed. */
-type Imports = {
+export type Imports = {
   T: Set<string>;
   Plural: Set<string>;
   Select: Set<string>;
@@ -687,7 +687,7 @@ export function childrenOf(node: t.Node): t.Node[] {
 }
 
 /** Every name that a pattern such as `{ a, b: [c] }` declares. */
-function namesIn(node: t.Node): string[] {
+export function namesIn(node: t.Node): string[] {
   switch (node.type) {
     case 'Identifier':
       return [node.name];

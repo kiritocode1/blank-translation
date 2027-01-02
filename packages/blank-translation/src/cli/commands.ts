@@ -347,7 +347,7 @@ export const find = Effect.fn('find')(function* ({
 
 /** For an app without a single message, where "nothing new" would hide that nothing is set up. */
 const NO_TEXT =
-  'No <T> or t() from blank-translation in your code, so there is nothing to translate. List the text to wrap: npx blank-translation find';
+  'No <T> or t() from blank-translation in your code, so there is nothing to translate. To wrap your text: npx blank-translation wrap. To only list it: npx blank-translation find';
 
 // ---- check ----
 

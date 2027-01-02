@@ -20,7 +20,7 @@ import { Plural, T } from 'blank-translation/react';
 ```
 
 ```sh
-npx blank-translation find        # lists the text that is not wrapped yet
+npx blank-translation wrap        # puts the text of your app into <T>
 npx blank-translation translate
 ```
 

@@ -10,6 +10,7 @@ const HELP = `Usage: blank-translation <command> [options]
 Commands
   init        Set up a Next.js or Vite app: the setup file, the locale files, the plugin and the provider
   find        List the text in your code that is not in <T> or t() yet
+  wrap        Put that text into <T> and t() for you, where it is clear how
   translate   Find new text in your code, translate it and save it in your locale files
   check       Fail when a translation is missing or broken. For CI. Calls no model.
   review      List the translations that wait for a person, and approve or reject them
@@ -43,6 +44,17 @@ Lists the text that people see and that is not in <T> or t() yet, with its file 
 and calls no model. It reads the files with JSX. Text with translate="no" on its element is left out.
 
 Options
+  --config <file>     Setup file. Default: translation.ts, also in src
+`,
+  wrap: `Usage: blank-translation wrap [file or folder] [options]
+
+Puts the text in your JSX into <T>, and the text in attributes such as placeholder into t(), and adds the
+imports. Your pages look the same as before. What needs a decision, such as a plural, it leaves alone and
+lists with the reason. It changes only files without uncommitted changes, so that git can undo it.
+
+Options
+  --dry-run           Show what would be wrapped, and change nothing
+  --force             Also change files that have uncommitted changes, or that are not in git
   --config <file>     Setup file. Default: translation.ts, also in src
 `,
   translate: `Usage: blank-translation translate [options]
@@ -103,6 +115,7 @@ const OPTIONS = {
   reject: { type: 'string', multiple: true },
   prune: { type: 'boolean' },
   'dry-run': { type: 'boolean' },
+  force: { type: 'boolean' },
   'local-only': { type: 'boolean' },
   'time-limit': { type: 'string' },
   port: { type: 'string' },
@@ -116,6 +129,7 @@ const ALLOWED: Record<Command, readonly string[]> = {
   init: ['locale', 'source', 'model', 'dry-run'],
   translate: ['locale', 'prune', 'dry-run', 'local-only', 'time-limit', 'attached', 'config'],
   find: ['config'],
+  wrap: ['dry-run', 'force', 'config'],
   check: ['locale', 'config'],
   review: ['locale', 'accept', 'reject', 'dry-run', 'config'],
   edit: ['locale', 'port', 'attached', 'config'],
@@ -165,7 +179,7 @@ export function parseCommand(argv: readonly string[]): Parsed {
     );
   }
   if (values.help) return { kind: 'answer', text: COMMANDS[command], code: 0, stderr: false };
-  if (extra !== undefined && command !== 'find') {
+  if (extra !== undefined && command !== 'find' && command !== 'wrap') {
     return usage(`Unexpected "${extra}". Use --locale for a language.\n\n${COMMANDS[command]}`);
   }
   const wrong = Object.keys(values).find((name) => !ALLOWED[command].includes(name));

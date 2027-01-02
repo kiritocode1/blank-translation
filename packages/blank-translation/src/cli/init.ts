@@ -226,8 +226,8 @@ async function planInit(
     steps.unshift(`Install ${missing.join(' and ')}: ${installer} ${missing.join(' ')}`);
   steps.push(
     ...(model && !choice.ready ? [model.step] : []),
-    'Wrap your text in <T> from blank-translation/react. To list it: npx blank-translation find\n' +
-      '       How to write each kind of text: node_modules/blank-translation/GUIDE.md',
+    'Wrap your text in <T>: npx blank-translation wrap\n' +
+      '       It lists what you have to wrap yourself. How to write each kind of text: node_modules/blank-translation/GUIDE.md',
     'Translate it: npx blank-translation translate',
     'If coding agents work on this app, add to AGENTS.md or CLAUDE.md:\n' +
       '       Text that people see goes in <T> or t() from blank-translation. Read node_modules/blank-translation/GUIDE.md first.',
