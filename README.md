@@ -38,6 +38,8 @@ In Polish the link moves to the front of the sentence and the word changes with 
 > [!NOTE]
 > This is early. The API may still change, so pin the version you use.
 
+**Working with a coding agent?** The package has a [short guide](packages/blank-translation/GUIDE.md) for it, in `node_modules/blank-translation/GUIDE.md`. `init` prints the line to add to your `AGENTS.md`.
+
 ## Quick start
 
 ```sh

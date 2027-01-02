@@ -23,6 +23,7 @@
   "sideEffects": false,
   "files": [
     "dist",
+    "GUIDE.md",
     "THIRD_PARTY_NOTICES"
   ],
   "exports": {
