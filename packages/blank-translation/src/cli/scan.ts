@@ -1,7 +1,8 @@
 import { readdir, readFile, realpath, stat } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
+import { BlankTranslationError } from '../errors.ts';
 import { normalizePath } from '../locale-files.ts';
-import { type FoundMessage, mayHaveMessages, transform } from '../transform/transform.ts';
+import { type FoundMessage, transform } from '../transform/transform.ts';
 
 /** Build output. Only skipped at the top, because `app/public/page.tsx` is a normal route. */
 const OUTPUT = new Set(['dist', 'build', 'out', 'coverage', 'public']);
@@ -22,6 +23,8 @@ export type KnownFiles = Map<
 /**
  * Finds every message in the source files below `root` and in the extra folders. With `known`, it reads only
  * the files that changed since the last call with the same map and root.
+ *
+ * @throws {BlankTranslationError} `untranslatable`, with every mistake in every file.
  */
 export async function scan(
   root: string,
@@ -36,14 +39,22 @@ export async function scan(
     files.push(...(await sourceFiles(folder, OUTPUT, seen)));
   }
   const present = new Set(files.map(({ path }) => path));
+  const mistakes: string[] = [];
   for (const path of known.keys()) if (!present.has(path)) known.delete(path);
   for (const { path, version } of files) {
     let file = known.get(path);
     if (file?.version !== version) {
       const code = await readFile(path, 'utf8');
-      const found = mayHaveMessages(code)
-        ? transform(code, normalizePath(relative(root, path)))
-        : null;
+      let found: ReturnType<typeof transform>;
+      try {
+        found = transform(code, normalizePath(relative(root, path)));
+      } catch (error) {
+        if (!(error instanceof BlankTranslationError)) throw error;
+        // The other files can have mistakes too. Not remembered, so the next scan reads this file again.
+        mistakes.push(error.message);
+        known.delete(path);
+        continue;
+      }
       file = { version, found };
       known.set(path, file);
     }
@@ -57,6 +68,7 @@ export async function scan(
       else messages.set(message.id, { ...message, places: [place] });
     }
   }
+  if (mistakes.length) throw new BlankTranslationError('untranslatable', mistakes.join('\n'));
   return { messages, warnings };
 }
 

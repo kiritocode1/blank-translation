@@ -245,6 +245,52 @@ describe('mistakes', () => {
     expect(() => run(`function A() { const t = useT(); return ${call}; }`)).toThrow(message);
   });
 
+  test('shows every mistake of a file at once, each with its code and the fix', () => {
+    const code = `function A({ ok, n, title }) {
+  const t = useT();
+  return <p>
+    <T>{ok ? 'Yes' : 'No'}</T>
+    <T>{n} file{n === 1 ? '' : 's'}</T>
+    <T>{items.map((i) => <b>Item {i}</b>)}</T>
+    {t(title)}
+  </p>;
+}`;
+    let message = '';
+    try {
+      run(code);
+    } catch (error) {
+      message = (error as Error).message;
+    }
+    expect(message.split('\n')).toEqual([
+      expect.stringMatching(/^src\/page\.tsx:5 .*<T>Yes<\/T>/),
+      "    {ok ? 'Yes' : 'No'}",
+      expect.stringMatching(/^src\/page\.tsx:6 .*<Plural value=\{n\}/),
+      "    {n === 1 ? '' : 's'}",
+      expect.stringMatching(/^src\/page\.tsx:7 .*inside the list/),
+      '    {items.map((i) => <b>Item {i}</b>)}',
+      expect.stringMatching(/^src\/page\.tsx:8 t\(\) needs fixed text/),
+      '    t(title)',
+    ]);
+  });
+
+  test.each([
+    ['n === 1', true],
+    ['items.length > 1', true],
+    ['n > 10', false],
+    ['n % 2 === 1', false],
+    ['n === 0', false],
+  ])('suggests <Plural> for %s: %s', (condition, plural) => {
+    const broken = () => run(`const a = <T>{${condition} ? 'one' : 'two'}</T>;`);
+    expect(broken).toThrow(plural ? '<Plural value=' : 'Put a <T> in each branch');
+  });
+
+  test('warns about a <T> without text of its own', () => {
+    expect(run('const a = <T>{title}</T>;').warnings).toEqual([
+      expect.stringContaining('src/page.tsx:2 <T> has no fixed text here'),
+    ]);
+    expect(run('const a = <T>Hi {name}</T>;').warnings).toEqual([]);
+  });
+
   test('warns when JSX joins two words', () => {
     expect(run('const a = <T>Please read\n  <b>this</b></T>;').warnings[0]).toContain(
       'two words join',

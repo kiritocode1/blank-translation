@@ -49,7 +49,8 @@ type Imports = {
  * With `targetsOf`, the code gets the translations themselves instead of the key. The bundler then puts
  * each one only into the pages and scripts that show it.
  *
- * @throws {BlankTranslationError} `untranslatable`, with the file and line.
+ * @throws {BlankTranslationError} `untranslatable`, with the place, the code and the fix of every mistake in
+ * the file.
  */
 export function transform(
   code: string,
@@ -75,9 +76,24 @@ export function transform(
   const out = new MagicString(code);
   const messages: FoundMessage[] = [];
   const warnings: string[] = [];
+  const mistakes: string[] = [];
   const at = (node: t.Node) => `${file}:${node.loc?.start.line ?? 0}`;
+  /** The first line of a node's code, so that a person or an agent sees what is meant without opening the file. */
+  const show = (node: t.Node) => {
+    const [first = '', ...rest] = original(node).split('\n');
+    return `\n    ${first.trim()}${rest.length ? ' ...' : ''}`;
+  };
   const fail = (node: t.Node, why: string): never => {
-    throw new BlankTranslationError('untranslatable', `${at(node)} ${why}`);
+    throw new Mistake(`${at(node)} ${why}${show(node)}`);
+  };
+  /** Goes on after a mistake, so that one run shows them all. The code is not used then. */
+  const attempt = (rewrite: () => void) => {
+    try {
+      rewrite();
+    } catch (error) {
+      if (!(error instanceof Mistake)) throw error;
+      mistakes.push(error.message);
+    }
   };
   const add = (node: t.Node, source: string, elements: readonly string[], context?: string) => {
     const id = messageKey(source, context);
@@ -95,6 +111,7 @@ export function transform(
   };
 
   visit(program, new Set(), false);
+  if (mistakes.length) throw new BlankTranslationError('untranslatable', mistakes.join('\n'));
 
   /** `translators` holds the names that `useT()` or `getT()` returned in the current scope. */
   function visit(node: t.Node, translators: ReadonlySet<string>, inAsync: boolean): void {
@@ -158,13 +175,16 @@ export function transform(
       }
     }
     if (types) typeScopes.pop();
-    if (node.type === 'JSXElement' && isNamed(node, imports?.T)) rewriteElement(node);
+    if (node.type === 'JSXElement' && isNamed(node, imports?.T))
+      attempt(() => rewriteElement(node));
     if (node.type !== 'CallExpression') return;
-    if (isTranslator(node.callee, scope)) rewriteCall(node);
+    if (isTranslator(node.callee, scope)) attempt(() => rewriteCall(node));
     if (isAsync && node.callee.type === 'Identifier' && imports?.hooks.has(node.callee.name)) {
-      fail(
-        node,
-        'useT() does not work in an async function. Use "await getT()" from blank-translation/server.',
+      attempt(() =>
+        fail(
+          node,
+          'useT() does not work in an async function. Use "await getT()" from blank-translation/server.',
+        ),
       );
     }
   }
@@ -324,7 +344,10 @@ export function transform(
         ? text.value
         : text?.type === 'TemplateLiteral' && text.expressions.length === 0
           ? (text.quasis[0]?.value.cooked ?? '')
-          : fail(node, "t() needs fixed text. Write t('Hello {name}', { name }) for a variable.");
+          : fail(
+              node,
+              "t() needs fixed text. Write t('Hello {name}', { name }) for a variable. For one of several texts, write one t('...') for each.",
+            );
     let nodes: readonly MessageNode[] = [];
     try {
       nodes = parseMessage(source);
@@ -374,10 +397,7 @@ export function transform(
             return readChild(expression);
           }
           if (hidesText(expression, isT)) {
-            fail(
-              child,
-              'has text that <T> cannot see. Use <Select>, <Plural> or one <T> per text.',
-            );
+            fail(child, `has text that <T> cannot see. ${adviceFor(expression)}`);
           }
           return [{ type: 'variable', name: variable(expression) }];
         }
@@ -464,6 +484,11 @@ export function transform(
 
     const source = printMessage(nodes);
     const id = add(node, source, elementNames, context);
+    if (variables.size && !hasWords(source)) {
+      warnings.push(
+        `${at(node)} <T> has no fixed text here, so nothing is translated. Put <T> or t() where the text is written.${show(node)}`,
+      );
+    }
     const key = node.openingElement.attributes.find(
       (attribute) => attribute.type === 'JSXAttribute' && attribute.name.name === 'key',
     );
@@ -485,6 +510,19 @@ export function transform(
       node.end ?? 0,
       `${replacement}${'\n'.repeat(Math.max(0, lines))} />`,
     );
+  }
+
+  /** How to write text that depends on a value. */
+  function adviceFor(expression: t.Node): string {
+    if (expression.type === 'ConditionalExpression') {
+      const count = countOf(expression.test);
+      return count
+        ? `Use <Plural value={${original(count)}} one="# file" other="# files" /> with your own words.`
+        : 'Put a <T> in each branch: {ok ? <T>Yes</T> : <T>No</T>}. Inside a longer text, use <Select>.';
+    }
+    if (expression.type === 'CallExpression' || expression.type === 'OptionalCallExpression')
+      return 'Put the <T> inside the list: {items.map((item) => <li><T>Item {item}</T></li>)}.';
+    return 'Use <Select>, <Plural> or one <T> per text.';
   }
 
   function original(node: t.Node): string {
@@ -521,6 +559,19 @@ export function transform(
     warnings,
   };
 }
+
+/** `n` in `n === 1`, `n !== 1` and `n > 1`. Another test, such as `n > 10` or `n % 2 === 1`, is not about a plural. */
+const countOf = (test: t.Node): t.Node | null =>
+  test.type === 'BinaryExpression' &&
+  /^([!=]==?|>)$/.test(test.operator) &&
+  test.right.type === 'NumericLiteral' &&
+  test.right.value === 1 &&
+  /^(Identifier|(Optional)?MemberExpression)$/.test(test.left.type)
+    ? test.left
+    : null;
+
+/** One place that cannot be translated. Only used inside `transform`, which collects them. */
+class Mistake extends Error {}
 
 const countLines = (code: string): number => code.split('\n').length;
 
