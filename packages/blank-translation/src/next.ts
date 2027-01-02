@@ -70,17 +70,14 @@ function extend(config: NextConfig, options: NextPluginOptions): NextConfig {
   const editor = editing ? startEditorForNext(root, (line) => console.warn(line)) : null;
   return {
     ...config,
-    ...(editing
-      ? {
-          // Each <T> marks its words, on the server and in the browser, so the editor finds them.
-          // The page calls the editor on 127.0.0.1 directly, at the address in URL_ENV.
-          env: {
-            ...config.env,
-            BLANK_TRANSLATION_EDITOR: '1',
-            ...(editor ? { [URL_ENV]: editor } : {}),
-          },
-        }
-      : {}),
+    // In development, each <T> marks its words, on the server and in the browser, so the editor finds them.
+    // The page calls the editor on 127.0.0.1 directly, at the address in URL_ENV. Elsewhere the empty text
+    // lets the bundler drop that code.
+    env: {
+      ...config.env,
+      BLANK_TRANSLATION_EDITOR: editing ? '1' : '',
+      ...(editor ? { [URL_ENV]: editor } : {}),
+    },
     // Only `next build` calls this, and before it compiles anything, so the new translations are in
     // the build. Returning null keeps the build ID that Next would make.
     ...(translate === false

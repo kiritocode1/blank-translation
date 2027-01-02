@@ -38,10 +38,11 @@ export function blankTranslation({
   return {
     name: 'blank-translation',
     enforce: 'pre',
-    // In development, each <T> marks its words so the editor can find them on the page.
+    // In development, each <T> marks its words so the editor can find them on the page. Elsewhere the empty text
+    // lets the bundler drop that code.
     config(_, { command }) {
-      if (command !== 'serve' || !editor) return;
-      return { define: { 'process.env.BLANK_TRANSLATION_EDITOR': JSON.stringify('1') } };
+      const marks = command === 'serve' && editor ? '1' : '';
+      return { define: { 'process.env.BLANK_TRANSLATION_EDITOR': JSON.stringify(marks) } };
     },
     configureServer(server) {
       if (!editor) return;
