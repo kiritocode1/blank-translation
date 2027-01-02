@@ -11,6 +11,7 @@ import { review } from './review.ts';
 import { runCommand } from './run.ts';
 import { diskLayer, SetupLoader } from './services.ts';
 import { SETUP_MODELS } from './setup-model.ts';
+import { wrap } from './wrap.ts';
 
 /** The command as one Effect program, with the setup loaded first for every command except init. */
 function program(command: Command, values: Values, path: string | undefined) {
@@ -71,6 +72,13 @@ function program(command: Command, values: Values, path: string | undefined) {
       );
     }
     if (command === 'find') return yield* find(path === undefined ? input : { ...input, path });
+    if (command === 'wrap') {
+      return yield* wrap({
+        ...input,
+        ...(path === undefined ? {} : { path }),
+        ...(values.force ? { force: true } : {}),
+      });
+    }
     if (command === 'check') return yield* check(input);
     if (command === 'edit') {
       // PORT is how tools such as portless give a server its port.

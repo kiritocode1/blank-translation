@@ -33,7 +33,7 @@ export const mayHaveMessages = (code: string): boolean =>
   code.includes('blank-translation/react') || code.includes('blank-translation/server');
 
 /** Local names of the imports, because `import { T as Text }` is allowed. */
-type Imports = {
+export type Imports = {
   T: Set<string>;
   Plural: Set<string>;
   Select: Set<string>;

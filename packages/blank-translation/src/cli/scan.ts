@@ -1,5 +1,5 @@
 import { readdir, readFile, realpath, stat } from 'node:fs/promises';
-import { join, relative, resolve } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import { BlankTranslationError } from '../errors.ts';
 import { normalizePath } from '../locale-files.ts';
 import { type FoundMessage, transform } from '../transform/transform.ts';
@@ -81,6 +81,24 @@ export async function scanUnwrapped(
     if (found.length) unwrapped.set(file, found);
   }
   return unwrapped;
+}
+
+/** The source files, as full paths, and only the ones in `path` when it is given. */
+export async function sourcePaths(
+  root: string,
+  include: readonly string[],
+  path?: string,
+): Promise<string[]> {
+  const only =
+    path === undefined ? undefined : await realpath(resolve(root, path)).catch(() => null);
+  // A folder that is not there has no files. It must not mean all of them.
+  if (only === null) return [];
+  const found: string[] = [];
+  for (const file of await allFiles(root, include)) {
+    const real = await realpath(file.path);
+    if (only === undefined || real === only || real.startsWith(only + sep)) found.push(file.path);
+  }
+  return found;
 }
 
 async function allFiles(root: string, include: readonly string[]): Promise<SourceFile[]> {

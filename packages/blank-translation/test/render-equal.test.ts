@@ -6,12 +6,11 @@ import {
   isValidElement,
   type ReactNode,
 } from 'react';
-import * as jsx from 'react/jsx-runtime';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { transformWithOxc } from 'vite';
 import { expect, test } from 'vitest';
 import * as runtime from '../src/react/client.ts';
 import { transform } from '../src/transform/transform.ts';
+import { components } from './components.ts';
 
 // Putting text in <T> must not change the page in the source language. So random JSX is rendered twice: as plain
 // React, where <T> only returns its children, and through the real transform, in the way Vite gets it (a key) and
@@ -136,13 +135,6 @@ const plain = {
     return count(cases[form] ?? cases.other, new Intl.NumberFormat('en').format(n));
   },
 };
-
-async function components(code: string, scope: object): Promise<FunctionComponent<object>[]> {
-  const { code: js } = await transformWithOxc(code, 'app.tsx', { jsx: { runtime: 'automatic' } });
-  const names = ['_jsx', '_jsxs', '_Fragment', ...Object.keys(scope)];
-  const script = `${js.replace(/^import .*$/gm, '')}; return A;`;
-  return new Function(...names, script)(jsx.jsx, jsx.jsxs, jsx.Fragment, ...Object.values(scope));
-}
 
 /** A browser shows a run of spaces as one. */
 const html = (component: FunctionComponent<object> | undefined) =>

@@ -6,15 +6,16 @@ A short guide for people and for coding agents. It ships in the package, so it d
 
 ```sh
 npx blank-translation init --locale de --locale ja   # once: setup files, bundler plugin, provider
+npx blank-translation wrap                            # wraps the text in your JSX, and lists what it leaves to you
 npx blank-translation find                            # text that is not wrapped yet, with file and line
 npx blank-translation translate                       # translates new text and saves it in locales/
 npx blank-translation check                           # fails when something is missing or broken
 ```
 
-1. Run `find` and wrap each text that people see, as shown below.
+1. Run `wrap`. It wraps every text where it is clear how, and your pages look the same as before. It changes only files without uncommitted changes, so git can undo it, and `--dry-run` only shows what it would do. Then wrap what it lists yourself, as shown below.
 2. Run `translate`. It calls the model of `translation.ts`, and sends only new text.
 3. Run `check`. Exit code 0 means every text has a good translation, in every language.
-4. Run `find` again. It is done when only text is left that should stay as it is. Put `translate="no"` on an element with a name or a brand, and `find` leaves it out.
+4. Run `find`. It also lists plain strings, such as a record of labels, which `wrap` does not change. It is done when only text is left that should stay as it is. Put `translate="no"` on an element with a name or a brand, and `find` leaves it out.
 
 Each command has `--help`. Exit codes: 0 done, 1 a text failed, 2 a problem with the setup or the command.
 

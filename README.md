@@ -44,12 +44,14 @@ In Polish the link moves to the front of the sentence and the word changes with 
 
 ```sh
 npm install blank-translation
-npx blank-translation init --locale pl --locale ja
+npx blank-translation init --locale pl --locale ja   # the setup files, the plugin and the provider
+npx blank-translation wrap                           # puts the text of your app into <T>
+npx blank-translation translate                      # translates it and saves it in locales/
 ```
 
 If you have [Claude Code](https://code.claude.com/docs/en/setup) or [Codex](https://developers.openai.com/codex/cli) and are signed in, `init` finds it and you need no API key. Otherwise it uses your `ANTHROPIC_API_KEY` or `AI_GATEWAY_API_KEY`. With none of these, a small model translates on your computer, and you need no account at all. To choose yourself, add `--model claude-code`, `codex`, `opencode`, `claude-api`, `gateway` or `local`.
 
-`init` does steps 1 and 3 for a Next.js or Vite app. It writes the setup files and adds the plugin to your config and the provider to your layout. What is left is to wrap your text in `<T>`: `npx blank-translation find` lists the text that is not wrapped yet, with its file and line. `init` never replaces a file that exists, and `--dry-run` shows what it would change. To do the same by hand:
+`init` does steps 1 and 3 for a Next.js or Vite app. It writes the setup files and adds the plugin to your config and the provider to your layout. `wrap` then puts your text into `<T>` and `t()` where it is clear how, and your pages look the same as before. What needs a decision, such as a plural, it lists with the reason. It changes only files without uncommitted changes, and `--dry-run` changes nothing. `npx blank-translation find` lists all text that is not wrapped yet. `init` never replaces a file that exists, and `--dry-run` shows what it would change. To do the same by hand:
 
 **1. Describe your setup.** Create `translation.ts` next to your `package.json`.
 
