@@ -1,4 +1,4 @@
-import { existsSync, realpathSync } from 'node:fs';
+import { realpathSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import type { Logger, Plugin } from 'vite';
@@ -23,6 +23,8 @@ export type VitePluginOptions = {
   readonly editor?: boolean;
 };
 
+const realPath = (path: string): string => normalizePath(realpathSync.native(path));
+
 /** Makes `<T>` and `t()` work. Put it before the React plugin. */
 export function blankTranslation({
   directory: given,
@@ -33,15 +35,18 @@ export function blankTranslation({
   /** The folder of the translation files, as a full path. */
   let directory = '';
   /**
-   * True for a file of the translation folder. Vite gives the real path of a file, so a folder that apps share by a
-   * link, or a short name on Windows, has two. Read late, because a first build can create the folder.
+   * True for a file of the translation folder. Both are compared by their real path, because one file can have more
+   * names: a folder that apps share by a link, or a short name on Windows.
    */
   const isTranslation = (path: string): boolean => {
     if (!path.endsWith('.json')) return false;
     if (path.startsWith(`${directory}/`)) return true;
-    return (
-      existsSync(directory) && path.startsWith(`${normalizePath(realpathSync.native(directory))}/`)
-    );
+    try {
+      return realPath(path).startsWith(`${realPath(directory)}/`);
+    } catch {
+      // Not a file, such as a module that another plugin makes up.
+      return false;
+    }
   };
   let building = false;
   let logger: Logger | undefined;
