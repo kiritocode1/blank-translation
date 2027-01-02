@@ -6,3 +6,8 @@ packages:
 allowBuilds:
   onnxruntime-node: false
   protobufjs: false
+# Fixed versions for what Stryker, which only `pnpm mutation` uses, still asks for in an older one. Remove them when
+# `pnpm audit` is clean without them.
+overrides:
+  "@stryker-mutator/core>minimatch": ^11.0.8
+  "typed-rest-client>qs": ^6.16.1
