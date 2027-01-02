@@ -36,6 +36,12 @@ const go = () => alert(\`Sent to \${name}\`);`),
   ).toEqual(["string 1 'In progress'", expect.stringContaining('string 2 `Sent to')]);
 });
 
+test('reads a .js file with JSX, and leaves one without it alone', () => {
+  const kinds = (code: string) => findUnwrapped(code, 'a.js').map(({ kind }) => kind);
+  expect(kinds('const a = <p>Hello</p>;')).toEqual(['element']);
+  expect(kinds("const a = 'Server is ready';")).toEqual([]);
+});
+
 test('leaves out what is wrapped, and what is not for people', () => {
   expect(
     find(`${IMPORT}
@@ -45,7 +51,7 @@ function A() {
   console.log('Not this one');
   if (!t) throw new Error('Not this either');
   return <p title={t('Hello there')}><T>Hi <b>you</b></T>{ok ? <T>Yes</T> : null}
-    <code>Not code</code><span translate="no">Blank Inc</span> · {t('Good day')}</p>;
+    <code>Not code</code><span translate="no" title="Blank Inc">Blank Inc</span> · {t('Good day')}</p>;
 }`),
   ).toEqual([]);
 });
