@@ -107,14 +107,14 @@ export const OpenSign = () => <T context="adjective, the shop is open now">Open<
 
 ## What does not work
 
-| Code | Write instead |
-| --- | --- |
-| `<T>{title}</T>` | Put `<T>` or `t()` where the text of `title` is written. |
-| `t(title)` and `` t(`Hi ${name}`) `` | `t('Hi {name}', { name })`, or one `t('...')` for each text. |
-| `<T>{ok ? 'Yes' : 'No'}</T>` | `{ok ? <T>Yes</T> : <T>No</T>}` |
-| `<T>{items.map(...)}</T>` | `<T>` inside the list, around the text of one item. |
-| `<T>` inside `<T>` | One `<T>` around the whole sentence. |
-| `t: (text: string) => string` | `t: Translate`, so that the plugin can follow it. |
+| Code                               | Write instead                                                |
+| ---------------------------------- | ------------------------------------------------------------ |
+| `<T>{title}</T>`                   | Put `<T>` or `t()` where the text of `title` is written.     |
+| `t(title)` and ``t(`Hi ${name}`)`` | `t('Hi {name}', { name })`, or one `t('...')` for each text. |
+| `<T>{ok ? 'Yes' : 'No'}</T>`       | `{ok ? <T>Yes</T> : <T>No</T>}`                              |
+| `<T>{items.map(...)}</T>`          | `<T>` inside the list, around the text of one item.          |
+| `<T>` inside `<T>`                 | One `<T>` around the whole sentence.                         |
+| `t: (text: string) => string`      | `t: Translate`, so that the plugin can follow it.            |
 
 The command and the bundler name the file and line of each of these. Text that comes from a database or an API is not in your code, so it is not translated.
 
@@ -135,3 +135,4 @@ To fix one yourself, change its `target` in `locales/<locale>.json`, then accept
 - **Vite:** `locales.load(navigator.languages)` picks the visitor's language. Call `locales.load('de')` and pass the result to `<TranslationProvider>` to change it.
 - **Next.js:** `translation.request.ts` says where the language comes from: a cookie called `locale`, or the `[locale]` folder of your routes.
 - `useLocale()` returns the language on screen.
+- `init` does not change `<html lang>`, which screen readers use. In Vite, set `document.documentElement.lang = translations.locale`. In Next.js with a `[locale]` folder, write `<html lang={locale}>` with the locale of `params`. With a cookie, do not read it in the root layout outside `<Suspense>`: the build of an app with `cacheComponents` fails.
