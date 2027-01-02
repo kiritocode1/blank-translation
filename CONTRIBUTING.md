@@ -6,6 +6,7 @@ pnpm check      # lint, types, tests and build
 pnpm test:e2e   # both example apps in a browser. First: pnpm --filter e2e exec playwright install chromium
 pnpm test:e2e:webpack  # the Next.js example again, built and served with webpack
 pnpm test:oldest  # the packed package in new apps, with the oldest Next.js, Vite and React it allows
+pnpm test:upcoming  # the same with the versions that are not released yet, which CI tries every night
 pnpm fix        # format and fix lint
 pnpm changeset  # describe a change that users will notice
 ```

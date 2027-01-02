@@ -1,5 +1,7 @@
-// Installs the packed package, as a user gets it, into new apps with the oldest versions that its
-// peerDependencies allow, and checks that they work: `pnpm test:oldest`. The examples only use the newest ones.
+// Installs the packed package, as a user gets it, into new apps with other versions of Next.js, Vite and React than
+// the examples use, and checks that they work.
+//   pnpm test:oldest    the oldest versions that peerDependencies allow
+//   pnpm test:upcoming  the versions that are not released yet, which CI tries every night
 import { execFile, spawn } from 'node:child_process';
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -18,7 +20,10 @@ const oldest = (name: string): string => {
   if (!major) throw new Error(`peerDependencies has no range such as ">=16" for ${name}`);
   return `${major}.0.0`;
 };
-const react = oldest('react');
+const upcoming = process.argv[2] === 'upcoming';
+/** A version for each run: the oldest one that we allow, or the tag that the next release comes from. */
+const pick = (name: string, tag: string): string => (upcoming ? tag : oldest(name));
+const react = pick('react', 'canary');
 
 const PAGE = `import { Plural, T, useT } from 'blank-translation/react';
 
@@ -64,17 +69,19 @@ const tsconfig = (include: string[]) =>
     },
     include,
   });
-const TYPES = { typescript: '5.9.3', '@types/react': react, '@types/node': '24.0.0' };
+const TYPES = upcoming
+  ? { typescript: 'latest', '@types/react': 'latest', '@types/node': 'latest' }
+  : { typescript: '5.9.3', '@types/react': react, '@types/node': '24.0.0' };
 
 const vite = {
-  name: `Vite ${oldest('vite')}`,
+  name: `Vite ${pick('vite', 'beta')}`,
   packages: {
-    vite: oldest('vite'),
-    '@vitejs/plugin-react': '5.0.0',
-    vitest: '3.2.4',
-    jsdom: '26.1.0',
+    vite: pick('vite', 'beta'),
+    '@vitejs/plugin-react': upcoming ? 'latest' : '5.0.0',
+    vitest: upcoming ? 'latest' : '3.2.4',
+    jsdom: upcoming ? 'latest' : '26.1.0',
     ...TYPES,
-    '@types/react-dom': react,
+    '@types/react-dom': upcoming ? 'latest' : react,
   },
   files: {
     'index.html': '<div id="root"></div><script type="module" src="/src/main.tsx"></script>',
@@ -132,8 +139,8 @@ test('German', async () => {
 };
 
 const next = {
-  name: `Next.js ${oldest('next')}`,
-  packages: { next: oldest('next'), ...TYPES },
+  name: `Next.js ${pick('next', 'canary')}`,
+  packages: { next: pick('next', 'canary'), ...TYPES },
   files: {
     // As create-next-app writes it. Without it, this version of Next.js picks another module resolution.
     'tsconfig.json': tsconfig(['app', '*.ts']),
@@ -217,7 +224,17 @@ try {
         }
       };
       await step('install', () =>
-        run('npm', ['install', '--no-audit', '--no-fund', '--prefer-offline'], { cwd: root }),
+        run(
+          'npm',
+          [
+            'install',
+            '--no-audit',
+            '--no-fund',
+            // A version that is not released yet is outside of every peer range.
+            ...(upcoming ? ['--legacy-peer-deps', '--prefer-online'] : ['--prefer-offline']),
+          ],
+          { cwd: root },
+        ),
       );
       await step('init', () =>
         bin(root, 'blank-translation', 'init', '--locale', 'de', '--model', 'local'),
@@ -226,7 +243,12 @@ try {
       await step('translate', () => bin(root, 'blank-translation', 'translate'));
       await step('check', () => bin(root, 'blank-translation', 'check'));
       await step('the app', () => check(root));
-      console.log(`ok  ${name} with React ${react}`);
+      const installed = async (of: string) =>
+        JSON.parse(await readFile(join(root, 'node_modules', of, 'package.json'), 'utf8')).version;
+      const bundler = 'next' in packages ? 'next' : 'vite';
+      console.log(
+        `ok  ${name} (${await installed(bundler)}) with React ${await installed('react')}`,
+      );
     }),
   );
   for (const result of results) {

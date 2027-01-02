@@ -52,7 +52,8 @@ const setup = (answers: number, input: Partial<CommandInput> = {}) => {
       ),
     ),
   );
-  const saved = () => Object.keys(JSON.parse(files.get('/app/locales/de.json') ?? '{}'));
+  const saved = () =>
+    Object.keys(JSON.parse(files.get(join('/app', 'locales', 'de.json')) ?? '{}'));
   return { program, lines, saved };
 };
 
