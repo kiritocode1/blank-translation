@@ -79,10 +79,10 @@ export const init = Effect.fn('init')(function* (input: InitInput) {
     // The same lock as translate, which writes the same locale files.
     yield* Effect.scoped(
       Effect.gen(function* () {
-        yield* (yield* Lock).hold(directory);
+        const held = yield* (yield* Lock).hold(directory);
         for (const { path, after } of changes)
-          if (after !== null) yield* files.write(join(root, path), after);
-        if (!keptSetup) yield* prepareLocales(root, config);
+          if (after !== null) yield* files.write(held, join(root, path), after);
+        if (!keptSetup) yield* prepareLocales(held, config);
       }),
     );
   }

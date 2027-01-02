@@ -268,9 +268,8 @@ export const startEditor = Effect.fn('startEditor')(function* (input: EditorOpti
     const directory = join(root, config.directory);
     await run(
       Effect.scoped(
-        Effect.andThen(
-          lock.hold(directory),
-          files.edit(localePath(input, locale), set({ [id]: entry })),
+        Effect.flatMap(lock.hold(directory), (held) =>
+          files.edit(held, locale, set({ [id]: entry })),
         ),
       ),
     );

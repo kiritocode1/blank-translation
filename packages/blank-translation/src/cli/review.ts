@@ -14,7 +14,7 @@ import {
   targetLocales,
 } from './commands.ts';
 import { decide } from './entries.ts';
-import { LocaleFiles, Lock, Output, SourceScanner } from './services.ts';
+import { type Held, LocaleFiles, Lock, Output, SourceScanner } from './services.ts';
 
 export type ReviewInput = CommandInput & {
   /** Keys, unique starts of keys, or `all`. These are shown in the app from now on. */
@@ -41,7 +41,8 @@ export const review = Effect.fn('review')(function* (input: ReviewInput) {
   const locales = yield* targetLocales(input);
   const changes = accept.length > 0 || reject.length > 0;
 
-  const run = Effect.gen(function* () {
+  /** Without the lock, it only lists. */
+  const run = Effect.fnUntraced(function* (held: Held | null) {
     // The context the model saw, so that the checks find a context copied into a translation, as check does.
     const { messages } = yield* (yield* SourceScanner).scan(root, config.include);
     const contextOf = (id: string) => {
@@ -79,13 +80,13 @@ export const review = Effect.fn('review')(function* (input: ReviewInput) {
       return false;
     }
     if (lines.length) yield* out.line(lines.join('\n'));
-    if (dryRun) {
+    if (!held) {
       yield* out.line('Dry run: no file was changed.');
       return true;
     }
     for (const [locale, { accepted, rejected }] of plan) {
       // Only what was checked above. An entry that someone edited since stays as it is.
-      const changed = yield* files.edit(localePath(input, locale), decide(accepted, rejected));
+      const changed = yield* files.edit(held, locale, decide(accepted, rejected));
       const lines = changed.map(
         (id) => `  changed  ${locale} "${id}" was edited while review ran, so it was left as it is`,
       );
@@ -102,9 +103,9 @@ export const review = Effect.fn('review')(function* (input: ReviewInput) {
   });
 
   // Listing changes nothing, so it does not wait for a running translate.
-  if (!changes || dryRun) return yield* run;
+  if (!changes || dryRun) return yield* run(null);
   return yield* Effect.scoped(
-    Effect.andThen((yield* Lock).hold(join(root, config.directory)), run),
+    Effect.flatMap((yield* Lock).hold(join(root, config.directory)), run),
   );
 });
 
