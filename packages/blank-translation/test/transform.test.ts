@@ -273,6 +273,17 @@ describe('mistakes', () => {
     ]);
   });
 
+  test.each([
+    ['n === 1', true],
+    ['items.length > 1', true],
+    ['n > 10', false],
+    ['n % 2 === 1', false],
+    ['n === 0', false],
+  ])('suggests <Plural> for %s: %s', (condition, plural) => {
+    const broken = () => run(`const a = <T>{${condition} ? 'one' : 'two'}</T>;`);
+    expect(broken).toThrow(plural ? '<Plural value=' : 'Put a <T> in each branch');
+  });
+
   test('warns about a <T> without text of its own', () => {
     expect(run('const a = <T>{title}</T>;').warnings).toEqual([
       expect.stringContaining('src/page.tsx:2 <T> has no fixed text here'),
